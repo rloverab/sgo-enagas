@@ -1,0 +1,14 @@
+import { BaseObject } from "./base-object";
+import { Estado } from "./estado";
+
+/**
+ * Contiene las opciones disponibles de los items de selección simple o múltiple del formulario de Prueba de Hermeticidad a Sistemas de Tuberías de Líneas Internas.
+ * @class
+ */
+export class GauFormOptions01 extends BaseObject {
+    constructor(
+        public estados: Estado[]
+    ){
+        super()
+    }
+}

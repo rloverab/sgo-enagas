@@ -1,0 +1,58 @@
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="row mb-3 forms col-lg-8">
+            <h2>Prueba de Hermeticidad a Sistemas de Líneas Internas</h2>
+            <mat-divider></mat-divider>
+            @if (!datosCargados) {
+            <div class="d-flex justify-content-center align-items-center">
+                <mat-spinner></mat-spinner>
+            </div>
+            }
+            @if (datosCargados){
+            <div>
+                <mat-label>GAU-FORM-01-####-##-###</mat-label>
+                <mat-stepper class="stepper" orientation="vertical" linear="true" #stepper>
+                    <mat-step [stepControl]="formStep01" label="Datos">
+                        <form [formGroup]="formStep01" (submit)="submitFormStep01()">
+                            <div class="row">
+                                <mat-form-field class="col-lg-4">
+                                    <mat-label>Estados</mat-label>
+                                    <mat-select id="lugarEstado" formControlName="lugarEstado"
+                                        (selectionChange)="onSelectionChangeEstado(); onSelectionChangeMunicipio()">
+                                        @for (estado of formOptions?.estados; track estado.id) {
+                                        <mat-option [value]="estado.nombre">{{estado.nombre}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg-4">
+                                    <mat-label>Municipio</mat-label>
+                                    <mat-select id="lugarMunicipio" formControlName="lugarMunicipio"
+                                        (selectionChange)="onSelectionChangeMunicipio()">
+                                        @for (municipio of municipios; track municipio.id) {
+                                        <mat-option [value]="municipio.nombre">{{municipio.nombre}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg-4">
+                                    <mat-label>Parroquia</mat-label>
+                                    <mat-select id="lugarParroquia" formControlName="lugarParroquia">
+                                        @for (parroquia of parroquias; track parroquia.id) {
+                                        <mat-option [value]="parroquia.nombre">{{parroquia.nombre}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="row">
+                                <mat-form-field class="col">
+                                    <mat-label>Dirección</mat-label>
+                                    <input matInput type="text" id="lugarDireccion" formControlName="lugarDireccion">
+                                </mat-form-field>
+                            </div>
+                        </form>
+                    </mat-step>
+                </mat-stepper>
+            </div>
+            }
+        </div>
+    </div>
+</div>

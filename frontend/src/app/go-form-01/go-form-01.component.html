@@ -1,0 +1,1027 @@
+<div class="container-fluid container-margin">
+    <div class="row justify-content-center">
+
+        <div class="row mb-3 forms col-lg-8">
+            <h2>Punto de Expendio GNV</h2>
+            <mat-divider></mat-divider>
+            @if (!datosCargados) {
+            <div class="d-flex justify-content-center align-items-center">
+                <mat-spinner></mat-spinner>
+            </div>
+            }
+            @if (datosCargados) {
+            <div>
+                <mat-label>GO-FORM-01-{{data?.formYear}}-{{data?.formMonth?.toString()?.padStart(2, '0')}}-{{data?.formId?.toString()?.padStart(3, '0')}}</mat-label>
+                <!-- <mat-divider></mat-divider> -->
+                <mat-stepper class="stepper" orientation="vertical" linear="false" #stepper>
+                    <mat-step [stepControl]="formStep01" label="Datos de la estación">
+                        <form [formGroup]="formStep01" (submit)="submitFormStep01()">
+                            <div class="row">
+                                <mat-form-field class="col-lg-4">
+                                    <mat-label>Nombre de establecimiento</mat-label>
+                                    <input matInput type="text" id="estNombre" formControlName="estNombre">
+                                </mat-form-field>
+                            </div>
+                            <div class="row">                                
+                                <mat-form-field class="col-lg-3">
+                                    <mat-label>RIF</mat-label>
+                                    <input matInput type="text" id="estRif" formControlName="estRif">
+                                </mat-form-field>
+                            </div>
+                            <div class="row">
+                                <mat-form-field class="col-lg-4">
+                                    <mat-label>Estados</mat-label>
+                                    <mat-select id="estEstado" formControlName="estEstado"
+                                        (selectionChange)="onSelectionChangeEstado(); onSelectionChangeMunicipio()">
+                                        @for (estado of estados; track estado.nombre) {
+                                        <mat-option [value]="estado">{{estado.nombre}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg-4">
+                                    <mat-label>Municipio</mat-label>
+                                    <mat-select id="estMunicipio" formControlName="estMunicipio"
+                                        (selectionChange)="onSelectionChangeMunicipio()">
+                                        @for (municipio of municipios; track municipio.id) {
+                                        <mat-option [value]="municipio">{{municipio.nombre}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg-4">
+                                    <mat-label>Parroquia</mat-label>
+                                    <mat-select id="estParroquia" formControlName="estParroquia">
+                                        @for (parroquia of parroquias; track parroquia.id) {
+                                        <mat-option [value]="parroquia">{{parroquia.nombre}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="row">
+                                <mat-form-field class="col">
+                                    <mat-label>Dirección</mat-label>
+                                    <input matInput type="text" id="estDireccion" formControlName="estDireccion">
+                                </mat-form-field>
+                            </div>
+                            <div class="row">
+                                <mat-form-field class="col-lg-4">
+                                    <mat-label>Ubicación</mat-label>
+                                    <mat-select id="estUbicacion" formControlName="estUbicacion">
+                                        @for (item of ubicaciones; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg-4">
+                                    <mat-label>Tipo de estación</mat-label>
+                                    <mat-select id="estTipoEstacion" formControlName="estTipoEstacion">
+                                        @for (item of tiposEstacion; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg-4">
+                                    <mat-label>Servicios</mat-label>
+                                    <mat-select id="estServicios" formControlName="estServicios" multiple>
+                                        @for (item of servicios; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="row">
+                                <mat-form-field class="col-lg-4">
+                                    <mat-label>Tipo de consumo</mat-label>
+                                    <mat-select id="estTipoConsumo" (selectionChange)="onSelectionChangeTipoConsumo()"
+                                        formControlName="estTipoConsumo" #tipoConsumo>
+                                        @for (item of accesos; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+
+                                <mat-form-field class="col-lg-4">
+                                    <mat-label>Horario</mat-label>
+                                    <mat-select id="estHorariosServicio" formControlName="estHorariosServicio" multiple>
+                                        @for (item of horariosTrabajo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+
+                                <div>
+                                    <button mat-button matStepperNext>Siguiente</button>
+                                </div>
+                            </div>
+                        </form>
+                    </mat-step>
+                    <mat-step [stepControl]="formStep02" label="Características de la estación">
+                        <form [formGroup]="formStep02" (submit)="submitFormStep02()">
+                            <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Tipo de isla</mat-label>
+                                    <mat-select id="caractTipoIsla" formControlName="caractTipoIsla">
+                                        @for (item of tiposIsla; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Iluminación - Cumple con las NTA</mat-label>
+                                    <mat-select id="caractIluminacionNta" formControlName="caractIluminacionNta">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                    <mat-hint align="end">Normas Técnicas Aplicables</mat-hint>
+                                </mat-form-field>
+                            </div>
+                            <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Señalizaciones horizontales</mat-label>
+                                    <mat-select id="caractSenalesHorizontales" formControlName="caractSenalesHorizontales" multiple>
+                                        @for (item of senalesHorizontales; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Señalizaciones verticales</mat-label>
+                                    <mat-select id="caractSenalesVerticales" formControlName="caractSenalesVerticales" multiple>
+                                        @for (item of senalesVerticales; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Tipo de pavimento</mat-label>
+                                    <mat-select id="caractTipoPavimento" formControlName="caractTipoPavimento">
+                                        @for (item of tiposPavimento; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <!-- <div class="col-lg">
+                                    <mat-label>Servicios adicionales</mat-label>
+                                    <mat-divider></mat-divider>
+                                    <mat-checkbox id="establecimientoMecanico" formControlName="establecimientoMecanico">Establecimiento mecánico</mat-checkbox>
+                                </div> -->
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Delimitación perimetral del área</mat-label>
+                                    <mat-select id="caractDelimitacion" formControlName="caractDelimitacion" multiple>
+                                        @for (item of delimitacionesPerimetrales; track
+                                        item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg">
+                                    <!-- <mat-label>Pavimento</mat-label>
+                                    <mat-divider></mat-divider> -->
+                                    <div class="row">
+                                        <mat-form-field class="col-lg">
+                                            <mat-label>Establecimiento mecánico</mat-label>
+                                            <mat-select id="caractEstablecimientoMecanico" formControlName="caractEstablecimientoMecanico" (selectionChange)="onSelectionChangeMecanico()">
+                                                @for (item of siNo; track item.id) {
+                                                <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                                }
+                                            </mat-select>
+                                        </mat-form-field>
+                                        <mat-form-field class="col-lg-2" floatLabel="always">
+                                            <mat-label>Distancia</mat-label>
+                                            <input matInput class="text-end" id="caractDistanciaMecanico"
+                                                formControlName="caractDistanciaMecanico" type="number" min="0">
+                                            <span matTextSuffix>m</span>
+                                        </mat-form-field>
+                                        <mat-form-field class="col-lg">
+                                            <mat-label>Espacio amplio (multitudinario)</mat-label>
+                                            <mat-select id="caractMultitudinario" formControlName="caractMultitudinario">
+                                                @for (item of siNo; track item.id) {
+                                                <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                                }
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                                <!-- <div class="col-lg">
+                                    <mat-label>Áreas</mat-label>
+                                    <mat-divider></mat-divider>
+                                    <mat-checkbox id="aglomeracion" formControlName="aglomeracion">Espacio amplio (multitudinario)</mat-checkbox>
+                                </div> -->
+                            </div>
+                            <div>
+                                <button mat-button matStepperPrevious>Anterior</button>
+                                <button mat-button matStepperNext>Siguiente</button>
+                            </div>
+                        </form>
+                    </mat-step>
+                    <mat-step [stepControl]="formStep03" label="EMR - Componentes">
+                        <form [formGroup]="formStep03" (submit)="submitFormStep03()">
+                            <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Infraestructura</mat-label>
+                                    <mat-select id="emrcInfraestructura" formControlName="emrcInfraestructura">
+                                        @for (item of infraestructuras; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Maleza</mat-label>
+                                    <mat-select id="emrcMaleza" formControlName="emrcMaleza">
+                                        @for (item of cuantificadores; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Pintura - Cumple con NTA</mat-label>
+                                    <mat-select id="emrcPinturaNta" formControlName="emrcPinturaNta">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                    <mat-hint align="end">Normas Técnicas Aplicables</mat-hint>
+                                </mat-form-field>
+                            </div>
+                            <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Accesibilidad</mat-label>
+                                    <mat-select id="emrcAccesibilidad" formControlName="emrcAccesibilidad">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Corrosión en tuberías</mat-label>
+                                    <mat-select id="emrcCorrosion" formControlName="emrcCorrosion">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Diámetro de tuberías de entrada</mat-label>
+                                    <mat-select id="emrcDiametroEntrada" formControlName="emrcDiametroEntrada">
+                                        @for (diametro of diametroTuberias; track diametro.id) {
+                                        <mat-option [value]="diametro.key">{{diametro.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Diámetro de tuberías de salida</mat-label>
+                                    <mat-select id="emrcDiametroSalida" formControlName="emrcDiametroSalida">
+                                        @for (item of diametroTuberias; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Señalizaciones</mat-label>
+                                    <mat-select id="emrcSenalizaciones" formControlName="emrcSenalizaciones" multiple>
+                                        @for (item of senalesPanelControl; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div>
+                                <button mat-button matStepperPrevious>Anterior</button>
+                                <button mat-button matStepperNext>Siguiente</button>
+                            </div>
+                        </form>
+                    </mat-step>
+                    <mat-step [stepControl]="formStep04" label="EMR - Otros Componentes">
+                        <form [formGroup]="formStep04" (submit)="submitFormStep04()">
+                            <div class="row">
+                                <mat-checkbox class="col-lg-4" id="emrocExistenciaValvulaBloqueo" formControlName="emrocExistenciaValvulaBloqueo" (change)="onCheckBoxChangeValvulaBloqueo()" >Válvula de bloqueo</mat-checkbox>
+                                <mat-form-field class="col-lg">
+                                <mat-label>Modelo</mat-label>
+                                    <input matInput type="text" id="emrocModeloValvulaBloqueo" formControlName="emrocModeloValvulaBloqueo">
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Operativo</mat-label>
+                                    <mat-select id="emrocOperativoValvulaBloqueo" formControlName="emrocOperativoValvulaBloqueo">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>  
+                            <div class="row">
+                                <mat-checkbox class="col-lg-4" id="emrocExistenciaValvulaServicio" formControlName="emrocExistenciaValvulaServicio" (change)="onCheckBoxChangeValvulaServicio()">Válvula de servicio</mat-checkbox>
+                                <mat-form-field class="col-lg">
+                                <mat-label>Modelo</mat-label>
+                                    <input matInput type="text" id="emrocModeloValvulaServicio" formControlName="emrocModeloValvulaServicio">
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Operativo</mat-label>
+                                    <mat-select id="emrocOperativoValvulaServicio" formControlName="emrocOperativoValvulaServicio">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="row">
+                                <mat-checkbox class="col-lg-4" id="emrocExistenciaReguladorFlujo" formControlName="emrocExistenciaReguladorFlujo" (change)="onCheckBoxChangeReguladorFlujo()">Regulador de flujo</mat-checkbox>
+                                <mat-form-field class="col-lg">
+                                <mat-label>Modelo</mat-label>
+                                    <input matInput type="text" id="emrocModeloReguladorFlujo" formControlName="emrocModeloReguladorFlujo">
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Operativo</mat-label>
+                                    <mat-select id="emrocOperativoReguladorFlujo" formControlName="emrocOperativoReguladorFlujo">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="row">
+                                <mat-checkbox class="col-lg-4" id="emrocExistenciaManometro" formControlName="emrocExistenciaManometro" (change)="onCheckBoxChangeManometro()">Manómetro</mat-checkbox>
+                                <mat-form-field class="col-lg">
+                                <mat-label>Modelo</mat-label>
+                                    <input matInput type="text" id="emrocModeloManometro" formControlName="emrocModeloManometro">
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Operativo</mat-label>
+                                    <mat-select id="emrocOperativoManometro" formControlName="emrocOperativoManometro">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="row">
+                                <mat-checkbox class="col-lg-4" id="emrocExistenciaTrampaSolido" formControlName="emrocExistenciaTrampaSolido" (change)="onCheckBoxChangeTrampaSolido()">Trampa de sólido</mat-checkbox>
+                                <mat-form-field class="col-lg">
+                                <mat-label>Modelo</mat-label>
+                                    <input matInput type="text" id="emrocModeloTrampaSolido" formControlName="emrocModeloTrampaSolido">
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Operativo</mat-label>
+                                    <mat-select id="emrocOperativoTrampaSolido" formControlName="emrocOperativoTrampaSolido">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="row">
+                                <mat-checkbox class="col-lg-4" id="emrocExistenciaBotellasOdorizante" formControlName="emrocExistenciaBotellasOdorizante" (change)="onCheckBoxChangeBotellasOdorizante()">Botellas de odorizante</mat-checkbox>
+                                <mat-form-field class="col-lg">
+                                <mat-label>Modelo</mat-label>
+                                    <input matInput type="text" id="emrocModeloBotellasOdorizante" formControlName="emrocModeloBotellasOdorizante">
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Operativo</mat-label>
+                                    <mat-select id="emrocOperativoBotellasOdorizante" formControlName="emrocOperativoBotellasOdorizante">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <!-- <div class="row">
+                                <mat-checkbox class="col-lg-4">Regulador de flujo</mat-checkbox>
+                                <mat-form-field class="col-lg">
+                                <mat-label>Modelo</mat-label>
+                                    <input matInput type="text">
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Operativo</mat-label>
+                                    <mat-select id="emr_regulador_flujo_operativo" formControlName="emr_regulador_flujo_operativo">
+                                        @for (item of formOptions?.si_no; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>   -->
+                            <!-- @for (componente of formOptions?.otros_componentes; track componente.id) {
+                            <div class="row mb-3">
+                                <mat-label>{{componente.item}}</mat-label>
+                                @for (field of componente.fields; track field.id) {
+                                <mat-form-field class="col-lg">
+                                    <mat-label>{{field.value}}</mat-label>
+                                    <input matInput [type]="field.type"
+                                        [formControlName]='getFormControlName("otroComponente_"+field.key+"_",field.id)'>
+                                </mat-form-field>
+                                }
+                            </div>
+                            @if (!$last) {
+                            <mat-divider class="mb-3"></mat-divider>
+                            }
+                            } -->
+                            <div>
+                                <button mat-button matStepperPrevious>Anterior</button>
+                                <button mat-button matStepperNext>Siguiente</button>
+                            </div>
+                        </form>
+                    </mat-step>
+                    <mat-step [stepControl]="formStep05" label="Área de Compresión">
+                        <form [formGroup]="formStep05" (submit)="submitFormStep05()">
+                            <div class="row">
+                                <mat-form-field class="col-lg" floatLabel="always">
+                                    <mat-label>Válvula de alivio operativa</mat-label>                                    
+                                    <mat-select id="acompValvulaAlivio" formControlName="acompValvulaAlivio">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                    <!-- <input matInput class="text-end" type="number" id="valvulaAlivio"
+                                        formControlName="valvulaAlivio">
+                                    <span matTextSuffix>%</span> -->
+                                </mat-form-field>
+                                <mat-form-field class="col-lg" floatLabel="always">
+                                    <mat-label>Válvula de venteo operativa</mat-label>
+                                    <mat-select id="acompValvulaVenteo" formControlName="acompValvulaVenteo">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                    <!-- <input matInput class="text-end" type="number" id="valvulaVenteo"
+                                        formControlName="valvulaVenteo">
+                                    <span matTextSuffix>m</span> -->
+                                </mat-form-field>
+                                <!-- <mat-form-field class="col-lg" floatLabel="always">
+                                    <mat-label>Tubería de descarga</mat-label>
+                                    <input matInput class="text-end" type="number" id="tuberiaDescarga"
+                                        formControlName="tuberiaDescarga">
+                                    <span matTextPrefix>PPL</span>
+                                    <span matTextSuffix>%</span>
+                                </mat-form-field> -->
+                            </div>
+                            <div class="row">
+                                <!-- <mat-form-field class="col-lg" floatLabel="always">
+                                        <mat-label>Última calibración de la tubería</mat-label>
+                                        <input matInput type="date" id="ultima_calibración_tuberia"
+                                            formControlName="ultima_calibración_tuberia">
+                                    </mat-form-field> -->
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Última calibración</mat-label>
+                                    <!-- <input matInput [matDatepicker]="pickerUltimaCalibracion" id="ultima_calibración_tuberia" formControlName="ultima_calibración_tuberia"> -->
+                                    <input matInput [matDatepicker]="pickerUltimaCalibracion" id="acompUltimaCalibracion" formControlName="acompUltimaCalibracion">
+                                    <mat-datepicker-toggle matIconSuffix
+                                        [for]="pickerUltimaCalibracion"></mat-datepicker-toggle>
+                                    <mat-datepicker #pickerUltimaCalibracion></mat-datepicker>
+                                </mat-form-field>
+                                <!-- <mat-form-field class="col-lg">
+                                    <mat-label>Interruptores de presion (psi)</mat-label>
+                                    <mat-select id="interruptoresPresion" formControlName="interruptoresPresion">
+                                        @for (item of formOptions?.existencia_condiciones; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field> -->
+                                <!-- <mat-form-field class="col-lg">
+                                    <mat-label>Sistema líquido de condensados</mat-label>
+                                    <mat-select id="sistemaLiquidoCondensados"
+                                        formControlName="sistemaLiquidoCondensados">
+                                        @for (item of formOptions?.existencia_condiciones; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field> -->
+                            </div>
+                            <div class="row">                                
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Ventilación</mat-label>
+                                    <mat-select id="acompVentilacion" formControlName="acompVentilacion">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Limpieza del área de compresor</mat-label>
+                                    <mat-select id="acompLimpiezaAreaCompresor" formControlName="acompLimpiezaAreaCompresor">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <!-- <mat-form-field class="col-lg">
+                                    <mat-label>Dispositivos de descarga de presión</mat-label>
+                                    <mat-select id="dispositivoDescargaPresion"
+                                        formControlName="dispositivoDescargaPresion">
+                                        @for (item of formOptions?.existencia_condiciones; track item.id) {
+                                        <mat-option
+                                            [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field> -->
+                            </div>
+                            <div>
+                                <button mat-button matStepperPrevious>Anterior</button>
+                                <button mat-button matStepperNext>Siguiente</button>
+                            </div>
+                        </form>
+                    </mat-step>
+                    <mat-step [stepControl]="formStep06" label="Panel de control">
+                        <form [formGroup]="formStep06" (submit)="submitFormStep06()">
+                            <div class="row">
+                                <mat-label>Registro de presión (Manómetros)</mat-label>
+                            </div>
+                            <div class="row">
+                                <mat-form-field class="col-lg" floatLabel="always">
+                                    <mat-label>Compresión</mat-label>
+                                    <input matInput class="text-end" type="number" id="pctrlCompresion"
+                                        formControlName="pctrlCompresion">
+                                    <span matTextSuffix>psi</span>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg" floatLabel="always">
+                                    <mat-label>Cilindros de almacenamiento</mat-label>
+                                    <input matInput class="text-end" type="number" id="pctrlCilindroAlmacenamiento"
+                                        formControlName="pctrlCilindroAlmacenamiento">
+                                    <span matTextSuffix>psi</span>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg" floatLabel="always">
+                                    <mat-label>Tubería de descarga</mat-label>
+                                    <input matInput class="text-end" type="number" id="pctrlTuberiaDescarga"
+                                        formControlName="pctrlTuberiaDescarga">
+                                    <span matTextSuffix>psi</span>
+                                </mat-form-field>                                
+                            </div>                            
+                            <!-- <div class="row">
+                                <mat-divider class="mb-3"></mat-divider>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Señalizaciones</mat-label>
+                                    <mat-select id="senalizaciones" formControlName="senalizaciones" multiple>
+                                        @for (item of formOptions?.senales_panel_control; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div> -->
+                            <div>
+                                <button mat-button matStepperPrevious>Anterior</button>
+                                <button mat-button matStepperNext>Siguiente</button>
+                            </div>
+                        </form>
+                    </mat-step>
+                    <mat-step [stepControl]="formStep07" label="Cilindros de almacenamiento">
+                        <form [formGroup]="formStep07" (submit)="submitFormStep07()">
+                            <div class="row">
+                                <!-- <mat-form-field class="col-lg" floatLabel="always">
+                                    <mat-label>Dispositivo de alivio</mat-label>
+                                    <input matInput type="number" id="dispositivoAlivio"
+                                        formControlName="dispositivoAlivio">
+                                    <span matTextSuffix>% PO</span>
+                                </mat-form-field> -->
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Fácil acceso a válvula de cierre manual</mat-label>
+                                    <mat-select id="calmAccesoValvulaCierre" formControlName="calmAccesoValvulaCierre">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+
+                            </div>
+                            <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Conexión de drenaje</mat-label>
+                                    <mat-select id="calmConexionDrenaje" formControlName="calmConexionDrenaje">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Interconexiones de acero inoxidable</mat-label>
+                                    <mat-select id="calmInterconexionesAceroInoxidable"
+                                        formControlName="calmInterconexionesAceroInoxidable">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="row">
+                                <!-- <mat-form-field class="col-lg">
+                                    <mat-label>Presión de trabajo de cilindros</mat-label>
+                                    <mat-select id="presionTrabajoCilindros" formControlName="presionTrabajoCilindros">
+                                        @for (item of formOptions?.si_no; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field> -->
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Ubicación de cilindros - Cumple con las NTA</mat-label>
+                                    <mat-select id="calmUbicacionCilindrosNta" formControlName="calmUbicacionCilindrosNta">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                    <mat-hint align="end">Normas Técnicas Aplicables</mat-hint>
+                                </mat-form-field>
+                            </div>
+                            <div class="row">
+                                <!-- <mat-form-field class="col-lg">
+                                    <mat-label>Cumple con separación de cilindros (1m)</mat-label>
+                                    <mat-select id="separacionCilindros" formControlName="separacionCilindros">
+                                        @for (item of formOptions?.si_no; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field> -->
+                                <!-- <mat-form-field class="col-lg" floatLabel="always">
+                                        <mat-label>Fecha de última revisión</mat-label>
+                                        <input matInput type="date" id="ultimaRevision" formControlName="ultimaRevision">
+                                    </mat-form-field> -->
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Última revisión</mat-label>
+                                    <!-- <input matInput [matDatepicker]="pickerUltimaRevision" id="ultimaRevision" formControlName="ultimaRevision"> -->
+                                    <input matInput [matDatepicker]="pickerUltimaRevision" id="calmUltimaRevision" formControlName="calmUltimaRevision">
+                                    <mat-datepicker-toggle matIconSuffix
+                                        [for]="pickerUltimaRevision"></mat-datepicker-toggle>
+                                    <mat-datepicker #pickerUltimaRevision></mat-datepicker>
+                                </mat-form-field>
+                            </div>
+                            <div>
+                                <button mat-button matStepperPrevious>Anterior</button>
+                                <button mat-button matStepperNext>Siguiente</button>
+                            </div>
+                        </form>
+                    </mat-step>
+                    <mat-step [stepControl]="formStep08" label="Área de dispensadores o surtidores">
+                        <form [formGroup]="formStep08" (submit)="submitFormStep08()">
+                            <mat-label>Dispensador/Surtidor</mat-label>
+                            <mat-divider class="mb-3"></mat-divider>
+                            <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Surtidor activo</mat-label>
+                                    <mat-select id="adispSurtidorActivo" formControlName="adispSurtidorActivo">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Cumple con base de concreto (20cm de altura)</mat-label>
+                                    <mat-select id="adispBaseConcreto" formControlName="adispBaseConcreto">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Demarcaciones en el área de recarga (Franjas amarillas)</mat-label>
+                                    <mat-select id="adispDemarcacionesAreaRecarga"
+                                        formControlName="adispDemarcacionesAreaRecarga">
+                                        @for (item of condicionesDemarcaciones; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <mat-label>Mangueras de llenado</mat-label>
+                            <mat-divider class="mb-3"></mat-divider>
+                            <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Mangueras operativas</mat-label>
+                                    <mat-select id="adispManguerasOperativas" formControlName="adispManguerasOperativas"
+                                        (selectionChange)="onSelectionChangeMangueraOperativa()">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Mangueras corroídas</mat-label>
+                                    <mat-select id="adispManguerasCorroidas" formControlName="adispManguerasCorroidas">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Cantidad de mangueras</mat-label>
+                                    <input matInput class="text-end" type="number" id="adispCantidadMangueras"
+                                        formControlName="adispCantidadMangueras">
+                                </mat-form-field>
+                            </div>
+                            <!-- <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Cantidad de mangueras</mat-label>
+                                    <input matInput class="text-end" type="number" id="cantidadMangueras"
+                                        formControlName="cantidadMangueras">
+                                </mat-form-field>
+                                <mat-form-field class="col-lg" floatLabel="always">
+                                    <mat-label>Longitud</mat-label>
+                                    <input matInput class="text-end" type="number" id="longitud"
+                                        formControlName="longitud">
+                                    <span matTextSuffix>m</span>
+                                </mat-form-field>
+                            </div> -->
+                            <!-- <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Siglas visibles</mat-label>
+                                    <mat-select id="siglasVisibles" formControlName="siglasVisibles">
+                                        @for (item of formOptions?.si_no; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Valores de presión visibles</mat-label>
+                                    <mat-select id="valoresPresionVisibles" formControlName="valoresPresionVisibles">
+                                        @for (item of formOptions?.si_no; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div> -->
+                            <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Dispositivos de enganche - Cumple con las NTA</mat-label>
+                                    <mat-select id="adispDispositivoEngancheNta"
+                                        formControlName="adispDispositivoEngancheNta">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                    <mat-hint align="end">Normas Técnicas Aplicables</mat-hint>
+                                </mat-form-field>
+                            </div>
+                            <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Acople rompible Break-Away - Cumple con las NTA</mat-label>
+                                    <mat-select id="adispAcopleBreakAwayNta"
+                                        formControlName="adispAcopleBreakAwayNta">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                    <mat-hint align="end">Normas Técnicas Aplicables</mat-hint>
+                                </mat-form-field>
+                            </div>
+                            <!-- <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Acople rompible Break-Away visible</mat-label>
+                                    <mat-select id="acopleBreakAwayVisible" formControlName="acopleBreakAwayVisible">
+                                        @for (item of formOptions?.si_no; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Acople rompible Break-Away conectado</mat-label>
+                                    <mat-select id="acopleBreakAwayConectado"
+                                        formControlName="acopleBreakAwayConectado">
+                                        @for (item of formOptions?.si_no; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div> -->
+                            <mat-label>Picos del dispensador/surtidor</mat-label>
+                            <mat-divider class="mb-3"></mat-divider>
+                            <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Geometría del pico</mat-label>
+                                    <mat-select id="adispDisenoCompatibleVehiculos"
+                                        formControlName="adispDisenoCompatibleVehiculos">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <!-- <mat-form-field class="col-lg">
+                                    <mat-label>Dispositivo de descarga de presión seguro</mat-label>
+                                    <mat-select id="dispositivoDescargaSeguro"
+                                        formControlName="dispositivoDescargaSeguro">
+                                        @for (item of formOptions?.si_no; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field> -->
+                            </div>
+                            <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Medidor másico registra en m<sup>3</sup></mat-label>
+                                    <mat-select id="adispMedidorMasico" formControlName="adispMedidorMasico">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Pantalla operativa</mat-label>
+                                    <!-- <mat-select id="pantallaOperativa" formControlName="pantallaOperativa"
+                                        (selectionChange)="onSelectionChangePantallaOperativa()"> -->
+                                    <mat-select id="adispPantallaOperativa" formControlName="adispPantallaOperativa">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <!-- <mat-form-field class="col-lg">
+                                    <mat-label>Pantalla clara y nítida</mat-label>
+                                    <mat-select id="pantallaClaraNitida" formControlName="pantallaClaraNitida">
+                                        @for (item of formOptions?.si_no; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field> -->
+                            </div>
+                            <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>SCV instalado</mat-label>
+                                    <mat-select id="adispScvInstalado" formControlName="adispScvInstalado"
+                                        (selectionChange)="onSelectionChangeSCVInstalado()">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                    <mat-hint align="end">Sistema de Conteo Vehícular</mat-hint>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>SCV operativo</mat-label>
+                                    <mat-select id="adispScvOperativo" formControlName="adispScvOperativo">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                    <mat-hint align="end">Sistema de Conteo Vehícular</mat-hint>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Último MTTO</mat-label>
+                                    <!-- <input matInput [matDatepicker]="pickerUltimaMtto" id="ultimaMtto" formControlName="ultimaMtto"> -->
+                                    <input matInput [matDatepicker]="pickerAdispUltimaMtto" id="adispUltimoMtto" formControlName="adispUltimoMtto">
+                                    <mat-datepicker-toggle matIconSuffix
+                                        [for]="pickerAdispUltimaMtto"></mat-datepicker-toggle>
+                                    <mat-datepicker #pickerAdispUltimaMtto></mat-datepicker>
+                                </mat-form-field>
+                            </div>
+                            <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Señalizaciones visibles en las islas</mat-label>
+                                    <mat-select id="adispSenalizacionesVisiblesIslas"
+                                        formControlName="adispSenalizacionesVisiblesIslas"
+                                        (selectionChange)="onSelectionChangeSenalizacionesVisiblesIslas()">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Cumplen con las NTA</mat-label>
+                                    <mat-select id="adispSenalizacionesVisiblesIslasNta" formControlName="adispSenalizacionesVisiblesIslasNta">
+                                        @for (item of cuantificadores2; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                    <mat-hint align="end">Normas Técnicas Aplicables</mat-hint>
+                                </mat-form-field>
+                            </div>
+                            <div>
+                                <button mat-button matStepperPrevious>Anterior</button>
+                                <button mat-button matStepperNext>Siguiente</button>
+                            </div>
+                        </form>
+                    </mat-step>
+                    <mat-step [stepControl]="formStep09" label="Sistema de seguridad">
+                        <form [formGroup]="formStep09" (submit)="submitFormStep09()">
+                            <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Sistemas de alarma operativo</mat-label>
+                                    <mat-select id="sissegSistemaAlarmaOperativo" formControlName="sissegSistemaAlarmaOperativo">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Extintores en dispensadores/surtidores</mat-label>
+                                    <mat-select id="sissegExtintores" formControlName="sissegExtintores">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <!-- <mat-form-field class="col-lg">
+                                    <mat-label>Extintores vencidos</mat-label>
+                                    <mat-select id="extintoresVencidos" formControlName="extintoresVencidos">
+                                        @for (item of formOptions?.si_no; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field> -->
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Fecha de vencimiento</mat-label>
+                                    <input matInput [matDatepicker]="pickerSissegFechaVencimiento" id="sissegExtintoresVencidos" formControlName="sissegExtintoresVencidos">
+                                    <mat-hint>MM/YYYY</mat-hint>
+                                    <mat-datepicker-toggle matIconSuffix
+                                        [for]="pickerSissegFechaVencimiento"></mat-datepicker-toggle>
+                                    <mat-datepicker #pickerSissegFechaVencimiento startView="multi-year"></mat-datepicker>
+                                </mat-form-field>                                                                
+                            </div>
+                            <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Personal certificado</mat-label>
+                                    <mat-select id="sissegPersonalCertificado" formControlName="sissegPersonalCertificado">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Personal - Cumple con las NTA</mat-label>
+                                    <mat-select id="sissegPersonalNta" formControlName="sissegPersonalNta">
+                                        @for (item of siNo; track item.id) {
+                                        <mat-option [value]="item.key">{{item.key}}</mat-option>
+                                        }
+                                    </mat-select>
+                                    <mat-hint align="end">Normas Técnicas Aplicables</mat-hint>
+                                </mat-form-field>
+                            </div>
+                            <div>
+                                <button mat-button matStepperPrevious>Anterior</button>
+                                <button mat-button matStepperNext>Siguiente</button>
+                            </div>
+                        </form>
+                    </mat-step>
+                    <mat-step [stepControl]="formStep10" label="Personal presente en la inspección">
+                        <form [formGroup]="formStep10">
+                            @for (item of personalInspeccion; track $index) {
+                            <div class="row">
+                                <mat-form-field class="col-lg-2">
+                                    <mat-label>Cédula</mat-label>
+                                    <input matInput type="text" id="cedula" [(ngModel)]="item.cedula" [ngModelOptions]="{standalone: true}">
+                                </mat-form-field>
+                                <mat-form-field class="col-lg-3">
+                                    <mat-label>Nombre y Apellido</mat-label>
+                                    <input matInput type="text" id="nombreApellido" [(ngModel)]="item.nombreApellido" [ngModelOptions]="{standalone: true}">
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Cargo</mat-label>
+                                    <input matInput type="text" id="cargo" [(ngModel)]="item.cargo" [ngModelOptions]="{standalone: true}">
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Profesión</mat-label>
+                                    <input matInput type="text" id="profesion" [(ngModel)]="item.profesion" [ngModelOptions]="{standalone: true}">
+                                </mat-form-field>
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Institución</mat-label>
+                                    <input matInput type="text" id="institucion" [(ngModel)]="item.institucion" [ngModelOptions]="{standalone: true}">
+                                </mat-form-field>
+                                <button mat-fab aria-label="Eliminar" (click)="deletePersonalInspeccion($index)">
+                                    <mat-icon>remove</mat-icon>
+                                </button>
+                            </div>
+                            }
+
+                            <div class="row justify-content-end">
+                                <button mat-fab aria-label="Agregar" (click)="addPersonalInspeccion()">
+                                    <mat-icon>add_2</mat-icon>
+                                </button>
+                            </div>
+
+                            <div>
+                                <button mat-button matStepperPrevious>Anterior</button>
+                                <button mat-button matStepperNext>Siguiente</button>
+                            </div>
+                        </form>
+                    </mat-step>
+                    <mat-step [stepControl]="formStep11" label="Observaciones y recomendaciones">
+                        <form [formGroup]="formStep11" (submit)="submitFormStep11()">
+                            <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Observaciones</mat-label>
+                                    <textarea matInput id="oyrObservaciones" formControlName="oyrObservaciones"></textarea>
+                                </mat-form-field>
+                            </div>
+                            <div class="row">
+                                <mat-form-field class="col-lg">
+                                    <mat-label>Recomendaciones</mat-label>
+                                    <textarea matInput id="oyrRecomendaciones" formControlName="oyrRecomendaciones"></textarea>
+                                </mat-form-field>
+                            </div>
+                            <div>
+                                <button mat-button matStepperPrevious>Anterior</button>
+                                <!-- <button mat-button (click)="stepper.reset(); resetPersonalInspeccion();">Guardar</button> -->
+                                <button mat-button (click)="submitFormStep11();">Guardar</button>
+                            </div>
+                        </form>
+                    </mat-step>
+                </mat-stepper>
+                <div class="row">
+                    <button mat-button class="col-lg-2" (click)="goHome()">Inicio</button>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>

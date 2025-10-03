@@ -1,0 +1,296 @@
+import { Component, inject } from '@angular/core';
+import { MatDividerModule } from "@angular/material/divider";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from "@angular/material/select";
+import { SharedOptionsService } from '../services/shared-options.service';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Estado } from '../models/estado';
+import { Municipio } from '../models/municipio';
+import { Parroquia } from '../models/parroquia';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
+import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
+import { DialogData } from '../interfaces/dialog-data';
+import { MessageDialogComponent } from '../message-dialog/message-dialog.component';
+import { GauPH, Solicitud } from '../models/gau-ph';
+import { Metadata } from '../models/metadata';
+import { ApiService } from '../services/api.service';
+import { Log } from '../models/log';
+
+@Component({
+  selector: 'app-gau-ph-00-solicitud',
+  imports: [MatDividerModule, MatFormFieldModule, MatInputModule, MatSelectModule, FormsModule, ReactiveFormsModule, MatButtonModule],
+  templateUrl: './gau-ph-00-solicitud.component.html',
+  styleUrl: './gau-ph-00-solicitud.component.css'
+})
+export class GauPh00SolicitudComponent {
+  private sharedOptions: SharedOptionsService = inject(SharedOptionsService)
+  readonly dialog = inject(MatDialog)
+  private apiService: ApiService = inject(ApiService);
+
+  estados: Estado[] | undefined
+  municipios: Municipio[] | undefined;
+  parroquias: Parroquia[] | undefined;
+  labelDetalleInmueble1: String = ""
+  labelDetalleInmueble2: String = ""
+  labelDetalleInmueble3: String = ""
+  showReferenciaInmueble: Boolean = false
+
+  form: FormGroup = new FormGroup({
+    phOrigen: new FormControl(null, [Validators.required]),
+    phSolicitante: new FormControl(null, [Validators.required]),
+    phDocumentoIdentidad: new FormControl(null, [Validators.required]),
+    phEstado: new FormControl(null, [Validators.required]),
+    phMunicipio: new FormControl({ value: null, disabled: true }, [Validators.required]),
+    phParroquia: new FormControl({ value: null, disabled: true }, [Validators.required]),
+    phUbicacion: new FormControl(null, [Validators.required]),
+    phTipoInmueble: new FormControl(null, [Validators.required]),
+    phDetalleInmueble1: new FormControl(null, [Validators.required]),
+    phDetalleInmueble2: new FormControl(null, [Validators.required]),
+    phDetalleInmueble3: new FormControl(null, [Validators.required]),
+    phReferenciaInmueble: new FormControl(null, [Validators.required]),
+  })
+
+  onSelectionChangeEstado() {
+    // let nombreEstado: string = this.formStep01.get('estEstado')?.value as string    
+
+    // let estado: Estado = this.formOptions?.estados.find(e => e.nombre == nombreEstado) as Estado
+    // let estado: Estado = this.estados?.find(e => e.nombre == nombreEstado) as Estado
+    let estado: Estado = this.form.get('phEstado')?.value as Estado
+
+    if (estado != undefined) {
+      this.municipios = estado.municipios
+      this.form.get('phMunicipio')?.enable()
+    } else {
+      this.municipios = []
+      this.form.get('phMunicipio')?.disable()
+    }
+
+    this.form.get('phMunicipio')?.setValue(undefined)
+  }
+
+  ngOnInit() {
+    this.estados = this.sharedOptions.estados
+    this.onSelectionChangeParroquia()
+    this.onSelectionChangeTipoInmueble()
+  }
+
+  onSelectionChangeMunicipio() {
+    let municipio: Municipio = this.form.get("phMunicipio")?.value as Municipio
+
+    if (municipio != undefined) {
+      this.parroquias = municipio.parroquias
+      this.form.get("phParroquia")?.enable()
+    } else {
+      this.parroquias = []
+      this.form.get("phParroquia")?.disable()
+    }
+
+    this.form.get('phParroquia')?.setValue(undefined)
+  }
+
+  onSelectionChangeParroquia() {
+    let parroquia: Parroquia = this.form.get("phParroquia")?.value as Parroquia
+
+    if (parroquia != undefined) {
+      this.form.get("phUbicacion")?.enable()
+    } else {
+      this.form.get("phUbicacion")?.setValue("")
+      this.form.get("phUbicacion")?.disable()
+    }
+
+  }
+
+  onSelectionChangeTipoInmueble() {
+    let tipoInmueble: String = this.form.get("phTipoInmueble")?.value as String
+
+    this.labelDetalleInmueble1 = ""
+    this.labelDetalleInmueble2 = ""
+    this.labelDetalleInmueble3 = ""
+    this.showReferenciaInmueble = false
+    this.form.get("phDetalleInmueble1")?.setValue(undefined)
+    this.form.get("phDetalleInmueble2")?.setValue(undefined)
+    this.form.get("phDetalleInmueble3")?.setValue(undefined)
+    this.form.get("phReferenciaInmueble")?.setValue(undefined)
+    this.form.get("phDetalleInmueble1")?.disable()
+    this.form.get("phDetalleInmueble2")?.disable()
+    this.form.get("phDetalleInmueble3")?.disable()
+    this.form.get("phReferenciaInmueble")?.disable()
+    this.form.get("phDetalleInmueble1")?.disable()
+    this.form.get("phDetalleInmueble2")?.disable()
+    this.form.get("phDetalleInmueble3")?.disable()
+    this.form.get("phReferenciaInmueble")?.disable()
+
+
+    switch (tipoInmueble) {
+      case "Casa":
+        this.labelDetalleInmueble1 = "Nombre o número de casa"
+        this.showReferenciaInmueble = true
+        this.form.get("phDetalleInmueble1")?.enable()
+        this.form.get("phReferenciaInmueble")?.enable()
+        break;
+      case "Apartamento":
+        this.labelDetalleInmueble1 = "Nombre del edificio"
+        this.labelDetalleInmueble2 = "Número de apartamento"
+        this.labelDetalleInmueble3 = "Piso"
+        this.showReferenciaInmueble = true
+        this.form.get("phDetalleInmueble1")?.enable()
+        this.form.get("phDetalleInmueble2")?.enable()
+        this.form.get("phDetalleInmueble3")?.enable()
+        this.form.get("phReferenciaInmueble")?.enable()
+        break;
+      case "Local comercial":
+        this.labelDetalleInmueble1 = "Nombre del negocio o razón social"
+        this.labelDetalleInmueble3 = "Número del local"
+        this.showReferenciaInmueble = true
+        this.form.get("phDetalleInmueble1")?.enable()
+        this.form.get("phDetalleInmueble3")?.enable()
+        this.form.get("phReferenciaInmueble")?.enable()
+        break;
+      default:
+        this.labelDetalleInmueble1 = ""
+        this.labelDetalleInmueble2 = ""
+        this.labelDetalleInmueble3 = ""
+        this.showReferenciaInmueble = false
+        this.form.get("phDetalleInmueble1")?.setValue(undefined)
+        this.form.get("phDetalleInmueble2")?.setValue(undefined)
+        this.form.get("phDetalleInmueble3")?.setValue(undefined)
+        this.form.get("phReferenciaInmueble")?.setValue(undefined)
+        this.form.get("phDetalleInmueble1")?.disable()
+        this.form.get("phDetalleInmueble2")?.disable()
+        this.form.get("phDetalleInmueble3")?.disable()
+        this.form.get("phReferenciaInmueble")?.disable()
+        this.form.get("phDetalleInmueble1")?.disable()
+        this.form.get("phDetalleInmueble2")?.disable()
+        this.form.get("phDetalleInmueble3")?.disable()
+        this.form.get("phReferenciaInmueble")?.disable()
+
+    }
+  }
+
+  showMessageProcesar(enterAnimationDuration: string, exitAnimationDuration: string): void {
+    const data: DialogData = {
+      title: "Procesar solicitud",
+      message: "Solicitud procesada correctamente",
+      confirmText: "Ok",
+      showIcon: true
+    }
+
+    this.dialog.open(MessageDialogComponent, {
+      width: "250px",
+      enterAnimationDuration,
+      exitAnimationDuration,
+      data: data
+    });
+  }
+
+  openDialogProcesar(enterAnimationDuration: string, exitAnimationDuration: string): void {
+    const data: DialogData = {
+      title: "Procesar solicitud",
+      message: "¿Desea continuar con el registro de la solicitud?",
+      confirmText: "Si",
+      cancelText: "No"
+    }
+    this.dialog.open(ConfirmDialogComponent, {
+      width: "250px",
+      enterAnimationDuration,
+      exitAnimationDuration,
+      data: data
+    }).afterClosed().subscribe(result => {
+      if (result) {
+        this.showMessageProcesar("175ms", "100ms")
+      }
+    });
+  }
+
+  openDialogReiniciar(enterAnimationDuration: string, exitAnimationDuration: string): void {
+    const data: DialogData = {
+      title: "Reiniciar formulario",
+      message: "¿Desea reiniciar el formulario?",
+      confirmText: "Si",
+      cancelText: "No"
+    }
+    this.dialog.open(ConfirmDialogComponent, {
+      width: "250px",
+      enterAnimationDuration,
+      exitAnimationDuration,
+      data: data
+    }).afterClosed().subscribe(result => {
+      if (result) {
+        this.resetForm()
+      }
+    });
+  }
+
+  resetForm() {
+    const keys = Object.keys(this.form.controls)
+
+    for (const key of keys) {
+      const field = this.form.get(key)
+      field?.setValue(undefined)
+    }
+
+    this.onSelectionChangeEstado()
+    this.onSelectionChangeMunicipio()
+    this.onSelectionChangeParroquia()
+    this.onSelectionChangeTipoInmueble()
+  }
+
+  cancel() {
+    alert("Cancelar")
+  }
+  reset() {
+    this.openDialogReiniciar("175ms", "100ms")
+  }
+  process() {
+    // this.openDialogProcesar("175ms", "100ms")
+    this.submit()
+  }
+
+  submit() {
+    let procedimiento: GauPH = {};
+    let solicitud: Solicitud = {};
+    let metadata: Metadata = {}
+    let log: Log = {};
+    let form = this.form;
+    let keys = Object.keys(this.form.controls)
+
+    
+    metadata.office = "gau"
+    metadata.type = "ph"
+    log.message = "Solicitud registrada"
+    procedimiento.metadata = metadata    
+    
+
+    if (!procedimiento.logs){
+      procedimiento.logs = []
+    }
+
+    procedimiento.logs.push(log)
+
+    for (let key of keys) {
+      const prefix = "ph"
+
+      if (key.startsWith(prefix)) {
+        let value = form.get(key)?.value
+
+        if (value !== null && value !== undefined) {
+          let k = key.substring(prefix.length)
+
+          k = k.charAt(0).toLocaleLowerCase() + k.slice(1)
+
+          if (value.nombre === undefined) {
+            solicitud[k as keyof Solicitud] = value;
+          }else{
+            solicitud[k as keyof Solicitud] = value.nombre;
+          }
+        }
+      }      
+    }
+
+    procedimiento.solicitud = solicitud;
+    console.log(JSON.stringify(procedimiento))
+    this.apiService.createDocumentGauPh(procedimiento)
+  }
+}

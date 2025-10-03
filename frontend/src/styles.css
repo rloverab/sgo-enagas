@@ -1,0 +1,30 @@
+.forms {
+    background-color: white;
+    border: 2px;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+html, body { height: 100%; }
+
+body { margin: 0; font-family: Arial, Helvetica, sans-serif;}
+
+h2, h4 {
+    text-align: center;
+}
+
+.stepper {
+    background-color: white;
+}
+
+.button-container {
+  display: flex;
+  justify-content: center; /* Centra horizontalmente */
+  align-items: center;     /* Centra verticalmente (opcional) */
+  gap: 16px;               /* Espacio entre botones */
+}
+
+.container-margin {
+    margin-top: 20px;
+}

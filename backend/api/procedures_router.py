@@ -1,4 +1,5 @@
-from fastapi import APIRouter
+from typing import Optional
+from fastapi import APIRouter, Query
 from pycouchdb.exceptions import NotFound
 
 from backend.core.database import database_manager as dbm
@@ -36,13 +37,57 @@ async def get_procedure(doc_id: str):
     summary="Lista de procedimientos registrados",
     description="Devuelve una lista de procedimientos registrados"
 )
-async def get_procedures():
+async def get_list_procedures(
+    office: Optional[str] = Query(None, description="Oficina"),
+    type: Optional[str] = Query(None, description="Tipo de proceso"),
+    year: Optional[int] = Query(None, description="Año"),
+    month: Optional[int] = Query(None, description="Mes"),
+    seqId: Optional[int] = Query(None, description="Identificador único")
+):
+    
     # db_forms = app.state.db_forms
-    db_procedures = dbm.get_database(db_name=settings.PROCEDURES_DB)
-    docs_go = db_procedures.query(
-        name="procedures/list_view"
+    db_procedures = dbm.get_database(db_name=settings.PROCEDURES_DB)    
+    view_params = {}
+
+# \ufff0
+
+    if office:
+        view_params["startkey"] = [office]
+        view_params["endkey"] = [office,"\ufff0"]
+
+        if type:
+            view_params["startkey"].append(type)
+            view_params["endkey"][-1] = type
+            view_params["endkey"].append("\ufff0")
+
+            if year:
+                view_params["startkey"].append(year)
+                view_params["endkey"][-1] = year
+                view_params["endkey"].append("\ufff0")
+
+                if month:
+                    view_params["startkey"].append(month)
+                    view_params["endkey"][-1] = month
+                    view_params["endkey"].append("\ufff0")
+
+                    if seqId:
+                        view_params["startkey"].append(seqId)
+                        view_params["endkey"][-1] = seqId
+                        view_params["endkey"].append("\ufff0")
+
+    else:
+        view_params["startkey"] = [""]
+        view_params["endkey"] = ["\ufff0"]
+    
+    print(view_params)
+
+
+    docs_go = db_procedures.query(        
+        name=f"procedures/list_view",
+        **view_params
+
     )    
-    values = [Metadata(**doc["value"]) for doc in docs_go]
+    values = [Metadata(**doc["value"]["metadata"]) for doc in docs_go]
     return values
 
 @router.post(
@@ -54,7 +99,7 @@ async def create_document_procedure(procedure: GauPHProcedure):
     procedure_service = ProcedureService()
     # procedure_repository = ProceduresRepository(db=dbm.get_database(settings.PROCEDURES_DB))
     # doc_dict = procedure_repository.create_sequential_gau_ph(gau_ph=procedure)
-    doc_dict = procedure_service.create_sequential_procedure(procedure=procedure)
+    doc_dict = procedure_service.create_sequential_procedure(procedure=procedure)   
     email_sender = EmailSender(
         _from= settings.EMAIL_ADDRESS,
         password=settings.EMAIL_PASSWORD,

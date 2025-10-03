@@ -3,4 +3,5 @@ niquests==3.14.1
 pydantic==2.11.7
 pydantic-settings
 fastapi[standard]==0.116.1
-bcrypt
+bcrypt==5.0.0
+pycouchdb==1.16.0

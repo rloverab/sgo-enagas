@@ -1,11 +1,10 @@
 from typing import Optional
 from pydantic import BaseModel, ConfigDict, Field
 
-from backend.models.base_document_model import BaseDocument
 
 
-# class Metadata(BaseDocument):
 class Metadata(BaseModel):
+    id: Optional[str] = Field(alias="_id", default=None, description="Identificador del documento")
     office: Optional[str] = Field(default=None, description="Identificación de oficina a la que está viculado el documento")
     type: Optional[str] = Field(default=None, description="Identificador del tipo de documento")
     year: Optional[int] = Field(default=None, description="Año en que se generó el documento")

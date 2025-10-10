@@ -5,6 +5,9 @@ import { GoForm01 } from '../models/go-form-01';
 import { GauFormOptions01 } from '../models/gau-form-options-01';
 import { BaseForm } from '../models/base-form';
 import { GauPH } from '../models/gau-ph';
+import { Step } from '../models/step';
+import { Metadata } from '../models/metadata';
+import { of } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -167,5 +170,123 @@ export class ApiService {
     });
     let result = await this.fetch(request)
     return result
+  }
+
+  async getListProcedures(office?: String, type?: String, year?: Number, month?: Number, seqId?: Number): Promise<Metadata[] | undefined> {
+    let params: String = "";
+
+    if (office) {
+      params += `/?office=${office}`
+      
+      if (type) {
+        params += `&type=${type}`
+
+        if (year) {
+          params += `&year=${year}`
+
+          if (month) {
+            params += `&month=${month}`
+
+            if (seqId) {
+              params += `&seqId=${seqId}`
+            }
+          }
+        }
+      }      
+    }
+
+    let url = `${this.url}/api/procedures/${params}`
+
+    const request = new Request(url, {
+      method: "GET",
+      mode: "cors",
+      headers: { 'Content-Type': 'application/json' },
+      // body: JSON.stringify(data)
+    });
+    let result = await this.fetch(request)
+    return result
+  }
+
+  async getStepsPh(): Promise<Step[]>{
+    return [
+      new Step(
+        0,        
+        "Gerente de Atención a Usuarios.",
+        undefined,
+        1
+      ),
+      new Step(
+        1,        
+        "Notificar a Supervisor del Área.",
+        "Gerente de Atención a Usuarios",
+        2
+      ),
+      new Step(
+        2,
+        "Contactar al solicitante.",
+        "Supervisor del Área",
+        3
+      ),
+      new Step(
+        3,
+        "Notificar a solicitante la realización de la prueba.",
+        "Supervisor del Área",
+        4
+      ),
+      new Step(
+        4,
+        "Designar Analista Técnico y a Personal Técnico para la realización de la prueba.",
+        "Supervisor del Área",
+        5
+      ),
+      new Step(
+        5,
+        "Agendar una cita con el solicitante para aplicar la prueba.",
+        "Supervisor del Área",
+        6
+      ),
+      new Step(
+        6,
+        "Solicitar apoyo logístico.",
+        "Analista Técnico",
+        7
+      ),
+      new Step(
+        7,
+        "Revisar solicitud de apoyo logístico",
+        "Supervisor del Área",
+        8
+      ),
+      new Step(
+        8,
+        "Revisar solicitud de apoyo logístico",
+        "Gerente de Atención a Usuarios",
+        9
+      ),
+      new Step(
+        9,
+        "Procesar solicitud de apoyo logístico",
+        "Unidad de Administración y Servicios",
+        10
+      ),
+      new Step(
+        10,
+        "Notificar la aprobación de apoyo logístico al Supervisor del Área",
+        "Gerente de Atención a Usuarios",
+        11
+      ),
+      new Step(
+        11,
+        "Informar los recursos aprobador Analista Técnico y al Personal Técnico",
+        "Supervisor del Área",
+        12
+      ),
+      new Step(
+        12,
+        "Verifica la existencia y el estado los recursos necesarios para la realización de la prueba",
+        "Personal Técnico",
+        13
+      )
+    ]
   }
 }

@@ -125,13 +125,14 @@ def create_gau_procedures_database():
                                 "_id": doc._id,
                                 "_rev": doc._rev,
                                 "metadata": {
+                                    "id": doc._id,
                                     "office": doc.metadata.office,
                                     "type": doc.metadata.type,
                                     "year": doc.metadata.year,
                                     "month": doc.metadata.month,
                                     "seqId": doc.metadata.seqId,
                                     "descrip": doc.metadata.descrip
-                                },                                
+                                },
                                 "createdAt": doc.createdAt,
                                 "updatedAt": doc.updatedAt
                             }

@@ -17,10 +17,19 @@ import { GauPH, Solicitud } from '../models/gau-ph';
 import { Metadata } from '../models/metadata';
 import { ApiService } from '../services/api.service';
 import { Log } from '../models/log';
+import { Step } from '../models/step';
 
 @Component({
   selector: 'app-gau-ph-00-solicitud',
-  imports: [MatDividerModule, MatFormFieldModule, MatInputModule, MatSelectModule, FormsModule, ReactiveFormsModule, MatButtonModule],
+  imports: [
+    MatDividerModule, 
+    MatFormFieldModule, 
+    MatInputModule, 
+    MatSelectModule, 
+    FormsModule, 
+    ReactiveFormsModule, 
+    MatButtonModule
+  ],
   templateUrl: './gau-ph-00-solicitud.component.html',
   styleUrl: './gau-ph-00-solicitud.component.css'
 })
@@ -29,18 +38,21 @@ export class GauPh00SolicitudComponent {
   readonly dialog = inject(MatDialog)
   private apiService: ApiService = inject(ApiService);
 
-  estados: Estado[] | undefined
-  municipios: Municipio[] | undefined;
-  parroquias: Parroquia[] | undefined;
-  labelDetalleInmueble1: String = ""
-  labelDetalleInmueble2: String = ""
-  labelDetalleInmueble3: String = ""
-  showReferenciaInmueble: Boolean = false
+  estados?: Estado[];
+  municipios?: Municipio[];
+  parroquias?: Parroquia[];
+  labelDetalleInmueble1?: String;
+  labelDetalleInmueble2?: String;
+  labelDetalleInmueble3?: String;
+  showReferenciaInmueble?: Boolean;
+  steps?: Step[];
 
   form: FormGroup = new FormGroup({
     phOrigen: new FormControl(null, [Validators.required]),
     phSolicitante: new FormControl(null, [Validators.required]),
     phDocumentoIdentidad: new FormControl(null, [Validators.required]),
+    phTelefono: new FormControl(null, [Validators.required]),
+    phEmail: new FormControl(null, [Validators.required]),
     phEstado: new FormControl(null, [Validators.required]),
     phMunicipio: new FormControl({ value: null, disabled: true }, [Validators.required]),
     phParroquia: new FormControl({ value: null, disabled: true }, [Validators.required]),
@@ -71,7 +83,8 @@ export class GauPh00SolicitudComponent {
   }
 
   ngOnInit() {
-    this.estados = this.sharedOptions.estados
+    this.estados = this.sharedOptions.estados    
+    this.apiService.getStepsPh().then(e => this.steps = e)
     this.onSelectionChangeParroquia()
     this.onSelectionChangeTipoInmueble()
   }
@@ -105,9 +118,9 @@ export class GauPh00SolicitudComponent {
   onSelectionChangeTipoInmueble() {
     let tipoInmueble: String = this.form.get("phTipoInmueble")?.value as String
 
-    this.labelDetalleInmueble1 = ""
-    this.labelDetalleInmueble2 = ""
-    this.labelDetalleInmueble3 = ""
+    this.labelDetalleInmueble1 = undefined
+    this.labelDetalleInmueble2 = undefined
+    this.labelDetalleInmueble3 = undefined
     this.showReferenciaInmueble = false
     this.form.get("phDetalleInmueble1")?.setValue(undefined)
     this.form.get("phDetalleInmueble2")?.setValue(undefined)
@@ -149,9 +162,9 @@ export class GauPh00SolicitudComponent {
         this.form.get("phReferenciaInmueble")?.enable()
         break;
       default:
-        this.labelDetalleInmueble1 = ""
-        this.labelDetalleInmueble2 = ""
-        this.labelDetalleInmueble3 = ""
+        this.labelDetalleInmueble1 = undefined
+        this.labelDetalleInmueble2 = undefined
+        this.labelDetalleInmueble3 = undefined
         this.showReferenciaInmueble = false
         this.form.get("phDetalleInmueble1")?.setValue(undefined)
         this.form.get("phDetalleInmueble2")?.setValue(undefined)
@@ -249,16 +262,16 @@ export class GauPh00SolicitudComponent {
   }
 
   submit() {
-    let procedimiento: GauPH = {};
-    let solicitud: Solicitud = {};
-    let metadata: Metadata = {}
-    let log: Log = {};
+    let procedimiento: GauPH = new GauPH();
+    let solicitud: Solicitud = new Solicitud();
+    let metadata: Metadata = new Metadata()
+    let log: Log = new Log();
     let form = this.form;
     let keys = Object.keys(this.form.controls)
 
     
     metadata.office = "gau"
-    metadata.type = "ph"
+    metadata.type = "ph"    
     log.message = "Solicitud registrada"
     procedimiento.metadata = metadata    
     
@@ -280,17 +293,19 @@ export class GauPh00SolicitudComponent {
 
           k = k.charAt(0).toLocaleLowerCase() + k.slice(1)
 
-          if (value.nombre === undefined) {
-            solicitud[k as keyof Solicitud] = value;
+          if (value.nombre === undefined) {            
+            solicitud[k as keyof Solicitud] = typeof value == "string" ? value.trim() : value;
           }else{
-            solicitud[k as keyof Solicitud] = value.nombre;
+            solicitud[k as keyof Solicitud] = value.nombre.trim();
           }
         }
-      }      
+      }
     }
 
+    metadata.descrip = `Prueba de Hermeticidad. ${solicitud.detalleInmueble1}. ${solicitud.estado}. ${solicitud.municipio}. ${solicitud.parroquia}`
     procedimiento.solicitud = solicitud;
-    console.log(JSON.stringify(procedimiento))
+    procedimiento.steps = this.steps    
+    procedimiento.currentStep = 1
     this.apiService.createDocumentGauPh(procedimiento)
   }
 }

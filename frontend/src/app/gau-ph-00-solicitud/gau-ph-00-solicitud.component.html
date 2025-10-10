@@ -24,6 +24,16 @@
                         <input matInput type="text" id="phDocumentoIdentidad" formControlName="phDocumentoIdentidad">
                     </mat-form-field>
                 </div>
+                <div class="row">
+                    <mat-form-field class="col-lg-4">
+                        <mat-label>Teléfono</mat-label>
+                        <input matInput type="text" id="phTelefono" formControlName="phTelefono">
+                    </mat-form-field>
+                    <mat-form-field class="col-lg">
+                        <mat-label>Correo electrónico</mat-label>
+                        <input matInput type="text" id="phEmail" formControlName="phEmail">
+                    </mat-form-field>
+                </div>
                 <h4>Dirección del inmueble</h4>
                 <div class="row">
                     <mat-form-field class="col-lg-4">
@@ -71,13 +81,13 @@
                             <mat-option value="Local comercial">Local comercial</mat-option>
                         </mat-select>
                     </mat-form-field>
-                    @if (labelDetalleInmueble1.length > 0){
+                    @if (labelDetalleInmueble1 && labelDetalleInmueble1.length > 0){
                     <mat-form-field class="col-lg">
                         <mat-label>{{labelDetalleInmueble1}}</mat-label>
                         <input matInput type="text" id="phDetalleInmueble1" formControlName="phDetalleInmueble1">
                     </mat-form-field>
                     }
-                    @if (labelDetalleInmueble2.length > 0) {
+                    @if (labelDetalleInmueble2 && labelDetalleInmueble2.length > 0) {
                     <mat-form-field class="col-lg-4">
                         <mat-label>{{labelDetalleInmueble2}}</mat-label>
                         <input matInput type="text" id="phDetalleInmueble2" formControlName="phDetalleInmueble2">
@@ -85,7 +95,7 @@
                     }
                 </div>
                 <div class="row">
-                    @if (labelDetalleInmueble3.length > 0) {
+                    @if (labelDetalleInmueble3 && labelDetalleInmueble3.length > 0) {
                     <mat-form-field class="col-lg-4">
                         <mat-label>{{labelDetalleInmueble3}}</mat-label>
                         <input matInput type="text" id="phDetalleInmueble3" formControlName="phDetalleInmueble3">

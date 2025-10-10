@@ -87,7 +87,9 @@ async def get_list_procedures(
         **view_params
 
     )    
+    
     values = [Metadata(**doc["value"]["metadata"]) for doc in docs_go]
+    # values = []
     return values
 
 @router.post(

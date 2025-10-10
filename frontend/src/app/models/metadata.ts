@@ -1,4 +1,5 @@
 export class Metadata{
+    public id?: string;
     public office?: string;
     public type?: string;
     public year?: number;

@@ -18,6 +18,7 @@ import { Metadata } from '../models/metadata';
 import { ApiService } from '../services/api.service';
 import { Log } from '../models/log';
 import { Step } from '../models/step';
+import { Status } from '../enums/status';
 
 @Component({
   selector: 'app-gau-ph-00-solicitud',
@@ -306,6 +307,7 @@ export class GauPh00SolicitudComponent {
     procedimiento.solicitud = solicitud;
     procedimiento.steps = this.steps    
     procedimiento.currentStep = 1
+    procedimiento.status = Status.PENDING
     this.apiService.createDocumentGauPh(procedimiento)
   }
 }

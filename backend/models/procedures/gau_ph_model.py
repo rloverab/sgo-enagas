@@ -1,6 +1,7 @@
 from typing import List, Optional
 from pydantic import BaseModel, Field
 
+from backend.enums.status_enum import Status
 from backend.models.procedures.base_procedure_model import BaseProcedure
 from backend.models.step_model import Step
 
@@ -24,3 +25,4 @@ class GauPHProcedure(BaseProcedure):
     solicitud: Optional[Solicitud] = Field(default=None)   
     steps: Optional[List[Step]] = Field(default=None)
     current_step: Optional[int] = Field(alias="currentStep" ,default=None)
+    status: Optional[Status] = Field(default=None)

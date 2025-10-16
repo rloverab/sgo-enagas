@@ -2,7 +2,7 @@
 # from app.core.database import couchdb_manager
 from backend.core.config import settings
 from backend.core.database import database_manager
-from backend.models.user_model import UserCreate, UserResponse
+from backend.models.user_data_model import UserCreate, UserResponse
 import bcrypt
 from typing import Optional, List
 

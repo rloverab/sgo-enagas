@@ -2,12 +2,14 @@ import { Injectable } from '@angular/core';
 import { GoFormOptions01 } from '../models/go-form-options-01';
 import { Session } from '../models/session';
 import { GoForm01 } from '../models/go-form-01';
-import { GauFormOptions01 } from '../models/gau-form-options-01';
+// import { GauFormOptions01 } from '../models/gau-form-options-01';
 import { BaseForm } from '../models/base-form';
 import { GauPH } from '../models/gau-ph';
 import { Step } from '../models/step';
 import { Metadata } from '../models/metadata';
 import { of } from 'rxjs';
+import { ProcessExtract } from '../models/process_extract';
+import { GauFormOptions01 } from '../models/gau-form-options-01';
 
 @Injectable({
   providedIn: 'root'
@@ -172,7 +174,7 @@ export class ApiService {
     return result
   }
 
-  async getListProcedures(office?: String, type?: String, year?: Number, month?: Number, seqId?: Number): Promise<Metadata[] | undefined> {
+  async getListProcedures(office?: String, type?: String, year?: Number, month?: Number, seqId?: Number): Promise<ProcessExtract[] | []> {
     let params: String = "";
 
     if (office) {
@@ -195,7 +197,7 @@ export class ApiService {
       }      
     }
 
-    let url = `${this.url}/api/procedures/${params}`
+    let url = `${this.url}/api/procedures/${params}`    
 
     const request = new Request(url, {
       method: "GET",

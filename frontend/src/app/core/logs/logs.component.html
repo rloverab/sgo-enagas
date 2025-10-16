@@ -1,0 +1,25 @@
+<h2 mat-dialog-title>Registros</h2>
+<mat-dialog-content class="container">
+    <mat-table [dataSource]="dataSource">
+        <ng-container matColumnDef="timestamp">
+            <mat-header-cell *matHeaderCellDef>Fecha</mat-header-cell>
+            <mat-cell *matCellDef="let row">{{row.createdAt | date:'dd/MM/yyyy hh:mm:ss a'}}</mat-cell>
+            <mat-footer-cell *matFooterCellDef> Filler footer cell </mat-footer-cell>
+        </ng-container>
+        <ng-container matColumnDef="action">
+            <mat-header-cell *matHeaderCellDef>Acción</mat-header-cell>
+            <mat-cell *matCellDef="let row">{{row.message}}</mat-cell>
+            <mat-footer-cell *matFooterCellDef> Filler footer cell </mat-footer-cell>
+        </ng-container>
+        <ng-container matColumnDef="user">
+            <mat-header-cell *matHeaderCellDef>Usuario</mat-header-cell>
+            <mat-cell *matCellDef="let row">{{row.user.person.firstName}} {{row.user.person.firstLastName}}</mat-cell>
+            <mat-footer-cell *matFooterCellDef> Filler footer cell </mat-footer-cell>
+        </ng-container>
+        <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+    </mat-table>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button matButton mat-dialog-close>Cerrar</button>
+</mat-dialog-actions>

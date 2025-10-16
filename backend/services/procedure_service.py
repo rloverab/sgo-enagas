@@ -48,7 +48,7 @@ class ProcedureService:
             procedure.metadata.month = now.month
 
         # Obtener el proximo ID secuencial
-        counter_id = f"counter:{procedure.metadata.office}:{procedure.metadata.type}:{procedure.metadata.year:04d}:{procedure.metadata.month:02d}"
+        counter_id = f"counter:{procedure.metadata.office.code}:{procedure.metadata.type.code}:{procedure.metadata.year:04d}:{procedure.metadata.month:02d}"
         seq_id = counter_service.get_next_id(counter_id=counter_id)
 
         # Convertir a dic listo para CouchDB
@@ -56,7 +56,7 @@ class ProcedureService:
         
         # Generar el _id con el patrón
         doc["metadata"]["seqId"] = seq_id
-        doc["_id"] = f"{procedure.metadata.office}-{procedure.metadata.type}-{procedure.metadata.year:04d}-{procedure.metadata.month:02d}-{seq_id:03d}".lower()
+        doc["_id"] = f"{procedure.metadata.office.code}-{procedure.metadata.type.code}-{procedure.metadata.year:04d}-{procedure.metadata.month:02d}-{seq_id:03d}".lower()
 
         # Guardar
         return self._database.save(doc=doc)

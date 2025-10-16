@@ -3,25 +3,30 @@ import { MatDividerModule } from "@angular/material/divider";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from "@angular/material/select";
-import { SharedOptionsService } from '../services/shared-options.service';
+// import { SharedOptionsService } from '../services/shared-options.service';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Estado } from '../models/estado';
-import { Municipio } from '../models/municipio';
-import { Parroquia } from '../models/parroquia';
+// import { Estado } from '../models/estado';
+// import { Municipio } from '../models/municipio';
+// import { Parroquia } from '../models/parroquia';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
-import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
-import { DialogData } from '../interfaces/dialog-data';
-import { MessageDialogComponent } from '../message-dialog/message-dialog.component';
-import { GauPH, Solicitud } from '../models/gau-ph';
-import { Metadata } from '../models/metadata';
-import { ApiService } from '../services/api.service';
-import { Log } from '../models/log';
-import { Step } from '../models/step';
-import { Status } from '../enums/status';
+import { ConfirmDialogComponent } from '../../core/confirm-dialog/confirm-dialog.component';
+import { Status } from '../../enums/status';
+import { DialogData } from '../../interfaces/dialog-data';
+import { MessageDialogComponent } from '../../message-dialog/message-dialog.component';
+import { Estado } from '../../models/estado';
+import { GauPH, Solicitud } from '../../models/gau-ph';
+import { Log } from '../../models/log';
+import { Metadata } from '../../models/metadata';
+import { Municipio } from '../../models/municipio';
+import { Parroquia } from '../../models/parroquia';
+import { Step } from '../../models/step';
+import { ApiService } from '../../services/api.service';
+import { SharedOptionsService } from '../../services/shared-options.service';
+import { Type } from '../../models/type';
 
 @Component({
-  selector: 'app-gau-ph-00-solicitud',
+  selector: 'app-ph-solicitud',
   imports: [
     MatDividerModule, 
     MatFormFieldModule, 
@@ -31,10 +36,10 @@ import { Status } from '../enums/status';
     ReactiveFormsModule, 
     MatButtonModule
   ],
-  templateUrl: './gau-ph-00-solicitud.component.html',
-  styleUrl: './gau-ph-00-solicitud.component.css'
+  templateUrl: './ph-solicitud.component.html',
+  styleUrl: './ph-solicitud.component.css'
 })
-export class GauPh00SolicitudComponent {
+export class PhSolicitudComponent {
   private sharedOptions: SharedOptionsService = inject(SharedOptionsService)
   readonly dialog = inject(MatDialog)
   private apiService: ApiService = inject(ApiService);
@@ -271,9 +276,19 @@ export class GauPh00SolicitudComponent {
     let keys = Object.keys(this.form.controls)
 
     
-    metadata.office = "gau"
-    metadata.type = "ph"    
+    metadata.office = new Type("gau","Gerencia de Atención a Usuarios")
+    metadata.type = new Type("ph","Prueba de Hermeticidad")
     log.message = "Solicitud registrada"
+    log.user = {
+      role:["*"],
+      person: {
+        firstName: "Roger",
+        secondName: "Alejandro",
+        firstLastName: "Lovera",
+        secondLastName: "Bonilla",
+        idNumber: "16000000"
+      }
+    }
     procedimiento.metadata = metadata    
     
 
@@ -284,9 +299,9 @@ export class GauPh00SolicitudComponent {
     procedimiento.logs.push(log)
 
     for (let key of keys) {
-      const prefix = "ph"
+      const prefix = metadata.type.code
 
-      if (key.startsWith(prefix)) {
+      if (prefix && key.startsWith(prefix)) {
         let value = form.get(key)?.value
 
         if (value !== null && value !== undefined) {
@@ -303,7 +318,7 @@ export class GauPh00SolicitudComponent {
       }
     }
 
-    metadata.descrip = `Prueba de Hermeticidad. ${solicitud.detalleInmueble1}. ${solicitud.estado}. ${solicitud.municipio}. ${solicitud.parroquia}`
+    metadata.descrip = `${metadata.type.detail}. ${solicitud.detalleInmueble1}. ${solicitud.estado}. ${solicitud.municipio}. ${solicitud.parroquia}`
     procedimiento.solicitud = solicitud;
     procedimiento.steps = this.steps    
     procedimiento.currentStep = 1

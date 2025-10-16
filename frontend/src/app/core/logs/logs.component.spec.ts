@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { GoForm01Component } from './go-form-01.component';
+import { LogsComponent } from './logs.component';
 
-describe('GoInspEstGnvComponent', () => {
-  let component: GoForm01Component;
-  let fixture: ComponentFixture<GoForm01Component>;
+describe('LogsComponent', () => {
+  let component: LogsComponent;
+  let fixture: ComponentFixture<LogsComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [GoForm01Component]
+      imports: [LogsComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(GoForm01Component);
+    fixture = TestBed.createComponent(LogsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

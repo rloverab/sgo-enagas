@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { GauForm01Component } from './gau-form-01.component';
+import { Form01Component } from './form-01.component';
 
-describe('GauForm01Component', () => {
-  let component: GauForm01Component;
-  let fixture: ComponentFixture<GauForm01Component>;
+describe('GoInspEstGnvComponent', () => {
+  let component: Form01Component;
+  let fixture: ComponentFixture<Form01Component>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [GauForm01Component]
+      imports: [Form01Component]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(GauForm01Component);
+    fixture = TestBed.createComponent(Form01Component);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

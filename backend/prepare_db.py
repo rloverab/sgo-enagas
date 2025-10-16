@@ -118,14 +118,13 @@ def create_gau_procedures_database():
         "views": {
             "list_view": {
             "map": """function(doc) {
-                    if (doc.metadata.office && doc.metadata.year && doc.metadata.month) {
+                    if (doc.metadata.office.code && doc.metadata.year && doc.metadata.month) {
                         emit(
-                            [doc.metadata.office, doc.metadata.year, doc.metadata.month, doc.metadata.seqId],
+                            [doc.metadata.office.code, doc.metadata.year, doc.metadata.month, doc.metadata.seqId],
                             {
                                 "_id": doc._id,
                                 "_rev": doc._rev,
                                 "metadata": {
-                                    "id": doc._id,
                                     "office": doc.metadata.office,
                                     "type": doc.metadata.type,
                                     "year": doc.metadata.year,
@@ -133,6 +132,10 @@ def create_gau_procedures_database():
                                     "seqId": doc.metadata.seqId,
                                     "descrip": doc.metadata.descrip
                                 },
+                                "logs": doc.logs,
+                                "currentStep": doc.currentStep,
+                                "steps": doc.steps,
+                                "status": doc.status,
                                 "createdAt": doc.createdAt,
                                 "updatedAt": doc.updatedAt
                             }

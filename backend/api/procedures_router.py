@@ -7,6 +7,7 @@ from backend.core.config import settings
 from backend.core.email_sender import EmailSender
 from backend.models.metadata_model import Metadata
 from backend.models.procedures.gau_ph_model import GauPHProcedure
+from backend.models.process_extract_model import ProcessExtract
 from backend.services.procedure_service import ProcedureService
 from backend.core.config import settings
 
@@ -88,7 +89,8 @@ async def get_list_procedures(
 
     )    
     
-    values = [Metadata(**doc["value"]["metadata"]) for doc in docs_go]
+    # values = [Metadata(**doc["value"]["metadata"]) for doc in docs_go]
+    values = [ProcessExtract(**doc["value"]) for doc in docs_go]
     # values = []
     return values
 

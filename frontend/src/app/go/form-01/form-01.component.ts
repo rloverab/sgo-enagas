@@ -2,11 +2,6 @@ import { Component, inject } from '@angular/core';
 import { AbstractControl, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
-import { ApiService } from '../services/api.service';
-import { GoFormOptions01 } from '../models/go-form-options-01';
-import { Municipio } from '../models/municipio';
-import { Estado } from '../models/estado';
-import { Parroquia } from '../models/parroquia';
 import { MatInputModule } from '@angular/material/input';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatCardModule } from '@angular/material/card';
@@ -17,15 +12,20 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { provideNativeDateAdapter } from '@angular/material/core';
-import { PersonalInspeccion } from '../models/personal-inspeccion';
 import { MatIconModule } from '@angular/material/icon';
-import { GoForm01 } from '../models/go-form-01';
 import { Router } from '@angular/router';
-import { SharedOptionsService } from '../services/shared-options.service';
-import { KeyValue } from '../models/key-value';
+import { KeyValue } from '../../models/key-value';
+import { Estado } from '../../models/estado';
+import { GoForm01 } from '../../models/go-form-01';
+import { GoFormOptions01 } from '../../models/go-form-options-01';
+import { Municipio } from '../../models/municipio';
+import { Parroquia } from '../../models/parroquia';
+import { PersonalInspeccion } from '../../models/personal-inspeccion';
+import { ApiService } from '../../services/api.service';
+import { SharedOptionsService } from '../../services/shared-options.service';
 
 @Component({
-  selector: 'app-go-form-01',
+  selector: 'app-form-01',
   imports: [
     MatFormFieldModule,
     MatSelectModule,
@@ -44,11 +44,11 @@ import { KeyValue } from '../models/key-value';
     MatIconModule,
     MatButtonModule
   ],
-  templateUrl: './go-form-01.component.html',
-  styleUrl: './go-form-01.component.css',
+  templateUrl: './form-01.component.html',
+  styleUrl: './form-01.component.css',
   providers: [provideNativeDateAdapter()]
 })
-export class GoForm01Component {
+export class Form01Component {
   private apiService: ApiService = inject(ApiService);
   private sharedOptions: SharedOptionsService = inject(SharedOptionsService)
   private router: Router = inject(Router)

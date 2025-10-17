@@ -24,5 +24,5 @@ class Solicitud(BaseModel):
 class GauPHProcedure(BaseProcedure):
     solicitud: Optional[Solicitud] = Field(default=None)   
     steps: Optional[List[Step]] = Field(default=None)
-    current_step: Optional[int] = Field(alias="currentStep" ,default=None)
+    next_step: Optional[Step] = Field(alias="nextStep" ,default=None)
     status: Optional[Status] = Field(default=None)

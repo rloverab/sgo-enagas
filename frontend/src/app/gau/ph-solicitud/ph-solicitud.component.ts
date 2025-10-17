@@ -321,7 +321,7 @@ export class PhSolicitudComponent {
     metadata.descrip = `${metadata.type.detail}. ${solicitud.detalleInmueble1}. ${solicitud.estado}. ${solicitud.municipio}. ${solicitud.parroquia}`
     procedimiento.solicitud = solicitud;
     procedimiento.steps = this.steps    
-    procedimiento.currentStep = 1
+    procedimiento.nextStep = procedimiento.getStep('PH_NOTIFICAR_SA')
     procedimiento.status = Status.PENDING
     this.apiService.createDocumentGauPh(procedimiento)
   }

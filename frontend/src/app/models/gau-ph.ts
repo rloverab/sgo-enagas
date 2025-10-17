@@ -26,7 +26,7 @@ export class GauPH extends BaseDocument {
     public solicitud?: Solicitud;
     public logs?: Log[];    
     public steps?: Step[];
-    public currentStep?: Number;    
+    public nextStep?: Step;    
     public status?: Status;    
     // Status:
     //      1) Pendiente: Proceso creado pero no iniciado
@@ -34,7 +34,7 @@ export class GauPH extends BaseDocument {
     //      3) Completado: Proceso finalizado exitósamente y se cumplió con el objetivo
     //      4) Cancelado: Proceso interrumpido antes de completarse
 
-    getCurrentStep(): Step | undefined{
-        return this.steps?.find(e => e.currentStep == this.currentStep);
+    getStep(step: string): Step | undefined{
+        return this.steps?.find(e => e.currentStep == step);
     }
 }

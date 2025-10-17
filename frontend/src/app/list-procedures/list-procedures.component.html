@@ -46,17 +46,22 @@
                             <div class="example-element-detail-wrapper"
                                 [class.example-element-detail-wrapper-expanded]="isExpanded(row)">
                                 <div class="example-element-detail">
+                                    @if (row.nextStep !== undefined) {
                                     <div class="row mb-3">
                                         <div class="col-lg">
-                                            <Strong>Acción pendiente: </Strong> {{row.descriptionStep}}
+                                            <Strong>Acción pendiente: </Strong> {{row.nextStep.currentStep}}
                                         </div>
                                         <div class="col-lg-3">
                                             <Strong>Fecha límite: </Strong> 00/00/0000
                                         </div>
                                     </div>
+                                    }
                                     <div class="row mb-3">
                                         <div class="button-container">
-                                            <button mat-raised-button>Ejecutar</button>
+                                            @if (row.nextStep !== undefined) {
+                                            <button mat-raised-button
+                                                (click)="openDialogEjecutar(row)">Ejecutar</button>
+                                            }
                                             <button mat-raised-button (click)="openDialogLogs(row)">Registro</button>
                                         </div>
                                     </div>

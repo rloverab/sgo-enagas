@@ -9,6 +9,7 @@ import { ProcessExtract } from '../models/process_extract';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmDialogComponent } from '../core/confirm-dialog/confirm-dialog.component';
 import { LogsComponent } from '../core/logs/logs.component';
+import { Status } from '../enums/status';
 
 @Component({
   selector: 'app-list-procedures',
@@ -42,7 +43,7 @@ export class ListProceduresComponent {
     this.expandedElement = this.isExpanded(element) ? null : element;
   }
 
-  openDialogLogs(row:ProcessExtract){
+  openDialogLogs(row: ProcessExtract) {
     this.dialog.open(LogsComponent, {
       width: '800px',
       maxWidth: "100vw",
@@ -52,7 +53,7 @@ export class ListProceduresComponent {
         cancelText: "Cancelar",
         confirmText: "Aceptar",
         logs: row.logs
-        
+
       },
       disableClose: true
     })
@@ -66,13 +67,58 @@ export class ListProceduresComponent {
       undefined,
       undefined)
       .then(e => this.dataSource = this.enhancedProcessExtract(e))
+      // .then(e => this.dataSource = e)
   }
 
   private enhancedProcessExtract(processExtracts: ProcessExtract[]): ProcessExtract[] {
+    // processExtracts.forEach(pe => {
+    //   // const step = pe.steps?.find(e => e.currentStep == pe.currentStep);
+    //   // pe.descriptionStep = step?.description;
+    //   const step = pe.getStep(pe.currentStep?.currentStep)
+    //   pe.currentStep = step
+    // })
+    // return processExtracts;
+    let pes: ProcessExtract[] = []
+
     processExtracts.forEach(pe => {
-      const step = pe.steps?.find(e => e.currentStep == pe.currentStep);
-      pe.descriptionStep = step?.description;
+      pes.push(new ProcessExtract(
+        pe._id,
+        pe._rev,
+        pe.metadata,
+        pe.logs,
+        pe.nextStep,
+        pe.steps,
+        pe.status
+      ))
     })
-    return processExtracts;
+    return pes;
+  }
+
+  openDialogEjecutar(processExtract: ProcessExtract) {
+    switch (processExtract.metadata?.office?.code) {
+      case 'gau':
+        let step = processExtract.nextStep;
+        switch (step) {
+          case 'PH_NOTIFICAR_SA':
+            const dialogRef = this.dialog.open(ConfirmDialogComponent, {
+              data: {
+                title: "Acción",
+                message: "¿Desea notificar al Supervisor del Área?",
+                cancelText: "No",
+                confirmText: "Si"
+              },
+              disableClose: true
+            })
+            dialogRef.afterClosed().subscribe(result => {
+              if (result) {
+                processExtract.nextStep = processExtract.getStep(processExtract.nextStep?.nextStep)
+                processExtract.status = Status.COMPLETED
+                // this.enhancedProcessExtract(this.dataSource)
+              }
+            })
+            break;
+        }
+        break;
+    }
   }
 }

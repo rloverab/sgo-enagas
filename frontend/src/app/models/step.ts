@@ -1,9 +1,9 @@
 export class Step {    
     constructor(
-        public currentStep?: Number,
+        public currentStep?: string,
         public description?: string,
         public role?: string,
-        public nextStep?: Number
+        public nextStep?: string
     ){}
 
      toString(): string {

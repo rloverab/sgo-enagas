@@ -205,89 +205,89 @@ export class ApiService {
       headers: { 'Content-Type': 'application/json' },
       // body: JSON.stringify(data)
     });
-    let result = await this.fetch(request)
+    let result = await this.fetch(request)    
     return result
   }
 
   async getStepsPh(): Promise<Step[]>{
     return [
       new Step(
-        0,        
-        "Gerente de Atención a Usuarios.",
-        undefined,
-        1
+        'PH_SOLICITAR_PRUEBA',        
+        "Solicitar ejecución de prueba",
+        undefined,        
+        'PH_NOTIFICAR_SA'
       ),
       new Step(
-        1,        
+        'PH_NOTIFICAR_SA',
         "Notificar a Supervisor del Área.",
         "Gerente de Atención a Usuarios",
-        2
+        'PH_CONTACTAR_SOLICITANTE'
       ),
       new Step(
-        2,
+        'PH_CONTACTAR_SOLICITANTE',
         "Contactar al solicitante.",
         "Supervisor del Área",
-        3
+        'PH_NOTIFICAR_SOLICITANTE'
       ),
       new Step(
-        3,
+        'PH_NOTIFICAR_SOLICITANTE',
         "Notificar a solicitante la realización de la prueba.",
         "Supervisor del Área",
-        4
+        'PH_DESIGNAR_AT_PT'
       ),
       new Step(
-        4,
+        'PH_DESIGNAR_AT_PT',
         "Designar Analista Técnico y a Personal Técnico para la realización de la prueba.",
         "Supervisor del Área",
-        5
+        'PH_AGENDAR_CITA'
       ),
       new Step(
-        5,
+        'PH_AGENDAR_CITA',
         "Agendar una cita con el solicitante para aplicar la prueba.",
         "Supervisor del Área",
-        6
+        'PH_SOLICITAR_LOGISTICA'
       ),
       new Step(
-        6,
+        'PH_SOLICITAR_LOGISTICA',
         "Solicitar apoyo logístico.",
         "Analista Técnico",
-        7
+        'PH_REVISAR_LOGISTICA_1'
       ),
       new Step(
-        7,
+        'PH_REVISAR_LOGISTICA_1',
         "Revisar solicitud de apoyo logístico",
         "Supervisor del Área",
-        8
+        'PH_REVISAR_LOGISTICA_2'
       ),
       new Step(
-        8,
+        'PH_REVISAR_LOGISTICA_2',
         "Revisar solicitud de apoyo logístico",
         "Gerente de Atención a Usuarios",
-        9
+        'PH_PROCESAR_LOGISTICA'
       ),
       new Step(
-        9,
+        'PH_PROCESAR_LOGISTICA',
         "Procesar solicitud de apoyo logístico",
         "Unidad de Administración y Servicios",
-        10
+        'PH_NOTIFICAR_APROBACION_LOGISTICA'
       ),
       new Step(
-        10,
+        'PH_NOTIFICAR_APROBACION_LOGISTICA',
         "Notificar la aprobación de apoyo logístico al Supervisor del Área",
         "Gerente de Atención a Usuarios",
-        11
+        'PH_INFORMAR_RECURSOS_AT_PT'
       ),
       new Step(
-        11,
-        "Informar los recursos aprobador Analista Técnico y al Personal Técnico",
+        'PH_INFORMAR_RECURSOS_AT_PT',
+        "Informar los recursos aprobados Analista Técnico y al Personal Técnico",
         "Supervisor del Área",
-        12
+        'PH_VERIFICAR_RECURSOS'
       ),
       new Step(
-        12,
+        'PH_VERIFICAR_RECURSOS',
         "Verifica la existencia y el estado los recursos necesarios para la realización de la prueba",
         "Personal Técnico",
-        13
+        'FIN_PROCESO'
       )
     ]
   }

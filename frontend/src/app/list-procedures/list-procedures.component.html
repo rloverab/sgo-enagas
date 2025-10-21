@@ -49,7 +49,7 @@
                                     @if (row.nextStep !== undefined) {
                                     <div class="row mb-3">
                                         <div class="col-lg">
-                                            <Strong>Acción pendiente: </Strong> {{row.nextStep.currentStep}}
+                                            <Strong>Acción pendiente: </Strong> {{row.nextStep.description}}
                                         </div>
                                         <div class="col-lg-3">
                                             <Strong>Fecha límite: </Strong> 00/00/0000
@@ -58,7 +58,7 @@
                                     }
                                     <div class="row mb-3">
                                         <div class="button-container">
-                                            @if (row.nextStep !== undefined) {
+                                            @if (row.nextStep) {
                                             <button mat-raised-button
                                                 (click)="openDialogEjecutar(row)">Ejecutar</button>
                                             }

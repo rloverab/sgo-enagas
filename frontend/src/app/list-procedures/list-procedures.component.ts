@@ -97,26 +97,61 @@ export class ListProceduresComponent {
   openDialogEjecutar(processExtract: ProcessExtract) {
     switch (processExtract.metadata?.office?.code) {
       case 'gau':
-        let step = processExtract.nextStep;
+        let step = processExtract.nextStep?.current;
+
         switch (step) {
           case 'PH_NOTIFICAR_SA':
+          case 'PH_CONTACTAR_SOLICITANTE':
+          case 'PH_NOTIFICAR_SOLICITANTE':
+          case 'PH_NOTIFICAR_APROBACION_LOGISTICA':
+          case 'PH_INFORMAR_RECURSOS_AT_PT':
+          case 'PH_VERIFICAR_RECURSOS':
             const dialogRef = this.dialog.open(ConfirmDialogComponent, {
               data: {
                 title: "Acción",
-                message: "¿Desea notificar al Supervisor del Área?",
-                cancelText: "No",
-                confirmText: "Si"
+                message: processExtract.nextStep?.description,
+                cancelText: "Cancelar",
+                confirmText: "Aceptar"
               },
               disableClose: true
             })
             dialogRef.afterClosed().subscribe(result => {
               if (result) {
-                processExtract.nextStep = processExtract.getStep(processExtract.nextStep?.nextStep)
-                processExtract.status = Status.COMPLETED
+                processExtract.nextStep = processExtract.getStep(processExtract.nextStep?.next)
+                processExtract.status = Status.IN_PROGRESS
                 // this.enhancedProcessExtract(this.dataSource)
               }
             })
             break;
+          case 'PH_DESIGNAR_AT_PT':
+          case 'PH_AGENDAR_CITA':
+          case 'PH_SOLICITAR_LOGISTICA':
+          case 'PH_REVISAR_LOGISTICA_1':
+          case 'PH_REVISAR_LOGISTICA_2':
+          case 'PH_PROCESAR_LOGISTICA':          
+            const dialogRef2 = this.dialog.open(ConfirmDialogComponent, {
+              data: {
+                title: "Acción",
+                message: processExtract.nextStep?.description,
+                cancelText: "Cancelar",
+                confirmText: "Aceptar"
+              },
+              disableClose: true
+            })
+            dialogRef2.afterClosed().subscribe(result => {
+              if (result) {
+                if (processExtract.nextStep?.next == "FIN_PROCESO") {
+                  processExtract.nextStep = undefined
+                  processExtract.status = Status.COMPLETED
+                }else{
+                  processExtract.nextStep = processExtract.getStep(processExtract.nextStep?.next)
+                  processExtract.status = Status.IN_PROGRESS  
+                }
+                // this.enhancedProcessExtract(this.dataSource)
+              }
+            })
+            break;
+          
         }
         break;
     }

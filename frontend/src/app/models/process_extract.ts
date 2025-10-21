@@ -25,6 +25,6 @@ export class ProcessExtract extends BaseDocument {
     }
 
     getStep(step?: string): Step | undefined{
-        return this.steps?.find(e => e.currentStep == step)
+        return this.steps?.find(e => e.current == step)
     }
 }

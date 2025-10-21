@@ -35,6 +35,6 @@ export class GauPH extends BaseDocument {
     //      4) Cancelado: Proceso interrumpido antes de completarse
 
     getStep(step: string): Step | undefined{
-        return this.steps?.find(e => e.currentStep == step);
+        return this.steps?.find(e => e.current == step);
     }
 }

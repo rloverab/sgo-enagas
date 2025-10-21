@@ -219,48 +219,48 @@ export class ApiService {
       ),
       new Step(
         'PH_NOTIFICAR_SA',
-        "Notificar a Supervisor del Área.",
+        "Notificar a Supervisor del Área",
         "Gerente de Atención a Usuarios",
         'PH_CONTACTAR_SOLICITANTE'
       ),
       new Step(
         'PH_CONTACTAR_SOLICITANTE',
-        "Contactar al solicitante.",
+        "Contactar al solicitante",
         "Supervisor del Área",
         'PH_NOTIFICAR_SOLICITANTE'
       ),
       new Step(
         'PH_NOTIFICAR_SOLICITANTE',
-        "Notificar a solicitante la realización de la prueba.",
+        "Notificar a solicitante la realización de la prueba",
         "Supervisor del Área",
         'PH_DESIGNAR_AT_PT'
       ),
       new Step(
         'PH_DESIGNAR_AT_PT',
-        "Designar Analista Técnico y a Personal Técnico para la realización de la prueba.",
+        "Designar Analista Técnico y a Personal Técnico para la realización de la prueba",
         "Supervisor del Área",
         'PH_AGENDAR_CITA'
       ),
       new Step(
         'PH_AGENDAR_CITA',
-        "Agendar una cita con el solicitante para aplicar la prueba.",
+        "Agendar una cita con el solicitante para aplicar la prueba",
         "Supervisor del Área",
         'PH_SOLICITAR_LOGISTICA'
       ),
       new Step(
         'PH_SOLICITAR_LOGISTICA',
-        "Solicitar apoyo logístico.",
+        "Solicitar apoyo logístico",
         "Analista Técnico",
-        'PH_REVISAR_LOGISTICA_1'
+        'PH_REVISAR_LOGISTICA_SA'
       ),
       new Step(
-        'PH_REVISAR_LOGISTICA_1',
+        'PH_REVISAR_LOGISTICA_SA',
         "Revisar solicitud de apoyo logístico",
         "Supervisor del Área",
-        'PH_REVISAR_LOGISTICA_2'
+        'PH_REVISAR_LOGISTICA_GAU'
       ),
       new Step(
-        'PH_REVISAR_LOGISTICA_2',
+        'PH_REVISAR_LOGISTICA_GAU',
         "Revisar solicitud de apoyo logístico",
         "Gerente de Atención a Usuarios",
         'PH_PROCESAR_LOGISTICA'

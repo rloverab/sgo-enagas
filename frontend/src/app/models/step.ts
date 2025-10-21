@@ -1,12 +1,14 @@
+import { Status } from "../enums/status";
+
 export class Step {    
     constructor(
-        public currentStep?: string,
+        public current?: string,
         public description?: string,
         public role?: string,
-        public nextStep?: string
+        public next?: string
     ){}
 
      toString(): string {
-        return `Current step: ${this.currentStep}. Descripción: ${this.description}. Rol: ${this.role}`;
+        return `Actual: ${this.current}. Descripción: ${this.description}. Rol: ${this.role}`;
      }
 }

@@ -7,9 +7,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { UpperCasePipe } from '@angular/common';
 import { ProcessExtract } from '../models/process_extract';
 import { MatDialog } from '@angular/material/dialog';
-import { ConfirmDialogComponent } from '../core/confirm-dialog/confirm-dialog.component';
 import { LogsComponent } from '../core/logs/logs.component';
-import { Status } from '../enums/status';
+import { executeStepGauPH, openDialogStepGauPH } from '../gau/functions';
 
 @Component({
   selector: 'app-list-procedures',
@@ -67,7 +66,7 @@ export class ListProceduresComponent {
       undefined,
       undefined)
       .then(e => this.dataSource = this.enhancedProcessExtract(e))
-      // .then(e => this.dataSource = e)
+    // .then(e => this.dataSource = e)
   }
 
   private enhancedProcessExtract(processExtracts: ProcessExtract[]): ProcessExtract[] {
@@ -96,64 +95,74 @@ export class ListProceduresComponent {
 
   openDialogEjecutar(processExtract: ProcessExtract) {
     switch (processExtract.metadata?.office?.code) {
-      case 'gau':
-        let step = processExtract.nextStep?.current;
-
-        switch (step) {
-          case 'PH_NOTIFICAR_SA':
-          case 'PH_CONTACTAR_SOLICITANTE':
-          case 'PH_NOTIFICAR_SOLICITANTE':
-          case 'PH_NOTIFICAR_APROBACION_LOGISTICA':
-          case 'PH_INFORMAR_RECURSOS_AT_PT':
-          case 'PH_VERIFICAR_RECURSOS':
-            const dialogRef = this.dialog.open(ConfirmDialogComponent, {
-              data: {
-                title: "Acción",
-                message: processExtract.nextStep?.description,
-                cancelText: "Cancelar",
-                confirmText: "Aceptar"
-              },
-              disableClose: true
-            })
-            dialogRef.afterClosed().subscribe(result => {
-              if (result) {
-                processExtract.nextStep = processExtract.getStep(processExtract.nextStep?.next)
-                processExtract.status = Status.IN_PROGRESS
-                // this.enhancedProcessExtract(this.dataSource)
-              }
-            })
-            break;
-          case 'PH_DESIGNAR_AT_PT':
-          case 'PH_AGENDAR_CITA':
-          case 'PH_SOLICITAR_LOGISTICA':
-          case 'PH_REVISAR_LOGISTICA_1':
-          case 'PH_REVISAR_LOGISTICA_2':
-          case 'PH_PROCESAR_LOGISTICA':          
-            const dialogRef2 = this.dialog.open(ConfirmDialogComponent, {
-              data: {
-                title: "Acción",
-                message: processExtract.nextStep?.description,
-                cancelText: "Cancelar",
-                confirmText: "Aceptar"
-              },
-              disableClose: true
-            })
-            dialogRef2.afterClosed().subscribe(result => {
-              if (result) {
-                if (processExtract.nextStep?.next == "FIN_PROCESO") {
-                  processExtract.nextStep = undefined
-                  processExtract.status = Status.COMPLETED
-                }else{
-                  processExtract.nextStep = processExtract.getStep(processExtract.nextStep?.next)
-                  processExtract.status = Status.IN_PROGRESS  
-                }
-                // this.enhancedProcessExtract(this.dataSource)
-              }
-            })
-            break;
-          
-        }
+      case 'gau': // Solo PH por el momento
+        openDialogStepGauPH(processExtract, this.dialog)
+        ?.afterClosed()
+        .subscribe(isConfirmed => {
+          if (isConfirmed) {
+            executeStepGauPH(processExtract, isConfirmed)
+            // alert(processExtract.nextStep?.current)
+          }
+        })
         break;
+      //     let step = processExtract.nextStep?.current;
+
+      //     switch (step) {
+      //       case 'PH_NOTIFICAR_SA':
+      //       case 'PH_CONTACTAR_SOLICITANTE':
+      //       case 'PH_NOTIFICAR_SOLICITANTE':
+      //       case 'PH_NOTIFICAR_APROBACION_LOGISTICA':
+      //       case 'PH_INFORMAR_RECURSOS_AT_PT':
+      //       case 'PH_VERIFICAR_RECURSOS':
+      //         const dialogRef = this.dialog.open(ConfirmDialogComponent, {
+      //           data: {
+      //             title: "Acción",
+      //             message: processExtract.nextStep?.description,
+      //             cancelText: "Cancelar",
+      //             confirmText: "Aceptar"
+      //           },
+      //           disableClose: true
+      //         })
+      //         dialogRef.afterClosed().subscribe(result => {
+      //           if (result) {
+      //             processExtract.nextStep = processExtract.getStep(processExtract.nextStep?.next)
+      //             processExtract.status = Status.IN_PROGRESS
+      //             // this.enhancedProcessExtract(this.dataSource)
+      //           }
+      //         })
+      //         break;
+      //       case 'PH_DESIGNAR_AT_PT':
+      //       case 'PH_AGENDAR_CITA':
+      //       case 'PH_SOLICITAR_LOGISTICA':
+      //       case 'PH_REVISAR_LOGISTICA_1':
+      //       case 'PH_REVISAR_LOGISTICA_2':
+      //       case 'PH_PROCESAR_LOGISTICA':          
+      //         const dialogRef2 = this.dialog.open(ConfirmDialogComponent, {
+      //           data: {
+      //             title: "Acción",
+      //             message: processExtract.nextStep?.description,
+      //             cancelText: "Cancelar",.cur
+      //             confirmText: "Aceptar"
+      //           },
+      //           disableClose: true
+      //         })
+      //         dialogRef2.afterClosed().subscribe(result => {
+      //           if (result) {
+      //             if (processExtract.nextStep?.next == "FIN_PROCESO") {
+      //               processExtract.nextStep = undefined
+      //               processExtract.status = Status.COMPLETED
+      //             }else{
+      //               processExtract.nextStep = processExtract.getStep(processExtract.nextStep?.next)
+      //               processExtract.status = Status.IN_PROGRESS  
+      //             }
+      //             // this.enhancedProcessExtract(this.dataSource)
+      //           }
+      //         })
+      //         break;
+
+      //     }
+      //     break;
+      // }
     }
   }
 }

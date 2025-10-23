@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Correo HTML con Tablas</title>
+</head>
+
+<body style="margin: 0; padding: 0; background-color: #f4f4f4; font-family: Arial, sans-serif;">
+
+    <!-- Contenedor principal centrado, máximo 600px -->
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600"
+        style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
+        <tr>
+            <!-- ENCABEZADO: Banner -->
+            <td align="center" style="padding: 0; margin: 0;">
+                <!-- <img src="https://tu-dominio.com/images/banner.png" alt="Banner de la empresa" width="600"
+                    style="display: block; width: 100%; max-width: 600px; height: auto; border: 0; outline: none; text-decoration: none;"> -->
+                <img src="cid:banner" alt="Banner"
+                    style="display: block; width: 100%; max-width: 600px; height: auto; border: 0; outline: none; text-decoration: none;"
+                    role="presentation">
+            </td>
+        </tr>
+
+        <!-- CUERPO DEL MENSAJE -->
+        <tr>
+            <td style="padding: 20px 20px 20px 20px; font-size: 16px; line-height: 1.5; color: #333333;">
+                {MENSAJE}
+                <!-- <p>Hola,</p>
+                <p>Este es un ejemplo de correo electrónico construido con <strong>tablas</strong> para máxima
+                    compatibilidad.</p>
+                <p>El banner de arriba se ajusta al ancho del contenedor (máx. 600px) y <strong>no es
+                        clickeable</strong>.</p> -->
+            </td>
+        </tr>
+
+        <!-- PIE DE PÁGINA (opcional) -->
+        <tr>
+            <td
+                style="padding: 15px 20px; background-color: #f0f0f0; font-size: 12px; color: #777777; text-align: center;">
+                Ente Nacional del Gas<br>
+                G-200088605<br>                
+                <a href="http://www.enagas.gob.ve/" style="color: #777777; text-decoration: underline;">Sitio web</a>
+            </td>
+        </tr>
+    </table>
+
+</body>
+
+</html>

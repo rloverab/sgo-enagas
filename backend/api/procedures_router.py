@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Optional
 from fastapi import APIRouter, Query
 from pycouchdb.exceptions import NotFound
@@ -5,7 +6,6 @@ from pycouchdb.exceptions import NotFound
 from backend.core.database import database_manager as dbm
 from backend.core.config import settings
 from backend.core.email_sender import EmailSender
-from backend.models.metadata_model import Metadata
 from backend.models.procedures.gau_ph_model import GauPHProcedure
 from backend.models.process_extract_model import ProcessExtract
 from backend.services.procedure_service import ProcedureService
@@ -110,11 +110,31 @@ async def create_document_procedure(procedure: GauPHProcedure):
         smtp_server=settings.EMAIL_SMTP,
         port=settings.EMAIL_PORT
     )
+    current_dir = Path(__file__).parent.parent
+    template_path = current_dir / "templates" / "body_notify.html"
+    banner_path = current_dir / "resources" / "banner.png"
+
+    with open(template_path, "r", encoding="utf-8") as f:
+        html = f.read()
+
+    body:str = """
+<p>Se ha registrado una <strong>nueva solicitud de prueba de hermeticidad</strong> en el sistema.</p>
+
+<p>Detalles de la solicitud:</p>
+<ul>
+    <li>ID de solicitud: #[ID]</li>
+    <li>Solicitante: [Nombre / Empresa]</li>
+    <li>Contacto: [correo o teléfono]</li>
+    <li>Fecha de registro: [fecha y hora]</li>
+</ul>
+"""
+    html = html.replace("{MENSAJE}",body)
+
     email_sender.send_mail(        
         to= "roger.lovera@enagas.gob.ve",
-        subject="Solicitud registrada",
+        subject=f"Nueva solicitud pendiente: Prueba de hermeticidad (ID #[ID])",
         email="notificaciones@enagas.gob.ve",
-        body="<h1>Solicitud registrada</h1><br><h3>Prueba de Hermeticidad</h3>",
-        body_type="html"
+        body_html=html,
+        banner_path=banner_path
     )
     return doc_dict

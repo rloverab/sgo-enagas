@@ -47,7 +47,7 @@ export class ListProceduresComponent {
       width: '800px',
       maxWidth: "100vw",
       data: {
-        title: "Test",
+        title: "Registro",
         message: "Message",
         cancelText: "Cancelar",
         confirmText: "Aceptar",

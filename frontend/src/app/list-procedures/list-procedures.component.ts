@@ -9,6 +9,7 @@ import { ProcessExtract } from '../models/process_extract';
 import { MatDialog } from '@angular/material/dialog';
 import { LogsComponent } from '../core/logs/logs.component';
 import { executeStepGauPH, openDialogStepGauPH } from '../gau/functions';
+import { User } from '../models/user';
 
 @Component({
   selector: 'app-list-procedures',
@@ -31,6 +32,16 @@ export class ListProceduresComponent {
   columnsToDisplayWithExpand = [...this.columnsId, 'expand'];
   expandedElement: ProcessExtract | null = null;
   dialog = inject(MatDialog)
+  user: User = {
+    role: ["*"],
+    person: {
+      firstName: "Roger",
+      secondName: "Alejandro",
+      firstLastName: "Lovera",
+      secondLastName: "Bonilla",
+      idNumber: "16000000"
+    }
+  }
 
   /** Checks whether an element is expanded. */
   isExpanded(element: ProcessExtract): boolean {
@@ -97,13 +108,13 @@ export class ListProceduresComponent {
     switch (processExtract.metadata?.office?.code) {
       case 'gau': // Solo PH por el momento
         openDialogStepGauPH(processExtract, this.dialog)
-        ?.afterClosed()
-        .subscribe(isConfirmed => {
-          if (isConfirmed) {
-            executeStepGauPH(processExtract, isConfirmed)
-            // alert(processExtract.nextStep?.current)
-          }
-        })
+          ?.afterClosed()
+          .subscribe(isConfirmed => {
+            if (isConfirmed) {
+              executeStepGauPH(this.user, processExtract, isConfirmed, this.apiService)
+              // alert(processExtract.nextStep?.current)
+            }
+          })
         break;
       //     let step = processExtract.nextStep?.current;
 

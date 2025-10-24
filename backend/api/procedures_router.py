@@ -1,15 +1,13 @@
-from pathlib import Path
+from datetime import datetime, timezone
+import re
 from typing import Optional
 from fastapi import APIRouter, Query
+from pycouchdb.client import Database
 from pycouchdb.exceptions import NotFound
 
 from backend.core.database import database_manager as dbm
 from backend.core.config import settings
-from backend.core.email_sender import EmailSender
-from backend.models.procedures.gau_ph_model import GauPHProcedure
 from backend.models.process_extract_model import ProcessExtract
-from backend.services.procedure_service import ProcedureService
-from backend.core.config import settings
 
 
 router = APIRouter(
@@ -94,47 +92,81 @@ async def get_list_procedures(
     # values = []
     return values
 
-@router.post(
-    path="/",
-    summary="Crea una nuevo procedimiento de prueba de hermeticidad.",
-    description="Genera un nuevo procedimiento con datos de identificación básicos (ID único, fecha de creación, etc.), listo para ser utilizado."
+# @router.post(
+#     path="/",
+#     summary="Crea una nuevo procedimiento de prueba de hermeticidad.",
+#     description="Genera un nuevo procedimiento con datos de identificación básicos (ID único, fecha de creación, etc.), listo para ser utilizado."
+# )
+# async def create_document_procedure(procedure: GauPHProcedure):
+#     procedure_service = ProcedureService()
+#     # procedure_repository = ProceduresRepository(db=dbm.get_database(settings.PROCEDURES_DB))
+#     # doc_dict = procedure_repository.create_sequential_gau_ph(gau_ph=procedure)
+#     doc_dict = procedure_service.create_sequential_procedure(procedure=procedure)   
+#     result:GauPHProcedure = GauPHProcedure(**doc_dict)
+#     email_sender = EmailSender(
+#         _from= settings.EMAIL_ADDRESS,
+#         password=settings.EMAIL_PASSWORD,
+#         smtp_server=settings.EMAIL_SMTP,
+#         port=settings.EMAIL_PORT
+#     )
+#     current_dir = Path(__file__).parent.parent
+#     template_path = current_dir / "templates" / "body_notify.html"
+#     banner_path = current_dir / "resources" / "banner.png"
+
+#     with open(template_path, "r", encoding="utf-8") as f:
+#         html = f.read()
+
+#     dt_local = result.doc_created_at.astimezone(ZoneInfo("localtime"))
+
+#     body:str = f"""
+# <p>Se ha registrado una <strong>nueva solicitud de prueba de hermeticidad</strong> en el sistema.</p>
+
+# <p>Detalles de la solicitud:</p>
+# <ul>
+#     <li><b>ID de solicitud:</b> {result.doc_id.upper()}</li>
+#     <li><b>Solicitante:</b> {result.solicitud.solicitante.title()}</li>
+#     <li><b>Contacto:</b> {result.solicitud.telefono}</li>
+#     <li><b>Fecha de registro:</b> {dt_local.strftime("%d/%m/%Y - %I:%M %p")}</li>
+# </ul>
+# """
+#     html = html.replace("{MENSAJE}",body)
+
+#     email_sender.send_mail(        
+#         to= "roger.lovera@enagas.gob.ve",
+#         subject=f"Nueva solicitud pendiente: Prueba de hermeticidad ({result.doc_id.upper()})",
+#         email="notificaciones@enagas.gob.ve",
+#         body_html=html,
+#         banner_path=banner_path
+#     )
+#     return doc_dict
+
+@router.patch(
+    path="/{doc_id}",
+    summary="Actualiza parcialmente un procedimiento.",
+    description="Modifica un procemientos existente."
 )
-async def create_document_procedure(procedure: GauPHProcedure):
-    procedure_service = ProcedureService()
-    # procedure_repository = ProceduresRepository(db=dbm.get_database(settings.PROCEDURES_DB))
-    # doc_dict = procedure_repository.create_sequential_gau_ph(gau_ph=procedure)
-    doc_dict = procedure_service.create_sequential_procedure(procedure=procedure)   
-    email_sender = EmailSender(
-        _from= settings.EMAIL_ADDRESS,
-        password=settings.EMAIL_PASSWORD,
-        smtp_server=settings.EMAIL_SMTP,
-        port=settings.EMAIL_PORT
-    )
-    current_dir = Path(__file__).parent.parent
-    template_path = current_dir / "templates" / "body_notify.html"
-    banner_path = current_dir / "resources" / "banner.png"
+async def update_procedure(doc_id:str, updates:dict):
+    pattern = r'^([a-z]{2,4})-([a-z0-9]{2,4})-(\d{4})-(\d{2})-(\d{3,})$'
+    regex = re.compile(pattern=pattern)
 
-    with open(template_path, "r", encoding="utf-8") as f:
-        html = f.read()
+    if not regex.match(doc_id):
+        raise ValueError("El ID debe tener el formato: oficina-prodedimiento-aaaa-mm-nnn")
+    
+    db:Database = dbm.get_database(settings.PROCEDURES_DB)    
+    doc = db.get(doc_id=doc_id)    
 
-    body:str = """
-<p>Se ha registrado una <strong>nueva solicitud de prueba de hermeticidad</strong> en el sistema.</p>
+    if doc:
+        now = datetime.now(timezone.utc)
+        
+        for key in updates.keys():
+            if key not in ["_id", "_rev"]:
+                doc[key] = updates[key]
 
-<p>Detalles de la solicitud:</p>
-<ul>
-    <li>ID de solicitud: #[ID]</li>
-    <li>Solicitante: [Nombre / Empresa]</li>
-    <li>Contacto: [correo o teléfono]</li>
-    <li>Fecha de registro: [fecha y hora]</li>
-</ul>
-"""
-    html = html.replace("{MENSAJE}",body)
+        for log in doc["logs"]:
+            if "createdAt" not in log:
+                log["createdAt"] = now.isoformat().replace("+00:00", "Z")
 
-    email_sender.send_mail(        
-        to= "roger.lovera@enagas.gob.ve",
-        subject=f"Nueva solicitud pendiente: Prueba de hermeticidad (ID #[ID])",
-        email="notificaciones@enagas.gob.ve",
-        body_html=html,
-        banner_path=banner_path
-    )
-    return doc_dict
+        
+        doc["updatedAt"] = now.isoformat().replace("+00:00", "Z")
+        updated = db.save(doc=doc)
+        return updated

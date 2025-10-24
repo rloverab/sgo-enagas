@@ -62,8 +62,8 @@ async def create_document_form(office:str, form:int):
 
 @router.patch(
     path="/{doc_id}",
-    summary="Actualiza parcialmente un formulario.",
-    description="Modifica respuestas de formulario existente."
+    summary="Actualiza parcialmente documentos de procedimientos.",
+    description="Modifica documentos existente."
 )
 async def update_form(doc_id:str, updates:dict):
     pattern = r'^([a-z]{2,4})-form-(\d{2,})-(\d{4})-(\d{2})-(\d{3,})$'

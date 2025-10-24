@@ -174,6 +174,17 @@ export class ApiService {
     return result
   }
 
+  async updateDocumentProcedure(processExtract: ProcessExtract): Promise<ProcessExtract | undefined> {
+    const request = new Request(`${this.url}/api/procedures/${processExtract._id}`, {
+      method: "PATCH",
+      mode: "cors",
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(processExtract)
+    });
+    let result = await this.fetch(request)
+    return result
+  }
+
   async getListProcedures(office?: String, type?: String, year?: Number, month?: Number, seqId?: Number): Promise<ProcessExtract[] | []> {
     let params: String = "";
 

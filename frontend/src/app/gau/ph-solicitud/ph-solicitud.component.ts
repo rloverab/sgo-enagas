@@ -3,11 +3,7 @@ import { MatDividerModule } from "@angular/material/divider";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from "@angular/material/select";
-// import { SharedOptionsService } from '../services/shared-options.service';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-// import { Estado } from '../models/estado';
-// import { Municipio } from '../models/municipio';
-// import { Parroquia } from '../models/parroquia';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmDialogComponent } from '../../core/confirm-dialog/confirm-dialog.component';
@@ -278,7 +274,7 @@ export class PhSolicitudComponent {
     
     metadata.office = new Type("gau","Gerencia de Atención a Usuarios")
     metadata.type = new Type("ph","Prueba de Hermeticidad")
-    log.message = "Solicitud registrada"
+    log.message = this.steps?.at(0)?.description
     log.user = {
       role:["*"],
       person: {

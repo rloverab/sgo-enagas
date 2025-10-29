@@ -1,13 +1,17 @@
 from datetime import datetime, timezone
+from pathlib import Path
 import re
 from typing import Optional
 from fastapi import APIRouter, Query
 from pycouchdb.client import Database
-from pycouchdb.exceptions import NotFound
+from pycouchdb.exceptions import NotFound, Conflict
 
 from backend.core.database import database_manager as dbm
 from backend.core.config import settings
+from backend.core.email_sender import EmailSender
+from backend.models.procedures.gau_ph_model import GauPHProcedure
 from backend.models.process_extract_model import ProcessExtract
+from backend.models.step_model import Step
 
 
 router = APIRouter(
@@ -148,19 +152,33 @@ async def get_list_procedures(
 async def update_procedure(doc_id:str, updates:dict):
     pattern = r'^([a-z]{2,4})-([a-z0-9]{2,4})-(\d{4})-(\d{2})-(\d{3,})$'
     regex = re.compile(pattern=pattern)
+    email_sender = EmailSender(
+        _from= settings.EMAIL_ADDRESS,
+        password=settings.EMAIL_PASSWORD,
+        smtp_server=settings.EMAIL_SMTP,
+        port=settings.EMAIL_PORT
+    )
+    current_dir = Path(__file__).parent.parent
+    template_path = current_dir / "templates" / "body_notify.html"
+    banner_path = current_dir / "resources" / "banner.png"
+
+    with open(template_path, "r", encoding="utf-8") as f:
+        html = f.read()
 
     if not regex.match(doc_id):
         raise ValueError("El ID debe tener el formato: oficina-prodedimiento-aaaa-mm-nnn")
     
     db:Database = dbm.get_database(settings.PROCEDURES_DB)    
-    doc = db.get(doc_id=doc_id)    
-
+    doc = db.get(doc_id=doc_id)
+    
     if doc:
         now = datetime.now(timezone.utc)
-        
+        php = ProcessExtract(**doc)
+        next_step = Step(**doc["nextStep"])
+
         for key in updates.keys():
             if key not in ["_id", "_rev"]:
-                doc[key] = updates[key]
+                doc[key] = updates[key]                
 
         for log in doc["logs"]:
             if "createdAt" not in log:
@@ -168,5 +186,37 @@ async def update_procedure(doc_id:str, updates:dict):
 
         
         doc["updatedAt"] = now.isoformat().replace("+00:00", "Z")
-        updated = db.save(doc=doc)
+        try:
+            updated = db.save(doc=doc)
+            print(next_step.current)
+
+            if next_step.current == 'PH_NOTIFICAR_SA':
+                php = GauPHProcedure(**updated)
+                subject = "Instrucción para activar protocolo – Prueba de Hermeticidad"
+                body = f"""                
+<p>Estimado Supervisor de Área:</p>
+<p>Le solicito activar el protocolo correspondiente para la aplicación de la Prueba de Hermeticidad.</p>
+<p>A continuación, los datos del solicitante con quien deberá coordinar:</p>
+<ul>
+    <li><b>Nombre:</b> {php.solicitud.solicitante.title()}</li>
+    <li><b>Teléfono:</b> {php.solicitud.telefono}</li>
+    <li><b>Correo:</b> {php.solicitud.email.lower()}</li>
+    <li><b>Ubicación del sistema:</b> {php.solicitud.estado.title()}. {php.solicitud.municipio.title()}. {php.solicitud.parroquia}. {php.solicitud.ubicacion.title()}</b> </li>
+</ul>
+<p>Quedo atento(a) a cualquier requerimiento.</p>
+<p>Atentamente,<br>
+<b>{php.logs[-1].user.person.first_name.title()} {php.logs[-1].user.person.first_last_name.title()}</b><br>
+Gerente de Atención a Usuarios</p>
+"""
+                html_ = html.replace("{MENSAJE}",body)
+                email_sender.send_mail(
+                    to=php.solicitud.email.lower(),
+                    email="notificaciones@enagas.gob.ve",
+                    subject=subject,
+                    body_html=html_,
+                    banner_path=banner_path
+                )
+                
+        except (Conflict, NotFound):
+            pass
         return updated

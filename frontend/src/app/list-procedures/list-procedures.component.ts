@@ -45,7 +45,7 @@ export class ListProceduresComponent {
 
   /** Checks whether an element is expanded. */
   isExpanded(element: ProcessExtract): boolean {
-    return this.expandedElement === element;
+    return this.expandedElement?._id === element._id;
   }
 
   /** Toggles the expanded state of an element. */
@@ -69,7 +69,7 @@ export class ListProceduresComponent {
     })
   }
 
-  ngOnInit() {
+  updateDataSources(){
     this.apiService.getListProcedures(
       undefined,
       undefined,
@@ -77,17 +77,13 @@ export class ListProceduresComponent {
       undefined,
       undefined)
       .then(e => this.dataSource = this.enhancedProcessExtract(e))
-    // .then(e => this.dataSource = e)
+  }
+
+  ngOnInit() {
+    this.updateDataSources()    
   }
 
   private enhancedProcessExtract(processExtracts: ProcessExtract[]): ProcessExtract[] {
-    // processExtracts.forEach(pe => {
-    //   // const step = pe.steps?.find(e => e.currentStep == pe.currentStep);
-    //   // pe.descriptionStep = step?.description;
-    //   const step = pe.getStep(pe.currentStep?.currentStep)
-    //   pe.currentStep = step
-    // })
-    // return processExtracts;
     let pes: ProcessExtract[] = []
 
     processExtracts.forEach(pe => {
@@ -111,69 +107,19 @@ export class ListProceduresComponent {
           ?.afterClosed()
           .subscribe(isConfirmed => {
             if (isConfirmed) {
-              executeStepGauPH(this.user, processExtract, isConfirmed, this.apiService)
+              executeStepGauPH(this.user, processExtract, isConfirmed, this.apiService).
+              then(e => {
+                if (e) {
+                  this.updateDataSources()
+                }                
+              }).
+              catch(e => {
+                console.error(e)
+              })
               // alert(processExtract.nextStep?.current)
             }
           })
-        break;
-      //     let step = processExtract.nextStep?.current;
-
-      //     switch (step) {
-      //       case 'PH_NOTIFICAR_SA':
-      //       case 'PH_CONTACTAR_SOLICITANTE':
-      //       case 'PH_NOTIFICAR_SOLICITANTE':
-      //       case 'PH_NOTIFICAR_APROBACION_LOGISTICA':
-      //       case 'PH_INFORMAR_RECURSOS_AT_PT':
-      //       case 'PH_VERIFICAR_RECURSOS':
-      //         const dialogRef = this.dialog.open(ConfirmDialogComponent, {
-      //           data: {
-      //             title: "Acción",
-      //             message: processExtract.nextStep?.description,
-      //             cancelText: "Cancelar",
-      //             confirmText: "Aceptar"
-      //           },
-      //           disableClose: true
-      //         })
-      //         dialogRef.afterClosed().subscribe(result => {
-      //           if (result) {
-      //             processExtract.nextStep = processExtract.getStep(processExtract.nextStep?.next)
-      //             processExtract.status = Status.IN_PROGRESS
-      //             // this.enhancedProcessExtract(this.dataSource)
-      //           }
-      //         })
-      //         break;
-      //       case 'PH_DESIGNAR_AT_PT':
-      //       case 'PH_AGENDAR_CITA':
-      //       case 'PH_SOLICITAR_LOGISTICA':
-      //       case 'PH_REVISAR_LOGISTICA_1':
-      //       case 'PH_REVISAR_LOGISTICA_2':
-      //       case 'PH_PROCESAR_LOGISTICA':          
-      //         const dialogRef2 = this.dialog.open(ConfirmDialogComponent, {
-      //           data: {
-      //             title: "Acción",
-      //             message: processExtract.nextStep?.description,
-      //             cancelText: "Cancelar",.cur
-      //             confirmText: "Aceptar"
-      //           },
-      //           disableClose: true
-      //         })
-      //         dialogRef2.afterClosed().subscribe(result => {
-      //           if (result) {
-      //             if (processExtract.nextStep?.next == "FIN_PROCESO") {
-      //               processExtract.nextStep = undefined
-      //               processExtract.status = Status.COMPLETED
-      //             }else{
-      //               processExtract.nextStep = processExtract.getStep(processExtract.nextStep?.next)
-      //               processExtract.status = Status.IN_PROGRESS  
-      //             }
-      //             // this.enhancedProcessExtract(this.dataSource)
-      //           }
-      //         })
-      //         break;
-
-      //     }
-      //     break;
-      // }
+        break;      
     }
   }
 }

@@ -18,34 +18,34 @@ export class ApiService {
   // private url = "http://192.168.1.211:8000";
   private url = "http://localhost:8000";
 
-  private filterAtributes(object: any, prefixes: string[]){
-    if(prefixes.length > 0){
+  private filterAtributes(object: any, prefixes: string[]) {
+    if (prefixes.length > 0) {
       return Object.fromEntries(
         Object
-        .entries(object)
-        .filter(([key, value]) => {
-          return prefixes.some(prefix => key.startsWith(prefix))
-        })
+          .entries(object)
+          .filter(([key, value]) => {
+            return prefixes.some(prefix => key.startsWith(prefix))
+          })
       );
-    }else{
+    } else {
       return object
     }
   }
 
   private async fetch(request: Request): Promise<any> {
-    try{      
-      const response = await fetch(request);      
+    try {
+      const response = await fetch(request);
 
       if ([200, 401].includes(response.status)) {
         return response.json()
-      } else {      
+      } else {
         console.log(response.status)
         console.log(response.json())
         throw new Error("¡Algo anda mal en el servidor API!")
       }
-    }catch(error){
+    } catch (error) {
       console.error(error)
-    }    
+    }
   }
 
   async verifyUser(user: string | null | undefined, password: string | null | undefined): Promise<Session> {
@@ -65,7 +65,7 @@ export class ApiService {
    * Devuelve las alternativas de los items de selección simple o múltiple del formulario "Inspección Técnica de Estación GNV"
    * @returns Promise<GoFormOptions01>
    */
-  async getGoFormOptions01(): Promise<GoFormOptions01 | undefined> {    
+  async getGoFormOptions01(): Promise<GoFormOptions01 | undefined> {
     const request = new Request(`${this.url}/api/go-form-01`, {
       method: "GET",
       mode: "cors",
@@ -81,12 +81,12 @@ export class ApiService {
       mode: "cors",
       headers: { 'Content-Type': 'application/json' },
     });
-    let result = await this.fetch(request)    
+    let result = await this.fetch(request)
     return result
   }
 
   async updateDocumentGoForm01(data: GoForm01, prefixes: string[]): Promise<Boolean> {
-    const r = this.filterAtributes(data,prefixes)
+    const r = this.filterAtributes(data, prefixes)
     const request = new Request(`${this.url}/api/forms/${data._id}`, {
       method: "PATCH",
       mode: "cors",
@@ -120,7 +120,7 @@ export class ApiService {
   }
 
   // async getForm(doc_id: string, data: BaseForm): Promise<any>{    
-  async getForm(data: BaseForm): Promise<any>{    
+  async getForm(data: BaseForm): Promise<any> {
     // const request = new Request(`${this.url}/api/data-go-form-01`, {
     const request = new Request(`${this.url}/api/forms/${data._id}`, {
       method: "GET",
@@ -128,10 +128,10 @@ export class ApiService {
       headers: { 'Content-Type': 'application/json' },
       // body: JSON.stringify(data)
     });
-    let result = await this.fetch(request);    
-    return result    
+    let result = await this.fetch(request);
+    return result
   }
-    
+
   // async getGoForm01(data: GoForm01): Promise<GoForm01 | undefined> {
   async getGoForm01(data: BaseForm): Promise<GoForm01> {
     // const request = new Request(`${this.url}/api/data-go-form-01`, {
@@ -161,7 +161,7 @@ export class ApiService {
     });
     let result = await this.fetch(request);
     return result
-  }  
+  }
 
   async createDocumentGauPh(data: GauPH): Promise<GauPH | undefined> {
     const request = new Request(`${this.url}/api/procedures/`, {
@@ -179,7 +179,12 @@ export class ApiService {
       method: "PATCH",
       mode: "cors",
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(processExtract)
+      body: JSON.stringify(processExtract, function (key, value) {
+        if (value === undefined) {
+          return null; // Reemplaza undefined por null
+        }
+        return value;
+      })
     });
     let result = await this.fetch(request)
     return result
@@ -190,7 +195,7 @@ export class ApiService {
 
     if (office) {
       params += `/?office=${office}`
-      
+
       if (type) {
         params += `&type=${type}`
 
@@ -205,10 +210,10 @@ export class ApiService {
             }
           }
         }
-      }      
+      }
     }
 
-    let url = `${this.url}/api/procedures/${params}`    
+    let url = `${this.url}/api/procedures/${params}`
 
     const request = new Request(url, {
       method: "GET",
@@ -216,21 +221,21 @@ export class ApiService {
       headers: { 'Content-Type': 'application/json' },
       // body: JSON.stringify(data)
     });
-    let result = await this.fetch(request)    
+    let result = await this.fetch(request)
     return result
   }
 
-  async getStepsPh(): Promise<Step[]>{
+  async getStepsPh(): Promise<Step[]> {
     return [
       new Step(
-        'PH_SOLICITAR_PRUEBA',        
+        'PH_SOLICITAR_PRUEBA',
         "Solicitar ejecución de prueba",
-        undefined,        
+        undefined,
         'PH_NOTIFICAR_SA'
       ),
       new Step(
         'PH_NOTIFICAR_SA',
-        "Notificar a Supervisor del Área",
+        "Solicitar activación de protocolo correspondiente para la aplicación de prueba de hermeticidad",
         "Gerente de Atención a Usuarios",
         'PH_CONTACTAR_SOLICITANTE'
       ),

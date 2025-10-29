@@ -40,25 +40,46 @@ async def create_document_ph(procedure: GauPHProcedure) -> GauPHProcedure:
 
     dt_local = result.doc_created_at.astimezone(ZoneInfo("localtime"))
 
-    body:str = f"""
-<p>Se ha registrado una <strong>nueva solicitud de prueba de hermeticidad</strong> en el sistema.</p>
-
-<p>Detalles de la solicitud:</p>
-<ul>
-    <li><b>ID de solicitud:</b> {result.doc_id.upper()}</li>
-    <li><b>Solicitante:</b> {result.solicitud.solicitante.title()}</li>
-    <li><b>Teléfono:</b> {result.solicitud.telefono}</li>
-    <li><b>Correo electrónico:</b> {result.solicitud.email.lower()}</li>
-    <li><b>Fecha de registro:</b> {dt_local.strftime("%d/%m/%Y - %I:%M %p")}</li>
-</ul>
-"""
-    html = html.replace("{MENSAJE}",body)
+    subject_gau = f"Nueva solicitud pendiente: Prueba de hermeticidad ({result.doc_id.upper()})"
+    body_gau:str = f"""
+    <p>Se ha registrado una <strong>nueva solicitud de prueba de hermeticidad</strong> en el sistema.</p>
+    <p>Detalles de la solicitud:</p>
+    <ul>
+        <li><b>ID de solicitud:</b> {result.doc_id.upper()}</li>
+        <li><b>Solicitante:</b> {result.solicitud.solicitante.title()}</li>
+        <li><b>Teléfono:</b> {result.solicitud.telefono}</li>
+        <li><b>Correo electrónico:</b> {result.solicitud.email.lower()}</li>
+        <li><b>Fecha de registro:</b> {dt_local.strftime("%d/%m/%Y - %I:%M %p")}</li>
+    </ul>
+    """
+    html_gau = html.replace("{MENSAJE}",body_gau)
+    subject_solicitante = f"Acuse de recibo – Solicitud de prueba de hermeticidad"
+    body_solicitante = f"""
+    <p>Estimado(a) solicitante:</p>
+    <p>Reciba un cordial saludo.</p>
+    <p>Por medio del presente, confirmamos la recepción de su solicitud de prueba de hermeticidad, presentada el día {result.doc_created_at.strftime("%d/%m/%Y")}.</p>
+    <p>Su solicitud ha sido registrada con el identificador: <b>{result.doc_id.upper()}</b> y será evaluada conforme al procedimiento establecido. En las próximas horas, recibirá una misiva formal de admisión o, en su caso, una comunicación con los requisitos faltantes.</p>
+    <p>Quedamos atentos a cualquier duda.</p>
+    <p>Atentamente,<br>
+    <b>Gerencia de Atención a Usuarios</b><br>
+    Ente Nacional del Gas</p>    
+    """    
+    html_solicitante = html.replace("{MENSAJE}",body_solicitante)
 
     email_sender.send_mail(        
         to= "roger.lovera@enagas.gob.ve",
-        subject=f"Nueva solicitud pendiente: Prueba de hermeticidad ({result.doc_id.upper()})",
+        subject=subject_gau,
         email="notificaciones@enagas.gob.ve",
-        body_html=html,
+        body_html=html_gau,
+        banner_path=banner_path
+    )
+
+    email_sender.send_mail(        
+        # to="roger.lovera@enagas.gob.ve",
+        to=result.solicitud.email.lower(),
+        subject=subject_solicitante,
+        email="notificaciones@enagas.gob.ve",
+        body_html=html_solicitante,
         banner_path=banner_path
     )
     return result

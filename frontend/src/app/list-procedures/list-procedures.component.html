@@ -46,7 +46,7 @@
                             <div class="example-element-detail-wrapper"
                                 [class.example-element-detail-wrapper-expanded]="isExpanded(row)">
                                 <div class="example-element-detail">
-                                    @if (row.nextStep !== undefined) {
+                                    @if (row.nextStep) {
                                     <div class="row mb-3">
                                         <div class="col-lg">
                                             <Strong>Acción pendiente: </Strong> {{row.nextStep.description}}

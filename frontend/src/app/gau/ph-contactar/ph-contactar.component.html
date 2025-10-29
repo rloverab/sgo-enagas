@@ -1,0 +1,65 @@
+<h2 mat-dialog-title>{{data.title}}</h2>
+<mat-dialog-content class="container">
+    <form [formGroup]="options">
+        <div class="row">
+            <mat-label>¿Se ha contactado al solicitante?</mat-label>
+            <mat-radio-group formControlName="huboContacto">
+                <mat-radio-button value="si">Si</mat-radio-button>
+                <mat-radio-button value="no">No</mat-radio-button>
+            </mat-radio-group>
+        </div>
+
+        @switch (options.get("huboContacto")?.value) {
+        @case ("si") {
+        <div class="row">
+            <mat-label>¿Se cumplen las condiciones para aplicar la prueba de hermeticidad?</mat-label>
+            <mat-radio-group formControlName="existenCondiciones">
+                <mat-radio-button value="si">Si</mat-radio-button>
+                <mat-radio-button value="no">No</mat-radio-button>
+            </mat-radio-group>
+            @if (options.get("existenCondiciones")?.value == "no") {
+            <div class="row">
+                <mat-form-field>
+                    <mat-label>Motivo por el cual no se cumplen las condiciones:</mat-label>
+                    <textarea matInput></textarea>
+                </mat-form-field>
+            </div>
+            }
+        </div>
+        }
+        @case ("no") {
+            <mat-label>Motivos del fallo en el contacto telefónico:</mat-label>
+            <div formGroupName="nocOpciones">
+                <div class="checkbox-columns">
+                    <p><mat-checkbox formControlName="nocNumeroIncorrecto">Número telefónico incorrecto o
+                            inválido</mat-checkbox></p>
+                    <p><mat-checkbox formControlName="nocNoContestaContesta">No contesta</mat-checkbox></p>
+                    <p><mat-checkbox formControlName="nocBuzonDeVoz">Buzón de voz</mat-checkbox></p>
+                    <p><mat-checkbox formControlName="nocFueraDeServicio">Teléfono fuera de servicio o apagado</mat-checkbox>
+                    </p>
+                    <p><mat-checkbox formControlName="nocLlamadaRechazada">Llamada rechazada</mat-checkbox></p>
+                    <p><mat-checkbox formControlName="nocPersonaIncorrecta">Persona contactada no es el solicitante ni su
+                            representante</mat-checkbox></p>
+                    <p><mat-checkbox formControlName="nocOtro">Otro</mat-checkbox></p>
+                </div>
+
+                @if (options.get("nocOpciones")?.get("nocOtro")?.value) {
+                <div class="row">
+                    <mat-form-field appearance="fill">
+                        <mat-label>Otro (especificar):</mat-label>
+                        <input matInput formControlName="nocOtroEspecificar">
+                    </mat-form-field>
+                </div>
+                }
+            </div>
+            
+        }
+        @default {
+        Nada
+        }
+        }
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button matButton mat-dialog-close>Cerrar</button>
+</mat-dialog-actions>

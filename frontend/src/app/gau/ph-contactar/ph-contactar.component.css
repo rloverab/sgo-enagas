@@ -1,0 +1,9 @@
+.mat-mdc-radio-button ~ .mat-mdc-radio-button {
+  margin-left: 16px;
+}
+
+.container { 
+    /* height: 300px; */
+    height: auto;
+    overflow-y: auto;
+}

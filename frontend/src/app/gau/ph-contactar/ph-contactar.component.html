@@ -3,13 +3,13 @@
     <mat-dialog-content class="container">
         <div class="row">
             <mat-label>¿Se ha contactado al solicitante?</mat-label>
-            <mat-radio-group formControlName="huboContacto">
+            <mat-radio-group formControlName="hasContactedSolicitant"  (change)="onRadioChangeHasContactedSolicitant($event)">
                 <mat-radio-button value="si">Si</mat-radio-button>
                 <mat-radio-button value="no">No</mat-radio-button>
             </mat-radio-group>
         </div>
 
-        @switch (form.get("huboContacto")?.value) {
+        @switch (form.get("hasContactedSolicitant")?.value) {
         @case ("si") {
         <div class="row">
             <mat-label>¿Se cumplen las condiciones para aplicar la prueba de hermeticidad?</mat-label>
@@ -52,6 +52,6 @@
     </mat-dialog-content>
     <mat-dialog-actions>
         <button mat-raised-button mat-dialog-close>Cancelar</button>
-        <button mat-raised-button mat-dialog-close [disabled]="!form.valid">Continuar</button>
+        <button mat-raised-button mat-dialog-close>Continuar</button>
     </mat-dialog-actions>
 </form>

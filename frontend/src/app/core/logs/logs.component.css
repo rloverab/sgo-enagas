@@ -1,4 +1,8 @@
-.container { 
-    height: 300px;
-    overflow-y: auto;
+.dialog-content { 
+    height: 300px;    
+    overflow-y: auto;    
 }
+
+/* table {
+  width: 100%;
+} */

@@ -1,27 +1,28 @@
-<form [formGroup]="form">
-    <h2 mat-dialog-title>{{data.title}}</h2>
-    <mat-dialog-content class="container">
+<h2 mat-dialog-title>{{data.title}}</h2>
+<mat-dialog-content class="container-fluid">
+    <form [formGroup]="form">
         <div class="row">
             <mat-label>¿Se ha contactado al solicitante?</mat-label>
-            <mat-radio-group formControlName="hasContactedSolicitant"  (change)="onRadioChangeHasContactedSolicitant($event)">
+            <mat-radio-group name="contactMadeWithApplicant" formControlName="contactMadeWithApplicant"
+                (change)="onRadioChange($event)">
                 <mat-radio-button value="si">Si</mat-radio-button>
                 <mat-radio-button value="no">No</mat-radio-button>
             </mat-radio-group>
         </div>
 
-        @switch (form.get("hasContactedSolicitant")?.value) {
+        @switch (form.get("contactMadeWithApplicant")?.value) {
         @case ("si") {
         <div class="row">
             <mat-label>¿Se cumplen las condiciones para aplicar la prueba de hermeticidad?</mat-label>
-            <mat-radio-group formControlName="existenCondiciones">
+            <mat-radio-group name="conditionsMet" formControlName="conditionsMet" (change)="onRadioChange($event)">
                 <mat-radio-button value="si">Si</mat-radio-button>
                 <mat-radio-button value="no">No</mat-radio-button>
             </mat-radio-group>
-            @if (form.get("existenCondiciones")?.value == "no") {
+            @if (form.get("conditionsMet")?.value === "no") {
             <div class="row">
                 <mat-form-field>
                     <mat-label>Motivo por el cual no se cumplen las condiciones:</mat-label>
-                    <textarea matInput formControlName="motivoSinCondiciones"></textarea>
+                    <textarea matInput formControlName="reasonConditionsNotMet"></textarea>
                 </mat-form-field>
             </div>
             }
@@ -29,29 +30,27 @@
         }
         @case ("no") {
         <mat-label>Motivos del fallo en el contacto telefónico:</mat-label>
-        <div formGroupName="nocOpciones">
+        <div formGroupName="contactFailureOptions">
             <div class="checkbox-columns">
                 @for (item of checkBoxesItems; track $index) {
-                <p><mat-checkbox formControlName="{{item.formControlName}}"
-                        (change)="updateNocOpciones()">{{item.description}}</mat-checkbox></p>
+                <p><mat-checkbox id="{{item.formControlName}}" formControlName="{{item.formControlName}}"
+                        (change)="onCheckBoxChange($event)">{{item.description}}</mat-checkbox></p>
                 }
             </div>
-
-            @if (form.get("nocOpciones")?.get("nocOtro")?.value) {
-            <div class="row">
-                <mat-form-field appearance="fill">
-                    <mat-label>Otro (especificar):</mat-label>
-                    <input matInput formControlName="nocOtroEspecificar">
-                </mat-form-field>
-            </div>
-            }
         </div>
-
+        @if (form.get("contactFailureOptions")?.get("contactFailureOther")?.value) {
+        <div class="row">
+            <mat-form-field appearance="fill">
+                <mat-label>Otro (especificar):</mat-label>
+                <input matInput formControlName="contactFailureOtherDescription">
+            </mat-form-field>
+        </div>
         }
         }
-    </mat-dialog-content>
-    <mat-dialog-actions>
-        <button mat-raised-button mat-dialog-close>Cancelar</button>
-        <button mat-raised-button mat-dialog-close>Continuar</button>
-    </mat-dialog-actions>
-</form>
+        }
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button mat-raised-button mat-dialog-close>Cancelar</button>
+    <button mat-raised-button mat-dialog-close [disabled]="form.invalid" (click)="onSubmit()">Continuar</button>
+</mat-dialog-actions>

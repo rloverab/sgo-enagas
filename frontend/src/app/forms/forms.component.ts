@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, inject, OnInit, ViewChild } from '@angular/core';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { ApiService } from '../services/api.service';
-import { GoForm01 } from '../models/go-form-01';
+import { GoForm01 } from '../interfaces/go-form-01';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatButtonModule } from '@angular/material/button';
@@ -9,7 +9,7 @@ import { GoReport01 } from '../reports/go-report-01';
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import {animate, state, style, transition, trigger} from '@angular/animations';
-import { BaseForm } from '../models/base-form';
+import { BaseForm } from '../interfaces/base-form';
 
 @Component({
   selector: 'app-forms',

@@ -1,3 +1,3 @@
-export class BaseObject{
+export interface BaseObject{
     [key: string]: any;
 }

@@ -9,7 +9,8 @@ import { ProcessExtract } from '../models/process_extract';
 import { MatDialog } from '@angular/material/dialog';
 import { LogsComponent } from '../core/logs/logs.component';
 import { executeStepGauPH, openDialogStepGauPH } from '../gau/functions';
-import { User } from '../models/user';
+import { User } from '../interfaces/user';
+import { Step } from '../interfaces/step';
 
 @Component({
   selector: 'app-list-procedures',
@@ -62,7 +63,7 @@ export class ListProceduresComponent {
         message: "Message",
         cancelText: "Cancelar",
         confirmText: "Aceptar",
-        logs: row.logs
+        executedSteps: row.executedSteps
 
       },
       disableClose: true
@@ -86,16 +87,38 @@ export class ListProceduresComponent {
   private enhancedProcessExtract(processExtracts: ProcessExtract[]): ProcessExtract[] {
     let pes: ProcessExtract[] = []
 
+    // processExtracts.forEach(pe => {
+    //   pes.push(new ProcessExtract(
+    //     pe._id,
+    //     pe._rev,
+    //     pe.metadata,
+    //     pe.logs,
+    //     pe.nextStep,
+    //     pe.steps,
+    //     pe.status
+    //   ))
+    // })    
     processExtracts.forEach(pe => {
-      pes.push(new ProcessExtract(
-        pe._id,
-        pe._rev,
-        pe.metadata,
-        pe.logs,
-        pe.nextStep,
-        pe.steps,
-        pe.status
-      ))
+      const length = pe.executedSteps?.length
+      let nextStep: Step | undefined = undefined;
+
+      if(pe.executedSteps && length){
+        const executeStep = pe.executedSteps[length - 1]
+        const step = executeStep.step
+
+        nextStep = pe.steps?.find(e => e.current === step?.next)        
+      }
+
+      pes.push({
+        _id: pe._id,
+        _rev: pe._rev,
+        metadata: pe.metadata,
+        logs: pe.logs,
+        nextStep: nextStep,
+        executedSteps: pe.executedSteps,
+        steps: pe.steps,
+        status: pe.status
+      })
     })
     return pes;
   }

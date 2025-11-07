@@ -133,8 +133,8 @@ def create_gau_procedures_database():
                                     "descrip": doc.metadata.descrip
                                 },
                                 "logs": doc.logs,
-                                "nextStep": doc.nextStep,
                                 "steps": doc.steps,
+                                "executedSteps": doc.executedSteps,
                                 "status": doc.status,
                                 "createdAt": doc.createdAt,
                                 "updatedAt": doc.updatedAt

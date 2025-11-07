@@ -3,26 +3,26 @@
     <form [formGroup]="form">
         <div class="row">
             <mat-label>¿Se ha contactado al solicitante?</mat-label>
-            <mat-radio-group name="contactMadeWithApplicant" formControlName="contactMadeWithApplicant"
+            <mat-radio-group name="contactoSolicitante" formControlName="contactoSolicitante"
                 (change)="onRadioChange($event)">
                 <mat-radio-button value="si">Si</mat-radio-button>
                 <mat-radio-button value="no">No</mat-radio-button>
             </mat-radio-group>
         </div>
 
-        @switch (form.get("contactMadeWithApplicant")?.value) {
+        @switch (form.get("contactoSolicitante")?.value) {
         @case ("si") {
         <div class="row">
             <mat-label>¿Se cumplen las condiciones para aplicar la prueba de hermeticidad?</mat-label>
-            <mat-radio-group name="conditionsMet" formControlName="conditionsMet" (change)="onRadioChange($event)">
+            <mat-radio-group name="condicionesCumplidas" formControlName="condicionesCumplidas" (change)="onRadioChange($event)">
                 <mat-radio-button value="si">Si</mat-radio-button>
                 <mat-radio-button value="no">No</mat-radio-button>
             </mat-radio-group>
-            @if (form.get("conditionsMet")?.value === "no") {
+            @if (form.get("condicionesCumplidas")?.value === "no") {
             <div class="row">
                 <mat-form-field>
                     <mat-label>Motivo por el cual no se cumplen las condiciones:</mat-label>
-                    <textarea matInput formControlName="reasonConditionsNotMet"></textarea>
+                    <textarea matInput formControlName="motivoNoCondiciones"></textarea>
                 </mat-form-field>
             </div>
             }
@@ -30,7 +30,7 @@
         }
         @case ("no") {
         <mat-label>Motivos del fallo en el contacto telefónico:</mat-label>
-        <div formGroupName="contactFailureOptions">
+        <div formGroupName="opcionesFalloContacto">
             <div class="checkbox-columns">
                 @for (item of checkBoxesItems; track $index) {
                 <p><mat-checkbox id="{{item.formControlName}}" formControlName="{{item.formControlName}}"
@@ -38,11 +38,11 @@
                 }
             </div>
         </div>
-        @if (form.get("contactFailureOptions")?.get("contactFailureOther")?.value) {
+        @if (form.get("opcionesFalloContacto")?.get("falloOtro")?.value) {
         <div class="row">
             <mat-form-field appearance="fill">
                 <mat-label>Otro (especificar):</mat-label>
-                <input matInput formControlName="contactFailureOtherDescription">
+                <input matInput formControlName="falloOtroDescripcion">
             </mat-form-field>
         </div>
         }
@@ -51,6 +51,6 @@
     </form>
 </mat-dialog-content>
 <mat-dialog-actions>
-    <button mat-raised-button mat-dialog-close>Cancelar</button>
-    <button mat-raised-button mat-dialog-close [disabled]="form.invalid" (click)="onSubmit()">Continuar</button>
+    <button mat-raised-button mat-dialog-close (click)="close()">Cancelar</button>
+    <button mat-raised-button mat-dialog-close [disabled]="form.invalid" (click)="confirm()">Continuar</button>
 </mat-dialog-actions>

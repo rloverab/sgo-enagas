@@ -4,7 +4,7 @@ import { TCreatedPdf } from "pdfmake/build/pdfmake.min";
 import * as pdfFonts from 'pdfmake/build/vfs_fonts';
 import { TDocumentDefinitions } from 'pdfmake/interfaces';
 import { IReportBuilder } from "./i-report-builder";
-import { GoForm01 } from "../models/go-form-01";
+import { GoForm01 } from "../interfaces/go-form-01";
 
 (<any>pdfMake).addVirtualFileSystem(pdfFonts);
 

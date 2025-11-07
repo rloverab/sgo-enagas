@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MAT_DIALOG_DATA, MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogActions, MatDialogClose, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 import { MatFormFieldModule, MatLabel } from '@angular/material/form-field';
 import { MatRadioChange, MatRadioModule } from '@angular/material/radio';
 import { DialogData } from '../../interfaces/dialog-data';
@@ -28,61 +28,62 @@ import { MatCheckboxChange, MatCheckboxModule } from '@angular/material/checkbox
   styleUrl: './ph-contactar.component.css'
 })
 export class PhContactarComponent {
+  readonly dialogRef = inject(MatDialogRef<PhContactarComponent>)
   data: DialogData = inject(MAT_DIALOG_DATA);
   form: FormGroup = new FormGroup({})
 
   ngOnInit() {
     this.form = new FormGroup({
-      contactMadeWithApplicant: new FormControl(null, [Validators.required]),
-      conditionsMet: new FormControl(null, [Validators.required]),
-      reasonConditionsNotMet: new FormControl({ value: null, disabled: true }, [Validators.required, this.notJustSpaces]),
-      contactFailureOptions: new FormGroup({
-        contactFailureWrongNumber: new FormControl(false),
-        contactFailureNoAnswer: new FormControl(false),
-        contactFailureVoicemail: new FormControl(false),
-        contactFailureOutOfService: new FormControl(false),
-        contactFailureCallRejected: new FormControl(false),
-        contactFailureWrongPerson: new FormControl(false),
-        contactFailureOther: new FormControl(false)
+      contactoSolicitante: new FormControl(null, [Validators.required]),
+      condicionesCumplidas: new FormControl(null, [Validators.required]),
+      motivoNoCondiciones: new FormControl({ value: null, disabled: true }, [Validators.required, this.notJustSpaces]),
+      opcionesFalloContacto: new FormGroup({
+        falloNumeroIncorrecto: new FormControl(false),
+        falloNoContesta: new FormControl(false),
+        falloBuzonVoz: new FormControl(false),
+        falloFueraDeServicio: new FormControl(false),
+        falloLlamadaRechazada: new FormControl(false),
+        falloPersonaIncorrecta: new FormControl(false),
+        falloOtro: new FormControl(false)
       }, [this.atLeastOneCheckboxValidator]),
-      contactFailureOtherDescription: new FormControl({ value: null, disabled: true }, [Validators.required, this.notJustSpaces])
+      falloOtroDescripcion: new FormControl({ value: null, disabled: true }, [Validators.required, this.notJustSpaces])
     });
   }
 
   checkBoxesItems = [
-    { formControlName: 'contactFailureWrongNumber', description: 'Número telefónico incorrecto o inválido' },
-    { formControlName: 'contactFailureNoAnswer', description: 'No contesta' },
-    { formControlName: 'contactFailureVoicemail', description: 'Buzón de voz' },
-    { formControlName: 'contactFailureOutOfService', description: 'Teléfono fuera de servicio o apagado' },
-    { formControlName: 'contactFailureCallRejected', description: 'Llamada rechazada' },
-    { formControlName: 'contactFailureWrongPerson', description: 'Persona contactada no es el solicitante ni su representante' },
-    { formControlName: 'contactFailureOther', description: 'Otro' },
+    { formControlName: 'falloNumeroIncorrecto', description: 'Número telefónico incorrecto o inválido' },
+    { formControlName: 'falloNoContesta', description: 'No contesta' },
+    { formControlName: 'falloBuzonVoz', description: 'Buzón de voz' },
+    { formControlName: 'falloFueraDeServicio', description: 'Teléfono fuera de servicio o apagado' },
+    { formControlName: 'falloLlamadaRechazada', description: 'Llamada rechazada' },
+    { formControlName: 'falloPersonaIncorrecta', description: 'Persona contactada no es el solicitante ni su representante' },
+    { formControlName: 'falloOtro', description: 'Otro' },
   ]
 
   onRadioChange(event: MatRadioChange) {
     switch (event.source.radioGroup.name) {
-      case 'contactMadeWithApplicant':
+      case 'contactoSolicitante':
         switch (event.value) {
           case "si":
-            this.form.get("conditionsMet")?.enable()
-            this.form.get("contactFailureOptions")?.reset()
-            this.form.get("contactFailureOptions")?.disable()
+            this.form.get("condicionesCumplidas")?.enable()
+            this.form.get("opcionesFalloContacto")?.reset()
+            this.form.get("opcionesFalloContacto")?.disable()
             break;
           case "no":
-            this.form.get("conditionsMet")?.reset()
-            this.form.get("conditionsMet")?.disable()
-            this.form.get("contactFailureOptions")?.enable()
+            this.form.get("condicionesCumplidas")?.reset()
+            this.form.get("condicionesCumplidas")?.disable()
+            this.form.get("opcionesFalloContacto")?.enable()
             break;
         }
         break
-      case 'conditionsMet':
+      case 'condicionesCumplidas':
         switch (event.value) {
           case "si":
-            this.form.get("reasonConditionsNotMet")?.reset()
-            this.form.get("reasonConditionsNotMet")?.disable()
+            this.form.get("motivoNoCondiciones")?.reset()
+            this.form.get("motivoNoCondiciones")?.disable()
             break;
           case "no":
-            this.form.get("reasonConditionsNotMet")?.enable()
+            this.form.get("motivoNoCondiciones")?.enable()
             break;
         }
         break
@@ -91,8 +92,8 @@ export class PhContactarComponent {
 
   onCheckBoxChange(event: MatCheckboxChange) {
     switch (event.source.id) {
-      case 'contactFailureWrongNumber':
-        const formGroup = this.form.get("contactFailureOptions") as FormGroup
+      case 'falloNumeroIncorrecto':
+        const formGroup = this.form.get("opcionesFalloContacto") as FormGroup
         const value = formGroup?.get(event.source.id)?.value as boolean
 
         for (const key of Object.keys(formGroup.controls)) {
@@ -110,12 +111,12 @@ export class PhContactarComponent {
           }
         }
         break
-      case 'contactFailureOther':
+      case 'falloOtro':
         if (event.checked) {
-          this.form.get("contactFailureOtherDescription")?.enable()
+          this.form.get("falloOtroDescripcion")?.enable()
         } else {
-          this.form.get("contactFailureOtherDescription")?.reset()
-          this.form.get("contactFailureOtherDescription")?.disable()
+          this.form.get("falloOtroDescripcion")?.reset()
+          this.form.get("falloOtroDescripcion")?.disable()
         }
         break
     }
@@ -142,7 +143,7 @@ export class PhContactarComponent {
   }
 
   private getSelectedContactFailureOptions(): string[] {
-    const formGroup = this.form.get('contactFailureOptions') as FormGroup
+    const formGroup = this.form.get('opcionesFalloContacto') as FormGroup
     const controls = Object.keys(formGroup.controls)
     let selectedOptions: string[] = []
 
@@ -151,15 +152,18 @@ export class PhContactarComponent {
 
       if (control?.value) {
         let description: string | undefined = undefined
+        const item = this.checkBoxesItems.find(e => e.formControlName == c)
+        
+        description = item?.description
 
-        if (c === 'contactFailureOther') {
-          const formControl = this.form.get('contactFailureOtherDescription') as FormControl
-          description = formControl.value as string
+        // if (c === 'falloOtro') {
+        //   const formControl = this.form.get('falloOtroDescripcion') as FormControl
+        //   description = formControl.value as string
 
-        } else {
-          const item = this.checkBoxesItems.find(e => e.formControlName == c)
-          description = item?.description
-        }
+        // } else {
+        //   const item = this.checkBoxesItems.find(e => e.formControlName == c)
+        //   description = item?.description
+        // }
 
         if (description) {
           selectedOptions.push(description)
@@ -170,22 +174,28 @@ export class PhContactarComponent {
     return selectedOptions
   }
 
-  onSubmit(){
+  confirm(){
     const controls = Object.keys(this.form.controls)
+    let entrevistaTelefono: Record<string,any> = {};
     let data: Record<string,any> = {};
 
     controls.forEach(control => {
       const value = this.form.get(control)?.value
-
+      const property = "entrevistaTelefono"
       if (value) {
-        if (control == "contactFailureOptions") {
-          data[control] = this.getSelectedContactFailureOptions() as string[]
+        if (control == "opcionesFalloContacto") {
+          const failures = this.getSelectedContactFailureOptions() as string[]
+          data[control] = failures.length > 0 ? failures : undefined
         }else{
           data[control] = value as string
         }
       }
     })
+    entrevistaTelefono["entrevistaTelefono"] = data
+    this.dialogRef.close(entrevistaTelefono)
+  }
 
-    console.log(JSON.stringify(data))
+  close(){
+    this.dialogRef.close(false)
   }
 }

@@ -1,11 +1,11 @@
 import { BaseObject } from "./base-object";
 
-export class KeyValue extends BaseObject{
+export class KeyValue implements BaseObject{
     constructor(
         public id: string,
         public key: string,
         public value: string
     ){
-        super()
+        // super()
     }
 }

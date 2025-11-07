@@ -3,6 +3,7 @@ from typing import List, Optional
 from pydantic import ConfigDict, Field
 from backend.enums.status_enum import Status
 from backend.models.base_document_model import BaseDocument
+from backend.models.executed_step_model import ExecutedStep
 from backend.models.log_model import Log
 from backend.models.metadata_model import Metadata
 from backend.models.step_model import Step
@@ -11,8 +12,9 @@ from backend.models.step_model import Step
 class ProcessExtract(BaseDocument):
     metadata: Optional[Metadata] = Field(default=None)
     logs: Optional[List[Log]] = Field(default=None)
-    next_step: Optional[Step] = Field(alias="nextStep", default=None)
+    # next_step: Optional[Step] = Field(alias="nextStep", default=None)
     steps: Optional[List[Step]] = Field(default=None)
+    executed_steps: Optional[List[ExecutedStep]] = Field(alias="executedSteps", default=None)
     status: Optional[Status] = Field(default=None)
 
     model_config = ConfigDict(

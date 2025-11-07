@@ -3,6 +3,7 @@ from pathlib import Path
 import re
 from typing import Optional
 from fastapi import APIRouter, Query
+import minify_html
 from pycouchdb.client import Database
 from pycouchdb.exceptions import NotFound, Conflict
 
@@ -152,29 +153,26 @@ async def get_list_procedures(
 async def update_procedure(doc_id:str, updates:dict):
     pattern = r'^([a-z]{2,4})-([a-z0-9]{2,4})-(\d{4})-(\d{2})-(\d{3,})$'
     regex = re.compile(pattern=pattern)
-    email_sender = EmailSender(
-        _from= settings.EMAIL_ADDRESS,
-        password=settings.EMAIL_PASSWORD,
-        smtp_server=settings.EMAIL_SMTP,
-        port=settings.EMAIL_PORT
-    )
-    current_dir = Path(__file__).parent.parent
-    template_path = current_dir / "templates" / "body_notify.html"
-    banner_path = current_dir / "resources" / "banner.png"
-
-    with open(template_path, "r", encoding="utf-8") as f:
-        html = f.read()
 
     if not regex.match(doc_id):
         raise ValueError("El ID debe tener el formato: oficina-prodedimiento-aaaa-mm-nnn")
     
     db:Database = dbm.get_database(settings.PROCEDURES_DB)    
     doc = db.get(doc_id=doc_id)
-    
+
     if doc:
         now = datetime.now(timezone.utc)
-        php = ProcessExtract(**doc)
-        next_step = Step(**doc["nextStep"])
+        # php = ProcessExtract(**doc)
+        # next_step = Step(**doc["nextStep"])
+        # suffix = updates["nextStep"]["current"][-3:]
+        suffix = updates["executedSteps"][-1]["step"]["current"][-3:]
+        
+        # if suffix in ["_SI","_NO"]:
+        #     step_name = updates["nextStep"]["current"]
+        # else:
+        #     step_name = doc["nextStep"]["current"]
+        # step_name = updates["nextStep"]["current"]
+        step_name = updates["executedSteps"][-1]["step"]["current"]
 
         for key in updates.keys():
             if key not in ["_id", "_rev"]:
@@ -188,35 +186,112 @@ async def update_procedure(doc_id:str, updates:dict):
         doc["updatedAt"] = now.isoformat().replace("+00:00", "Z")
         try:
             updated = db.save(doc=doc)
-            print(next_step.current)
+            send_notification_email(updated, step_name)
+        except (Conflict, NotFound):
+            pass
+        return updated
+    
+def send_notification_email(obj: dict, step_name:str):
+    email_sender = EmailSender(
+        _from= settings.EMAIL_ADDRESS,
+        password=settings.EMAIL_PASSWORD,
+        smtp_server=settings.EMAIL_SMTP,
+        port=settings.EMAIL_PORT
+    )
+    current_dir = Path(__file__).parent.parent
+    template_path = current_dir / "templates" / "body_notify.html"
+    banner_path = current_dir / "resources" / "banner.png"
 
-            if next_step.current == 'PH_NOTIFICAR_SA':
-                php = GauPHProcedure(**updated)
-                subject = "Instrucción para activar protocolo – Prueba de Hermeticidad"
-                body = f"""                
+    with open(template_path, "r", encoding="utf-8") as f:
+        html = f.read()
+
+    if step_name == 'PH_NOTIFICAR_SA':
+        php = GauPHProcedure(**obj)
+        subject = "Instrucción para activar protocolo – Prueba de Hermeticidad"
+        body = f"""                
 <p>Estimado Supervisor de Área:</p>
 <p>Le solicito activar el protocolo correspondiente para la aplicación de la Prueba de Hermeticidad.</p>
 <p>A continuación, los datos del solicitante con quien deberá coordinar:</p>
 <ul>
-    <li><b>Nombre:</b> {php.solicitud.solicitante.title()}</li>
-    <li><b>Teléfono:</b> {php.solicitud.telefono}</li>
-    <li><b>Correo:</b> {php.solicitud.email.lower()}</li>
-    <li><b>Ubicación del sistema:</b> {php.solicitud.estado.title()}. {php.solicitud.municipio.title()}. {php.solicitud.parroquia}. {php.solicitud.ubicacion.title()}</b> </li>
+<li><b>Nombre:</b> {php.solicitud.solicitante.title()}</li>
+<li><b>Teléfono:</b> {php.solicitud.telefono}</li>
+<li><b>Correo:</b> {php.solicitud.email.lower()}</li>
+<li><b>Ubicación del sistema:</b> {php.solicitud.estado.title()}. {php.solicitud.municipio.title()}. {php.solicitud.parroquia}. {php.solicitud.ubicacion.title()}</b> </li>
 </ul>
 <p>Quedo atento(a) a cualquier requerimiento.</p>
 <p>Atentamente,<br>
-<b>{php.logs[-1].user.person.first_name.title()} {php.logs[-1].user.person.first_last_name.title()}</b><br>
+<b>{php.executedSteps[-1].user.person.first_name.title()} {php.executedSteps[-1].user.person.first_last_name.title()}</b><br>
 Gerente de Atención a Usuarios</p>
 """
-                html_ = html.replace("{MENSAJE}",body)
-                email_sender.send_mail(
-                    to=php.solicitud.email.lower(),
-                    email="notificaciones@enagas.gob.ve",
-                    subject=subject,
-                    body_html=html_,
-                    banner_path=banner_path
-                )
-                
-        except (Conflict, NotFound):
-            pass
-        return updated
+        html_ = html.replace("{MENSAJE}",body)
+        send = email_sender.send_mail(
+            to=php.solicitud.email.lower(),
+            email="notificaciones@enagas.gob.ve",
+            subject=subject,
+            body_html=minify_html.minify(html_),
+            banner_path=banner_path
+        )
+        print(f"Send: {send}")
+    elif step_name in ["PH_CONTACTAR_SOLICITANTE_SI", "PH_NOTIFICAR_GAU_NO_FACTIBLE_NO"]:        
+        php = GauPHProcedure(**obj)
+        result: str = ""
+        details: str = ""
+
+        if php.entrevista_telefono.contacto_solicitante == "si":
+            result += "Contacto establecido"
+
+            if php.entrevista_telefono.condiciones_cumplidas == "si":
+                result += " - condiciones favorables"
+                details = f"""
+<ul>
+    <li>Se estableció comunicación telefónica con el solicitante el día INSERTAR_FECHA.</li>
+    <li>Se verificó que <b>sí se cumplen las condiciones técnicas y logísticas</b> para la aplicación de la prueba.</li>
+    <li>Próximo paso: designar analista técnico y personal técnico para la aplicación de la prueba. </li>
+</ul>
+"""                
+            elif php.entrevista_telefono.condiciones_cumplidas == "no":
+                result += " - condiciones no favorables"
+                details = f"""
+<ul>
+    <li>Se estableció comunicación telefónica con el solicitante el día INSERTAR_FECHA.</li>
+    <li><b>No se cumplen las condiciones</b> para aplicar la prueba.</li>
+</ul>
+<p>
+<b>Motivos reportados:</b>
+{php.entrevista_telefono.motivo_no_condiciones.upper()}
+</p>
+"""
+        elif php.entrevista_telefono.contacto_solicitante == "no":
+            result += "No se logró contacto"
+            details = f"""
+<p>
+<b>Motivos reportados:</b></br>
+<ul>
+{[f"<li>{str(m).title()}</li>" for m in php.entrevista_telefono.opciones_fallo_contacto]}
+</ul>
+</p>
+"""
+
+        subject = f"Seguimiento: Contacto con solicitante – Prueba de Hermeticidad ({php.doc_id.upper()})"
+        body = f"""
+<p>Estimado(a) Gerente de Atención a Usuarios:</p>
+<p>Se informa el resultado del intento de contacto con el solicitante de la <b>Prueba de Hermeticidad</b> ({php.doc_id.upper()}):</p>
+<p><b>Resultado del contacto:</b></p>
+<p>{result}</p>
+<p><b>Detalles:</b></p>
+<p>{details}</p>
+<p>Quedo atento(a) a las indicaciones para continuar con el proceso.</p>
+<p>Atentamente,</br>
+Supervisor de Área</br>
+Gerencia de Atención a Usuarios</p>
+
+"""
+        html_ = html.replace("{MENSAJE}",body)
+        send = email_sender.send_mail(
+            to=php.solicitud.email.lower(),
+            email="notificaciones@enagas.gob.ve",
+            subject=subject,
+            body_html=minify_html.minify(html_),
+            banner_path=banner_path
+        )
+        print(f"Send: {send}")

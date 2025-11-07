@@ -7,7 +7,7 @@ import { OtroComponente } from "./otro-componente";
  * Contiene las opciones disponibles de los items de selección simple o múltiple del formulario de Inspección Técnica de Estación GNV.
  * @class
  */
-export class GoFormOptions01 extends BaseObject{        
+export class GoFormOptions01 implements BaseObject{        
     constructor(
         public estados: Estado[],
         public si_no: KeyValue[],
@@ -35,6 +35,6 @@ export class GoFormOptions01 extends BaseObject{
         public cuantificadores: KeyValue[],
         public cuantificadores_2: KeyValue[],
     ){
-        super()
+        // super()
     }
 }

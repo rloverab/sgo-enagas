@@ -16,7 +16,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { KeyValue } from '../../models/key-value';
 import { Estado } from '../../models/estado';
-import { GoForm01 } from '../../models/go-form-01';
+import { GoForm01 } from '../../interfaces/go-form-01';
 import { GoFormOptions01 } from '../../models/go-form-options-01';
 import { Municipio } from '../../models/municipio';
 import { Parroquia } from '../../models/parroquia';
@@ -257,6 +257,7 @@ export class Form01Component {
       formStep10: this.formStep10,
       formStep11: this.formStep11
     })
+    // this.data = history.state as GoForm01
     this.data = history.state as GoForm01
     console.log(this.data)
     this.fillFields(this.data)

@@ -11,15 +11,16 @@ import { Status } from '../../enums/status';
 import { DialogData } from '../../interfaces/dialog-data';
 import { MessageDialogComponent } from '../../message-dialog/message-dialog.component';
 import { Estado } from '../../models/estado';
-import { GauPH, Solicitud } from '../../models/gau-ph';
-import { Log } from '../../models/log';
-import { Metadata } from '../../models/metadata';
+import { GauPH, Solicitud } from '../../interfaces/gau-ph';
+import { Log } from '../../interfaces/log';
+import { Metadata } from '../../interfaces/metadata';
 import { Municipio } from '../../models/municipio';
 import { Parroquia } from '../../models/parroquia';
-import { Step } from '../../models/step';
+import { Step } from '../../interfaces/step';
 import { ApiService } from '../../services/api.service';
 import { SharedOptionsService } from '../../services/shared-options.service';
 import { Type } from '../../models/type';
+import { User } from '../../interfaces/user';
 
 @Component({
   selector: 'app-ph-solicitud',
@@ -264,10 +265,14 @@ export class PhSolicitudComponent {
   }
 
   submit() {
-    let procedimiento: GauPH = new GauPH();
-    let solicitud: Solicitud = new Solicitud();
-    let metadata: Metadata = new Metadata()
-    let log: Log = new Log();
+    // let procedimiento: GauPH = new GauPH();
+    let procedimiento: GauPH = {};
+    // let solicitud: Solicitud = new Solicitud();
+    let solicitud: Solicitud = {};
+    // let metadata: Metadata = new Metadata()
+    let metadata: Metadata = {};
+    // let log: Log = new Log();
+    let log: Log = {};
     let form = this.form;
     let keys = Object.keys(this.form.controls)
 
@@ -275,16 +280,18 @@ export class PhSolicitudComponent {
     metadata.office = new Type("gau","Gerencia de Atención a Usuarios")
     metadata.type = new Type("ph","Prueba de Hermeticidad")
     log.message = this.steps?.at(0)?.description
-    log.user = {
-      role:["*"],
+    const user:User = {
+      role:[],
       person: {
-        firstName: "Roger",
-        secondName: "Alejandro",
-        firstLastName: "Lovera",
-        secondLastName: "Bonilla",
-        idNumber: "16000000"
+        firstName: "Solicitante",
+        secondName: undefined,
+        firstLastName: undefined,
+        secondLastName: undefined,
+        idNumber: undefined
       }
     }
+
+    log.user = user
     procedimiento.metadata = metadata    
     
 
@@ -317,7 +324,10 @@ export class PhSolicitudComponent {
     metadata.descrip = `${metadata.type.detail}. ${solicitud.detalleInmueble1}. ${solicitud.estado}. ${solicitud.municipio}. ${solicitud.parroquia}`
     procedimiento.solicitud = solicitud;
     procedimiento.steps = this.steps    
-    procedimiento.nextStep = procedimiento.getStep('PH_NOTIFICAR_SA')
+    // procedimiento.nextStep = procedimiento.getStep('PH_NOTIFICAR_SA')
+    // procedimiento.executedSteps = this.steps && this.steps.length > 0 ? [{ step: this.steps[0], user: user}] : []
+    procedimiento.executedSteps = [{step: this.steps ? this.steps[0] : undefined, user: user}]
+    procedimiento.nextStep = this.steps ? this.steps[0] : undefined
     procedimiento.status = Status.PENDING
     this.apiService.createDocumentGauPh(procedimiento)
   }

@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
 import { GoFormOptions01 } from '../models/go-form-options-01';
 import { Session } from '../models/session';
-import { GoForm01 } from '../models/go-form-01';
+import { GoForm01 } from '../interfaces/go-form-01';
 // import { GauFormOptions01 } from '../models/gau-form-options-01';
-import { BaseForm } from '../models/base-form';
-import { GauPH } from '../models/gau-ph';
-import { Step } from '../models/step';
-import { Metadata } from '../models/metadata';
+import { BaseForm } from '../interfaces/base-form';
+import { GauPH } from '../interfaces/gau-ph';
+import { Step } from '../interfaces/step';
+import { Metadata } from '../interfaces/metadata';
 import { of } from 'rxjs';
 import { ProcessExtract } from '../models/process_extract';
 import { GauFormOptions01 } from '../models/gau-form-options-01';
@@ -174,12 +174,12 @@ export class ApiService {
     return result
   }
 
-  async updateDocumentProcedure(processExtract: ProcessExtract): Promise<ProcessExtract | undefined> {
-    const request = new Request(`${this.url}/api/procedures/${processExtract._id}`, {
+  async updateDocumentProcedure(record: Record<string,any>): Promise<ProcessExtract | undefined> {
+    const request = new Request(`${this.url}/api/procedures/${record["_id"]}`, {
       method: "PATCH",
       mode: "cors",
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(processExtract, function (key, value) {
+      body: JSON.stringify(record, function (key, value) {
         if (value === undefined) {
           return null; // Reemplaza undefined por null
         }
@@ -227,84 +227,96 @@ export class ApiService {
 
   async getStepsPh(): Promise<Step[]> {
     return [
-      new Step(
-        'PH_SOLICITAR_PRUEBA',
-        "Solicitar ejecución de prueba",
-        undefined,
-        'PH_NOTIFICAR_SA'
-      ),
-      new Step(
-        'PH_NOTIFICAR_SA',
-        "Solicitar activación de protocolo correspondiente para la aplicación de prueba de hermeticidad",
-        "Gerente de Atención a Usuarios",
-        'PH_CONTACTAR_SOLICITANTE'
-      ),
-      new Step(
-        'PH_CONTACTAR_SOLICITANTE',
-        "Contactar al solicitante",
-        "Supervisor del Área",
-        'PH_NOTIFICAR_SOLICITANTE'
-      ),
-      new Step(
-        'PH_NOTIFICAR_SOLICITANTE',
-        "Notificar a solicitante la realización de la prueba",
-        "Supervisor del Área",
-        'PH_DESIGNAR_AT_PT'
-      ),
-      new Step(
-        'PH_DESIGNAR_AT_PT',
-        "Designar Analista Técnico y a Personal Técnico para la realización de la prueba",
-        "Supervisor del Área",
-        'PH_AGENDAR_CITA'
-      ),
-      new Step(
-        'PH_AGENDAR_CITA',
-        "Agendar una cita con el solicitante para aplicar la prueba",
-        "Supervisor del Área",
-        'PH_SOLICITAR_LOGISTICA'
-      ),
-      new Step(
-        'PH_SOLICITAR_LOGISTICA',
-        "Solicitar apoyo logístico",
-        "Analista Técnico",
-        'PH_REVISAR_LOGISTICA_SA'
-      ),
-      new Step(
-        'PH_REVISAR_LOGISTICA_SA',
-        "Revisar solicitud de apoyo logístico",
-        "Supervisor del Área",
-        'PH_REVISAR_LOGISTICA_GAU'
-      ),
-      new Step(
-        'PH_REVISAR_LOGISTICA_GAU',
-        "Revisar solicitud de apoyo logístico",
-        "Gerente de Atención a Usuarios",
-        'PH_PROCESAR_LOGISTICA'
-      ),
-      new Step(
-        'PH_PROCESAR_LOGISTICA',
-        "Procesar solicitud de apoyo logístico",
-        "Unidad de Administración y Servicios",
-        'PH_NOTIFICAR_APROBACION_LOGISTICA'
-      ),
-      new Step(
-        'PH_NOTIFICAR_APROBACION_LOGISTICA',
-        "Notificar la aprobación de apoyo logístico al Supervisor del Área",
-        "Gerente de Atención a Usuarios",
-        'PH_INFORMAR_RECURSOS_AT_PT'
-      ),
-      new Step(
-        'PH_INFORMAR_RECURSOS_AT_PT',
-        "Informar los recursos aprobados Analista Técnico y al Personal Técnico",
-        "Supervisor del Área",
-        'PH_VERIFICAR_RECURSOS'
-      ),
-      new Step(
-        'PH_VERIFICAR_RECURSOS',
-        "Verifica la existencia y el estado los recursos necesarios para la realización de la prueba",
-        "Personal Técnico",
-        'FIN_PROCESO'
-      )
+      {
+        current: 'PH_SOLICITAR_PRUEBA',
+        description: "Solicitar ejecución de prueba",
+        role: undefined,
+        next:'PH_NOTIFICAR_SA'
+      },
+      {
+        current: 'PH_NOTIFICAR_SA',
+        description: "Solicitar activación de protocolo correspondiente para la aplicación de prueba de hermeticidad",
+        role: "Gerente de Atención a Usuarios",
+        next: 'PH_CONTACTAR_SOLICITANTE'
+      },
+      {
+        current: 'PH_CONTACTAR_SOLICITANTE',
+        description: "Contactar al solicitante",
+        role: "Supervisor del Área",
+        next: 'PH_NOTIFICAR_GAU_NO_FACTIBLE_NO'
+      },
+      {
+        current: 'PH_NOTIFICAR_GAU_NO_FACTIBLE_NO',
+        description: 'Notificar al Gerente de Atención a Usuarios el motivo de la no aplicación de la prueba',
+        role: 'Supervisor del Área',
+        next: 'FIN_PROCESO'        
+      },
+      {
+        current: 'PH_CONTACTAR_SOLICITANTE',
+        description: "Contactar al solicitante",
+        role: "Supervisor del Área",
+        next: 'PH_NOTIFICAR_SOLICITANTE_SI'
+      },      
+      {
+        current: 'PH_NOTIFICAR_SOLICITANTE_SI',
+        description: "Notificar a solicitante la realización de la prueba",
+        role: "Supervisor del Área",
+        next: 'PH_DESIGNAR_AT_PT'
+      },
+      {
+        current: 'PH_DESIGNAR_AT_PT',
+        description: "Designar Analista Técnico y a Personal Técnico para la realización de la prueba",
+        role: "Supervisor del Área",
+        next: 'PH_AGENDAR_CITA'
+      },
+      {
+        current: 'PH_AGENDAR_CITA',
+        description: "Agendar una cita con el solicitante para aplicar la prueba",
+        role: "Supervisor del Área",
+        next: 'PH_SOLICITAR_LOGISTICA'
+      },
+      {
+        current: 'PH_SOLICITAR_LOGISTICA',
+        description: "Solicitar apoyo logístico",
+        role: "Analista Técnico",
+        next: 'PH_REVISAR_LOGISTICA_SA'
+      },
+      {
+        current: 'PH_REVISAR_LOGISTICA_SA',
+        description: "Revisar solicitud de apoyo logístico",
+        role: "Supervisor del Área",
+        next: 'PH_REVISAR_LOGISTICA_GAU'
+      },
+      {
+        current: 'PH_REVISAR_LOGISTICA_GAU',
+        description: "Revisar solicitud de apoyo logístico",
+        role: "Gerente de Atención a Usuarios",
+        next: 'PH_PROCESAR_LOGISTICA'
+      },
+      {
+        current: 'PH_PROCESAR_LOGISTICA',
+        description: "Procesar solicitud de apoyo logístico",
+        role: "Unidad de Administración y Servicios",
+        next: 'PH_NOTIFICAR_APROBACION_LOGISTICA'
+      },
+      {
+        current: 'PH_NOTIFICAR_APROBACION_LOGISTICA',
+        description: "Notificar la aprobación de apoyo logístico al Supervisor del Área",
+        role: "Gerente de Atención a Usuarios",
+        next: 'PH_INFORMAR_RECURSOS_AT_PT'
+      },
+      {
+        current: 'PH_INFORMAR_RECURSOS_AT_PT',
+        description: "Informar los recursos aprobados Analista Técnico y al Personal Técnico",
+        role: "Supervisor del Área",
+        next: 'PH_VERIFICAR_RECURSOS'
+      },
+      {
+        current: 'PH_VERIFICAR_RECURSOS',
+        description: "Verifica la existencia y el estado los recursos necesarios para la realización de la prueba",
+        role: "Personal Técnico",
+        next: 'FIN_PROCESO'
+      }
     ]
   }
 }

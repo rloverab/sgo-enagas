@@ -70,9 +70,9 @@ export class PhContactarComponent {
             this.form.get("opcionesFalloContacto")?.disable()
             break;
           case "no":
+            this.form.get("opcionesFalloContacto")?.enable()
             this.form.get("condicionesCumplidas")?.reset()
             this.form.get("condicionesCumplidas")?.disable()
-            this.form.get("opcionesFalloContacto")?.enable()
             break;
         }
         break
@@ -88,6 +88,7 @@ export class PhContactarComponent {
         }
         break
     }
+    console.log(event.value)
   }
 
   onCheckBoxChange(event: MatCheckboxChange) {

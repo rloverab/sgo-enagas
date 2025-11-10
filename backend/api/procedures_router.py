@@ -182,6 +182,10 @@ async def update_procedure(doc_id:str, updates:dict):
             if "createdAt" not in log:
                 log["createdAt"] = now.isoformat().replace("+00:00", "Z")
 
+        for executedStep in doc["executedSteps"]:
+            if "createdAt" not in executedStep:
+                executedStep["createdAt"] = now.isoformat().replace("+00:00", "Z")
+
         
         doc["updatedAt"] = now.isoformat().replace("+00:00", "Z")
         try:

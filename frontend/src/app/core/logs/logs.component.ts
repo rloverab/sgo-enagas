@@ -17,7 +17,7 @@ import { ExecutedStep } from '../../interfaces/executedStep';
     MatDialogActions,
     MatButtonModule,
     MatDialogClose
-],
+  ],
   templateUrl: './logs.component.html',
   styleUrl: './logs.component.css'
 })
@@ -27,7 +27,26 @@ export class LogsComponent {
   displayedColumns: string[] = ["timestamp", "action", "user"]
   dataSource: ExecutedStep[] = []
 
-  ngOnInit() {    
-    this.dataSource = this.data.executedSteps ? this.data.executedSteps : []
+  ngOnInit() {
+    const dataSource: ExecutedStep[] = this.data.executedSteps ? this.data.executedSteps : []
+    this.dataSource = [...dataSource].sort((a, b) => {
+      const dateA: Date | undefined = a.createdAt ? new Date(a.createdAt) : undefined
+      const dateB: Date | undefined = b.createdAt ? new Date(b.createdAt) : undefined
+
+      // Si ambos tienen fecha: orden descendente
+      if (dateA && dateB) {
+        return dateB.getTime() - dateA.getTime();
+      }
+
+      // Si solo A tiene fecha → A va antes (más reciente)
+      if (dateA && !dateB) return -1;
+
+      // Si solo B tiene fecha → B va antes
+      if (!dateA && dateB) return 1;
+
+      // Ninguno tiene fecha → mantener orden original (estable)
+      return 0;
+    })
+    // this.dataSource = dataSource
   }
 }

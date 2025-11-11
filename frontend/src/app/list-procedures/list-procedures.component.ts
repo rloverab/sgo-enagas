@@ -77,7 +77,10 @@ export class ListProceduresComponent {
       undefined,
       undefined,
       undefined)
-      .then(e => this.dataSource = this.enhancedProcessExtract(e))
+      .then(e => {
+        const dataSource = this.enhancedProcessExtract(e)
+        this.dataSource = [...dataSource].sort((a, b) => (b._id ?? '').localeCompare(a._id ?? ''))
+      })
   }
 
   ngOnInit() {

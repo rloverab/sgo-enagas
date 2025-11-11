@@ -3,7 +3,6 @@ from pathlib import Path
 import re
 from typing import Optional
 from fastapi import APIRouter, Query
-import minify_html
 from pycouchdb.client import Database
 from pycouchdb.exceptions import NotFound, Conflict
 
@@ -12,7 +11,6 @@ from backend.core.config import settings
 from backend.core.email_sender import EmailSender
 from backend.models.procedures.gau_ph_model import GauPHProcedure
 from backend.models.process_extract_model import ProcessExtract
-from backend.models.step_model import Step
 
 
 router = APIRouter(
@@ -232,11 +230,11 @@ Gerente de Atención a Usuarios</p>
             to=php.solicitud.email.lower(),
             email="notificaciones@enagas.gob.ve",
             subject=subject,
-            body_html=minify_html.minify(html_),
+            body_html=html_,
             banner_path=banner_path
         )
         print(f"Send: {send}")
-    elif step_name in ["PH_CONTACTAR_SOLICITANTE_SI", "PH_NOTIFICAR_GAU_NO_FACTIBLE_NO"]:        
+    elif step_name in ["PH_NOTIFICAR_SOLICITANTE_SI", "PH_NOTIFICAR_GAU_NO_FACTIBLE_NO"]:
         php = GauPHProcedure(**obj)
         result: str = ""
         details: str = ""
@@ -247,55 +245,56 @@ Gerente de Atención a Usuarios</p>
             if php.entrevista_telefono.condiciones_cumplidas == "si":
                 result += " - condiciones favorables"
                 details = f"""
-<ul>
-    <li>Se estableció comunicación telefónica con el solicitante el día INSERTAR_FECHA.</li>
-    <li>Se verificó que <b>sí se cumplen las condiciones técnicas y logísticas</b> para la aplicación de la prueba.</li>
-    <li>Próximo paso: designar analista técnico y personal técnico para la aplicación de la prueba. </li>
-</ul>
-"""                
+                    <p><b>Detalles:</b></p>
+                    <ul>
+                        <li>Se estableció comunicación telefónica con el solicitante el día INSERTAR_FECHA.</li>
+                        <li>Se verificó que <b>sí se cumplen las condiciones técnicas y logísticas</b> para la aplicación de la prueba.</li>
+                        <li>Próximo paso: designar analista técnico y personal técnico para la aplicación de la prueba. </li>
+                    </ul>
+                    """                
             elif php.entrevista_telefono.condiciones_cumplidas == "no":
                 result += " - condiciones no favorables"
                 details = f"""
-<ul>
-    <li>Se estableció comunicación telefónica con el solicitante el día INSERTAR_FECHA.</li>
-    <li><b>No se cumplen las condiciones</b> para aplicar la prueba.</li>
-</ul>
-<p>
-<b>Motivos reportados:</b>
-{php.entrevista_telefono.motivo_no_condiciones.upper()}
-</p>
-"""
+                    <p><b>Detalles:</b></p>
+                    <ul>
+                        <li>Se estableció comunicación telefónica con el solicitante el día INSERTAR_FECHA.</li>
+                        <li><b>No se cumplen las condiciones</b> para aplicar la prueba.</li>
+                    </ul>
+                    <p>
+                    <p>Motivos reportados:</p>
+                    {php.entrevista_telefono.motivo_no_condiciones.upper()}
+                    </p>
+                    <p>Acción derivada:</p>
+                    <p>Dado que no se cumplen las condiciones mínimas requeridas, <b>se procede al cierre del trámite</b> conforme al protocolo operativo.</p>
+                    """
         elif php.entrevista_telefono.contacto_solicitante == "no":
             result += "No se logró contacto"
             details = f"""
-<p>
-<b>Motivos reportados:</b></br>
-<ul>
-{[f"<li>{str(m).title()}</li>" for m in php.entrevista_telefono.opciones_fallo_contacto]}
-</ul>
-</p>
-"""
-
+            <p>
+            <b>Motivos reportados:</b></br>
+            <ul>
+            {[f"<li>{str(m).title()}</li>" for m in php.entrevista_telefono.opciones_fallo_contacto]}
+            </ul>
+            </p>
+            """
         subject = f"Seguimiento: Contacto con solicitante – Prueba de Hermeticidad ({php.doc_id.upper()})"
         body = f"""
-<p>Estimado(a) Gerente de Atención a Usuarios:</p>
-<p>Se informa el resultado del intento de contacto con el solicitante de la <b>Prueba de Hermeticidad</b> ({php.doc_id.upper()}):</p>
-<p><b>Resultado del contacto:</b></p>
-<p>{result}</p>
-<p><b>Detalles:</b></p>
-<p>{details}</p>
-<p>Quedo atento(a) a las indicaciones para continuar con el proceso.</p>
-<p>Atentamente,</br>
-Supervisor de Área</br>
-Gerencia de Atención a Usuarios</p>
-
-"""
+            <p>Estimado(a) Gerente de Atención a Usuarios:</p>
+            <p>Se informa el resultado del intento de contacto con el solicitante de la <b>Prueba de Hermeticidad</b> ({php.doc_id.upper()}):</p>
+            <p><b>Resultado del contacto:</b></p>
+            <p>{result}</p>
+            <p>{details}</p>
+            <p>Quedo atento(a) a cualquier observación.</p>
+            <p>Atentamente,<br>
+            <b>Supervisor de Área</b><br>
+            Gerencia de Atención a Usuarios</p>
+            """
         html_ = html.replace("{MENSAJE}",body)
         send = email_sender.send_mail(
             to=php.solicitud.email.lower(),
             email="notificaciones@enagas.gob.ve",
             subject=subject,
-            body_html=minify_html.minify(html_),
+            body_html=html_,
             banner_path=banner_path
         )
         print(f"Send: {send}")

@@ -1,4 +1,3 @@
-# app/core/config.py
 from pydantic_settings import BaseSettings
 from typing import Optional
 
@@ -8,20 +7,21 @@ class Settings(BaseSettings):
     API_V1_STR: str = "/api/v1"
     
     # Database
-    # COUCHDB_URL: str = "http://localhost:5984"
-    COUCHDB_URL: str = "localhost:5984"
-    COUCHDB_USER: Optional[str] = None
-    COUCHDB_PASSWORD: Optional[str] = None
+    DB_CONN_URL: str = "localhost:5984"
+    DB_CONN_USER: Optional[str] = None
+    DB_CONN_PASSWORD: Optional[str] = None
     
+    # Database names
+    DB_NAME_USERS: str = "users"
+    DB_NAME_FORMS: str = "forms"
+    DB_NAME_DEPARTMENTS: str = "departments"
+    DB_NAME_PROCEDURES: str = "procedures"
+
     # Security
     SECRET_KEY: Optional[str] = None
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     
-    # Database names
-    USERS_DB: str = "users"
-    FORMS_DB: str = "forms"
-    DEPARTMENTS_DB: str = "departments"
-    PROCEDURES_DB: str = "procedures"
+    
 
     #Email parameters
     EMAIL_ADDRESS: Optional[str] = None
@@ -36,3 +36,5 @@ class Settings(BaseSettings):
     }    
 
 settings = Settings()
+if not settings.DB_CONN_USER:
+    raise RuntimeError("❌ Variables de entorno no cargadas. ¿Ejecutaste desde 'backend/' y existe '.env'?")

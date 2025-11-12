@@ -1,37 +1,17 @@
-import os
-from urllib.parse import quote
-from dotenv import load_dotenv
-
-from pycouchdb import Server
-
-
-load_dotenv()
-couchdb_url = os.getenv("COUCHDB_URL")
-couchdb_username = os.getenv("COUCHDB_USER")
-couchdb_password = os.getenv("COUCHDB_PASSWORD")
-couchdb_dbname = os.getenv("COUCHDB_GO_DBNAME")
-base_url = f"http://{couchdb_username}:{quote(couchdb_password, safe="")}@{couchdb_url}"
-server = Server(
-    base_url=base_url
-)
-try:
-    db_forms = server.create("sgo_forms")
-except:
-    db_forms = server.database("sgo_forms")
-
-try:
-    db_procedures = server.create("sgo_procedures")
-except:
-    db_procedures = server.database("sgo_procedures")
-
-# client = CouchDBClient(
-#     url=couchdb_url,
-#     username=couchdb_username,
-#     password=couchdb_password
-# )
+from core.config import settings
+from core.database import database_manager as dbm, NotFound
 
 def create_forms_database():
-    design = {
+    DB_NAME = settings.DB_NAME_FORMS
+
+    try:
+        db = dbm.get_database(DB_NAME)
+        print(f"✅ Base de datos '{DB_NAME}' ya existe.")
+    except NotFound as e:
+        db = dbm.server.create(DB_NAME)
+        print(str(e))
+
+    design_doc = {
         "_id": "_design/forms",
         "indexes": {
             "idx_base_form": {
@@ -74,7 +54,7 @@ def create_forms_database():
                 if (!doc) {
                     return [null, "Documento no existe"]
                 }
-                var updates ) JSON.parse(req.body);
+                var updates = JSON.parse(req.body);
                 for (var key in updates){
                     if (key != "_id" && key != "_rev") {
                         doc[key] = updates[key]
@@ -87,29 +67,34 @@ def create_forms_database():
     }
 
     try:
-        doc = db_forms.get("_design/forms")
-        design["_rev"] = doc["_rev"]
-    except:   
-        pass
-
-    doc = db_forms.save(design)
-    # print(doc)
-    # await client.create_database(database_name=database_name)
-    # await client.create_index(database_name=database_name, index_def=design)
-
-# run(create_completed_forms_database(client=client, database_name=couchdb_dbname))
+        existing = db.get("_design/forms")
+        design_doc["_rev"] = existing["_rev"]
+        db.save(design_doc)
+        print("✅ Design document '_design/forms' actualizado.")
+    except NotFound:
+        db.save(design_doc)
+        print("✅ Design document '_design/forms' creado.")
 
 def create_gau_procedures_database():
-    design = {
+    DB_NAME = settings.DB_NAME_PROCEDURES
+
+    try:
+        db = dbm.get_database(DB_NAME)
+        print(f"✅ Base de datos '{DB_NAME}' ya existe.")
+    except NotFound as e:
+        db = dbm.server.create(DB_NAME)
+        print(str(e))
+
+    design_doc = {
         "_id": "_design/procedures",
         "indexes": {
             "idx_metadata": {
                 "index": {"fields": [
                     {"metadata.office": "desc"},
-                    {"metadada.type": "desc"},
-                    {"metadada.year": "desc"}, 
-                    {"metadada.month": "desc"}, 
-                    {"metadada.seq": "desc"}
+                    {"metadata.type": "desc"},
+                    {"metadata.year": "desc"}, 
+                    {"metadata.month": "desc"}, 
+                    {"metadata.seq": "desc"}
                 ]},
                 "type": "json",
                 "name": "idx_metadata"
@@ -162,13 +147,99 @@ def create_gau_procedures_database():
     }
 
     try:
-        doc = db_procedures.get("_design/procedures")
-        design["_rev"] = doc["_rev"]
-    except:   
-        pass
+        existing = db.get("_design/procedures")
+        design_doc["_rev"] = existing["_rev"]
+        db.save(design_doc)
+        print("✅ Design document '_design/procedures' actualizado.")
+    except NotFound:
+        db.save(design_doc)
+        print("✅ Design document '_design/procedures' creado.")
 
-    doc = db_procedures.save(design)    
-    # print(doc)
+def create_users_database():
+    DB_NAME = settings.DB_NAME_USERS
 
-# create_forms_database()
+    try:
+        db = dbm.get_database(DB_NAME)
+        print(f"✅ Base de datos '{DB_NAME}' ya existe.")
+    except NotFound as e:
+        db = dbm.server.create(DB_NAME)
+        print(str(e))
+
+    # === 1. Crear design document con vistas ===
+    design_doc = {
+        "_id": "_design/users",
+        "views": {
+            # Buscar usuario por email (para login)
+            "by_email": {
+                "map": """
+                function(doc) {
+                    if (doc.type === 'user' && doc.email) {
+                        emit(doc.email, {
+                            _id: doc._id,
+                            firstName: doc.firstName,
+                            firstSurname: doc.firstSurname,
+                            email: doc.email,
+                            isActive: doc.isActive
+                        });
+                    }
+                }
+                """
+            },
+            # Buscar usuario por documento de identidad
+            "by_id_document": {
+                "map": """
+                function(doc) {
+                    if (doc.type === 'user' && doc.idDocument) {
+                        emit(doc.idDocument, doc._id);
+                    }
+                }
+                """
+            },
+            # Listar usuarios activos por departamento
+            "active_by_department": {
+                "map": """
+                function(doc) {
+                    if (doc.type === 'user' && doc.isActive && Array.isArray(doc.roles)) {
+                        doc.roles.forEach(role => {
+                            if (role.isActive && role.departmentId) {
+                                emit([role.departmentId, doc._id], {
+                                    name: doc.firstName + ' ' + doc.firstSurname,
+                                    email: doc.email,
+                                    roleId: role.roleId,
+                                    assignedAt: role.assignedAt
+                                });
+                            }
+                        });
+                    }
+                }
+                """
+            },
+            # Listar roles activos (para admin)
+            "roles": {
+                "map": """
+                function(doc) {
+                    if (doc.type === 'role' && doc.isActive !== false) {
+                        emit(doc._id, {
+                            name: doc.name,
+                            departmentId: doc.departmentId,
+                            permissions: doc.permissions
+                        });
+                    }
+                }
+                """
+            }
+        }
+    }
+
+    try:
+        existing = db.get("_design/users")
+        design_doc["_rev"] = existing["_rev"]
+        db.save(design_doc)
+        print("✅ Design document '_design/users' actualizado.")
+    except NotFound:
+        db.save(design_doc)
+        print("✅ Design document '_design/users' creado.")
+
+create_forms_database()
 create_gau_procedures_database()
+create_users_database()

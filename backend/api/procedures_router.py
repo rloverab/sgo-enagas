@@ -25,7 +25,7 @@ router = APIRouter(
         description="Devuelve las datos registrados de un procedimiento determinado"
 )
 async def get_procedure(doc_id: str):    
-    db_procedures = dbm.get_database(db_name=settings.PROCEDURES_DB)
+    db_procedures = dbm.get_database(name=settings.DB_NAME_PROCEDURES)
     
     try:    
         doc = db_procedures.get(doc_id=doc_id)
@@ -48,7 +48,7 @@ async def get_list_procedures(
 ):
     
     # db_forms = app.state.db_forms
-    db_procedures = dbm.get_database(db_name=settings.PROCEDURES_DB)    
+    db_procedures = dbm.get_database(name=settings.DB_NAME_PROCEDURES)    
     view_params = {}
 
 # \ufff0
@@ -155,7 +155,7 @@ async def update_procedure(doc_id:str, updates:dict):
     if not regex.match(doc_id):
         raise ValueError("El ID debe tener el formato: oficina-prodedimiento-aaaa-mm-nnn")
     
-    db:Database = dbm.get_database(settings.PROCEDURES_DB)    
+    db:Database = dbm.get_database(settings.DB_NAME_PROCEDURES)    
     doc = db.get(doc_id=doc_id)
 
     if doc:

@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 from typing import Optional
 from pydantic import BaseModel, ConfigDict, Field
 
-from backend.models.user_model import User
+from backend.models.user_model_v1 import User
 
 
 class Log(BaseModel):

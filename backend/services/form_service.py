@@ -8,7 +8,7 @@ from backend.core.database import database_manager as dbm
 
 class FormService:
     def __init__(self):
-        self._database = dbm.get_database(settings.FORMS_DB)
+        self._database = dbm.get_database(settings.DB_NAME_FORMS)
 
     def create_sequential_form(self, form: BaseForm) -> Dict[str, Any]:
         """

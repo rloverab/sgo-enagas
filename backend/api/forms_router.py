@@ -23,7 +23,7 @@ router = APIRouter(
         description="Devuelve las respuestas de un formulario determinado"
 )
 async def get_form(doc_id: str):    
-    db_forms = dbm.get_database(db_name=settings.FORMS_DB)
+    db_forms = dbm.get_database(name=settings.DB_NAME_FORMS)
     
     try:    
         doc = db_forms.get(doc_id=doc_id)
@@ -40,7 +40,7 @@ async def get_form(doc_id: str):
 )
 async def get_forms():
     # db_forms = app.state.db_forms
-    db_forms = dbm.get_database(db_name=settings.FORMS_DB)
+    db_forms = dbm.get_database(name=settings.DB_NAME_FORMS)
     docs_go = db_forms.query(
         name="forms/list_view"
     )    
@@ -72,7 +72,7 @@ async def update_form(doc_id:str, updates:dict):
     if not regex.match(doc_id):
         raise ValueError("El ID debe tener el formato: oficina-form-nn-aaaa-mm-nnn")
     
-    db:Database = dbm.get_database(settings.FORMS_DB)    
+    db:Database = dbm.get_database(settings.DB_NAME_FORMS)    
     doc = db.get(doc_id=doc_id)
 
     if doc:

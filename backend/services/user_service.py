@@ -8,7 +8,7 @@ from typing import Optional, List
 
 class UserService:
     def __init__(self):
-        self.db = database_manager.get_database(settings.USERS_DB)
+        self.db = database_manager.get_database(settings.DB_NAME_USERS)
         self._create_indexes()
     
     def _create_indexes(self):

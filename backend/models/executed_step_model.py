@@ -3,7 +3,7 @@ from typing import Optional
 from pydantic import BaseModel, ConfigDict, Field
 
 from backend.models.step_model import Step
-from backend.models.user_model import User
+from backend.models.user_model_v1 import User
 
 
 class ExecutedStep(BaseModel):

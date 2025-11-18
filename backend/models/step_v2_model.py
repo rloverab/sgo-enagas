@@ -1,0 +1,25 @@
+from typing import Optional, Dict
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class Step(BaseModel):
+    id: str = Field(description="Identificador único del paso (ej: 'P16', 'VARIACION_OK')")
+    description: str = Field(description="Descripción del paso (incluye rol si deseas)")
+    action: str = Field(description="Instrucción breve en imperativo (para UI)")
+    role: Optional[str] = Field(default=None, description="Rol que ejecuta el paso (ej: 'Técnico Líder')")
+    
+    # Soporta múltiples transiciones con etiquetas
+    transitions: Dict[str, str] = Field(
+        default_factory=dict,
+        description="Mapa: etiqueta_de_flecha (ej: 'Sí', 'No', '✔') → id del próximo paso"
+    )
+    
+    # Opcional: para nodos de tipo decisión (visualmente rombo en Mermaid)
+    is_decision: bool = Field(alias="isDecision", default=False, description="True si es un nodo de decisión (ej: ¿% ≤ 1%?)")
+    
+    # Opcional: para agrupar pasos (ej: dentro de subgraph 'Módulo Campo')
+    group: Optional[str] = Field(default=None, description="Nombre del grupo/subgraph (ej: 'Gestión', 'Campo')")
+
+    model_config = ConfigDict(
+        populate_by_name=True
+    )

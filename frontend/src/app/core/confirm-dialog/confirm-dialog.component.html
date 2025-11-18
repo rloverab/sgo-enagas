@@ -3,6 +3,9 @@
     {{data.message}}
 </mat-dialog-content>
 <mat-dialog-actions>
+    @if (nextStep.isDecision) {
+        <button mat-button mat-dialog-close>Cancelar</button>
+    }
     <button mat-button mat-dialog-close (click)="cancel()">{{data.cancelText}}</button>
     <!-- <button mat-button mat-dialog-close (click)="confirm()" cdkFocusInitial>{{data.confirmText}}</button> -->
     <button mat-button mat-dialog-close (click)="confirm()">{{data.confirmText}}</button>

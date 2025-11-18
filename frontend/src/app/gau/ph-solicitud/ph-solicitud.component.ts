@@ -16,11 +16,12 @@ import { Log } from '../../interfaces/log';
 import { Metadata } from '../../interfaces/metadata';
 import { Municipio } from '../../models/municipio';
 import { Parroquia } from '../../models/parroquia';
-import { Step } from '../../interfaces/step';
 import { ApiService } from '../../services/api.service';
 import { SharedOptionsService } from '../../services/shared-options.service';
 import { Type } from '../../models/type';
 import { User } from '../../interfaces/user';
+import { HERMETICIDAD_STEPS_FULL } from '../../data/hermeticidad_steps_full';
+import { Step } from '../../interfaces/step_v2';
 
 @Component({
   selector: 'app-ph-solicitud',
@@ -68,10 +69,6 @@ export class PhSolicitudComponent {
   })
 
   onSelectionChangeEstado() {
-    // let nombreEstado: string = this.formStep01.get('estEstado')?.value as string    
-
-    // let estado: Estado = this.formOptions?.estados.find(e => e.nombre == nombreEstado) as Estado
-    // let estado: Estado = this.estados?.find(e => e.nombre == nombreEstado) as Estado
     let estado: Estado = this.form.get('phEstado')?.value as Estado
 
     if (estado != undefined) {
@@ -87,7 +84,8 @@ export class PhSolicitudComponent {
 
   ngOnInit() {
     this.estados = this.sharedOptions.estados    
-    this.apiService.getStepsPh().then(e => this.steps = e)
+    // this.apiService.getStepsPh().then(e => this.steps = e)
+    this.steps = HERMETICIDAD_STEPS_FULL
     this.onSelectionChangeParroquia()
     this.onSelectionChangeTipoInmueble()
   }
@@ -327,8 +325,9 @@ export class PhSolicitudComponent {
     // procedimiento.nextStep = procedimiento.getStep('PH_NOTIFICAR_SA')
     // procedimiento.executedSteps = this.steps && this.steps.length > 0 ? [{ step: this.steps[0], user: user}] : []
     procedimiento.executedSteps = [{step: this.steps ? this.steps[0] : undefined, user: user}]
-    procedimiento.nextStep = this.steps ? this.steps[0] : undefined
+    // procedimiento.nextStep = this.steps ? this.steps[0] : undefined
     procedimiento.status = Status.PENDING
+    console.log(procedimiento)
     this.apiService.createDocumentGauPh(procedimiento)
   }
 }

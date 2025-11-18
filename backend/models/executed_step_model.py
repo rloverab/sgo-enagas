@@ -2,7 +2,8 @@ from datetime import datetime, timezone
 from typing import Optional
 from pydantic import BaseModel, ConfigDict, Field
 
-from backend.models.step_model import Step
+# from backend.models.step_model import Step
+from backend.models.step_v2_model import Step
 from backend.models.user_model_v1 import User
 
 

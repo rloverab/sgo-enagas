@@ -3,7 +3,7 @@ import { BaseDocument } from "../interfaces/base-document";
 import { ExecutedStep } from "../interfaces/executedStep";
 import { Log } from "../interfaces/log";
 import { Metadata } from "../interfaces/metadata";
-import { Step } from "../interfaces/step";
+import { Step } from "../interfaces/step_v2";
 
 export interface ProcessExtract extends BaseDocument {
     _id?: string;

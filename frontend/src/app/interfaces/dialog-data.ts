@@ -9,4 +9,5 @@ export interface DialogData {
     executedSteps?: ExecutedStep[];
     confirmColor?: 'primary' | 'accent' | 'warn';
     showIcon?: boolean;
+    otherData?: any;
 }

@@ -54,12 +54,12 @@ class FormService:
         Actualiza cualquier formulario que herede de BaseForm.
         """
         # Validación de campos obligatorios
-        if not form.doc_id:
+        if not form.id:
             raise ValueError("doc_id es obligatorio")
         
-        if not form.doc_rev:
+        if not form.rev:
             # doc = self._repository.get(doc_id=form.doc_id)
-            doc = self._database.get(doc_id=form.doc_id)
+            doc = self._database.get(doc_id=form.id)
         
         if partial:
             dict = form.model_dump()

@@ -29,7 +29,7 @@ class CounterService():
                 counter_saved.last_id += 1
             
             except NotFound:
-                counter_saved = Counter(doc_id=counter_id)
+                counter_saved = Counter(id=counter_id)
             
             try:
                 saved = self._db.save(counter_saved.model_dump(mode="json", exclude_none=True, by_alias=True))

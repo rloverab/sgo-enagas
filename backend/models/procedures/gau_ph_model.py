@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 from backend.enums.status_enum import Status
 from backend.models.executed_step_model import ExecutedStep
 from backend.models.procedures.base_procedure_model import BaseProcedure
-from backend.models.step_model import Step
+from backend.models.step_v2_model import Step
 
 class Solicitud(BaseModel):
     origen: Optional[str] = Field(default=None)
@@ -34,5 +34,4 @@ class GauPHProcedure(BaseProcedure):
     entrevista_telefono: Optional[EntrevistaTelefono] = Field(alias="entrevistaTelefono", default=None)
     steps: Optional[List[Step]] = Field(default=None)
     executedSteps: Optional[List[ExecutedStep]] = Field(alias="executedSteps", default=[])
-    # next_step: Optional[Step] = Field(alias="nextStep" ,default=None)
     status: Optional[Status] = Field(default=None)

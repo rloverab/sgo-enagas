@@ -1,3 +1,5 @@
+from typing import List
+from backend.models.identity_model import Department
 from core.config import settings
 from core.database import database_manager as dbm, NotFound
 
@@ -175,7 +177,7 @@ def create_users_database():
                 function(doc) {
                     if (doc.type === 'user' && doc.email) {
                         emit(doc.email, {
-                            _id: doc._id,
+                            _id= doc._id,
                             firstName: doc.firstName,
                             firstSurname: doc.firstSurname,
                             email: doc.email,
@@ -240,6 +242,96 @@ def create_users_database():
         db.save(design_doc)
         print("✅ Design document '_design/users' creado.")
 
-create_forms_database()
-create_gau_procedures_database()
+def preload_departments():
+    DB_NAME = settings.DB_NAME_DEPARTMENTS
+    db = dbm.get_database(DB_NAME)
+    departments: List[Department] = [        
+        Department(
+            _id= "dep:p",
+            name= "Presidencia",
+            code= "P"
+        ),
+        Department(
+            _id= "dep:vp",
+            name= "Vicepresidencia",
+            code= "VP"
+        ),
+        Department(
+            _id= "dep:oal",
+            name= "Oficina de Asistencia Legal",
+            code= "OAL"
+        ),
+        Department(
+            _id= "dep:se",
+            name= "Secretaría Ejecutiva",
+            code= "SE"
+        ),
+        Department(
+            _id= "dep:oas",
+            name= "Oficina de Administración y Servicios",
+            code= "OAS"
+        ),
+        Department(
+            _id= "dep:uas",
+            name= "Unidad de Administración y Servicios",
+            code= "OAS"
+        ),
+        Department(
+            _id= "dep:uf",
+            name= "Unidad de Finanzas",
+            code= "UF"
+        ),
+        Department(
+            _id= "dep:urh",
+            name= "Unidad de Recursos Humanos",
+            code= "URH"
+        ),
+        Department(
+            _id= "dep:us",
+            name= "Unidad de Sistemas",
+            code= "US"
+        ),
+        Department(
+            _id= "dep:cpp",
+            name= "Coordinación de Planes y Presupuesto",
+            code= "CPP"
+        ),
+        Department(
+            _id= "dep:cap",
+            name= "Coordinación de Asuntos Públicos",
+            code= "CAP"
+        ),
+        Department(
+            _id= "dep:cac",
+            name= "Coordinación de Archivo Central",
+            code= "CAC"
+        ),
+        Department(
+            _id= "dep:go",
+            name= "Gerencia de Operaciones",
+            code= "GO"
+        ),
+        Department(
+            _id= "dep:ge",
+            name= "Gerencia de Economía",
+            code= "GE"
+        ),
+        Department(
+            _id= "dep:gau",
+            name= "Gerencia de Atención a Usuarios",
+            code= "GAU"
+        )
+    ]
+
+    docs = db.save_bulk(
+        docs=[d.model_dump(mode="json") for d in departments]
+    )
+
+    print(docs)
+
+
+
+# create_forms_database()
+# create_gau_procedures_database()
 create_users_database()
+preload_departments()

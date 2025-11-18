@@ -23,8 +23,8 @@ router = APIRouter(
 )
 async def create_document_ph(procedure: GauPHProcedure) -> GauPHProcedure:
     procedure_service = ProcedureService()    
-    doc_dict = procedure_service.create_sequential_procedure(procedure=procedure)   
-    result:GauPHProcedure = GauPHProcedure(**doc_dict)
+    doc_dict = procedure_service.create_sequential_procedure(procedure=procedure)    
+    result:GauPHProcedure = GauPHProcedure(**doc_dict)    
     email_sender = EmailSender(
         _from= settings.EMAIL_ADDRESS,
         password=settings.EMAIL_PASSWORD,
@@ -38,14 +38,14 @@ async def create_document_ph(procedure: GauPHProcedure) -> GauPHProcedure:
     with open(template_path, "r", encoding="utf-8") as f:
         html = f.read()
 
-    dt_local = result.doc_created_at.astimezone(ZoneInfo("localtime"))
+    dt_local = result.created_at.astimezone(ZoneInfo("localtime"))
 
-    subject_gau = f"Nueva solicitud pendiente: Prueba de hermeticidad ({result.doc_id.upper()})"
+    subject_gau = f"Nueva solicitud pendiente: Prueba de hermeticidad ({result.id.upper()})"
     body_gau:str = f"""
     <p>Se ha registrado una <strong>nueva solicitud de prueba de hermeticidad</strong> en el sistema.</p>
     <p>Detalles de la solicitud:</p>
     <ul>
-        <li><b>ID de solicitud:</b> {result.doc_id.upper()}</li>
+        <li><b>ID de solicitud:</b> {result.id.upper()}</li>
         <li><b>Solicitante:</b> {result.solicitud.solicitante.title()}</li>
         <li><b>Teléfono:</b> {result.solicitud.telefono}</li>
         <li><b>Correo electrónico:</b> {result.solicitud.email.lower()}</li>
@@ -57,8 +57,8 @@ async def create_document_ph(procedure: GauPHProcedure) -> GauPHProcedure:
     body_solicitante = f"""
     <p>Estimado(a) solicitante:</p>
     <p>Reciba un cordial saludo.</p>
-    <p>Por medio del presente, confirmamos la recepción de su solicitud de prueba de hermeticidad, presentada el día {result.doc_created_at.strftime("%d/%m/%Y")}.</p>
-    <p>Su solicitud ha sido registrada con el identificador: <b>{result.doc_id.upper()}</b> y será evaluada conforme al procedimiento establecido. En las próximas horas, recibirá una misiva formal de admisión o, en su caso, una comunicación con los requisitos faltantes.</p>
+    <p>Por medio del presente, confirmamos la recepción de su solicitud de prueba de hermeticidad, presentada el día {result.created_at.strftime("%d/%m/%Y")}.</p>
+    <p>Su solicitud ha sido registrada con el identificador: <b>{result.id.upper()}</b> y será evaluada conforme al procedimiento establecido. En las próximas horas, recibirá una misiva formal de admisión o, en su caso, una comunicación con los requisitos faltantes.</p>
     <p>Quedamos atentos a cualquier duda.</p>
     <p>Atentamente,<br>
     <b>Gerencia de Atención a Usuarios</b><br>

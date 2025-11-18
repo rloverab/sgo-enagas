@@ -10,7 +10,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { LogsComponent } from '../core/logs/logs.component';
 import { executeStepGauPH, openDialogStepGauPH } from '../gau/functions';
 import { User } from '../interfaces/user';
-import { Step } from '../interfaces/step';
+import { Step } from '../interfaces/step_v2';
 
 @Component({
   selector: 'app-list-procedures',
@@ -32,7 +32,7 @@ export class ListProceduresComponent {
   columnsId = ['_id', 'metadata.descrip', 'status'];
   columnsToDisplayWithExpand = [...this.columnsId, 'expand'];
   expandedElement: ProcessExtract | null = null;
-  dialog = inject(MatDialog)
+  dialog = inject(MatDialog)  
   user: User = {
     role: ["*"],
     person: {
@@ -84,23 +84,12 @@ export class ListProceduresComponent {
   }
 
   ngOnInit() {
-    this.updateDataSources()    
+    this.updateDataSources()
   }
 
   private enhancedProcessExtract(processExtracts: ProcessExtract[]): ProcessExtract[] {
     let pes: ProcessExtract[] = []
-
-    // processExtracts.forEach(pe => {
-    //   pes.push(new ProcessExtract(
-    //     pe._id,
-    //     pe._rev,
-    //     pe.metadata,
-    //     pe.logs,
-    //     pe.nextStep,
-    //     pe.steps,
-    //     pe.status
-    //   ))
-    // })    
+    
     processExtracts.forEach(pe => {
       const length = pe.executedSteps?.length
       let nextStep: Step | undefined = undefined;
@@ -109,7 +98,9 @@ export class ListProceduresComponent {
         const executeStep = pe.executedSteps[length - 1]
         const step = executeStep.step
 
-        nextStep = pe.steps?.find(e => e.current === step?.next)        
+        // console.log(pe.steps)
+
+        nextStep = pe.steps?.find(e => !step?.isDecision && e.id === step?.transitions["next"])
       }
 
       pes.push({

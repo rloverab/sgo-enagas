@@ -4,20 +4,12 @@ from pydantic import BaseModel, ConfigDict, Field
 
 class BaseDocument(BaseModel):
     # Documento base de datos
-    doc_id: Optional[str] = Field(alias='_id', default=None)
-    doc_rev: Optional[str] = Field(alias='_rev', default=None)
-    doc_created_at: Optional[datetime] = Field(alias='createdAt', default=None)
-    doc_updated_at: Optional[datetime] = Field(alias='updatedAt', default=None)
+    id: Optional[str] = Field(alias='_id', default=None)
+    rev: Optional[str] = Field(alias='_rev', default=None)
+    type: Optional[str] = Field(default=None)
+    created_at: Optional[datetime] = Field(alias='createdAt', default_factory=lambda: datetime.now(timezone.utc))
+    updated_at: Optional[datetime] = Field(alias='updatedAt', default_factory=lambda: datetime.now(timezone.utc))
 
     model_config = ConfigDict(
         populate_by_name=True
     )
-
-    def model_post_init(self, __context):
-        now = datetime.now(timezone.utc)        
-
-        if self.doc_created_at is None:
-            object.__setattr__(self, "doc_created_at", now)
-
-        if self.doc_updated_at is None:
-            object.__setattr__(self, "doc_updated_at", now)

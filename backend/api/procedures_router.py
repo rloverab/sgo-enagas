@@ -163,14 +163,14 @@ async def update_procedure(doc_id:str, updates:dict):
         # php = ProcessExtract(**doc)
         # next_step = Step(**doc["nextStep"])
         # suffix = updates["nextStep"]["current"][-3:]
-        suffix = updates["executedSteps"][-1]["step"]["current"][-3:]
+        # suffix = updates["executedSteps"][-1]["step"]["current"][-3:]
         
         # if suffix in ["_SI","_NO"]:
         #     step_name = updates["nextStep"]["current"]
         # else:
         #     step_name = doc["nextStep"]["current"]
         # step_name = updates["nextStep"]["current"]
-        step_name = updates["executedSteps"][-1]["step"]["current"]
+        step_name = updates["executedSteps"][-1]["step"]["id"]
 
         for key in updates.keys():
             if key not in ["_id", "_rev"]:
@@ -277,10 +277,10 @@ Gerente de Atención a Usuarios</p>
             </ul>
             </p>
             """
-        subject = f"Seguimiento: Contacto con solicitante – Prueba de Hermeticidad ({php.doc_id.upper()})"
+        subject = f"Seguimiento: Contacto con solicitante – Prueba de Hermeticidad ({php.id.upper()})"
         body = f"""
             <p>Estimado(a) Gerente de Atención a Usuarios:</p>
-            <p>Se informa el resultado del intento de contacto con el solicitante de la <b>Prueba de Hermeticidad</b> ({php.doc_id.upper()}):</p>
+            <p>Se informa el resultado del intento de contacto con el solicitante de la <b>Prueba de Hermeticidad</b> ({php.id.upper()}):</p>
             <p><b>Resultado del contacto:</b></p>
             <p>{result}</p>
             <p>{details}</p>

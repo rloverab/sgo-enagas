@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialogContent, MatDialogActions, MatDialogRef, MatDialogTitle, MatDialogClose, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { DialogData } from '../../interfaces/dialog-data';
+import { Step } from '../../interfaces/step_v2';
 
 @Component({
   selector: 'app-confirm-dialog',
@@ -13,6 +14,12 @@ import { DialogData } from '../../interfaces/dialog-data';
 export class ConfirmDialogComponent {
   readonly dialogRef = inject(MatDialogRef<ConfirmDialogComponent>)
   data: DialogData = inject(MAT_DIALOG_DATA);
+  nextStep: Step = this.data.otherData
+
+  ngOnInit(){
+    console.log(this.nextStep)
+  }
+  
 
   confirm(): void {
     this.dialogRef.close(true);

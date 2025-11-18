@@ -9,27 +9,75 @@ import { PhContactarComponent } from "./ph-contactar/ph-contactar.component";
 import { Step } from "../interfaces/step";
 import { PhDesignarComponent } from "./ph-designar/ph-designar.component";
 
-export const executeStepGauPH = (user: User, processExtract: ProcessExtract, isConfirmed: boolean | Record<string, any> | ProcessExtract, apiService?: ApiService): Promise<ProcessExtract | undefined> => {
+export const executeStepGauPH = (
+    user: User, processExtract: ProcessExtract,
+    isConfirmed: boolean | Record<string, any> | ProcessExtract,
+    apiService?: ApiService): Promise<ProcessExtract | undefined> => {
     const length = processExtract.executedSteps?.length
 
+    console.log(length)
+
     if (processExtract.executedSteps && length) {
-        // switch (processExtract.nextStep?.current) {
         const currentStep = processExtract.executedSteps[length - 1].step
-        const nextSteps = processExtract.steps?.filter(e => e.current === currentStep?.next)
-
-        // switch (processExtract.executedSteps[length - 1].step?.next) {
-        // switch (processExtract.nextStep?.current) {
-        switch (currentStep?.next) {
+        // console.log(currentStep)
+        let nextStep = processExtract.steps?.find(e => e.id === currentStep?.transitions["next"])
+        // console.log(nextStep)
+        switch (nextStep?.id) {
             // Similares
-            case 'PH_NOTIFICAR_SA':
-                if (isConfirmed && nextSteps) {
+            case "SOLICITUD":
+            case "DESIGNACION_PRINCIPAL":
+            case "EVALUACION_COMPLEJIDAD":
+            case "SOLICITUD_OPERACIONES":
+            case "DESIGNACION_OPERACIONES":
+            case "CONFIRMACION_TECNICOS":
+            case "CONTACTO_SOLICITANTE":
+            case "GESTION_LOGISTICA":
+            case "VERIFICACION_EQUIPOS":
+            case "REQUERIMIENTO_INSUMOS":
+            case "ORDEN_SALIDA":
+            case "EQUIPAMIENTO_VEHICULO":
+            case "VERIFICACION_EPP_CAMPO":
+            case "INSPECCION_INICIAL":
+            case "REGISTRAR_MEDIDOR":
+            case "PRUEBA_ARREGLO":
+            case "CORREGIR_ARREGLO":
+            case "PROTOCOLO_SEGURIDAD":
+            case "BARRIDO_TUBERIA":
+            case "INSTALACION_ARREGLO":
+            case "ACONDICIONAMIENTO_TRAMO":
+            case "PRUEBA_HERMETICIDAD":
+            case "VARIACION_P1":
+            case "VARIACION_P2":
+            case "PRUEBA_JABONOSA":
+            case "JABONOSA_EJECUCION":
+            case "REGISTRAR_OBSERVACIONES":
+            case "DESPRESURIZAR":
+            case "RESULTADO_FINAL":
+            case "FIRMA_TECNICA":
+            case "FIRMA_RESPONSABLE":
+            case "COPIA_DIGITAL":
+            case "ENTREGA_FISICA":
+            case "RESGUARDO_EQUIPOS":
+            case "RETIRO_DEL_SITIO":
+            case "ELABORACION_INFORME":
+                // if (isConfirmed && nextStep) {                
+                if (nextStep.isDecision) {
+                    // console.log(nextStep)
+                    nextStep = processExtract.steps?.find(s => {
+                        const key = isConfirmed ? "yes" : "no";
+                        return nextStep?.transitions[key] === s.id
+                    })
+                    // console.log(nextStep)
+                }
+
+                if (isConfirmed && nextStep) {
                     processExtract.executedSteps.push({
                         user: user,
-                        step: nextSteps[0]
+                        step: nextStep
                         // step: processExtract.nextStep
                     })
 
-                    if (nextSteps[0].next === "FIN_PROCESO") {
+                    if (nextStep.transitions["next"] === "FIN_PROCESO" || !nextStep.transitions) {
                         processExtract.status = Status.COMPLETED
                     } else {
                         processExtract.status = Status.IN_PROGRESS
@@ -42,129 +90,7 @@ export const executeStepGauPH = (user: User, processExtract: ProcessExtract, isC
                     }
                 }
                 return Promise.resolve(undefined)
-            case 'PH_CONTACTAR_SOLICITANTE':
-                if (isConfirmed) {
-                    const entrevistaTelefono: Record<string, any> = isConfirmed as object
-                    const contacto = (entrevistaTelefono["entrevistaTelefono"]["contactoSolicitante"] ?? '-').toString().trim().toLowerCase();
-                    const condiciones = (entrevistaTelefono["entrevistaTelefono"]["condicionesCumplidas"] ?? '-').toString().trim().toLowerCase();
-                    const options = processExtract.steps?.filter(e => e.current === currentStep.next)                    
-                    let step: Step | undefined = undefined
-
-                    if (contacto === "si" && condiciones === "si") {
-                        step = options?.find(e => e.next?.endsWith("_SI"))
-                    } else {
-                        step = options?.find(e => e.next?.endsWith("_NO"))
-                    }
-
-                    if (step) {
-                        if (step.next == "FIN_PROCESO") {
-                            processExtract.status = Status.COMPLETED
-                        } else {
-                            processExtract.status = Status.IN_PROGRESS
-                        }
-
-                        processExtract.executedSteps.push({
-                            user: user,
-                            step: step
-                        })
-
-                        let record: Record<string, any> = processExtract
-
-                        if (typeof isConfirmed !== 'boolean') {
-                            const keys = Object.keys(isConfirmed)
-
-                            keys.forEach(key => {
-                                record[key] = isConfirmed[key]
-                            })
-                        }
-
-                        if (apiService) {
-                            return apiService.updateDocumentProcedure(record)
-                        } else {
-                            return Promise.resolve(undefined)
-                        }
-                    }                    
-                }
-                return Promise.resolve(undefined)
-            case 'PH_NOTIFICAR_GAU_NO_FACTIBLE_NO':
-            case 'PH_NOTIFICAR_SOLICITANTE_SI':
-            case 'PH_NOTIFICAR_APROBACION_LOGISTICA':
-            case 'PH_INFORMAR_RECURSOS_AT_PT':
-            case 'PH_VERIFICAR_RECURSOS':
-                if (isConfirmed && nextSteps) {
-                    processExtract.executedSteps.push({
-                        user: user,
-                        step: nextSteps[0]
-                        // step: processExtract.nextStep
-                    })
-
-                    if (nextSteps[0].next === "FIN_PROCESO") {
-                        processExtract.status = Status.COMPLETED
-                    } else {
-                        processExtract.status = Status.IN_PROGRESS
-                    }
-
-                    if (apiService) {
-                        return apiService.updateDocumentProcedure(processExtract)
-                    } else {
-                        return Promise.resolve(undefined)
-                    }
-                }
-                return Promise.resolve(undefined)
-            // Diferenciadas
-            case 'PH_DESIGNAR_AT_PT':
-            case 'PH_AGENDAR_CITA':
-            case 'PH_SOLICITAR_LOGISTICA':
-            case 'PH_REVISAR_LOGISTICA_SA':
-            case 'PH_REVISAR_LOGISTICA_GAU':
-            case 'PH_PROCESAR_LOGISTICA':
-                if (isConfirmed) {
-                    processExtract.executedSteps.push({
-                        user: user,
-                        step: processExtract.nextStep
-                    })
-                    if (processExtract.nextStep?.next == "FIN_PROCESO") {
-
-                        processExtract.status = Status.COMPLETED
-                    } else {
-                        processExtract.status = Status.IN_PROGRESS
-                    }
-
-                    if (apiService) {
-                        return apiService.updateDocumentProcedure(processExtract)
-                    } else {
-                        return Promise.resolve(undefined)
-                    }
-                }
-                return Promise.resolve(undefined)
-                // if (isConfirmed) {
-                //     processExtract.logs?.push({
-                //         user: user,
-                //         message: nextSteps[0].step?.description
-                //     })
-
-                //     processExtract.executedSteps.push({
-                //         user: user,
-                //         step: nextSteps[0].step
-                //     })
-
-                //     if (nextSteps[0].step?.next == "FIN_PROCESO") {
-                //         // processExtract.nextStep = undefined
-
-                //         processExtract.status = Status.COMPLETED
-                //     } else {
-                //         // processExtract.nextStep = processExtract.getStep(processExtract.nextStep?.next)
-                //         processExtract.status = Status.IN_PROGRESS
-                //     }
-
-                //     if (apiService) {
-                //         return apiService.updateDocumentProcedure(processExtract)
-                //     } else {
-                //         return Promise.resolve(undefined)
-                //     }
-                // }
-                // return Promise.resolve(undefined)
-            // break;                   
+            // Diferentes            
             default:
                 return Promise.resolve(undefined)
         }
@@ -179,7 +105,8 @@ export const openDialogStepGauPH = <T>(processExtract: ProcessExtract, dialog: M
         title: "Actividad",
         message: "",
         cancelText: "Cancelar",
-        confirmText: "Aceptar"
+        confirmText: "Aceptar",
+        otherData: undefined
     }
 
     const length = processExtract.executedSteps?.length
@@ -187,51 +114,59 @@ export const openDialogStepGauPH = <T>(processExtract: ProcessExtract, dialog: M
     if (processExtract.executedSteps && length) {
         // switch (processExtract.nextStep?.current) {
         const currentStep = processExtract.executedSteps[length - 1].step
-        const nextSteps = processExtract.steps?.filter(e => e.current === currentStep?.next)
+        // console.log(JSON.stringify(currentStep))
+        // console.log(currentStep?.transitions["next"])
+        // console.log(processExtract.steps)
+        const nextStep = processExtract.steps?.find(e => e.id === currentStep?.transitions["next"])
 
         // switch (processExtract.executedSteps[length - 1].step?.next) {
         // switch (processExtract.nextStep?.current) {
-
-        switch (currentStep?.next) {
+        // console.log(nextStep)
+        switch (nextStep?.id) {
             // Similares
-            case 'PH_NOTIFICAR_SA':
-            case 'PH_NOTIFICAR_GAU_NO_FACTIBLE_NO':
-            case 'PH_NOTIFICAR_SOLICITANTE_SI':
-            case 'PH_NOTIFICAR_APROBACION_LOGISTICA':
-            case 'PH_INFORMAR_RECURSOS_AT_PT':
-            case 'PH_VERIFICAR_RECURSOS':
-            case 'PH_AGENDAR_CITA':
-            case 'PH_SOLICITAR_LOGISTICA':
-            case 'PH_REVISAR_LOGISTICA_SA':
-            case 'PH_REVISAR_LOGISTICA_GAU':
-            case 'PH_PROCESAR_LOGISTICA':
+            case "SOLICITUD":
+            case "DESIGNACION_PRINCIPAL":
+            case "EVALUACION_COMPLEJIDAD":
+            case "SOLICITUD_OPERACIONES":
+            case "DESIGNACION_OPERACIONES":
+            case "CONFIRMACION_TECNICOS":
+            case "CONTACTO_SOLICITANTE":
+            case "GESTION_LOGISTICA":
+            case "VERIFICACION_EQUIPOS":
+            case "REQUERIMIENTO_INSUMOS":
+            case "ORDEN_SALIDA":
+            case "EQUIPAMIENTO_VEHICULO":
+            case "VERIFICACION_EPP_CAMPO":
+            case "INSPECCION_INICIAL":
+            case "REGISTRAR_MEDIDOR":
+            case "PRUEBA_ARREGLO":
+            case "CORREGIR_ARREGLO":
+            case "PROTOCOLO_SEGURIDAD":
+            case "BARRIDO_TUBERIA":
+            case "INSTALACION_ARREGLO":
+            case "ACONDICIONAMIENTO_TRAMO":
+            case "PRUEBA_HERMETICIDAD":
+            case "VARIACION_P1":
+            case "VARIACION_P2":
+            case "PRUEBA_JABONOSA":
+            case "JABONOSA_EJECUCION":
+            case "REGISTRAR_OBSERVACIONES":
+            case "DESPRESURIZAR":
+            case "RESULTADO_FINAL":
+            case "FIRMA_TECNICA":
+            case "FIRMA_RESPONSABLE":
+            case "COPIA_DIGITAL":
+            case "ENTREGA_FISICA":
+            case "RESGUARDO_EQUIPOS":
+            case "RETIRO_DEL_SITIO":
+            case "ELABORACION_INFORME":
                 component = ConfirmDialogComponent as unknown as new (...args: any[]) => T;
-                data.message = `¿${nextSteps ? nextSteps[0].description : ""}?`
+                data.message = `${nextStep ? nextStep.action : ""}`
                 data.confirmText = "Si"
                 data.cancelText = "No"
+                data.otherData = nextStep
                 break;
-
-            // Diferenciadas            
-            case 'PH_CONTACTAR_SOLICITANTE':
-                component = PhContactarComponent as unknown as new (...args: any[]) => T;
-                data.message = ""
-                data.confirmText = ""
-                data.cancelText = ""
-                data.title = "Registro de contacto con el solicitante"
-                return dialog.open<T>(component, {
-                    width: '800px',
-                    maxWidth: "100vw",
-                    data: data,
-                    disableClose: true
-                });
-            
-            case 'PH_DESIGNAR_AT_PT':
-                component = PhDesignarComponent as unknown as new (...args: any[]) => T;
-                data.message = `¿${nextSteps ? nextSteps[0].description : ""}?`
-                data.confirmText = "Confirmar"
-                data.cancelText = "Cancelar"
-                data.title = "Designar personal"
-                break;
+            //Diferentes
             default:
                 throw new Error(`No se encontró componente para el paso`);
         }
@@ -240,7 +175,7 @@ export const openDialogStepGauPH = <T>(processExtract: ProcessExtract, dialog: M
             data: data,
             disableClose: true
         });
-    }else{
+    } else {
         return undefined
     }
 }

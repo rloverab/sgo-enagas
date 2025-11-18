@@ -6,8 +6,7 @@ from backend.models.base_document_model import BaseDocument
 from backend.models.executed_step_model import ExecutedStep
 from backend.models.log_model import Log
 from backend.models.metadata_model import Metadata
-from backend.models.step_model import Step
-
+from backend.models.step_v2_model import Step
 
 class ProcessExtract(BaseDocument):
     metadata: Optional[Metadata] = Field(default=None)

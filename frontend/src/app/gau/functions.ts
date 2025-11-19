@@ -11,7 +11,7 @@ import { PhDesignarComponent } from "./ph-designar/ph-designar.component";
 
 export const executeStepGauPH = (
     user: User, processExtract: ProcessExtract,
-    isConfirmed: boolean | Record<string, any> | ProcessExtract,
+    isConfirmed: boolean | Record<string, any> | ProcessExtract | string,
     apiService?: ApiService): Promise<ProcessExtract | undefined> => {
     const length = processExtract.executedSteps?.length
 
@@ -20,7 +20,7 @@ export const executeStepGauPH = (
     if (processExtract.executedSteps && length) {
         const currentStep = processExtract.executedSteps[length - 1].step
         // console.log(currentStep)
-        let nextStep = processExtract.steps?.find(e => e.id === currentStep?.transitions["next"])
+        let nextStep = processExtract.steps?.find(e => e.id === currentStep?.transitions["main"])
         // console.log(nextStep)
         switch (nextStep?.id) {
             // Similares
@@ -64,7 +64,8 @@ export const executeStepGauPH = (
                 if (nextStep.isDecision) {
                     // console.log(nextStep)
                     nextStep = processExtract.steps?.find(s => {
-                        const key = isConfirmed ? "yes" : "no";
+                        // const key = isConfirmed ? "alt1" : "alt2";
+                        const key = isConfirmed as string
                         return nextStep?.transitions[key] === s.id
                     })
                     // console.log(nextStep)
@@ -77,7 +78,7 @@ export const executeStepGauPH = (
                         // step: processExtract.nextStep
                     })
 
-                    if (nextStep.transitions["next"] === "FIN_PROCESO" || !nextStep.transitions) {
+                    if (nextStep.transitions["main"] === "FIN_PROCESO") {
                         processExtract.status = Status.COMPLETED
                     } else {
                         processExtract.status = Status.IN_PROGRESS
@@ -115,9 +116,9 @@ export const openDialogStepGauPH = <T>(processExtract: ProcessExtract, dialog: M
         // switch (processExtract.nextStep?.current) {
         const currentStep = processExtract.executedSteps[length - 1].step
         // console.log(JSON.stringify(currentStep))
-        // console.log(currentStep?.transitions["next"])
+        // console.log(currentStep?.transitions["main"])
         // console.log(processExtract.steps)
-        const nextStep = processExtract.steps?.find(e => e.id === currentStep?.transitions["next"])
+        const nextStep = processExtract.steps?.find(e => e.id === currentStep?.transitions["main"])
 
         // switch (processExtract.executedSteps[length - 1].step?.next) {
         // switch (processExtract.nextStep?.current) {

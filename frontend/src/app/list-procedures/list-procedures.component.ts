@@ -32,7 +32,7 @@ export class ListProceduresComponent {
   columnsId = ['_id', 'metadata.descrip', 'status'];
   columnsToDisplayWithExpand = [...this.columnsId, 'expand'];
   expandedElement: ProcessExtract | null = null;
-  dialog = inject(MatDialog)  
+  dialog = inject(MatDialog)
   user: User = {
     role: ["*"],
     person: {
@@ -70,7 +70,7 @@ export class ListProceduresComponent {
     })
   }
 
-  updateDataSources(){
+  updateDataSources() {
     this.apiService.getListProcedures(
       undefined,
       undefined,
@@ -89,18 +89,23 @@ export class ListProceduresComponent {
 
   private enhancedProcessExtract(processExtracts: ProcessExtract[]): ProcessExtract[] {
     let pes: ProcessExtract[] = []
-    
+
     processExtracts.forEach(pe => {
       const length = pe.executedSteps?.length
       let nextStep: Step | undefined = undefined;
 
-      if(pe.executedSteps && length){
+      if (pe.executedSteps && length) {
         const executeStep = pe.executedSteps[length - 1]
         const step = executeStep.step
 
-        // console.log(pe.steps)
+        console.log(step)
 
-        nextStep = pe.steps?.find(e => !step?.isDecision && e.id === step?.transitions["next"])
+        if (step?.isDecision) {
+          nextStep = step
+        } else {
+          nextStep = pe.steps?.find(e => !step?.isDecision && e.id === step?.transitions["main"])
+        }
+        console.log(nextStep)
       }
 
       pes.push({
@@ -125,18 +130,18 @@ export class ListProceduresComponent {
           .subscribe(isConfirmed => {
             if (isConfirmed) {
               executeStepGauPH(this.user, processExtract, isConfirmed, this.apiService).
-              then(e => {
-                if (e) {
-                  this.updateDataSources()
-                }                
-              }).
-              catch(e => {
-                console.error(e)
-              })
+                then(e => {
+                  if (e) {
+                    this.updateDataSources()
+                  }
+                }).
+                catch(e => {
+                  console.error(e)
+                })
               // alert(processExtract.nextStep?.current)
             }
           })
-        break;      
+        break;
     }
   }
 }

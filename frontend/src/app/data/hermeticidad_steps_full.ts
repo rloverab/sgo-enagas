@@ -11,7 +11,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Gerente AU",
     group: "Gestión",
     transitions: {
-      "next": "DESIGNACION_PRINCIPAL"
+      "main": "DESIGNACION_PRINCIPAL"
     }
   },
   {
@@ -21,7 +21,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Supervisor AU",
     group: "Gestión",
     transitions: {
-      "next": "EVALUACION_COMPLEJIDAD"
+      "main": "EVALUACION_COMPLEJIDAD"
     }
   },
   {
@@ -32,8 +32,8 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     group: "Gestión",
     isDecision: true,
     transitions: {
-      "yes": "SOLICITUD_OPERACIONES",
-      "no": "CONFIRMACION_TECNICOS"
+      "alt1": "SOLICITUD_OPERACIONES",
+      "alt2": "CONFIRMACION_TECNICOS"
     }
   },
   {
@@ -43,7 +43,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Supervisor AU",
     group: "Gestión",
     transitions: {
-      "next": "DESIGNACION_OPERACIONES"
+      "main": "DESIGNACION_OPERACIONES"
     }
   },
   {
@@ -53,7 +53,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Supervisor OP",
     group: "Gestión",
     transitions: {
-      "next": "CONFIRMACION_TECNICOS"
+      "main": "CONFIRMACION_TECNICOS"
     }
   },
   {
@@ -63,7 +63,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Técnico Líder / Apoyo",
     group: "Gestión",
     transitions: {
-      "next": "CONTACTO_SOLICITANTE"
+      "main": "CONTACTO_SOLICITANTE"
     }
   },
   {
@@ -73,7 +73,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Técnico Líder",
     group: "Gestión",
     transitions: {
-      "next": "GESTION_LOGISTICA"
+      "main": "GESTION_LOGISTICA"
     }
   },
   {
@@ -83,7 +83,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Supervisor AU / OP",
     group: "Gestión",
     transitions: {
-      "next": "VERIFICACION_EQUIPOS"
+      "main": "VERIFICACION_EQUIPOS"
     }
   },
   {
@@ -94,8 +94,8 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     group: "Gestión",
     isDecision: true,
     transitions: {
-      "yes": "ORDEN_SALIDA",
-      "no": "REQUERIMIENTO_INSUMOS"
+      "alt1": "ORDEN_SALIDA",
+      "alt2": "REQUERIMIENTO_INSUMOS"
     }
   },
   {
@@ -105,7 +105,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Supervisor AU",
     group: "Gestión",
     transitions: {
-      "next": "ORDEN_SALIDA"
+      "main": "ORDEN_SALIDA"
     }
   },
   {
@@ -115,7 +115,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Técnico Líder",
     group: "Gestión",
     transitions: {
-      "next": "EQUIPAMIENTO_VEHICULO"
+      "main": "EQUIPAMIENTO_VEHICULO"
     }
   },
   {
@@ -125,7 +125,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Técnico Apoyo / Líder",
     group: "Gestión",
     transitions: {
-      "next": "VERIFICACION_EPP_CAMPO"
+      "main": "VERIFICACION_EPP_CAMPO"
     }
   },
 
@@ -139,7 +139,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Técnico Líder",
     group: "Campo",
     transitions: {
-      "next": "INSPECCION_INICIAL"
+      "main": "INSPECCION_INICIAL"
     }
   },
   {
@@ -150,8 +150,8 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     group: "Campo",
     isDecision: true,
     transitions: {
-      "Medidor presente": "REGISTRAR_MEDIDOR",
-      "next": "PRUEBA_ARREGLO"
+      "alt1": "REGISTRAR_MEDIDOR",
+      "alt2": "PRUEBA_ARREGLO"
     }
   },
   {
@@ -161,7 +161,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Técnico Líder",
     group: "Campo",
     transitions: {
-      "next": "PRUEBA_ARREGLO"
+      "main": "PRUEBA_ARREGLO"
     }
   },
   {
@@ -172,8 +172,8 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     group: "Campo",
     isDecision: true,
     transitions: {
-      "yes": "PROTOCOLO_SEGURIDAD",
-      "no": "CORREGIR_ARREGLO"
+      "alt1": "PROTOCOLO_SEGURIDAD",
+      "alt2": "CORREGIR_ARREGLO"
     }
   },
   {
@@ -183,7 +183,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Técnico Apoyo",
     group: "Campo",
     transitions: {
-      "Reintentar": "PRUEBA_ARREGLO"
+      "main": "PRUEBA_ARREGLO"
     }
   },
   {
@@ -193,7 +193,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Técnico Apoyo / Líder",
     group: "Campo",
     transitions: {
-      "next": "BARRIDO_TUBERIA"
+      "main": "BARRIDO_TUBERIA"
     }
   },
   {
@@ -203,7 +203,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Técnico Apoyo / Líder",
     group: "Campo",
     transitions: {
-      "next": "INSTALACION_ARREGLO"
+      "main": "INSTALACION_ARREGLO"
     }
   },
   {
@@ -213,7 +213,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Técnico Apoyo / Líder",
     group: "Campo",
     transitions: {
-      "next": "ACONDICIONAMIENTO_TRAMO"
+      "main": "ACONDICIONAMIENTO_TRAMO"
     }
   },
   {
@@ -223,7 +223,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Técnico Apoyo / Líder",
     group: "Campo",
     transitions: {
-      "next": "PRUEBA_HERMETICIDAD"
+      "main": "PRUEBA_HERMETICIDAD"
     }
   },
   {
@@ -233,7 +233,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Técnico Líder",
     group: "Campo",
     transitions: {
-      "Primera evaluación": "VARIACION_P1"
+      "main": "VARIACION_P1"
     }
   },
   {
@@ -244,8 +244,8 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     group: "Campo",
     isDecision: true,
     transitions: {
-      "yes": "VARIACION_P2",
-      "no": "PRUEBA_JABONOSA"
+      "alt1": "VARIACION_P2",
+      "alt2": "PRUEBA_JABONOSA"
     }
   },
   {
@@ -256,8 +256,8 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     group: "Campo",
     isDecision: true,
     transitions: {
-      "yes": "DESPRESURIZAR",
-      "no": "PRUEBA_JABONOSA"
+      "alt1": "DESPRESURIZAR",
+      "alt2": "PRUEBA_JABONOSA"
     }
   },
   {
@@ -268,8 +268,8 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     group: "Campo",
     isDecision: true,
     transitions: {
-      "Accesible": "JABONOSA_EJECUCION",
-      "Inaccesible": "REGISTRAR_OBSERVACIONES"
+      "alt1": "JABONOSA_EJECUCION",
+      "alt2": "REGISTRAR_OBSERVACIONES"
     }
   },
   {
@@ -278,9 +278,10 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     action: "Aplica jabón y corrige fugas",
     role: "Técnico Apoyo",
     group: "Campo",
+    isDecision: true,
     transitions: {
-      "Corregido": "PRUEBA_HERMETICIDAD",
-      "No corregible": "REGISTRAR_OBSERVACIONES"
+      "alt1": "PRUEBA_HERMETICIDAD",
+      "alt2": "REGISTRAR_OBSERVACIONES"
     }
   },
   {
@@ -290,7 +291,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Técnico Líder",
     group: "Campo",
     transitions: {
-      "next": "DESPRESURIZAR"
+      "main": "DESPRESURIZAR"
     }
   },
   {
@@ -300,7 +301,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Técnico Apoyo",
     group: "Campo",
     transitions: {
-      "next": "RESULTADO_FINAL"
+      "main": "RESULTADO_FINAL"
     }
   },
   {
@@ -310,7 +311,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Técnico Líder",
     group: "Campo",
     transitions: {
-      "next": "FIRMA_TECNICA"
+      "main": "FIRMA_TECNICA"
     }
   },
 
@@ -324,7 +325,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Técnico Líder",
     group: "Cierre",
     transitions: {
-      "next": "FIRMA_RESPONSABLE"
+      "main": "FIRMA_RESPONSABLE"
     }
   },
   {
@@ -334,7 +335,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Técnico Líder",
     group: "Cierre",
     transitions: {
-      "next": "COPIA_DIGITAL"
+      "main": "COPIA_DIGITAL"
     }
   },
   {
@@ -344,7 +345,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Técnico Líder",
     group: "Cierre",
     transitions: {
-      "next": "ENTREGA_FISICA"
+      "main": "ENTREGA_FISICA"
     }
   },
   {
@@ -354,7 +355,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Técnico Líder",
     group: "Cierre",
     transitions: {
-      "next": "RESGUARDO_EQUIPOS"
+      "main": "RESGUARDO_EQUIPOS"
     }
   },
   {
@@ -364,7 +365,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Técnico Apoyo",
     group: "Cierre",
     transitions: {
-      "next": "RETIRO_DEL_SITIO"
+      "main": "RETIRO_DEL_SITIO"
     }
   },
   {
@@ -374,7 +375,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     role: "Técnico Líder / Apoyo",
     group: "Cierre",
     transitions: {
-      "next": "ELABORACION_INFORME"
+      "main": "ELABORACION_INFORME"
     }
   },
   {
@@ -383,6 +384,8 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     action: "Elabora Informe Técnico",
     role: "Técnico Líder",
     group: "Cierre",
-    transitions: {}
+    transitions: {
+      "main": "FIN_PROCESO"
+    }
   }
 ];

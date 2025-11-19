@@ -21,8 +21,8 @@ export class ConfirmDialogComponent {
   }
   
 
-  confirm(): void {
-    this.dialogRef.close(true);
+  confirm(text: string): void {
+    this.dialogRef.close(text);
   }
 
   cancel(): void {

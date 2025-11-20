@@ -105,6 +105,7 @@ export class ListProceduresComponent {
         } else {
           nextStep = pe.steps?.find(e => !step?.isDecision && e.id === step?.transitions["main"])
         }
+        
         console.log(nextStep)
       }
 

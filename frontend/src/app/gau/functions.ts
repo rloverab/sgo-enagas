@@ -15,13 +15,15 @@ export const executeStepGauPH = (
     apiService?: ApiService): Promise<ProcessExtract | undefined> => {
     const length = processExtract.executedSteps?.length
 
-    console.log(length)
+    // console.log(length)
 
     if (processExtract.executedSteps && length) {
         const currentStep = processExtract.executedSteps[length - 1].step
-        // console.log(currentStep)
-        let nextStep = processExtract.steps?.find(e => e.id === currentStep?.transitions["main"])
-        // console.log(nextStep)
+        console.log(currentStep)
+        const key: string = isConfirmed as string
+        console.log(key)
+        let nextStep = processExtract.steps?.find(e => e.id === currentStep?.transitions[key])
+        console.log(nextStep)
         switch (nextStep?.id) {
             // Similares
             case "SOLICITUD":
@@ -64,7 +66,6 @@ export const executeStepGauPH = (
                 if (nextStep.isDecision) {
                     // console.log(nextStep)
                     nextStep = processExtract.steps?.find(s => {
-                        // const key = isConfirmed ? "alt1" : "alt2";
                         const key = isConfirmed as string
                         return nextStep?.transitions[key] === s.id
                     })

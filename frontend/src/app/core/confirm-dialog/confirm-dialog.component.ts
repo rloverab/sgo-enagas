@@ -14,9 +14,10 @@ import { Step } from '../../interfaces/step_v2';
 export class ConfirmDialogComponent {
   readonly dialogRef = inject(MatDialogRef<ConfirmDialogComponent>)
   data: DialogData = inject(MAT_DIALOG_DATA);
-  nextStep: Step = this.data.otherData
+  nextStep: Step | undefined = this.data.otherData  
 
   ngOnInit(){
+    // this.nextStep = this.data.otherData  
     console.log(this.nextStep)
   }
   

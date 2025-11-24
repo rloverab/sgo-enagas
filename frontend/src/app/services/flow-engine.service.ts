@@ -3,9 +3,12 @@ import { MatDialog } from '@angular/material/dialog';
 import { ApiService } from './api.service';
 import { Step } from '../interfaces/step_v2';
 import { ProcessExtract } from '../models/process_extract';
-import { catchError, Observable, throwError } from 'rxjs';
 import { User } from '../interfaces/user';
 import { Status } from '../enums/status';
+import { DialogData } from '../interfaces/dialog-data';
+import { ConfirmDialogComponent } from '../core/confirm-dialog/confirm-dialog.component';
+import { PhDesignarComponent } from '../gau/ph-designar/ph-designar.component';
+import { PhContactarComponent } from '../gau/ph-contactar/ph-contactar.component';
 
 @Injectable({
   providedIn: 'root'
@@ -15,7 +18,7 @@ export class FlowEngineService {
   private apiService = inject(ApiService)
 
   // Utilidades
-  
+
   /**
    * Devuelve un paso de una lista mediante su id.
    * Si no se encuentra ningún paso con el id dado, devuelve `undefined`.
@@ -24,7 +27,7 @@ export class FlowEngineService {
    * @param id - Identificador único del paso a buscar. 
    * @returns El paso correspondiente al `id`, o `undefined` si no se encuentra.
    */
-  private getStepById(steps: Step[], id: string): Step | undefined{
+  private getStepById(steps: Step[], id: string): Step | undefined {
     return steps.find(s => s.id === id)
   }
 
@@ -44,41 +47,133 @@ export class FlowEngineService {
   }
 
   // Navigación
-  executeStep(
-    processExtract: ProcessExtract, 
-    user: User, 
+
+  /**
+   * Ejecuta el paso actual y avanza al siguiente.
+   * 
+   * @param processExtract 
+   * @param user 
+   * @param selection 
+   * @returns ProcessExtract actualizado (resuelto en Promise)
+   */
+  async executeStep(
+    processExtract: ProcessExtract,
+    user: User,
     selection: string
-  ): Observable<ProcessExtract> {
-    const { steps, currentStepId} = processExtract;
+  ): Promise<ProcessExtract> {
+    const { steps, currentStepId } = processExtract;
 
     const currentStep = this.getStepById(steps, currentStepId)
-
     if (!currentStep) {
-      return throwError(() => new Error(`Paso actual '${currentStepId}' no encontrado`));
+      throw new Error(`Paso actual '${currentStepId}' no encontrado`);
     }
 
     let nextStepId: string | undefined
-    try{
+    try {
       nextStepId = this.getNextById(currentStep, selection);
-    }catch(err){
-      return throwError(() => err)
+    } catch (err) {
+      throw err;
     }
 
     if (!nextStepId) {
-      return throwError(() => new Error(`No hay transición válida desde '${currentStepId}' con selección '${selection}'`))
+      throw new Error(`No hay transición válida desde '${currentStepId}' con selección '${selection}'`)
     }
 
     // Caso: fin del proceso
     if (nextStepId === 'FIN_PROCESO') {
       processExtract.status = Status.COMPLETED;
       processExtract.currentStepId = 'FIN_PROCESO';
-      return this.apiService.updateDocumentProcedure(processExtract).catch(
-        catchError(err => throwError(() => ))
-      )
+      try {
+        return await this.apiService.updateDocumentProcedure(processExtract);
+      } catch (err: any) {
+        throw new Error(`Error al guardar estado final: ${err.message || err}`)
+      }
+    }
+
+    // Caso: paso intermedio
+    const nextStep = this.getStepById(steps, nextStepId);
+    if (!nextStep) {
+      throw new Error(`Paso destino '${nextStepId}' no encontrado`)
+    }
+
+    // Registrar paso actual como ejecutado
+    processExtract.executedSteps?.push({
+      user: user,
+      step: currentStep
+    });
+
+    // Avanzar estado
+    processExtract.currentStepId = nextStepId;
+    processExtract.status = Status.IN_PROGRESS;
+
+    try {
+      return await this.apiService.updateDocumentProcedure(processExtract);
+    } catch (err: any) {
+      throw new Error(`Error al avanzar al paso '${nextStepId}': ${err.message || err}`)
     }
   }
 
+  // Inicialización
 
+  initializeProcess(processExtract: ProcessExtract, firstStepId: string = 'SOLICITUD') {
+    const firstStep = this.getStepById(processExtract.steps, firstStepId);
+    if (!firstStep) {
+      throw new Error(`Paso inicial '${firstStepId}' no encontrado`);
+    }
 
+    processExtract.currentStepId = firstStepId;
+    processExtract.executedSteps = [];
+    processExtract.status = Status.IN_PROGRESS;
+  }
 
+  // Diálogos
+
+  // openDialogForCurrentStep<T = any>(processExtract: ProcessExtract): Promise<string | undefined> {
+  openDialogForCurrentStep<T = any>(processExtract: ProcessExtract): Promise<string> {
+    return new Promise((resolve) => {
+      const { steps, currentStepId } = processExtract;
+      const currentStep = this.getStepById(steps, currentStepId);
+
+      if (!currentStep) {
+        // resolve(undefined);
+        throw new Error(`No hay paso actual (!currentStep)`)
+        // return;
+      }
+
+      const data: DialogData = {
+        title: 'Actividad',
+        message: currentStep.action || currentStep.description,
+        cancelText: currentStep.isDecision ? 'No' : 'Cancelar',
+        confirmText: currentStep.isDecision ? 'Si' : 'Aceptar',
+        otherData: currentStep
+      }
+
+      let component: any;
+      switch (currentStep.id) {
+        case 'PH_CONTACTAR':
+          component = PhContactarComponent
+          break;
+        case 'PH_DESIGNAR':
+          component = PhDesignarComponent
+          break;
+        default:
+          component = ConfirmDialogComponent
+      }
+
+      const dialogRef = this.dialog.open<T>(component, {
+        data: data,
+        disableClose: true
+      })
+
+      dialogRef.afterClosed().subscribe(result => {
+        if (result === undefined) {
+          // resolve(undefined)
+          // return;
+          throw new Error(`Sin respuesta del cuadro de dialogo`)
+        }else{
+          resolve(result);
+        }
+      });
+    });
+  }
 }

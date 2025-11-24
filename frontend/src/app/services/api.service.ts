@@ -174,7 +174,8 @@ export class ApiService {
     return result
   }
 
-  async updateDocumentProcedure(record: Record<string,any>): Promise<ProcessExtract | undefined> {
+  // async updateDocumentProcedure(record: Record<string,any>): Promise<ProcessExtract | undefined> {
+  async updateDocumentProcedure(record: Record<string,any>): Promise<ProcessExtract> {
     const request = new Request(`${this.url}/api/procedures/${record["_id"]}`, {
       method: "PATCH",
       mode: "cors",

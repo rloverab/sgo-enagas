@@ -326,6 +326,7 @@ export class PhSolicitudComponent {
     // procedimiento.executedSteps = this.steps && this.steps.length > 0 ? [{ step: this.steps[0], user: user}] : []
     procedimiento.executedSteps = [{step: this.steps ? this.steps[0] : undefined, user: user}]
     // procedimiento.nextStep = this.steps ? this.steps[0] : undefined
+    procedimiento.currentStepId = "DESIGNACION_PRINCIPAL"
     procedimiento.status = Status.PENDING
     console.log(procedimiento)
     this.apiService.createDocumentGauPh(procedimiento)

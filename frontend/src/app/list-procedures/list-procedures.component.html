@@ -46,7 +46,7 @@
                             <div class="example-element-detail-wrapper"
                                 [class.example-element-detail-wrapper-expanded]="isExpanded(row)">
                                 <div class="example-element-detail">
-                                    @if (row.nextStep) {
+                                    @if (row.currentStepId !== "FIN_PROCESO") {
                                     <div class="row mb-3">
                                         <div class="col-lg">
                                             <Strong>Acción pendiente: </Strong> {{row.nextStep.description}}
@@ -58,7 +58,7 @@
                                     }
                                     <div class="row mb-3">
                                         <div class="button-container">
-                                            @if (row.nextStep) {
+                                            @if (row.currentStepId !== "FIN_PROCESO") {
                                             <button mat-raised-button
                                                 (click)="openDialogEjecutar(row)">Ejecutar</button>
                                             }

@@ -29,6 +29,7 @@ export interface GauPH extends BaseDocument {
     steps?: Step[];    
     nextStep?: Step;
     executedSteps?: ExecutedStep[];
+    currentStepId?: string;
     status?: Status;    
     // Status:
     //      1) Pendiente: Proceso creado pero no iniciado

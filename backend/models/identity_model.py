@@ -1,9 +1,9 @@
 from datetime import date
 from typing import List, Optional
-from pydantic import BaseModel, Field
+from pydantic import Field
 
-from backend.enums.sex_enum import Sex
-from backend.models.base_document_model import BaseDocument
+from enums.sex_enum import Sex
+from models.base_document_model import BaseDocument
 
 # Usuario
 class User(BaseDocument):

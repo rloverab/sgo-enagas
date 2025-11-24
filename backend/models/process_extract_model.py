@@ -15,6 +15,7 @@ class ProcessExtract(BaseDocument):
     steps: Optional[List[Step]] = Field(default=None)
     executed_steps: Optional[List[ExecutedStep]] = Field(alias="executedSteps", default=None)
     status: Optional[Status] = Field(default=None)
+    current_step_id: Optional[str] = Field(alias="currentStepId",default=None)
 
     model_config = ConfigDict(
         populate_by_name=True

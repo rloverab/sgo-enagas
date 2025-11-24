@@ -1,5 +1,5 @@
 from typing import List
-from backend.models.identity_model import Department
+from models.identity_model import Department
 from core.config import settings
 from core.database import database_manager as dbm, NotFound
 
@@ -332,6 +332,6 @@ def preload_departments():
 
 
 # create_forms_database()
-# create_gau_procedures_database()
-create_users_database()
-preload_departments()
+create_gau_procedures_database()
+# create_users_database()
+# preload_departments()

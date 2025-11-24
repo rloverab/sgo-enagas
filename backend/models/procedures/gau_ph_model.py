@@ -33,5 +33,6 @@ class GauPHProcedure(BaseProcedure):
     solicitud: Optional[Solicitud] = Field(default=None)
     entrevista_telefono: Optional[EntrevistaTelefono] = Field(alias="entrevistaTelefono", default=None)
     steps: Optional[List[Step]] = Field(default=None)
-    executedSteps: Optional[List[ExecutedStep]] = Field(alias="executedSteps", default=[])
+    executed_steps: Optional[List[ExecutedStep]] = Field(alias="executedSteps", default=[])
+    current_step_id: Optional[str] = Field(alias="currentStepId", default=None)
     status: Optional[Status] = Field(default=None)

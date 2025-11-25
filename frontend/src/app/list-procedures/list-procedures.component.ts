@@ -93,30 +93,27 @@ export class ListProceduresComponent {
     let pes: ProcessExtract[] = []
 
     processExtracts.forEach(pe => {
-      const length = pe.executedSteps?.length
-      let nextStep: Step | undefined = undefined;
+      // const length = pe.executedSteps?.length
+      // let nextStep: Step | undefined = undefined;
 
-      if (pe.executedSteps && length) {
-        const executeStep = pe.executedSteps[length - 1]
-        const step = executeStep.step
+      // if (pe.executedSteps && length) {
+      //   const executeStep = pe.executedSteps[length - 1]
+      //   const step = executeStep.step
 
-        console.log(step)
-
-        if (step?.isDecision) {
-          nextStep = step
-        } else {
-          nextStep = pe.steps?.find(e => !step?.isDecision && e.id === step?.transitions["main"])
-        }
-        
-        console.log(nextStep)
-      }
+      //   if (step?.isDecision) {
+      //     nextStep = step
+      //   } else {
+      //     nextStep = pe.steps?.find(e => !step?.isDecision && e.id === step?.transitions["main"])
+      //   }
+      // }
 
       pes.push({
         _id: pe._id,
         _rev: pe._rev,
         metadata: pe.metadata,
         logs: pe.logs,
-        nextStep: nextStep,
+        nextStep: this.flowEngineService.getStepById(pe.steps, pe.currentStepId),
+        // nextStep: this.flowEngineService.dialog.
         executedSteps: pe.executedSteps,
         steps: pe.steps,
         status: pe.status,
@@ -130,31 +127,20 @@ export class ListProceduresComponent {
     switch (processExtract.metadata?.office?.code) {
       case 'gau': // Solo PH por el momento
         this.flowEngineService.openDialogForCurrentStep(processExtract)
-        .then(selection => {
+        .then(selection => {          
           this.flowEngineService.executeStep(processExtract,this.user,selection)
-          .then(j => {
-            console.log("j")
-            console.log(j)
+          .then(result => {
+            if (result) {
+              this.updateDataSources()
+            }            
           })
-          this.updateDataSources()
+          .catch(e => {
+            console.error(e)
+          })
         })
-        .catch(e => console.error(e))
-        // openDialogStepGauPH(processExtract, this.dialog)
-        //   ?.afterClosed()
-        //   .subscribe(isConfirmed => {
-        //     if (isConfirmed) {
-        //       executeStepGauPH(this.user, processExtract, isConfirmed, this.apiService)
-        //         .then(e => {
-        //           if (e) {
-        //             this.updateDataSources()
-        //           }
-        //         })
-        //         .catch(e => {
-        //           console.error(e)
-        //         })
-        //       // alert(processExtract.nextStep?.current)
-        //     }
-        //   })
+        .catch(e => {
+          console.error(e)
+        })
         break;
     }
   }

@@ -27,7 +27,7 @@ export class FlowEngineService {
    * @param id - Identificador único del paso a buscar. 
    * @returns El paso correspondiente al `id`, o `undefined` si no se encuentra.
    */
-  private getStepById(steps: Step[], id: string): Step | undefined {
+  getStepById(steps: Step[], id: string): Step | undefined {
     return steps.find(s => s.id === id)
   }
 
@@ -35,7 +35,7 @@ export class FlowEngineService {
    * Determina el siguiente paso según el paso actual y la selección del usuario.
    * Lanza error si falta selección en un paso condicional.
    */
-  private getNextById(currentStep: Step, selection: string): string | undefined {
+  getNextById(currentStep: Step, selection: string): string | undefined {
     const { transitions, isDecision } = currentStep
 
     if (!isDecision) {
@@ -166,13 +166,12 @@ export class FlowEngineService {
       })
 
       dialogRef.afterClosed().subscribe(result => {
-        if (result === undefined) {
-          // resolve(undefined)
-          // return;
-          throw new Error(`Sin respuesta del cuadro de dialogo`)
-        }else{
-          resolve(result);
+        if (result) {
+          resolve(result);          
         }
+        // }else{
+        //   throw new Error(`Sin respuesta del cuadro de dialogo`);
+        // }
       });
     });
   }

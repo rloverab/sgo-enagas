@@ -15,9 +15,9 @@ export class ConfirmDialogComponent {
   readonly dialogRef = inject(MatDialogRef<ConfirmDialogComponent>)
   data: DialogData = inject(MAT_DIALOG_DATA);
   nextStep: Step | undefined = this.data.otherData  
+  isDecision: boolean = this.nextStep ? Object.keys(this.nextStep?.transitions).length > 1 : false;
 
-  ngOnInit(){
-    // this.nextStep = this.data.otherData  
+  ngOnInit(){    
     console.log(this.nextStep)
   }
   
@@ -27,6 +27,6 @@ export class ConfirmDialogComponent {
   }
 
   cancel(): void {
-    this.dialogRef.close(false);
+    this.dialogRef.close(undefined);
   }
 }

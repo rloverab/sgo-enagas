@@ -1,19 +1,14 @@
-<div>
-    <form class="forms">
-        <h2>Iniciar Sesión</h2>
-        <div class="row">
-            <mat-form-field appearance="outline">
-                <mat-label>Correo electrónico</mat-label>
-                <input matInput type="email" name="email">
-            </mat-form-field>
-        </div>
-        <div class="row">
-
-            <mat-form-field>
-                <mat-label>Contraseña</mat-label>
-                <input matInput type="password" name="password">
-            </mat-form-field>
-            <button mat-raised-button type="button">Ingresar</button>
-        </div>
+<div class="login-container">
+    <form class="login-form">
+        <h4>Iniciar Sesión</h4>
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Correo electrónico</mat-label>
+            <input matInput type="email" name="email">
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Contraseña</mat-label>
+            <input matInput type="password" name="password">
+        </mat-form-field>
+        <button mat-raised-button color="primary" type="button" class="full-width">Ingresar</button>
     </form>
 </div>

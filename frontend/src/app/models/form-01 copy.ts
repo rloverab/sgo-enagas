@@ -1,4 +1,4 @@
-import { BaseObject } from "./base-object";
+import { BaseObject } from "../interfaces/base-object";
 
 export class Form01 extends BaseObject {
     //Documento (Prefijo: doc)

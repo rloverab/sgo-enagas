@@ -1,4 +1,4 @@
-import { BaseObject } from "../models/base-object";
+import { BaseObject } from "./base-object";
 
 export interface BaseDocument extends BaseObject {
     //Documento (Prefijo: couchDb)

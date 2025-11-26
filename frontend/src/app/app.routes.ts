@@ -1,11 +1,41 @@
 import { Routes } from '@angular/router';
+import { canActivate } from './guards/auth.guard';
 
 export const routes: Routes = [
-    {path: 'login', loadComponent:() => import("./core/login/login.component").then(c => c.LoginComponent)},
     {path: '', redirectTo: '/login', pathMatch: 'full'},
-    // {path:'', loadComponent:() => import("./forms/forms.component").then(c => c.FormsComponent)},
-    {path:'gau-ph-solicitud', loadComponent:() => import("./gau/ph-solicitud/ph-solicitud.component").then(c => c.PhSolicitudComponent)},
-    {path:'form01', loadComponent: () => import("./go/form-01/form-01.component").then(c => c.Form01Component)},
+
+    // Rutas públicas
+    {
+        path: 'login', 
+        loadComponent:() => import("./core/login/login.component").then(c => c.LoginComponent)
+    },
+    
+    // Rutas privadas
+    {
+        path: 'dashboard',
+        loadComponent:() => import("./components/dashboard/dashboard.component").then(c => c.DashboardComponent),
+        canActivate: [canActivate]
+    },
+    {
+        path:'gau-ph-solicitud', 
+        loadComponent:() => import("./gau/ph-solicitud/ph-solicitud.component").then(c => c.PhSolicitudComponent),
+        canActivate: [canActivate]
+    },
+    {
+        path:'form01', 
+        loadComponent: () => import("./go/form-01/form-01.component").then(c => c.Form01Component),
+        canActivate: [canActivate]
+    },
     // {path:'gau-form-01', loadComponent: () => import("./gau/form-01/form-01.component").then(c => c.GauForm01Component)},
-    {path:'list-procedures', loadComponent: () => import("./list-procedures/list-procedures.component").then(c => c.ListProceduresComponent)},
+    {
+        path:'list-procedures', 
+        loadComponent: () => import("./list-procedures/list-procedures.component").then(c => c.ListProceduresComponent),
+        canActivate: [canActivate]
+    },
+
+    // Rutas comodín (404)
+    // {
+    //     path: '**',
+    //     redirectTo: '/404'
+    // }
 ];

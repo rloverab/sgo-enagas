@@ -1,4 +1,4 @@
-import { BaseObject } from "./base-object";
+import { BaseObject } from "../interfaces/base-object";
 import { Estado } from "./estado";
 import { KeyValue } from "./key-value";
 import { OtroComponente } from "./otro-componente";

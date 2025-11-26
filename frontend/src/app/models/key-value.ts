@@ -1,4 +1,4 @@
-import { BaseObject } from "./base-object";
+import { BaseObject } from "../interfaces/base-object";
 
 export class KeyValue implements BaseObject{
     constructor(

@@ -1,14 +1,18 @@
 <div class="login-container">
-    <form class="login-form">
+    <form class="login-form" [formGroup]="form">
         <h4>Iniciar Sesión</h4>
         <mat-form-field appearance="outline" class="full-width">
             <mat-label>Correo electrónico</mat-label>
-            <input matInput type="email" name="email">
+            <input matInput type="email" name="email" formControlName="email">
         </mat-form-field>
         <mat-form-field appearance="outline" class="full-width">
             <mat-label>Contraseña</mat-label>
-            <input matInput type="password" name="password">
+            <input matInput type="password" name="password" formControlName="password">
         </mat-form-field>
-        <button mat-raised-button color="primary" type="button" class="full-width">Ingresar</button>
+        @if(form.invalid){
+            <button mat-raised-button color="primary" type="button" class="full-width" disabled>Ingresar</button>
+        }@else {            
+            <button mat-raised-button color="primary" type="button" class="full-width" (click)="onLogin()">Ingresar</button>
+        }        
     </form>
 </div>

@@ -1,0 +1,34 @@
+/* dashboard.component.css */
+.sidenav-container {
+  height: 100vh;
+}
+
+.sidenav {
+  width: 250px;
+}
+
+.content {
+  padding: 16px;
+}
+
+.active {
+  font-weight: bold;
+  background-color: #e0e0e0;
+}
+
+.toolbar-custom {
+    background-color: #203368 !important;
+    color: white !important; 
+}
+
+.toolbar-custom .mat-mdc-button,
+.toolbar-custom .mat-mdc-icon-button,
+.toolbar-custom mat-icon,
+.toolbar-custom a,
+.toolbar-custom span {
+  color: white !important;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}

@@ -1,1 +1,21 @@
-<p>dashboard works!</p>
+<mat-sidenav-container class="sidenav-container">
+    <mat-sidenav mode="side" opened class="sidenav">
+        <!-- <mat-toolbar color="primary">Menú</mat-toolbar> -->
+        <mat-toolbar class="toolbar-custom">Menú</mat-toolbar>
+        <mat-nav-list>
+            @for (item of menuItems; track item.route) {
+                <a mat-list-item [routerLink]="['/dashboard', item.route]" routerLinkActive="active">
+                <!-- <a mat-list-item [routerLink]="item.route" routerLinkActive="active"> -->
+                    {{ item.label }}
+                </a>
+            }
+            <button mat-list-item (click)="onLogout()">
+                Cerrar sesión
+            </button>
+        </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="content">
+        <router-outlet></router-outlet>
+    </mat-sidenav-content>
+</mat-sidenav-container>

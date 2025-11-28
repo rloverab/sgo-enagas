@@ -7,7 +7,7 @@
             <form [formGroup]="form">
                 <h4>Datos del solicitante</h4>
                 <div class="row">
-                    <mat-form-field class="col-lg-4">
+                    <mat-form-field appearance="outline" class="col-lg-4">
                         <mat-label>Origen</mat-label>
                         <mat-select id="phOrigen" formControlName="phOrigen">
                             <mat-option value="Correo electrónico">Correo electrónico</mat-option>
@@ -15,28 +15,28 @@
                             <mat-option value="Plan Operativo Anual">Plan Operativo Anual</mat-option>
                         </mat-select>
                     </mat-form-field>
-                    <mat-form-field class="col-lg">
+                    <mat-form-field appearance="outline" class="col-lg">
                         <mat-label>Solicitante</mat-label>
                         <input matInput type="text" id="phSolicitante" formControlName="phSolicitante">
                     </mat-form-field>
-                    <mat-form-field class="col-lg-3">
+                    <mat-form-field appearance="outline" class="col-lg-3">
                         <mat-label>RIF</mat-label>
                         <input matInput type="text" id="phDocumentoIdentidad" formControlName="phDocumentoIdentidad">
                     </mat-form-field>
                 </div>
                 <div class="row">
-                    <mat-form-field class="col-lg-4">
+                    <mat-form-field appearance="outline" class="col-lg-4">
                         <mat-label>Teléfono</mat-label>
                         <input matInput type="text" id="phTelefono" formControlName="phTelefono">
                     </mat-form-field>
-                    <mat-form-field class="col-lg">
+                    <mat-form-field appearance="outline" class="col-lg">
                         <mat-label>Correo electrónico</mat-label>
                         <input matInput type="text" id="phEmail" formControlName="phEmail">
                     </mat-form-field>
                 </div>
                 <h4>Dirección del inmueble</h4>
                 <div class="row">
-                    <mat-form-field class="col-lg-4">
+                    <mat-form-field appearance="outline" class="col-lg-4">
                         <mat-label>Estados</mat-label>
                         <mat-select id="phEstado" formControlName="phEstado"
                             (selectionChange)="onSelectionChangeEstado(); onSelectionChangeMunicipio(); onSelectionChangeParroquia()">
@@ -45,7 +45,7 @@
                             }
                         </mat-select>
                     </mat-form-field>
-                    <mat-form-field class="col-lg-4">
+                    <mat-form-field appearance="outline" class="col-lg-4">
                         <mat-label>Municipio</mat-label>
                         <mat-select id="phMunicipio" formControlName="phMunicipio"
                             (selectionChange)="onSelectionChangeMunicipio(); onSelectionChangeParroquia()">
@@ -54,7 +54,7 @@
                             }
                         </mat-select>
                     </mat-form-field>
-                    <mat-form-field class="col-lg-4">
+                    <mat-form-field appearance="outline" class="col-lg-4">
                         <mat-label>Parroquia</mat-label>
                         <mat-select id="phParroquia" formControlName="phParroquia"
                             (selectionChange)="onSelectionChangeParroquia()">
@@ -65,14 +65,14 @@
                     </mat-form-field>
                 </div>
                 <div class="row">
-                    <mat-form-field class="col">
+                    <mat-form-field appearance="outline" class="col">
                         <mat-label>Ubicación</mat-label>
                         <input matInput type="text" id="phUbicacion" formControlName="phUbicacion"
                             placeholder="Calle, avenida, cruces y sector. Ej: Calle Suapure, esquina Av. Río de Janeiro, Sector El Marqués">
                     </mat-form-field>
                 </div>
                 <div class="row">
-                    <mat-form-field class="col-lg-4">
+                    <mat-form-field appearance="outline" class="col-lg-4">
                         <mat-label>Tipo de inmueble</mat-label>
                         <mat-select id="phTipoInmueble" formControlName="phTipoInmueble"
                             (selectionChange)="onSelectionChangeTipoInmueble()">
@@ -82,13 +82,13 @@
                         </mat-select>
                     </mat-form-field>
                     @if (labelDetalleInmueble1 && labelDetalleInmueble1.length > 0){
-                    <mat-form-field class="col-lg">
+                    <mat-form-field appearance="outline" class="col-lg">
                         <mat-label>{{labelDetalleInmueble1}}</mat-label>
                         <input matInput type="text" id="phDetalleInmueble1" formControlName="phDetalleInmueble1">
                     </mat-form-field>
                     }
                     @if (labelDetalleInmueble2 && labelDetalleInmueble2.length > 0) {
-                    <mat-form-field class="col-lg-4">
+                    <mat-form-field appearance="outline" class="col-lg-4">
                         <mat-label>{{labelDetalleInmueble2}}</mat-label>
                         <input matInput type="text" id="phDetalleInmueble2" formControlName="phDetalleInmueble2">
                     </mat-form-field>
@@ -96,13 +96,13 @@
                 </div>
                 <div class="row">
                     @if (labelDetalleInmueble3 && labelDetalleInmueble3.length > 0) {
-                    <mat-form-field class="col-lg-4">
+                    <mat-form-field appearance="outline" class="col-lg-4">
                         <mat-label>{{labelDetalleInmueble3}}</mat-label>
                         <input matInput type="text" id="phDetalleInmueble3" formControlName="phDetalleInmueble3">
                     </mat-form-field>
                     }
                     @if (showReferenciaInmueble) {
-                    <mat-form-field class="col-lg">
+                    <mat-form-field appearance="outline" class="col-lg">
                         <mat-label>Punto de referencia</mat-label>
                         <input matInput type="text" id="phReferenciaInmueble" formControlName="phReferenciaInmueble">
                     </mat-form-field>
@@ -113,7 +113,7 @@
                     <div class="button-container">
                         <button mat-raised-button (click)="cancel()">Cancelar</button>
                         <button mat-raised-button (click)="reset()">Reiniciar</button>
-                        <button mat-raised-button (click)="process()">Procesar</button>
+                        <button mat-raised-button color="primary" (click)="process()">Procesar</button>
                     </div>
                 </div>
             </form>

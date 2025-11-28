@@ -4,10 +4,10 @@
         <mat-toolbar class="toolbar-custom">Menú</mat-toolbar>
         <mat-nav-list>
             @for (item of menuItems; track item.route) {
-                <a mat-list-item [routerLink]="['/dashboard', item.route]" routerLinkActive="active">
+            <a mat-list-item [routerLink]="['/dashboard', item.route]" routerLinkActive="active">
                 <!-- <a mat-list-item [routerLink]="item.route" routerLinkActive="active"> -->
-                    {{ item.label }}
-                </a>
+                {{ item.label }}
+            </a>
             }
             <button mat-list-item (click)="onLogout()">
                 Cerrar sesión
@@ -15,7 +15,10 @@
         </mat-nav-list>
     </mat-sidenav>
 
-    <mat-sidenav-content class="content">
-        <router-outlet></router-outlet>
+    <!-- <mat-sidenav-content class="content"> -->
+    <mat-sidenav-content>
+        <div class="sidenav-content-wrapper">
+            <router-outlet></router-outlet>
+        </div>
     </mat-sidenav-content>
 </mat-sidenav-container>

@@ -36,5 +36,9 @@ h2, h4 {
   row-gap: 0px;     /* espacio vertical → ajusta este */
   margin: 4px;
 }
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}

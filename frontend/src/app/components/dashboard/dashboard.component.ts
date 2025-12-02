@@ -1,8 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, inject, ViewChild } from '@angular/core';
 import { MatListModule } from '@angular/material/list';
-import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterModule, RouterOutlet } from "@angular/router";
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { map, shareReplay } from 'rxjs';
 
 @Component({
   selector: 'app-dashboard',
@@ -12,11 +14,18 @@ import { RouterModule, RouterOutlet } from "@angular/router";
     MatListModule,
     RouterModule,
     RouterOutlet
-],
+  ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css'
 })
 export class DashboardComponent {
+  @ViewChild('sidenav') sidenav!: MatSidenav
+  #breakpointObserver = inject(BreakpointObserver)
+  isMobile$ = this.#breakpointObserver.observe([Breakpoints.Handset])
+    .pipe(
+      map(result => result.matches),
+      shareReplay(1)
+    );
   menuItems = [
     { label: 'Actividades', route: 'activities' },
     { label: 'Solicitud', route: 'gau-ph-solicitud' },
@@ -28,4 +37,16 @@ export class DashboardComponent {
     console.log('Cerrar sesión');
     // Ej: this.authService.logout(); this.router.navigate(['/login']);
   }
+  
+  // // Llamado desde el botón de menú (móvil)
+  // toggleSidenav(): void {
+  //   this.sidenav.toggle();
+  // }
+
+  // // Opcional: cerrar sidenav al navegar (en móvil)
+  // onLinkClick(): void {
+  //   this.isMobile$.subscribe(isMobile => {
+  //     if (isMobile) this.sidenav.close();
+  //   });
+  // }
 }

@@ -19,8 +19,14 @@
 }
 
 .toolbar-custom {
-    background-color: #203368 !important;
-    color: white !important; 
+  /* background-color: #203368 !important;
+    color: white !important;
+    height: 48px; */
+  font-size: 16px;
+  flex: 0 0 auto;
+  background-color: #203368 !important;
+  color: white !important;
+  z-index: 10;
 }
 
 .toolbar-custom .mat-mdc-button,
@@ -29,6 +35,14 @@
 .toolbar-custom a,
 .toolbar-custom span {
   color: white !important;
+}
+
+/* Área principal: ocupa el resto, con scroll interno */
+.dashboard-main-content {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* padding: 16px; */
 }
 
 .spacer {

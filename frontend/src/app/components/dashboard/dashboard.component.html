@@ -1,7 +1,25 @@
+<mat-toolbar class="toolbar-custom">
+  <!-- Botón de menú solo en móvil -->
+  @if (isMobile$ | async; as isMobile) {
+    @if (isMobile) {
+      <button mat-icon-button (click)="toggleSidenav()">
+        <mat-icon>menu</mat-icon>
+      </button>
+    }
+  }
+
+  <span>pNombre pApellido - Unidad de adscripción</span>
+  <span class="spacer"></span>
+  <!-- otros botones si los tienes -->
+</mat-toolbar>
+
 <mat-sidenav-container class="sidenav-container">
-    <mat-sidenav mode="side" opened class="sidenav">
+    <mat-sidenav 
+    [mode]="(isMobile$ | async) ? 'over' : 'side'"
+    [opened]="!(isMobile$ | async)"
+    class="sidenav" #sidenav>
         <!-- <mat-toolbar color="primary">Menú</mat-toolbar> -->
-        <mat-toolbar class="toolbar-custom">Menú</mat-toolbar>
+        <!-- <mat-toolbar class="toolbar-custom">Menú</mat-toolbar> -->
         <mat-nav-list>
             @for (item of menuItems; track item.route) {
             <a mat-list-item [routerLink]="['/dashboard', item.route]" routerLinkActive="active">
@@ -18,6 +36,7 @@
     <mat-sidenav-content class="content">
     <!-- <mat-sidenav-content> -->
         <div class="sidenav-content-wrapper">
+        <!-- <div class="dashboard-main-content"> -->
             <router-outlet></router-outlet>
         </div>
     </mat-sidenav-content>

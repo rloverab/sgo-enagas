@@ -5,6 +5,8 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterModule, RouterOutlet } from "@angular/router";
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { map, shareReplay } from 'rxjs';
+import { AsyncPipe } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-dashboard',
@@ -13,7 +15,9 @@ import { map, shareReplay } from 'rxjs';
     MatToolbarModule,
     MatListModule,
     RouterModule,
-    RouterOutlet
+    RouterOutlet,
+    AsyncPipe,
+    MatIconModule
   ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css'
@@ -38,15 +42,15 @@ export class DashboardComponent {
     // Ej: this.authService.logout(); this.router.navigate(['/login']);
   }
   
-  // // Llamado desde el botón de menú (móvil)
-  // toggleSidenav(): void {
-  //   this.sidenav.toggle();
-  // }
+  // Llamado desde el botón de menú (móvil)
+  toggleSidenav(): void {
+    this.sidenav.toggle();
+  }
 
-  // // Opcional: cerrar sidenav al navegar (en móvil)
-  // onLinkClick(): void {
-  //   this.isMobile$.subscribe(isMobile => {
-  //     if (isMobile) this.sidenav.close();
-  //   });
-  // }
+  // Opcional: cerrar sidenav al navegar (en móvil)
+  onLinkClick(): void {
+    this.isMobile$.subscribe(isMobile => {
+      if (isMobile) this.sidenav.close();
+    });
+  }
 }

@@ -1,0 +1,25 @@
+.app-footer {
+  /* display: flex; */
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  align-content: center;
+  height:48px;
+  background-color: #333;
+  color: #f0f0f0;
+  /* padding: 4px 0; */
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  /* margin-top: auto;  */
+  /* Útil si usas flex en el layout principal para empujar el footer abajo */
+}
+
+.footer-content p {
+  margin: 4px 0;
+}
+
+.url-footer {
+  color: #777777;
+  text-decoration: underline;
+}

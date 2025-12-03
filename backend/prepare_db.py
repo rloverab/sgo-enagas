@@ -1,10 +1,47 @@
+import inspect
+import textwrap
 from typing import List
 from models.identity_model import Department
 from core.config import settings
 from core.database import database_manager as dbm, NotFound
 
+def create_design_doc_users():
+    DB_NAME = settings.DB_NAME
+
+    try:
+        db = dbm.get_database(DB_NAME)
+        print(f"✅ Base de datos '{DB_NAME}' ya existe.")
+    except NotFound as e:
+        db = dbm.server.create(DB_NAME)
+        print(str(e))
+
+    design_doc = {
+        "_id": "_design/users",
+        "language": "query",
+        "indexes": {
+            "users-by-email": {
+                "index": {
+                    "fields": [
+                        {"name": "type", "type": "string"},
+                        {"name": "email", "type": "string"}
+                    ]
+                },
+                "type": "json"
+            }
+        },
+    }
+
+    try:
+        existing = db.get("_design/users")
+        design_doc["_rev"] = existing["_rev"]
+        db.save(design_doc)
+        print("✅ Design document '_design/users' actualizado.")
+    except NotFound:
+        db.save(design_doc)
+        print("✅ Design document '_design/users' creado.")
+
 def create_forms_database():
-    DB_NAME = settings.DB_NAME_FORMS
+    DB_NAME = settings.DB_NAME
 
     try:
         db = dbm.get_database(DB_NAME)
@@ -15,8 +52,9 @@ def create_forms_database():
 
     design_doc = {
         "_id": "_design/forms",
+        "language": "query",
         "indexes": {
-            "idx_base_form": {
+            "base-form-idx": {
                 "index": {"fields": [
                     {"formOffice": "desc"},
                     {"formForm": "desc"},
@@ -24,8 +62,7 @@ def create_forms_database():
                     {"formMonth": "desc"}, 
                     {"formId": "desc"}
                 ]},
-                "type": "json",
-                "name": "idx_base_form"
+                "type": "json"
             }                
         },
         "views": {
@@ -77,8 +114,8 @@ def create_forms_database():
         db.save(design_doc)
         print("✅ Design document '_design/forms' creado.")
 
-def create_gau_procedures_database():
-    DB_NAME = settings.DB_NAME_PROCEDURES
+def create_activities_database():
+    DB_NAME = settings.DB_NAME
 
     try:
         db = dbm.get_database(DB_NAME)
@@ -88,18 +125,19 @@ def create_gau_procedures_database():
         print(str(e))
 
     design_doc = {
-        "_id": "_design/procedures",
+        "_id": "_design/activities",
+        # "language": "query",
         "indexes": {
-            "idx_metadata": {
+            "metadata_idx": {
+                "language": "query",
                 "index": {"fields": [
-                    {"metadata.office": "desc"},
-                    {"metadata.type": "desc"},
-                    {"metadata.year": "desc"}, 
-                    {"metadata.month": "desc"}, 
-                    {"metadata.seq": "desc"}
+                    {"name": "metadata.office", "type": "string", "direction": "desc"},
+                    {"name": "metadata.type", "type": "string", "direction": "desc"},
+                    {"name": "metadata.year", "type": "number", "direction": "desc"},
+                    {"name": "metadata.month", "type": "number", "direction": "desc"},
+                    {"name": "metadata.seq", "type": "number", "direction": "desc"}
                 ]},
-                "type": "json",
-                "name": "idx_metadata"
+                "type": "json"
             }                
         },
         "views": {
@@ -134,28 +172,38 @@ def create_gau_procedures_database():
         "updates": {
             "partial_update": """function(doc, req) {
                 if (!doc) {
-                    return [null, "Documento no existe"]
+                    return [null, JSON.stringify({error: "not_found", reason: "Documento no existe"})];
                 }
-                var updates ) JSON.parse(req.body);
-                for (var key in updates){
-                    if (key != "_id" && key != "_rev") {
-                        doc[key] = updates[key]
+                
+                try {
+                    var updates = JSON.parse(req.body);
+                } catch (e) {
+                    return [null, JSON.stringify({error: "bad_request", reason: "JSON inválido"})];
+                }
+
+                for (var key in updates) {
+                    if (key !== "_id" && key !== "_rev") {
+                    doc[key] = updates[key];
                     }
                 }
-                return [doc, "Actualizado"]
+                
+                doc.updatedAt = new Date().toISOString();
+                return [doc, JSON.stringify({ok: true, updated: Object.keys(updates)})];
             }
             """
         }
     }
 
     try:
-        existing = db.get("_design/procedures")
+        existing = db.get("_design/activities")
         design_doc["_rev"] = existing["_rev"]
         db.save(design_doc)
-        print("✅ Design document '_design/procedures' actualizado.")
+        print("✅ Design document '_design/activities' actualizado.")
     except NotFound:
+    # except Exception:
+        print(design_doc["views"]["list_view"]["map"])
         db.save(design_doc)
-        print("✅ Design document '_design/procedures' creado.")
+        print("✅ Design document '_design/activities' creado.")    
 
 def create_users_database():
     DB_NAME = settings.DB_NAME_USERS
@@ -330,8 +378,8 @@ def preload_departments():
     print(docs)
 
 
-
+# create_design_doc_users()
 # create_forms_database()
-create_gau_procedures_database()
+create_activities_database()
 # create_users_database()
 # preload_departments()

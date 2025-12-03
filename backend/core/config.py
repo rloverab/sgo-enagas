@@ -16,9 +16,11 @@ class Settings(BaseSettings):
     DB_NAME_FORMS: str = "forms"
     DB_NAME_DEPARTMENTS: str = "departments"
     DB_NAME_PROCEDURES: str = "procedures"
+    DB_NAME: str = "sgo_db"
 
     # Security
-    SECRET_KEY: Optional[str] = None
+    JWT_SECRET_KEY: Optional[str] = None
+    JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     
     

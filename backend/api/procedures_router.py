@@ -222,7 +222,7 @@ def send_notification_email(obj: dict, step_name:str):
 </ul>
 <p>Quedo atento(a) a cualquier requerimiento.</p>
 <p>Atentamente,<br>
-<b>{php.executed_steps[-1].user.person.first_name.title()} {php.executed_steps[-1].user.person.first_last_name.title()}</b><br>
+<b>{php.executed_steps[-1].user.person.first_name.title()} {php.executed_steps[-1].user.person.last_name_1.title()}</b><br>
 Gerente de Atención a Usuarios</p>
 """
         html_ = html.replace("{MENSAJE}",body)

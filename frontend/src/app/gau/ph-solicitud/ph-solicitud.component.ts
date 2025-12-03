@@ -6,7 +6,7 @@ import { MatSelectModule } from "@angular/material/select";
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
-import { ConfirmDialogComponent } from '../../core/confirm-dialog/confirm-dialog.component';
+import { ConfirmDialogComponent } from '../../components/confirm-dialog/confirm-dialog.component';
 import { Status } from '../../enums/status';
 import { DialogData } from '../../interfaces/dialog-data';
 import { MessageDialogComponent } from '../../message-dialog/message-dialog.component';

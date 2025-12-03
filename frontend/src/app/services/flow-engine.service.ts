@@ -6,7 +6,7 @@ import { ProcessExtract } from '../models/process_extract';
 import { User } from '../interfaces/user';
 import { Status } from '../enums/status';
 import { DialogData } from '../interfaces/dialog-data';
-import { ConfirmDialogComponent } from '../core/confirm-dialog/confirm-dialog.component';
+import { ConfirmDialogComponent } from '../components/confirm-dialog/confirm-dialog.component';
 import { PhDesignarComponent } from '../gau/ph-designar/ph-designar.component';
 import { PhContactarComponent } from '../gau/ph-contactar/ph-contactar.component';
 

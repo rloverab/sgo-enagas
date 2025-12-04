@@ -128,8 +128,7 @@ def create_activities_database():
         "_id": "_design/activities",
         # "language": "query",
         "indexes": {
-            "metadata_idx": {
-                "language": "query",
+            "metadata_idx": {                
                 "index": {"fields": [
                     {"name": "metadata.office", "type": "string", "direction": "desc"},
                     {"name": "metadata.type", "type": "string", "direction": "desc"},
@@ -137,7 +136,8 @@ def create_activities_database():
                     {"name": "metadata.month", "type": "number", "direction": "desc"},
                     {"name": "metadata.seq", "type": "number", "direction": "desc"}
                 ]},
-                "type": "json"
+                "type": "json",
+                "language": "query"
             }                
         },
         "views": {

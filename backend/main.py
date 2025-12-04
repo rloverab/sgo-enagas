@@ -1,13 +1,7 @@
-from urllib.parse import quote
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from pycouchdb import Server
 
-from backend.core.config import settings
-from backend.services.counter_service import CounterService
-from backend.services.form_service import FormService
-from backend.repositories.base_form_repository import BaseFormRepository
 
 # couchdb_url = settings.COUCHDB_URL
 # couchdb_user = settings.COUCHDB_USER
@@ -45,7 +39,9 @@ app.add_middleware(
 from backend.api.forms_router import router as router_forms
 from backend.api.procedures_router import router as router_procedures
 from backend.api.gau_procedures_router import router as router_gau_procedures
+from backend.auth.router import router as router_auth
 
 app.include_router(router=router_forms)
 app.include_router(router=router_procedures)
 app.include_router(router=router_gau_procedures)
+app.include_router(router=router_auth)

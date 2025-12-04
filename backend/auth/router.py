@@ -1,15 +1,16 @@
 from fastapi import APIRouter
 
 from .schemas import LoginRequest, TokenResponse
-from backend.core.database import database_manager as dbm
-from backend.core.config import settings
+from .user_repository import user_repository
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
-@router.post("/login", response_model=TokenResponse)
-async def login(login_data: LoginRequest):
+# @router.post("/login", response_model=TokenResponse)
+@router.post("/login")
+# async def login(login_data: LoginRequest):
+async def login():
     try:
-        db = dbm.get_database(settings.DB_NAME_PROCEDURES)
-        db.get()
-    except:
-        pass
+        # print(user_repository.get_user_by_email("rloverab@gmail.com"))
+        return user_repository.get_user_by_email("rloverab@gmail.com")
+    except Exception as e:
+        return {"error": str(e)}

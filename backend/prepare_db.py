@@ -5,40 +5,40 @@ from models.identity_model import Department
 from core.config import settings
 from core.database import database_manager as dbm, NotFound
 
-def create_design_doc_users():
-    DB_NAME = settings.DB_NAME
+# def create_design_doc_users():
+#     DB_NAME = settings.DB_NAME
 
-    try:
-        db = dbm.get_database(DB_NAME)
-        print(f"✅ Base de datos '{DB_NAME}' ya existe.")
-    except NotFound as e:
-        db = dbm.server.create(DB_NAME)
-        print(str(e))
+#     try:
+#         db = dbm.get_database(DB_NAME)
+#         print(f"✅ Base de datos '{DB_NAME}' ya existe.")
+#     except NotFound as e:
+#         db = dbm.server.create(DB_NAME)
+#         print(str(e))
 
-    design_doc = {
-        "_id": "_design/users",
-        "language": "query",
-        "indexes": {
-            "users-by-email": {
-                "index": {
-                    "fields": [
-                        {"name": "type", "type": "string"},
-                        {"name": "email", "type": "string"}
-                    ]
-                },
-                "type": "json"
-            }
-        },
-    }
+#     design_doc = {
+#         "_id": "_design/users",
+#         "language": "query",
+#         "indexes": {
+#             "users-by-email": {
+#                 "index": {
+#                     "fields": [
+#                         {"name": "type", "type": "string"},
+#                         {"name": "email", "type": "string"}
+#                     ]
+#                 },
+#                 "type": "json"
+#             }
+#         },
+#     }
 
-    try:
-        existing = db.get("_design/users")
-        design_doc["_rev"] = existing["_rev"]
-        db.save(design_doc)
-        print("✅ Design document '_design/users' actualizado.")
-    except NotFound:
-        db.save(design_doc)
-        print("✅ Design document '_design/users' creado.")
+#     try:
+#         existing = db.get("_design/users")
+#         design_doc["_rev"] = existing["_rev"]
+#         db.save(design_doc)
+#         print("✅ Design document '_design/users' actualizado.")
+#     except NotFound:
+#         db.save(design_doc)
+#         print("✅ Design document '_design/users' creado.")
 
 def create_forms_database():
     DB_NAME = settings.DB_NAME
@@ -126,7 +126,6 @@ def create_activities_database():
 
     design_doc = {
         "_id": "_design/activities",
-        # "language": "query",
         "indexes": {
             "metadata_idx": {                
                 "index": {"fields": [
@@ -206,7 +205,7 @@ def create_activities_database():
         print("✅ Design document '_design/activities' creado.")    
 
 def create_users_database():
-    DB_NAME = settings.DB_NAME_USERS
+    DB_NAME = settings.DB_NAME
 
     try:
         db = dbm.get_database(DB_NAME)
@@ -220,64 +219,81 @@ def create_users_database():
         "_id": "_design/users",
         "views": {
             # Buscar usuario por email (para login)
-            "by_email": {
+            "by-email": {
                 "map": """
                 function(doc) {
                     if (doc.type === 'user' && doc.email) {
-                        emit(doc.email, {
-                            _id= doc._id,
-                            firstName: doc.firstName,
-                            firstSurname: doc.firstSurname,
-                            email: doc.email,
-                            isActive: doc.isActive
-                        });
+                        emit(doc.email, doc);
                     }
                 }
                 """
             },
             # Buscar usuario por documento de identidad
-            "by_id_document": {
+            "by-id-document": {
                 "map": """
                 function(doc) {
                     if (doc.type === 'user' && doc.idDocument) {
-                        emit(doc.idDocument, doc._id);
+                        emit(doc.idDocument, doc);
                     }
                 }
                 """
             },
             # Listar usuarios activos por departamento
-            "active_by_department": {
-                "map": """
-                function(doc) {
-                    if (doc.type === 'user' && doc.isActive && Array.isArray(doc.roles)) {
-                        doc.roles.forEach(role => {
-                            if (role.isActive && role.departmentId) {
-                                emit([role.departmentId, doc._id], {
-                                    name: doc.firstName + ' ' + doc.firstSurname,
-                                    email: doc.email,
-                                    roleId: role.roleId,
-                                    assignedAt: role.assignedAt
-                                });
-                            }
-                        });
-                    }
-                }
-                """
-            },
+            # "active_by_department": {
+            #     "map": """
+            #     function(doc) {
+            #         if (doc.type === 'user' && doc.isActive && Array.isArray(doc.roles)) {
+            #             doc.roles.forEach(role => {
+            #                 if (role.isActive && role.departmentId) {
+            #                     emit([role.departmentId, doc._id], {
+            #                         name: doc.firstName + ' ' + doc.firstSurname,
+            #                         email: doc.email,
+            #                         roleId: role.roleId,
+            #                         assignedAt: role.assignedAt
+            #                     });
+            #                 }
+            #             });
+            #         }
+            #     }
+            #     """
+            # },
             # Listar roles activos (para admin)
-            "roles": {
-                "map": """
-                function(doc) {
-                    if (doc.type === 'role' && doc.isActive !== false) {
-                        emit(doc._id, {
-                            name: doc.name,
-                            departmentId: doc.departmentId,
-                            permissions: doc.permissions
-                        });
+            # "roles": {
+            #     "map": """
+            #     function(doc) {
+            #         if (doc.type === 'role' && doc.isActive !== false) {
+            #             emit(doc._id, {
+            #                 name: doc.name,
+            #                 departmentId: doc.departmentId,
+            #                 permissions: doc.permissions
+            #             });
+            #         }
+            #     }
+            #     """
+            # }
+        },
+        "updates": {
+            "partial_update": """function(doc, req) {
+                if (!doc) {
+                    return [null, JSON.stringify({error: "not_found", reason: "Documento no existe"})];
+                }
+                
+                try {
+                    var updates = JSON.parse(req.body);
+                } catch (e) {
+                    return [null, JSON.stringify({error: "bad_request", reason: "JSON inválido"})];
+                }
+
+                for (var key in updates) {
+                    if (key !== "_id" && key !== "_rev") {
+                    doc[key] = updates[key];
                     }
                 }
-                """
+                
+                doc.updatedAt = new Date().toISOString();
+                return [doc, JSON.stringify({ok: true, updated: Object.keys(updates)})];
             }
+            """
         }
     }
 
@@ -380,6 +396,6 @@ def preload_departments():
 
 # create_design_doc_users()
 # create_forms_database()
-create_activities_database()
-# create_users_database()
+# create_activities_database()
+create_users_database()
 # preload_departments()

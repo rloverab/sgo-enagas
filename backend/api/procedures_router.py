@@ -25,10 +25,10 @@ router = APIRouter(
         description="Devuelve las datos registrados de un procedimiento determinado"
 )
 async def get_procedure(doc_id: str):    
-    db_procedures = dbm.get_database(name=settings.DB_NAME_PROCEDURES)
+    db = dbm.get_database(name=settings.DB_NAME_PROCEDURES)    
     
     try:    
-        doc = db_procedures.get(doc_id=doc_id)
+        doc = db.get(doc_id=doc_id)
         return doc
 
     except NotFound:
@@ -81,9 +81,6 @@ async def get_list_procedures(
         view_params["startkey"] = [""]
         view_params["endkey"] = ["\ufff0"]
     
-    print(view_params)
-
-
     docs_go = db_procedures.query(        
         name=f"procedures/list_view",
         **view_params
@@ -233,7 +230,6 @@ Gerente de Atención a Usuarios</p>
             body_html=html_,
             banner_path=banner_path
         )
-        print(f"Send: {send}")
     elif step_name in ["PH_NOTIFICAR_SOLICITANTE_SI", "PH_NOTIFICAR_GAU_NO_FACTIBLE_NO"]:
         php = GauPHProcedure(**obj)
         result: str = ""
@@ -297,4 +293,3 @@ Gerente de Atención a Usuarios</p>
             body_html=html_,
             banner_path=banner_path
         )
-        print(f"Send: {send}")

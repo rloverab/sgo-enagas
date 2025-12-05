@@ -18,8 +18,7 @@ class DatabaseManager:
         try:
             if settings.DB_CONN_USER and settings.DB_CONN_PASSWORD and settings.DB_CONN_URL:
                 auth_url = f"http://{settings.DB_CONN_USER}:{quote(settings.DB_CONN_PASSWORD, safe="")}@{settings.DB_CONN_URL}"    
-                print(auth_url)            
-                self.server = Server(base_url=auth_url)
+                self.server = Server(base_url=auth_url)                
         except Exception as e:
             raise Exception(f"Falla al conectar a la base de datos: {str(e)}")
         
@@ -37,5 +36,5 @@ class DatabaseManager:
         except Conflict as e:
             raise Conflict(f"Base de datos {name} ya existe") from e
 
-        
+# Patrón Singleton
 database_manager = DatabaseManager()

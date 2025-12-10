@@ -164,7 +164,7 @@ export class ApiService {
   }
 
   async createDocumentGauPh(data: GauPH): Promise<GauPH | undefined> {
-    const request = new Request(`${this.url}/api/procedures/`, {
+    const request = new Request(`${this.url}/api/activities/`, {
       method: "POST",
       mode: "cors",
       headers: { 'Content-Type': 'application/json' },
@@ -176,7 +176,7 @@ export class ApiService {
 
   // async updateDocumentProcedure(record: Record<string,any>): Promise<ProcessExtract | undefined> {
   async updateDocumentProcedure(record: Record<string,any>): Promise<ProcessExtract> {
-    const request = new Request(`${this.url}/api/procedures/${record["_id"]}`, {
+    const request = new Request(`${this.url}/api/activities/${record["_id"]}`, {
       method: "PATCH",
       mode: "cors",
       headers: { 'Content-Type': 'application/json' },
@@ -214,7 +214,7 @@ export class ApiService {
       }
     }
 
-    let url = `${this.url}/api/procedures/${params}`
+    let url = `${this.url}/api/activities/${params}`
 
     const request = new Request(url, {
       method: "GET",

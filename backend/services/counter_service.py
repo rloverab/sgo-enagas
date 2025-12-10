@@ -1,5 +1,6 @@
-from pycouchdb.client import Database
-from pycouchdb.exceptions import NotFound, Conflict
+# from pycouchdb.client import Database
+# from pycouchdb.exceptions import NotFound, Conflict
+from backend.core.database import Database, NotFound, Conflict
 
 from backend.models.counter_model import Counter
 
@@ -24,7 +25,8 @@ class CounterService():
 
         for attemp in range(max_retries):
             try:
-                saved = self._db.get(doc_id=counter_id)
+                # saved = self._db.get(doc_id=counter_id)
+                saved = self._db.get(docid=counter_id)
                 counter_saved = Counter(**saved)
                 counter_saved.last_id += 1
             
@@ -32,7 +34,7 @@ class CounterService():
                 counter_saved = Counter(id=counter_id)
             
             try:
-                saved = self._db.save(counter_saved.model_dump(mode="json", exclude_none=True, by_alias=True))
+                saved = self._db.save(doc=counter_saved.model_dump(mode="json", exclude_none=True, by_alias=True))
                 counter_saved = Counter(**saved)
                 return counter_saved.last_id
             

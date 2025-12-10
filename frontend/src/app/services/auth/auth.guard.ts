@@ -19,3 +19,9 @@ export const canActivate: CanActivateFn = (route, state) => {
 
   return router.parseUrl('/login');
 };
+
+export const redirectToDashboardIfLoggedIn: CanActivateFn = () => {
+  const authService = inject(AuthService);
+  const router = inject(Router);
+  return authService.isLoggedIn() ? router.parseUrl('/dashboard') : router.parseUrl('/login');
+};

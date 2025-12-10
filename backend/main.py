@@ -27,15 +27,6 @@ app.add_middleware(
     allow_headers={"*"}
 )
 
-# db_forms = couchdb_server.database(db_form_name)
-# go_form_repository = BaseFormRepository(db=db_forms)
-# counter_service_go = CounterService(db=db_forms)
-# form_service = FormService(go_form_repository, counter_service=counter_service_go)
-# app.state.db_forms = db_forms
-# app.state.form_service = form_service
-
-# form_service = FormService()
-
 from backend.api.forms_router import router as router_forms
 from backend.api.procedures_router import router as router_procedures
 from backend.api.gau_procedures_router import router as router_gau_procedures

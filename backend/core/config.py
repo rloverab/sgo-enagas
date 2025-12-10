@@ -7,9 +7,10 @@ class Settings(BaseSettings):
     API_V1_STR: str = "/api/v1"
     
     # Database
-    DB_CONN_URL: str = "localhost:5984"
-    DB_CONN_USER: Optional[str] = None
-    DB_CONN_PASSWORD: Optional[str] = None
+    DB_CONN_URL: str = "localhost"
+    DB_CONN_PORT: int = 5984
+    DB_CONN_USER: Optional[str]
+    DB_CONN_PASSWORD: Optional[str]
     
     # Database names
     DB_NAME_USERS: str = "users"
@@ -19,7 +20,7 @@ class Settings(BaseSettings):
     DB_NAME: str = "sgo_db"
 
     # Security
-    JWT_SECRET_KEY: Optional[str] = None
+    JWT_SECRET_KEY: Optional[str]
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
@@ -27,10 +28,10 @@ class Settings(BaseSettings):
     
 
     #Email parameters
-    EMAIL_ADDRESS: Optional[str] = None
-    EMAIL_PASSWORD: Optional[str] = None
-    EMAIL_SMTP: Optional[str] = None
-    EMAIL_PORT: Optional[int] = None
+    EMAIL_ADDRESS: Optional[str]
+    EMAIL_PASSWORD: Optional[str]
+    EMAIL_SMTP: Optional[str]
+    EMAIL_PORT: Optional[int]
 
     model_config = {
         "env_file": ".env",

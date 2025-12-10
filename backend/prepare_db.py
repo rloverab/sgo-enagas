@@ -47,7 +47,7 @@ def create_forms_database():
         db = dbm.get_database(DB_NAME)
         print(f"✅ Base de datos '{DB_NAME}' ya existe.")
     except NotFound as e:
-        db = dbm.server.create(DB_NAME)
+        db = dbm._server.create(DB_NAME)
         print(str(e))
 
     design_doc = {
@@ -121,7 +121,7 @@ def create_activities_database():
         db = dbm.get_database(DB_NAME)
         print(f"✅ Base de datos '{DB_NAME}' ya existe.")
     except NotFound as e:
-        db = dbm.server.create(DB_NAME)
+        db = dbm._server.create(DB_NAME)
         print(str(e))
 
     design_doc = {
@@ -211,7 +211,7 @@ def create_users_database():
         db = dbm.get_database(DB_NAME)
         print(f"✅ Base de datos '{DB_NAME}' ya existe.")
     except NotFound as e:
-        db = dbm.server.create(DB_NAME)
+        db = dbm._server.create(DB_NAME)
         print(str(e))
 
     # === 1. Crear design document con vistas ===
@@ -307,7 +307,7 @@ def create_users_database():
         print("✅ Design document '_design/users' creado.")
 
 def preload_departments():
-    DB_NAME = settings.DB_NAME_DEPARTMENTS
+    DB_NAME = settings.DB_NAME
     db = dbm.get_database(DB_NAME)
     departments: List[Department] = [        
         Department(

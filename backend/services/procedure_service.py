@@ -14,7 +14,7 @@ Procedure = Union[
 
 class ProcedureService:
     def __init__(self):
-        self._database = dbm.get_database(settings.DB_NAME_PROCEDURES)
+        self._database = dbm.get_database(settings.DB_NAME)
 
     def create_sequential_procedure(self, procedure: Procedure) -> Dict[str, Any]:
         """

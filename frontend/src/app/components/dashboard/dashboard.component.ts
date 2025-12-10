@@ -7,6 +7,7 @@ import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { map, shareReplay } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
+import { AuthService } from '../../services/auth/auth.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -22,7 +23,8 @@ import { MatIconModule } from '@angular/material/icon';
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css'
 })
-export class DashboardComponent {
+export class DashboardComponent {  
+  private readonly authService = inject(AuthService)
   @ViewChild('sidenav') sidenav!: MatSidenav
   #breakpointObserver = inject(BreakpointObserver)
   isMobile$ = this.#breakpointObserver.observe([Breakpoints.Handset])
@@ -38,7 +40,10 @@ export class DashboardComponent {
 
   onLogout(): void {
     // Lógica de cierre de sesión (AuthService, redirección, etc.)
+    this.authService.logout()
+    window.location.reload();
     console.log('Cerrar sesión');
+
     // Ej: this.authService.logout(); this.router.navigate(['/login']);
   }
   

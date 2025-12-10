@@ -2,11 +2,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 import re
 from typing import Optional
-from fastapi import APIRouter, Query
-from pycouchdb.client import Database
-from pycouchdb.exceptions import NotFound, Conflict
+from fastapi import APIRouter, HTTPException, Query, status
+# from pycouchdb.client import Database
+# from pycouchdb.exceptions import NotFound, Conflict
 
-from backend.core.database import database_manager as dbm
+from backend.core.database import database_manager as dbm, Database, NotFound, Conflict
 from backend.core.config import settings
 from backend.core.email_sender import EmailSender
 from backend.models.procedures.gau_ph_model import GauPHProcedure
@@ -14,8 +14,8 @@ from backend.models.process_extract_model import ProcessExtract
 
 
 router = APIRouter(
-    prefix="/api/procedures",
-    tags=["Procedimientos"],
+    prefix="/api/activities",
+    tags=["Actividades"],
     responses={404: {"description": "No encontrado"}}
 )
 
@@ -25,14 +25,17 @@ router = APIRouter(
         description="Devuelve las datos registrados de un procedimiento determinado"
 )
 async def get_procedure(doc_id: str):    
-    db = dbm.get_database(name=settings.DB_NAME_PROCEDURES)    
+    db = dbm.get_database(name=settings.DB_NAME)
     
     try:    
         doc = db.get(doc_id=doc_id)
         return doc
 
     except NotFound:
-        return {"description": "No encontrado"}
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, 
+            detail="Procedimiento no encontrado"
+        )
 
 @router.get(
     path="/",
@@ -48,7 +51,7 @@ async def get_list_procedures(
 ):
     
     # db_forms = app.state.db_forms
-    db_procedures = dbm.get_database(name=settings.DB_NAME_PROCEDURES)    
+    db = dbm.get_database(name=settings.DB_NAME)
     view_params = {}
 
 # \ufff0
@@ -81,64 +84,28 @@ async def get_list_procedures(
         view_params["startkey"] = [""]
         view_params["endkey"] = ["\ufff0"]
     
-    docs_go = db_procedures.query(        
-        name=f"procedures/list_view",
-        **view_params
+    # docs = db_procedures.query(        
+    #     name="activities/list_view",
+    #     **view_params
 
-    )    
+    # )    
+    docs = db.view(
+        ddoc="activities",
+        view="list_view",
+        startkey=[""],
+        endkey=["\ufff0"]
+    )   
+
+    print("- "*40)
+    for row in docs.rows:
+        print(row)
+    print("- "*40)
+
+    
     
     # values = [Metadata(**doc["value"]["metadata"]) for doc in docs_go]
-    values = [ProcessExtract(**doc["value"]) for doc in docs_go]
-    # values = []
-    return values
-
-# @router.post(
-#     path="/",
-#     summary="Crea una nuevo procedimiento de prueba de hermeticidad.",
-#     description="Genera un nuevo procedimiento con datos de identificación básicos (ID único, fecha de creación, etc.), listo para ser utilizado."
-# )
-# async def create_document_procedure(procedure: GauPHProcedure):
-#     procedure_service = ProcedureService()
-#     # procedure_repository = ProceduresRepository(db=dbm.get_database(settings.PROCEDURES_DB))
-#     # doc_dict = procedure_repository.create_sequential_gau_ph(gau_ph=procedure)
-#     doc_dict = procedure_service.create_sequential_procedure(procedure=procedure)   
-#     result:GauPHProcedure = GauPHProcedure(**doc_dict)
-#     email_sender = EmailSender(
-#         _from= settings.EMAIL_ADDRESS,
-#         password=settings.EMAIL_PASSWORD,
-#         smtp_server=settings.EMAIL_SMTP,
-#         port=settings.EMAIL_PORT
-#     )
-#     current_dir = Path(__file__).parent.parent
-#     template_path = current_dir / "templates" / "body_notify.html"
-#     banner_path = current_dir / "resources" / "banner.png"
-
-#     with open(template_path, "r", encoding="utf-8") as f:
-#         html = f.read()
-
-#     dt_local = result.doc_created_at.astimezone(ZoneInfo("localtime"))
-
-#     body:str = f"""
-# <p>Se ha registrado una <strong>nueva solicitud de prueba de hermeticidad</strong> en el sistema.</p>
-
-# <p>Detalles de la solicitud:</p>
-# <ul>
-#     <li><b>ID de solicitud:</b> {result.doc_id.upper()}</li>
-#     <li><b>Solicitante:</b> {result.solicitud.solicitante.title()}</li>
-#     <li><b>Contacto:</b> {result.solicitud.telefono}</li>
-#     <li><b>Fecha de registro:</b> {dt_local.strftime("%d/%m/%Y - %I:%M %p")}</li>
-# </ul>
-# """
-#     html = html.replace("{MENSAJE}",body)
-
-#     email_sender.send_mail(        
-#         to= "roger.lovera@enagas.gob.ve",
-#         subject=f"Nueva solicitud pendiente: Prueba de hermeticidad ({result.doc_id.upper()})",
-#         email="notificaciones@enagas.gob.ve",
-#         body_html=html,
-#         banner_path=banner_path
-#     )
-#     return doc_dict
+    # return [ProcessExtract(**doc["value"]) for doc in docs]    
+    return [ProcessExtract(**doc) for doc in docs.rows]    
 
 @router.patch(
     path="/{doc_id}",
@@ -152,7 +119,7 @@ async def update_procedure(doc_id:str, updates:dict):
     if not regex.match(doc_id):
         raise ValueError("El ID debe tener el formato: oficina-prodedimiento-aaaa-mm-nnn")
     
-    db:Database = dbm.get_database(settings.DB_NAME_PROCEDURES)    
+    db:Database = dbm.get_database(settings.DB_NAME)    
     doc = db.get(doc_id=doc_id)
 
     if doc:
@@ -167,7 +134,7 @@ async def update_procedure(doc_id:str, updates:dict):
         # else:
         #     step_name = doc["nextStep"]["current"]
         # step_name = updates["nextStep"]["current"]
-        step_name = updates["executedSteps"][-1]["step"]["id"]
+        step_name = updates["executedSteps"][-1]["step"]["id"]        
 
         for key in updates.keys():
             if key not in ["_id", "_rev"]:

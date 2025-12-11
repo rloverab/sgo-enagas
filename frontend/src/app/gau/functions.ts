@@ -1,5 +1,5 @@
 import { MatDialog, MatDialogRef } from "@angular/material/dialog";
-import { ProcessExtract } from "../models/process_extract";
+import { ProcessExtract } from "../interfaces/process_extract";
 import { ConfirmDialogComponent } from "../components/confirm-dialog/confirm-dialog.component";
 import { Status } from "../enums/status";
 import { User } from "../interfaces/user";

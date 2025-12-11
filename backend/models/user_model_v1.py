@@ -7,7 +7,7 @@ from backend.models.person_model import Person
 
 class User(BaseDocument):    
     person: Optional[Person] = Field(default=None)
-    email: EmailStr = Field(default=None)
+    email: Optional[EmailStr] = Field(default=None)
     office: Optional[str] = Field(default=None)
     role: Optional[List[str]] = Field(default=None)
     is_active: Optional[Person] = Field(alias="isActive", default=None)

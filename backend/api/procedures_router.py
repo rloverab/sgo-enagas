@@ -1,10 +1,9 @@
 from datetime import datetime, timezone
+import json
 from pathlib import Path
 import re
 from typing import Optional
 from fastapi import APIRouter, HTTPException, Query, status
-# from pycouchdb.client import Database
-# from pycouchdb.exceptions import NotFound, Conflict
 
 from backend.core.database import database_manager as dbm, Database, NotFound, Conflict
 from backend.core.config import settings
@@ -96,16 +95,13 @@ async def get_list_procedures(
         endkey=["\ufff0"]
     )   
 
-    print("- "*40)
-    for row in docs.rows:
-        print(row)
-    print("- "*40)
+    # print("- "*40)
+    # for row in docs.rows:
+    #     print(json.dumps(dict(row), indent=4))
+    #     break
+    # print("- "*40)
 
-    
-    
-    # values = [Metadata(**doc["value"]["metadata"]) for doc in docs_go]
-    # return [ProcessExtract(**doc["value"]) for doc in docs]    
-    return [ProcessExtract(**doc) for doc in docs.rows]    
+    return [ProcessExtract(**dict(doc)["value"]) for doc in docs.rows]    
 
 @router.patch(
     path="/{doc_id}",
@@ -120,7 +116,7 @@ async def update_procedure(doc_id:str, updates:dict):
         raise ValueError("El ID debe tener el formato: oficina-prodedimiento-aaaa-mm-nnn")
     
     db:Database = dbm.get_database(settings.DB_NAME)    
-    doc = db.get(doc_id=doc_id)
+    doc = dict(db.get(docid=doc_id))
 
     if doc:
         now = datetime.now(timezone.utc)

@@ -5,7 +5,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { UpperCasePipe } from '@angular/common';
-import { ProcessExtract } from '../models/process_extract';
+import { ProcessExtract } from '../interfaces/process_extract';
 import { MatDialog } from '@angular/material/dialog';
 import { LogsComponent } from '../core/logs/logs.component';
 import { executeStepGauPH, openDialogStepGauPH } from '../gau/functions';
@@ -93,27 +93,12 @@ export class ListProceduresComponent {
     let pes: ProcessExtract[] = []
 
     processExtracts.forEach(pe => {
-      // const length = pe.executedSteps?.length
-      // let nextStep: Step | undefined = undefined;
-
-      // if (pe.executedSteps && length) {
-      //   const executeStep = pe.executedSteps[length - 1]
-      //   const step = executeStep.step
-
-      //   if (step?.isDecision) {
-      //     nextStep = step
-      //   } else {
-      //     nextStep = pe.steps?.find(e => !step?.isDecision && e.id === step?.transitions["main"])
-      //   }
-      // }
-
       pes.push({
         _id: pe._id,
         _rev: pe._rev,
         metadata: pe.metadata,
         logs: pe.logs,
         nextStep: this.flowEngineService.getStepById(pe.steps, pe.currentStepId),
-        // nextStep: this.flowEngineService.dialog.
         executedSteps: pe.executedSteps,
         steps: pe.steps,
         status: pe.status,

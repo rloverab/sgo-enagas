@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ApiService } from './api.service';
 import { Step } from '../interfaces/step_v2';
-import { ProcessExtract } from '../models/process_extract';
+import { ProcessExtract } from '../interfaces/process_extract';
 import { User } from '../interfaces/user';
 import { Status } from '../enums/status';
 import { DialogData } from '../interfaces/dialog-data';

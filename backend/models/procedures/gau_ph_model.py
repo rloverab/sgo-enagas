@@ -36,3 +36,7 @@ class GauPHProcedure(BaseProcedure):
     executed_steps: Optional[List[ExecutedStep]] = Field(alias="executedSteps", default=[])
     current_step_id: Optional[str] = Field(alias="currentStepId", default=None)
     status: Optional[Status] = Field(default=None)
+
+    def model_post_init(self, context):
+        self.type = "activity"
+        return super().model_post_init(context)

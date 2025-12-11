@@ -58,8 +58,11 @@ class ProcedureService:
         doc["metadata"]["seqId"] = seq_id
         doc["_id"] = f"{procedure.metadata.office.code}-{procedure.metadata.type.code}-{procedure.metadata.year:04d}-{procedure.metadata.month:02d}-{seq_id:03d}".lower()
 
-        # Guardar
-        return self._database.save(doc=doc)
+        # Guardar        
+        doc_id, status, doc_rev = self._database.save(doc=doc)
+        new_doc = dict(self._database.get(docid=doc_id))
+        return new_doc
+
     
     def update_form(self, form: BaseForm, partial: bool = False):
         """

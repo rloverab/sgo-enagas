@@ -29,6 +29,7 @@ class DatabaseManager:
                     user=settings.DB_CONN_USER,
                     password=settings.DB_CONN_PASSWORD
                 )
+                                
         except Exception as e:
             raise Exception(f"Falla al conectar a la base de datos: {str(e)}")
         

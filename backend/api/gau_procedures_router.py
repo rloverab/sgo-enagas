@@ -11,7 +11,7 @@ from backend.services.procedure_service import ProcedureService
 
 
 router = APIRouter(
-    prefix="/api/procedures",
+    prefix="/api/activities",
     tags=["Gerencia de Atención a Usuarios"],
     responses={404: {"description": "No encontrado"}}
 )

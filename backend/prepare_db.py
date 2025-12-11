@@ -1,5 +1,3 @@
-import inspect
-import textwrap
 from typing import List
 from models.identity_model import Department
 from core.config import settings
@@ -148,6 +146,7 @@ def create_activities_database():
                             {
                                 "_id": doc._id,
                                 "_rev": doc._rev,
+                                "type": doc.type,
                                 "metadata": {
                                     "office": doc.metadata.office,
                                     "type": doc.metadata.type,
@@ -160,6 +159,7 @@ def create_activities_database():
                                 "steps": doc.steps,
                                 "executedSteps": doc.executedSteps,
                                 "status": doc.status,
+                                "currentStepId": doc.currentStepId,
                                 "createdAt": doc.createdAt,
                                 "updatedAt": doc.updatedAt
                             }
@@ -396,6 +396,6 @@ def preload_departments():
 
 # create_design_doc_users()
 # create_forms_database()
-# create_activities_database()
+create_activities_database()
 create_users_database()
 # preload_departments()

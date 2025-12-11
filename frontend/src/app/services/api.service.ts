@@ -6,9 +6,7 @@ import { GoForm01 } from '../interfaces/go-form-01';
 import { BaseForm } from '../interfaces/base-form';
 import { GauPH } from '../interfaces/gau-ph';
 import { Step } from '../interfaces/step';
-import { Metadata } from '../interfaces/metadata';
-import { of } from 'rxjs';
-import { ProcessExtract } from '../models/process_extract';
+import { ProcessExtract } from '../interfaces/process_extract';
 import { GauFormOptions01 } from '../models/gau-form-options-01';
 
 @Injectable({
@@ -175,7 +173,7 @@ export class ApiService {
   }
 
   // async updateDocumentProcedure(record: Record<string,any>): Promise<ProcessExtract | undefined> {
-  async updateDocumentProcedure(record: Record<string,any>): Promise<ProcessExtract> {
+  async updateDocumentProcedure(record: Record<string, any>): Promise<ProcessExtract> {
     const request = new Request(`${this.url}/api/activities/${record["_id"]}`, {
       method: "PATCH",
       mode: "cors",
@@ -191,39 +189,60 @@ export class ApiService {
     return result
   }
 
-  async getListProcedures(office?: String, type?: String, year?: Number, month?: Number, seqId?: Number): Promise<ProcessExtract[] | []> {
-    let params: String = "";
+  async getListProcedures(
+    office?: string,
+    type?: string,
+    year?: Number,
+    month?: Number,
+    seqId?: Number
+  ): Promise<ProcessExtract[] | []> {
+    const params = new URLSearchParams();
 
-    if (office) {
-      params += `/?office=${office}`
+    if (office !== undefined) params.append('office', office);
+    if (type !== undefined) params.append('type', type);
+    if (year !== undefined) params.append('year', year.toString());
+    if (month !== undefined) params.append('month', month.toString());
+    if (seqId !== undefined) params.append('seqId', seqId.toString());
 
-      if (type) {
-        params += `&type=${type}`
+    const queryString = params.toString()
+    const url = `${this.url}/api/activities${queryString ? `?${queryString}` : ''}`;
 
-        if (year) {
-          params += `&year=${year}`
+    try {
+      const response = await fetch(url, {
+        method: 'GET',
+        mode: 'cors',
+        headers: { 'Content-Type': 'application/json' }
+      });
 
-          if (month) {
-            params += `&month=${month}`
+      if (!response.ok) {
+        let detail: string | undefined;
 
-            if (seqId) {
-              params += `&seqId=${seqId}`
-            }
-          }
+        try{
+          const errorData = await response.json();
+          detail = errorData?.message || errorData?.detail || String(errorData);
+        }catch {
+          detail = `HTTP ${response.status} ${response.statusText}`
         }
+
+        throw new Error(detail || 'Error desconocido en la solicitud');
       }
+
+      const data: ProcessExtract[] = await response.json();      
+      return data;
+    }catch(error){
+      console.log('Error en getLostProcedures:', error);
+      return []
     }
 
-    let url = `${this.url}/api/activities/${params}`
 
-    const request = new Request(url, {
-      method: "GET",
-      mode: "cors",
-      headers: { 'Content-Type': 'application/json' },
-      // body: JSON.stringify(data)
-    });
-    let result = await this.fetch(request)
-    return result
+    // const request = new Request(url, {
+    //   method: "GET",
+    //   mode: "cors",
+    //   headers: { 'Content-Type': 'application/json' },
+    //   // body: JSON.stringify(data)
+    // });
+    // let result = await this.fetch(request)
+    // return result
   }
 
   async getStepsPh(): Promise<Step[]> {
@@ -232,7 +251,7 @@ export class ApiService {
         current: 'PH_SOLICITAR_PRUEBA',
         description: "Solicitar ejecución de prueba",
         role: undefined,
-        next:'PH_NOTIFICAR_SA'
+        next: 'PH_NOTIFICAR_SA'
       },
       {
         current: 'PH_NOTIFICAR_SA',
@@ -250,14 +269,14 @@ export class ApiService {
         current: 'PH_NOTIFICAR_GAU_NO_FACTIBLE_NO',
         description: 'Notificar al Gerente de Atención a Usuarios el motivo de la no aplicación de la prueba',
         role: 'Supervisor del Área',
-        next: 'FIN_PROCESO'        
+        next: 'FIN_PROCESO'
       },
       {
         current: 'PH_CONTACTAR_SOLICITANTE',
         description: "Contactar al solicitante",
         role: "Supervisor del Área",
         next: 'PH_NOTIFICAR_SOLICITANTE_SI'
-      },      
+      },
       {
         current: 'PH_NOTIFICAR_SOLICITANTE_SI',
         description: "Notificar a solicitante la realización de la prueba",

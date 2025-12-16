@@ -25,7 +25,7 @@ export const routes: Routes = [
         children: [
             {
                 path: 'gau-ph-solicitud',
-                loadComponent: () => import("./gau/ph-solicitud/ph-solicitud.component").then(c => c.PhSolicitudComponent),
+                loadComponent: () => import("./components/gau/ph-solicitud/ph-solicitud.component").then(c => c.PhSolicitudComponent),
                 // canActivate: [canActivate]
             },
             {
@@ -38,9 +38,18 @@ export const routes: Routes = [
                 path: 'activities',
                 loadComponent: () => import("./list-procedures/list-procedures.component").then(c => c.ListProceduresComponent),
                 // canActivate: [canActivate]
+            },
+            {
+                path: 'user',
+                loadComponent: () => import("./components/user/user.component").then(c => c.UserComponent),
+                // canActivate: [canActivate]
             }
         ]
     },
+    // {
+    //     path: 'designar',
+    //     loadComponent: () => import("./components/gau/ph-designar/ph-designar.component").then(c => c.PhDesignarComponent),
+    // }
     // Rutas comodín (404)
     // {
     //     path: '**',

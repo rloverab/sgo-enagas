@@ -6,22 +6,22 @@ import { MatSelectModule } from "@angular/material/select";
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
-import { ConfirmDialogComponent } from '../../components/confirm-dialog/confirm-dialog.component';
-import { Status } from '../../enums/status';
-import { DialogData } from '../../interfaces/dialog-data';
-import { MessageDialogComponent } from '../../message-dialog/message-dialog.component';
-import { Estado } from '../../models/estado';
-import { GauPH, Solicitud } from '../../interfaces/gau-ph';
-import { Log } from '../../interfaces/log';
-import { Metadata } from '../../interfaces/metadata';
-import { Municipio } from '../../models/municipio';
-import { Parroquia } from '../../models/parroquia';
-import { ApiService } from '../../services/api.service';
-import { SharedOptionsService } from '../../services/shared-options.service';
-import { Type } from '../../models/type';
-import { User } from '../../interfaces/user';
-import { HERMETICIDAD_STEPS_FULL } from '../../data/hermeticidad_steps_full';
-import { Step } from '../../interfaces/step_v2';
+import { ConfirmDialogComponent } from '../../confirm-dialog/confirm-dialog.component';
+import { Status } from '../../../enums/status';
+import { DialogData } from '../../../interfaces/dialog-data';
+import { MessageDialogComponent } from '../../../message-dialog/message-dialog.component';
+import { Estado } from '../../../models/estado';
+import { GauPH, Solicitud } from '../../../interfaces/gau-ph';
+import { Log } from '../../../interfaces/log';
+import { Metadata } from '../../../interfaces/metadata';
+import { Municipio } from '../../../models/municipio';
+import { Parroquia } from '../../../models/parroquia';
+import { ApiService } from '../../../services/api.service';
+import { SharedOptionsService } from '../../../services/shared-options.service';
+import { Type } from '../../../models/type';
+import { User } from '../../../interfaces/user';
+import { HERMETICIDAD_STEPS_FULL } from '../../../data/hermeticidad_steps_full';
+import { Step } from '../../../interfaces/step_v2';
 
 @Component({
   selector: 'app-ph-solicitud',

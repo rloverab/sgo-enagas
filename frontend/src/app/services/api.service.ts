@@ -208,28 +208,30 @@ export class ApiService {
     const url = `${this.url}/api/activities${queryString ? `?${queryString}` : ''}`;
 
     try {
-      const response = await fetch(url, {
+      const request = new Request(url, {
         method: 'GET',
         mode: 'cors',
         headers: { 'Content-Type': 'application/json' }
       });
 
+      const response = await fetch(request);
+
       if (!response.ok) {
         let detail: string | undefined;
 
-        try{
+        try {
           const errorData = await response.json();
           detail = errorData?.message || errorData?.detail || String(errorData);
-        }catch {
+        } catch {
           detail = `HTTP ${response.status} ${response.statusText}`
         }
 
         throw new Error(detail || 'Error desconocido en la solicitud');
       }
 
-      const data: ProcessExtract[] = await response.json();      
+      const data: ProcessExtract[] = await response.json();
       return data;
-    }catch(error){
+    } catch (error) {
       console.log('Error en getLostProcedures:', error);
       return []
     }

@@ -42,3 +42,8 @@ app-root {
   flex-direction: column;
   height: 100%;
 }
+
+.spacer {
+    padding-top: 0px;
+    padding-bottom: 8px;
+}

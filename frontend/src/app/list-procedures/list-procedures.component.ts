@@ -8,7 +8,7 @@ import { UpperCasePipe } from '@angular/common';
 import { ProcessExtract } from '../interfaces/process_extract';
 import { MatDialog } from '@angular/material/dialog';
 import { LogsComponent } from '../core/logs/logs.component';
-import { executeStepGauPH, openDialogStepGauPH } from '../gau/functions';
+import { executeStepGauPH, openDialogStepGauPH } from '../components/gau/functions';
 import { User } from '../interfaces/user';
 import { Step } from '../interfaces/step_v2';
 import { FlowEngineService } from '../services/flow-engine.service';

@@ -1,0 +1,47 @@
+<div class="row mb-3">
+    <h2>Crear Usuario</h2>
+    <form [formGroup]="form">
+        <mat-divider class="spacer"></mat-divider>
+        <h4>Datos personales</h4>
+        <div class="row">
+            <mat-form-field appearance="outline" class="col-lg">
+                <mat-label>Primer nombre</mat-label>
+                <input matInput type="text" id="name1" formControlName="name1">
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="col-lg">
+                <mat-label>Segundo nombre</mat-label>
+                <input matInput type="text" id="name2" formControlName="name2">
+            </mat-form-field>
+            <!-- </div>
+        <div class="row"> -->
+            <mat-form-field appearance="outline" class="col-lg">
+                <mat-label>Primer apellido</mat-label>
+                <input matInput type="text" id="lastName1" formControlName="lastName1">
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="col-lg">
+                <mat-label>Segundo apellido</mat-label>
+                <input matInput type="text" id="lastName2" formControlName="lastName2">
+            </mat-form-field>
+        </div>
+        <div class="row">
+            <mat-form-field appearance="outline" class="col-lg">
+                <mat-label>Documento de identidad</mat-label>
+                <input matInput type="text" id="docId" formControlName="docId">
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="col-lg">
+                <mat-label>Sexo</mat-label>
+                <mat-select id="sex" formControlName="sex">
+                    <mat-option value="m">Masculino</mat-option>
+                    <mat-option value="f">Femenino</mat-option>
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="col-lg">
+                <mat-label>Fecha de nacimiento</mat-label>
+                <input matInput [matDatepicker]="picker">
+                <mat-hint>DD/MM/AAAA</mat-hint>
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+        </div>
+    </form>
+</div>

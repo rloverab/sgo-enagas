@@ -35,6 +35,7 @@ export class DashboardComponent {
   menuItems = [
     { label: 'Actividades', route: 'activities' },
     { label: 'Solicitud', route: 'gau-ph-solicitud' },
+    { label: 'Usuario', route: 'user' },
     // Agrega más aquí
   ];
 

@@ -7,8 +7,8 @@ import { User } from '../interfaces/user';
 import { Status } from '../enums/status';
 import { DialogData } from '../interfaces/dialog-data';
 import { ConfirmDialogComponent } from '../components/confirm-dialog/confirm-dialog.component';
-import { PhDesignarComponent } from '../gau/ph-designar/ph-designar.component';
-import { PhContactarComponent } from '../gau/ph-contactar/ph-contactar.component';
+import { PhDesignarComponent } from '../components/gau/ph-designar/ph-designar.component';
+import { PhContactarComponent } from '../components/gau/ph-contactar/ph-contactar.component';
 
 @Injectable({
   providedIn: 'root'
@@ -153,7 +153,7 @@ export class FlowEngineService {
         case 'PH_CONTACTAR':
           component = PhContactarComponent
           break;
-        case 'PH_DESIGNAR':
+        case 'DESIGNACION_PRINCIPAL':
           component = PhDesignarComponent
           break;
         default:

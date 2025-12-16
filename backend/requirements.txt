@@ -4,7 +4,8 @@ pydantic==2.11.7
 pydantic-settings
 fastapi[standard]==0.116.1
 # bcrypt==5.0.0
-pycouchdb==1.16.0
+# pycouchdb==1.16.0
 # minify_html==0.18.1
 # passlib
 pyjwt
+couchdb3

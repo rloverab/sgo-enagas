@@ -1,12 +1,12 @@
 import { MatDialog, MatDialogRef } from "@angular/material/dialog";
-import { ProcessExtract } from "../interfaces/process_extract";
-import { ConfirmDialogComponent } from "../components/confirm-dialog/confirm-dialog.component";
-import { Status } from "../enums/status";
-import { User } from "../interfaces/user";
-import { ApiService } from "../services/api.service";
-import { DialogData } from "../interfaces/dialog-data";
+import { ProcessExtract } from "../../interfaces/process_extract";
+import { ConfirmDialogComponent } from "../confirm-dialog/confirm-dialog.component";
+import { Status } from "../../enums/status";
+import { User } from "../../interfaces/user";
+import { ApiService } from "../../services/api.service";
+import { DialogData } from "../../interfaces/dialog-data";
 import { PhContactarComponent } from "./ph-contactar/ph-contactar.component";
-import { Step } from "../interfaces/step";
+import { Step } from "../../interfaces/step";
 import { PhDesignarComponent } from "./ph-designar/ph-designar.component";
 
 export const executeStepGauPH = (

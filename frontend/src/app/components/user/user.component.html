@@ -24,23 +24,27 @@
             </mat-form-field>
         </div>
         <div class="row">
-            <mat-form-field appearance="outline" class="col-lg">
+            <mat-form-field appearance="outline" class="col-lg-3">
                 <mat-label>Documento de identidad</mat-label>
                 <input matInput type="text" id="docId" formControlName="docId">
             </mat-form-field>
-            <mat-form-field appearance="outline" class="col-lg">
+            <mat-form-field appearance="outline" class="col-lg-2">
                 <mat-label>Sexo</mat-label>
                 <mat-select id="sex" formControlName="sex">
                     <mat-option value="m">Masculino</mat-option>
                     <mat-option value="f">Femenino</mat-option>
                 </mat-select>
             </mat-form-field>
-            <mat-form-field appearance="outline" class="col-lg">
+            <mat-form-field appearance="outline" class="col-lg-3">
                 <mat-label>Fecha de nacimiento</mat-label>
-                <input matInput [matDatepicker]="picker">
+                <input matInput [matDatepicker]="picker" formControlName="fechaNacimiento">
                 <mat-hint>DD/MM/AAAA</mat-hint>
                 <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
                 <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="col-lg">
+                <mat-label>Correo electrónico</mat-label>
+                <input matInput type="text" id="email" formControlName="email">
             </mat-form-field>
         </div>
     </form>

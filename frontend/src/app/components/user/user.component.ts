@@ -30,6 +30,7 @@ export class UserComponent {
     docId: new FormControl(null, [Validators.required]),
     sex: new FormControl(null, [Validators.required]),
     fechaNacimiento: new FormControl(null, [Validators.required]),
+    email: new FormControl(null, [Validators.required, Validators.email])
   })
 
 }

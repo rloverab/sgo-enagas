@@ -308,7 +308,14 @@ def create_users_database():
 
 def preload_departments():
     DB_NAME = settings.DB_NAME
-    db = dbm.get_database(DB_NAME)
+
+    try:
+        db = dbm.get_database(DB_NAME)
+        print(f"✅ Base de datos '{DB_NAME}' ya existe.")
+    except NotFound as e:
+        db = dbm._server.create(DB_NAME)
+        print(str(e))
+
     departments: List[Department] = [        
         Department(
             _id= "dep:p",
@@ -387,15 +394,20 @@ def preload_departments():
         )
     ]
 
-    docs = db.save_bulk(
-        docs=[d.model_dump(mode="json") for d in departments]
-    )
+    for d in departments:
+        existing = db.get(docid=d.id)
+        
+        if existing:
+            d.rev = existing["_rev"]                
+        
+        result = db.save(doc=d.model_dump(mode="json", exclude_none=True, by_alias=True),)
+        print(result)    
 
-    print(docs)
+    # print(docs)
 
 
 # create_design_doc_users()
 # create_forms_database()
-create_activities_database()
-create_users_database()
-# preload_departments()
+# create_activities_database()
+# create_users_database()
+preload_departments()

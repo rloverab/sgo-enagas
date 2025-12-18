@@ -37,7 +37,7 @@
             </mat-form-field>
             <mat-form-field appearance="outline" class="col-lg-3">
                 <mat-label>Fecha de nacimiento</mat-label>
-                <input matInput [matDatepicker]="picker" formControlName="fechaNacimiento">
+                <input matInput [matDatepicker]="picker" id="fechaNacimiento" formControlName="fechaNacimiento">
                 <mat-hint>DD/MM/AAAA</mat-hint>
                 <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
                 <mat-datepicker #picker></mat-datepicker>

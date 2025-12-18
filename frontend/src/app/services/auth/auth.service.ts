@@ -14,6 +14,29 @@ export interface LoginResponse {
   };
 }
 
+export interface UserResponse {
+  email: string;
+  name1?: string;
+  name2?: string;
+  lastName1?: string;
+  lastName2?: string;
+  assignment?: string;
+  role?: string;
+}
+
+export interface RegisterRequest {
+  email: string;
+  password: string;
+  name1: string;
+  name2: string;
+  lastName1: string;
+  lastName2: string;
+  docId: string;
+  birthdate: Date;
+  assignment: string;
+  role: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -24,6 +47,40 @@ export class AuthService {
   public readonly isLoggedIn$ = this._isLoggedIn.asObservable() // Por convención, las variables Observables llevan el símbolo $ al final
 
   constructor() {}
+
+  async register(registerData: RegisterRequest) {
+    const url = `${this.API_URL}/auth/register`;
+    // const body = JSON.stringify({ email, password })
+    const body = JSON.stringify(registerData)
+
+    try{
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body
+      });
+
+      if (!response.ok) {
+        const error = await response
+        .json()
+        .catch(() => ({ detail: 'Error desconocido'}));
+        throw new Error(error.detail || 'Credenciales incorrectas')
+      }
+
+      const data: UserResponse = await response.json()
+
+      // // Guardar tokens y usuario en LocalStorage (solo por desarrollo, luego sera algo mejor)
+      // localStorage.setItem('access_token', data.access_token);
+      // localStorage.setItem('refresh_token', data.refresh_token);
+      // localStorage.setItem('user', JSON.stringify(data.user));
+
+      // this._isLoggedIn.next(true)
+      return data
+    }catch(error){
+      console.log('Register failed:', error);
+      return null;
+    }
+  }
 
   async login(email: string, password: string) {
     const url = `${this.API_URL}/auth/login`;

@@ -69,7 +69,12 @@ async def register_user(register_data: RegisterRequest):
         # )
         user_in_db = UserInDB.create(
             email=register_data.email,
-            name=register_data.name,
+            name_1=register_data.name_1,
+            name_2=register_data.name_2,
+            last_name_1=register_data.last_name_1,
+            last_name_2=register_data.last_name_2,
+            birthdate=register_data.birthdate,
+            sex=register_data.sex,
             password_hash=hashed_password
         )
 

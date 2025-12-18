@@ -193,16 +193,24 @@ def create_activities_database():
         }
     }
 
-    try:
-        existing = db.get("_design/activities")
+    existing = db.get("_design/activities")
+        
+    if existing:
         design_doc["_rev"] = existing["_rev"]
-        db.save(design_doc)
-        print("✅ Design document '_design/activities' actualizado.")
-    except NotFound:
-    # except Exception:
-        print(design_doc["views"]["list_view"]["map"])
-        db.save(design_doc)
-        print("✅ Design document '_design/activities' creado.")    
+    
+    result = db.save(design_doc)
+    print(result)
+
+    # try:
+    #     existing = db.get("_design/activities")
+    #     design_doc["_rev"] = existing["_rev"]
+    #     db.save(design_doc)
+    #     print("✅ Design document '_design/activities' actualizado.")
+    # except NotFound:
+    # # except Exception:
+    #     print(design_doc["views"]["list_view"]["map"])
+    #     db.save(design_doc)
+    #     print("✅ Design document '_design/activities' creado.")    
 
 def create_users_database():
     DB_NAME = settings.DB_NAME
@@ -297,14 +305,22 @@ def create_users_database():
         }
     }
 
-    try:
-        existing = db.get("_design/users")
+    existing = db.get("_design/users")
+        
+    if existing:
         design_doc["_rev"] = existing["_rev"]
-        db.save(design_doc)
-        print("✅ Design document '_design/users' actualizado.")
-    except NotFound:
-        db.save(design_doc)
-        print("✅ Design document '_design/users' creado.")
+    
+    result = db.save(design_doc)
+    print(result)
+
+    # try:
+    #     existing = db.get("_design/users")
+    #     design_doc["_rev"] = existing["_rev"]
+    #     db.save(design_doc)
+    #     print("✅ Design document '_design/users' actualizado.")
+    # except NotFound:
+    #     db.save(design_doc)
+    #     print("✅ Design document '_design/users' creado.")
 
 def preload_departments():
     DB_NAME = settings.DB_NAME
@@ -401,13 +417,13 @@ def preload_departments():
             d.rev = existing["_rev"]                
         
         result = db.save(doc=d.model_dump(mode="json", exclude_none=True, by_alias=True),)
-        print(result)    
+        print(result)
 
     # print(docs)
 
 
 # create_design_doc_users()
 # create_forms_database()
-# create_activities_database()
-# create_users_database()
+create_activities_database()
+create_users_database()
 preload_departments()

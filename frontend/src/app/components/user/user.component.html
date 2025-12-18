@@ -37,7 +37,7 @@
             </mat-form-field>
             <mat-form-field appearance="outline" class="col-lg-3">
                 <mat-label>Fecha de nacimiento</mat-label>
-                <input matInput [matDatepicker]="picker" id="fechaNacimiento" formControlName="fechaNacimiento">
+                <input matInput [matDatepicker]="picker" id="birthdate" formControlName="birthdate">
                 <mat-hint>DD/MM/AAAA</mat-hint>
                 <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
                 <mat-datepicker #picker></mat-datepicker>
@@ -46,6 +46,40 @@
                 <mat-label>Correo electrónico</mat-label>
                 <input matInput type="text" id="email" formControlName="email">
             </mat-form-field>
+        </div>
+        <mat-divider class="spacer"></mat-divider>
+        <h4>Datos administrativos</h4>
+        <div class="row">
+            <mat-form-field appearance="outline" class="col-lg">
+                <mat-label>Unidad de adscripción</mat-label>
+                <mat-select id="assignment" formControlName="assignment">
+                    @for (item of dependencias; track item.id) {
+                    <mat-option [value]="item.key">{{item.value}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <mat-divider class="spacer"></mat-divider>
+        <h4>Acceso</h4>
+        <div class="row">
+            <mat-form-field appearance="outline" class="col-lg">
+                <mat-label>Contraseña</mat-label>
+                <input matInput type="password" id="password" formControlName="password">
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="col-lg">
+                <mat-label>Confirmar contraseña</mat-label>
+                <input matInput type="password" id="confirmPassword" formControlName="confirmPassword">
+            </mat-form-field>
+        </div>
+        <div class="row">
+            <div class="button-container">
+                <button mat-raised-button>Reiniciar</button>
+                @if (form.valid) {
+                <button mat-raised-button color="primary">Procesar</button>
+                }@else {
+                <button mat-raised-button color="primary" disabled>Procesar</button>
+                }
+            </div>
         </div>
     </form>
 </div>

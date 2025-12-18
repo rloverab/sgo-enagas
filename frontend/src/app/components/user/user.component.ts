@@ -49,11 +49,11 @@ export class UserComponent {
   }
 
   register(){
-    let registerData: RegisterRequest = {}
+    // let registerData: RegisterRequest = {}
     const keys = Object.keys(this.form.controls)
 
     keys.forEach((key) => {
-      
+
     })
     
     

@@ -54,7 +54,7 @@
                 <mat-label>Unidad de adscripción</mat-label>
                 <mat-select id="assignment" formControlName="assignment">
                     @for (item of dependencias; track item.id) {
-                    <mat-option [value]="item.key">{{item.value}}</mat-option>
+                    <mat-option [value]="item.value">{{item.value}}</mat-option>
                     }
                 </mat-select>
             </mat-form-field>
@@ -75,7 +75,7 @@
             <div class="button-container">
                 <button mat-raised-button>Reiniciar</button>
                 @if (form.valid) {
-                <button mat-raised-button color="primary">Procesar</button>
+                <button mat-raised-button color="primary" (click)="onRegister()">Procesar</button>
                 }@else {
                 <button mat-raised-button color="primary" disabled>Procesar</button>
                 }

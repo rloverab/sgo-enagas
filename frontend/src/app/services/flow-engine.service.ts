@@ -153,9 +153,9 @@ export class FlowEngineService {
         case 'PH_CONTACTAR':
           component = PhContactarComponent
           break;
-        case 'DESIGNACION_PRINCIPAL':
-          component = PhDesignarComponent
-          break;
+        // case 'DESIGNACION_PRINCIPAL':
+        //   component = PhDesignarComponent
+        //   break;
         default:
           component = ConfirmDialogComponent
       }

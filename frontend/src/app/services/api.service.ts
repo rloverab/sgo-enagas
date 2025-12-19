@@ -13,7 +13,7 @@ import { GauFormOptions01 } from '../models/gau-form-options-01';
   providedIn: 'root'
 })
 export class ApiService {
-  // private url = "http://192.168.1.211:8000";
+  // private url = "http://sgo.enagas.gob.ve";
   private url = "http://localhost:8000";
 
   private filterAtributes(object: any, prefixes: string[]) {

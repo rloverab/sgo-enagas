@@ -13,11 +13,11 @@ from fastapi.middleware.cors import CORSMiddleware
 # db_form_name = settings.FORMS_DB
 
 app = FastAPI()
-# origins = [
-#     "http://localhost:4200",
-#     "http://sgo.enagas.gob.ve",    
-# ]
-origins = ["*"]
+origins = [
+    "http://localhost:4200",
+    "http://sgo.enagas.gob.ve",    
+]
+# origins = ["*"]
 
 app.add_middleware(
     CORSMiddleware,

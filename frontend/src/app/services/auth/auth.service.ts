@@ -2,14 +2,18 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
 export interface LoginResponse {
-  access_token: string;
-  refresh_token: string;
-  token_type: string;
+  accessToken: string;
+  refreshToken: string;
+  tokenType: string;
   user: {
-    id: string;
+    // id: string;
     email: string;
-    first_name: string;
-    last_name_1: string;
+    name1: string;
+    name2: string;
+    lastName1: string;
+    lastName2: string;
+    assignment: string;
+    role: string;
     // añade otros campos que devuelva tu API
   };
 }
@@ -25,16 +29,17 @@ export interface UserResponse {
 }
 
 export interface RegisterRequest {
-  email: string;
-  password: string;
-  name1: string;
-  name2: string;
-  lastName1: string;
-  lastName2: string;
-  docId: string;
-  birthdate: Date;
-  assignment: string;
-  role: string;
+  email?: string;
+  password?: string;
+  name1?: string;
+  name2?: string;
+  lastName1?: string;
+  lastName2?: string;
+  docId?: string;
+  // birthdate?: Date;
+  birthdate?: string;
+  assignment?: string;
+  role?: string;
 }
 
 @Injectable({
@@ -42,6 +47,7 @@ export interface RegisterRequest {
 })
 export class AuthService {
   private readonly API_URL = "http://127.0.0.1:8000";
+  // private readonly API_URL = "http://sgo.enagas.gob.ve";
 
   private _isLoggedIn = new BehaviorSubject<boolean>(this.hasToken());
   public readonly isLoggedIn$ = this._isLoggedIn.asObservable() // Por convención, las variables Observables llevan el símbolo $ al final
@@ -52,6 +58,7 @@ export class AuthService {
     const url = `${this.API_URL}/auth/register`;
     // const body = JSON.stringify({ email, password })
     const body = JSON.stringify(registerData)
+    console.log(body)
 
     try{
       const response = await fetch(url, {
@@ -68,13 +75,7 @@ export class AuthService {
       }
 
       const data: UserResponse = await response.json()
-
-      // // Guardar tokens y usuario en LocalStorage (solo por desarrollo, luego sera algo mejor)
-      // localStorage.setItem('access_token', data.access_token);
-      // localStorage.setItem('refresh_token', data.refresh_token);
-      // localStorage.setItem('user', JSON.stringify(data.user));
-
-      // this._isLoggedIn.next(true)
+      console.log(data)      
       return data
     }catch(error){
       console.log('Register failed:', error);
@@ -84,7 +85,7 @@ export class AuthService {
 
   async login(email: string, password: string) {
     const url = `${this.API_URL}/auth/login`;
-    const body = JSON.stringify({ email, password })
+    const body = JSON.stringify({ email, password })    
 
     try{
       const response = await fetch(url, {
@@ -101,10 +102,11 @@ export class AuthService {
       }
 
       const data: LoginResponse = await response.json()
+      console.log(data)
 
       // Guardar tokens y usuario en LocalStorage (solo por desarrollo, luego sera algo mejor)
-      localStorage.setItem('access_token', data.access_token);
-      localStorage.setItem('refresh_token', data.refresh_token);
+      localStorage.setItem('accessToken', data.accessToken);
+      localStorage.setItem('refreshToken', data.refreshToken);
       localStorage.setItem('user', JSON.stringify(data.user));
 
       this._isLoggedIn.next(true)
@@ -121,15 +123,15 @@ export class AuthService {
   }
 
   logout(): void {
-    localStorage.removeItem('access_token');
-    localStorage.removeItem('refresh_token');
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('refreshToken');
     localStorage.removeItem('user');
     this._isLoggedIn.next(false)
   }
 
   // Métodos de utilidad
   private hasToken(): boolean{
-    const token = localStorage.getItem('access_token');
+    const token = localStorage.getItem('accessToken');
     // return !!localStorage.getItem('auth_token'); // El uso de la doble negación es para convertir cualquier valor a su equivalente booleana
     if (!token) {
       return false;
@@ -154,7 +156,7 @@ export class AuthService {
   }
 
   getAccessToken(): string | null {
-    return localStorage.getItem('access_token');
+    return localStorage.getItem('accessToken');
   }
 
   // private async fetch(request: Request): Promise<any> {

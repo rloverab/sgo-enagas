@@ -41,23 +41,39 @@ export class UserComponent {
     email: new FormControl(null, [Validators.required, Validators.email]),
     assignment: new FormControl(null, [Validators.required]),
     password: new FormControl(null, [Validators.required]),
-    confirmPassword: new FormControl({value: null, disabled: true}, [Validators.required]),
+    confirmPassword: new FormControl({ value: null, disabled: true }, [Validators.required]),
   })
 
-  ngOnInit(){
+  ngOnInit() {
     this.dependencias = this.sharedOptionsService.dependencias
   }
 
-  register(){
+  async onRegister(): Promise<void> {
     // let registerData: RegisterRequest = {}
     const keys = Object.keys(this.form.controls)
+    let registerData: RegisterRequest = {}
 
-    keys.forEach((key) => {
+    for (const key of keys) {
+      const value = this.form.get(key)?.value
 
-    })
-    
-    
-    // this.authService.register()
+      if (value) {
+        if (value instanceof Date) {
+          registerData[key as keyof RegisterRequest] = value.toISOString().split("T")[0]          
+        }else{
+          registerData[key as keyof RegisterRequest] = value          
+        }
+        console.log(key, this.form.get(key)?.value)
+      }
+    }
+
+    // console.log(registerData)
+
+    const result = await this.authService.register(registerData)
+
+    if (result) {
+      console.log("Registro creado")
+    } else {
+      console.error("Error al registrar")
+    }   
   }
-
 }

@@ -21,15 +21,20 @@ class RefreshRequest(BaseModel):
 class RegisterRequest(BaseModel):
     email: EmailStr = Field(..., description="Email único del usuario")
     password: str = Field(..., min_length=8, description="Contraseña en texto plano (se hashea en backend)")
-    name_1: str = Field(..., min_length=1, max_length=50)
-    name_2: Optional[str] = Field(..., min_length=1, max_length=50)
-    last_name_1: str = Field(..., min_length=1, max_length=50)
-    last_name_2: Optional[str] = Field(..., min_length=1, max_length=50)
-    doc_id: str = Field(..., description="Documento de identidad")
+    name_1: str = Field(..., alias="name1", min_length=1, max_length=50)
+    name_2: Optional[str] = Field(default=None, alias="name2", min_length=1, max_length=50)
+    last_name_1: str = Field(..., alias="lastName1", min_length=1, max_length=50)
+    last_name_2: Optional[str] = Field(default=None, alias="lastName2", min_length=1, max_length=50)
+    doc_id: str = Field(..., alias="docId", description="Documento de identidad")
     birthdate: date = Field(..., description="Fecha de nacimiento")
     sex: str = Field(..., description="Sexo")
     assignment: str = Field(..., description="Unidad de adscripción")
     role: str = "user"
+
+    model_config = ConfigDict(
+        from_attributes=True,
+        populate_by_name=True
+    )
 
     @field_validator("email")
     @classmethod
@@ -83,10 +88,10 @@ class UserInDB(BaseDocument):
 class UserResponse(BaseModel):
     # id: str = Field(alias="_id")
     email: EmailStr
-    name_1: Optional[str] = None
-    name_2: Optional[str] = None
-    last_name_1: Optional[str] = None
-    last_name_2: Optional[str] = None
+    name_1: Optional[str] = Field(default=None, alias="name1")
+    name_2: Optional[str] = Field(default=None, alias="name2")
+    last_name_1: Optional[str] = Field(default=None, alias="lastName1")
+    last_name_2: Optional[str] = Field(default=None, alias="lastName2")
     assignment: Optional[str] = None
     role: str = "user"
 
@@ -96,10 +101,15 @@ class UserResponse(BaseModel):
     )
 
 class TokenResponse(BaseModel):
-    access_token: str
-    refresh_token: str
-    token_type: str = "bearer"
+    access_token: str = Field(..., alias="accessToken")
+    refresh_token: str = Field(..., alias="refreshToken")
+    token_type: str = Field(default="bearer", alias="tokenType")
     user: UserResponse
+
+    model_config = ConfigDict(
+        from_attributes=True,
+        populate_by_name=True
+    )
 
 class LogoutResponse(BaseModel):
     message: str = "Logged out successfully"

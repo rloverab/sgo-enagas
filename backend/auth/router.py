@@ -12,7 +12,7 @@ router = APIRouter(prefix="/auth", tags=["Autenticación"])
 @router.post("/login", response_model=TokenResponse)
 async def login(login_data: LoginRequest):
     try:
-        user_doc = user_repository.get_user_by_email(login_data.email)
+        user_doc = user_repository.get_user_by_email(login_data.email)        
 
         # Validar existencia
         if not user_doc:            
@@ -57,7 +57,9 @@ async def register_user(register_data: RegisterRequest):
     - El email debe ser único (se usa como _id en CouchDB).
     - La contraseña se hashea antes de guardar.
     """
+    print(register_data.model_dump_json(indent=4))
     try:
+        
         # 1. Hashear constraseña
         hashed_password = get_password_hash(register_data.password)
 
@@ -74,6 +76,7 @@ async def register_user(register_data: RegisterRequest):
             last_name_1=register_data.last_name_1,
             last_name_2=register_data.last_name_2,
             birthdate=register_data.birthdate,
+            assignment=register_data.assignment,
             sex=register_data.sex,
             password_hash=hashed_password
         )

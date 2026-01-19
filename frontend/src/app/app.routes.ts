@@ -2,14 +2,14 @@ import { Routes } from '@angular/router';
 import { canActivate, redirectToDashboardIfLoggedIn } from './services/auth/auth.guard';
 
 export const routes: Routes = [
-    { 
-        path: '', 
+    {
+        path: '',
         canActivate: [redirectToDashboardIfLoggedIn],
         children: []
         // redirectTo: '/login', 
         // pathMatch: 'full' 
     },
-        
+
 
     // Rutas públicas
     {
@@ -46,6 +46,11 @@ export const routes: Routes = [
             }
         ]
     },
+    {
+        path: 'user',
+        loadComponent: () => import("./components/user/user.component").then(c => c.UserComponent),
+        // canActivate: [canActivate]
+    }
     // {
     //     path: 'designar',
     //     loadComponent: () => import("./components/gau/ph-designar/ph-designar.component").then(c => c.PhDesignarComponent),

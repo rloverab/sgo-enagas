@@ -11,5 +11,6 @@ class BaseDocument(BaseModel):
     updated_at: Optional[datetime] = Field(alias='updatedAt', default_factory=lambda: datetime.now(timezone.utc))
 
     model_config = ConfigDict(
+        from_attributes=True,
         populate_by_name=True
     )   

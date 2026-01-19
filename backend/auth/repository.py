@@ -35,11 +35,13 @@ class UserRepository:
     
     def save_user(self, user_doc: UserInDB):
         try:
-            return self._db.save(user_doc.model_dump(
-                mode="json", 
-                exclude_none=True, 
-                by_alias=True
-            ))
+            return self._db.save(
+                user_doc.model_dump(
+                    mode="json", 
+                    exclude_none=True, 
+                    by_alias=True
+                )
+            )
         except Conflict:
             raise
     

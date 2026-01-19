@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { provideNativeDateAdapter } from '@angular/material/core';
+import { AbstractControl, FormControl, FormGroup, FormGroupDirective, NgForm, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
+import { ErrorStateMatcher, provideNativeDateAdapter } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -10,6 +10,48 @@ import { SharedOptionsService } from '../../services/shared-options.service';
 import { KeyValue } from '../../models/key-value';
 import { MatButtonModule } from '@angular/material/button';
 import { AuthService, RegisterRequest } from '../../services/auth/auth.service';
+
+export class CustomErrorStateMatcher implements ErrorStateMatcher {
+  isErrorState(control: AbstractControl | null, form: FormGroupDirective | NgForm | null): boolean {
+    const isSubmitted = form && form.submitted;
+
+    // Verifica si este control específico es 'confirmPassword'
+    // const isConfirmPasswordControl = control?.parent?.get('password') !== null && control?.parent?.get('confirmPassword') === control;
+
+    // if (isConfirmPasswordControl) {
+    //   // Para el campo confirmPassword, considera el error del grupo
+    //   const groupHasMismatchError = control?.parent?.hasError('mustMatch');
+    //   // El control debe ser inválido (por el error de grupo o local) y el grupo debe tener el error específico
+    //   // O que el formulario haya sido enviado
+    //   return !!(control && control.invalid && (groupHasMismatchError || isSubmitted));
+    // }
+
+    return !!(control && control.invalid && (control.dirty || control.touched || isSubmitted));
+  }
+}
+
+export function mustMatch(controlName: string, matchingControlName: string): ValidatorFn | null{
+  return (formGroup: AbstractControl) => {
+    const control = formGroup.get(controlName);
+    const matchingControl = formGroup.get(matchingControlName);
+
+    if (!control || !matchingControl) {
+      return null;
+    }
+
+    if (matchingControl.errors && !matchingControl.errors['mustMatch']) {
+      return null;
+    }
+
+    if (control.value !== matchingControl.value) {
+      matchingControl.setErrors({ mustMatch: true });
+    } else {
+      matchingControl.setErrors(null);
+    }
+
+    return null;
+  };
+}
 
 @Component({
   selector: 'app-user',
@@ -29,6 +71,7 @@ import { AuthService, RegisterRequest } from '../../services/auth/auth.service';
 export class UserComponent {
   private readonly sharedOptionsService = inject(SharedOptionsService)
   private readonly authService = inject(AuthService)
+
   dependencias: KeyValue[] = []
   form: FormGroup = new FormGroup({
     name1: new FormControl(null, [Validators.required]),
@@ -40,12 +83,23 @@ export class UserComponent {
     birthdate: new FormControl(null, [Validators.required]),
     email: new FormControl(null, [Validators.required, Validators.email]),
     assignment: new FormControl(null, [Validators.required]),
-    password: new FormControl(null, [Validators.required]),
-    confirmPassword: new FormControl({ value: null, disabled: true }, [Validators.required]),
-  })
+    password: new FormControl(null, [Validators.required, Validators.minLength(6)]),
+    confirmPassword: new FormControl(null, [Validators.required]),
+  }, { validators: mustMatch('password', 'confirmPassword') })
+
+
+  matcher = new CustomErrorStateMatcher()
 
   ngOnInit() {
     this.dependencias = this.sharedOptionsService.dependencias
+
+    this.form.get("password")?.valueChanges.subscribe(() => {
+      this.form.updateValueAndValidity()
+    })
+
+    this.form.get("confirmPassword")?.valueChanges.subscribe(() => {
+      this.form.updateValueAndValidity()
+    })
   }
 
   async onRegister(): Promise<void> {
@@ -58,9 +112,9 @@ export class UserComponent {
 
       if (value) {
         if (value instanceof Date) {
-          registerData[key as keyof RegisterRequest] = value.toISOString().split("T")[0]          
-        }else{
-          registerData[key as keyof RegisterRequest] = value          
+          registerData[key as keyof RegisterRequest] = value.toISOString().split("T")[0]
+        } else {
+          registerData[key as keyof RegisterRequest] = value
         }
         console.log(key, this.form.get(key)?.value)
       }
@@ -74,6 +128,6 @@ export class UserComponent {
       console.log("Registro creado")
     } else {
       console.error("Error al registrar")
-    }   
+    }
   }
 }

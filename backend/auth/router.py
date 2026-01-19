@@ -57,7 +57,6 @@ async def register_user(register_data: RegisterRequest):
     - El email debe ser único (se usa como _id en CouchDB).
     - La contraseña se hashea antes de guardar.
     """
-    print(register_data.model_dump_json(indent=4))
     try:
         
         # 1. Hashear constraseña
@@ -75,6 +74,7 @@ async def register_user(register_data: RegisterRequest):
             name_2=register_data.name_2,
             last_name_1=register_data.last_name_1,
             last_name_2=register_data.last_name_2,
+            doc_id=register_data.doc_id,
             birthdate=register_data.birthdate,
             assignment=register_data.assignment,
             sex=register_data.sex,
@@ -82,7 +82,8 @@ async def register_user(register_data: RegisterRequest):
         )
 
         # 3. Guardar en base de datos
-        saved_doc = user_repository.save_user(user_doc=user_in_db)
+        response = user_repository.save_user(user_doc=user_in_db)
+        saved_doc = user_repository.get_user_by_email(response[0])
 
         # 4. Mapear a respuesta pública
         user_response = UserResponse(**saved_doc)

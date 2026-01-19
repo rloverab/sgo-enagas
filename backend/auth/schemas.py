@@ -52,10 +52,10 @@ class RegisterRequest(BaseModel):
 class UserInDB(BaseDocument):    
     # Campos de dominio
     email: EmailStr
-    name_1: str
-    name_2: str
+    name_1: str = Field(..., alias="name1")
+    name_2: Optional[str] = Field(default=None, alias="name2")
     last_name_1: str = Field(..., alias="lastName1")
-    last_name_2: str = Field(..., alias="lastName2")
+    last_name_2: Optional[str] = Field(default=None, alias="lastName2")
     doc_id: str = Field(..., alias="docId")
     birthdate: date
     sex: str
@@ -69,7 +69,7 @@ class UserInDB(BaseDocument):
     )
 
     @classmethod
-    def create(cls, *, email: str, name_1: str, name_2: str, last_name_1: str, last_name_2: str, birthdate: date, sex: str, assignment: str, password_hash: str):
+    def create(cls, *, email: str, name_1: str, name_2: str, last_name_1: str, last_name_2: str, doc_id: str, birthdate: date, sex: str, assignment: str, password_hash: str):
         return cls(
             id=email,
             email=email,
@@ -77,6 +77,7 @@ class UserInDB(BaseDocument):
             name_2=name_2,
             last_name_1=last_name_1,
             last_name_2=last_name_2,
+            doc_id=doc_id,
             birthdate=birthdate,
             assignment=assignment,
             sex=sex,

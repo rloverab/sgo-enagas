@@ -6,7 +6,10 @@
         <div class="row">
             <mat-form-field appearance="outline" class="col-lg">
                 <mat-label>Primer nombre</mat-label>
-                <input matInput type="text" id="name1" formControlName="name1">
+                <input matInput type="text" id="name1" formControlName="name1" [errorStateMatcher]="matcher">
+                @if (form.get("name1")?.hasError("required")) {
+                <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
+                }
             </mat-form-field>
             <mat-form-field appearance="outline" class="col-lg">
                 <mat-label>Segundo nombre</mat-label>
@@ -16,7 +19,10 @@
         <div class="row"> -->
             <mat-form-field appearance="outline" class="col-lg">
                 <mat-label>Primer apellido</mat-label>
-                <input matInput type="text" id="lastName1" formControlName="lastName1">
+                <input matInput type="text" id="lastName1" formControlName="lastName1" [errorStateMatcher]="matcher">
+                @if (form.get("lastName1")?.hasError("required")) {
+                <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
+                }
             </mat-form-field>
             <mat-form-field appearance="outline" class="col-lg">
                 <mat-label>Segundo apellido</mat-label>
@@ -27,6 +33,9 @@
             <mat-form-field appearance="outline" class="col-lg-3">
                 <mat-label>Documento de identidad</mat-label>
                 <input matInput type="text" id="docId" formControlName="docId">
+                @if (form.get("docId")?.hasError("required")) {
+                <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
+                }
             </mat-form-field>
             <mat-form-field appearance="outline" class="col-lg-2">
                 <mat-label>Sexo</mat-label>
@@ -34,17 +43,30 @@
                     <mat-option value="m">Masculino</mat-option>
                     <mat-option value="f">Femenino</mat-option>
                 </mat-select>
+                @if (form.get("sex")?.hasError("required")) {
+                <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
+                }
             </mat-form-field>
             <mat-form-field appearance="outline" class="col-lg-3">
                 <mat-label>Fecha de nacimiento</mat-label>
-                <input matInput [matDatepicker]="picker" id="birthdate" formControlName="birthdate">
-                <mat-hint>DD/MM/AAAA</mat-hint>
+                <input matInput [matDatepicker]="picker" id="birthdate" formControlName="birthdate"
+                    placeholder="DD/MM/AAAA">
+                <!-- <mat-hint>DD/MM/AAAA</mat-hint> -->
                 <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
                 <mat-datepicker #picker></mat-datepicker>
+                @if (form.get("birthdate")?.hasError("required")) {
+                <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
+                }
             </mat-form-field>
             <mat-form-field appearance="outline" class="col-lg">
                 <mat-label>Correo electrónico</mat-label>
-                <input matInput type="text" id="email" formControlName="email">
+                <input matInput type="text" id="email" formControlName="email" [errorStateMatcher]="matcher">
+                @if (form.get("email")?.hasError("email") && !form.get("email")?.hasError("required")) {
+                <mat-error>Por favor, ingrese un correo válido</mat-error>
+                }
+                @if (form.get("email")?.hasError("required")) {
+                <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
+                }
             </mat-form-field>
         </div>
         <mat-divider class="spacer"></mat-divider>
@@ -52,11 +74,14 @@
         <div class="row">
             <mat-form-field appearance="outline" class="col-lg">
                 <mat-label>Unidad de adscripción</mat-label>
-                <mat-select id="assignment" formControlName="assignment">
+                <mat-select id="assignment" formControlName="assignment" [errorStateMatcher]="matcher">
                     @for (item of dependencias; track item.id) {
                     <mat-option [value]="item.value">{{item.value}}</mat-option>
                     }
                 </mat-select>
+                @if (form.get("assignment")?.hasError("required")) {
+                <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
+                }
             </mat-form-field>
         </div>
         <mat-divider class="spacer"></mat-divider>
@@ -64,21 +89,38 @@
         <div class="row">
             <mat-form-field appearance="outline" class="col-lg">
                 <mat-label>Contraseña</mat-label>
-                <input matInput type="password" id="password" formControlName="password">
+                <input matInput type="password" id="password" formControlName="password" [errorStateMatcher]="matcher">
+                @if (form.get("password")?.hasError("required")) {
+                <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
+                }
+                @if (form.get("password")?.hasError("minlength")) {
+                <mat-error>La contraseña debe tener por lo menos <strong>6 caracteres</strong></mat-error>
+                }
             </mat-form-field>
+
             <mat-form-field appearance="outline" class="col-lg">
                 <mat-label>Confirmar contraseña</mat-label>
-                <input matInput type="password" id="confirmPassword" formControlName="confirmPassword">
+                <input matInput type="password" id="confirmPassword" formControlName="confirmPassword" [errorStateMatcher]="matcher">
+                @if (form.get("confirmPassword")?.hasError("required") && !form.hasError("mustMatch")) {
+                <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
+                }
+                <!-- @if (form.hasError("mustMatch")) { -->
+                @if (form.get("confirmPassword")?.hasError("mustMatch")) {
+                <mat-error>Las contraseñas <strong>no coinciden</strong></mat-error>
+                }
             </mat-form-field>
         </div>
         <div class="row">
             <div class="button-container">
                 <button mat-raised-button>Reiniciar</button>
-                @if (form.valid) {
+                <button mat-raised-button color="primary" [disabled]="!form.valid" (click)="onRegister()">
+                    Procesar
+                </button>
+                <!-- @if (form.valid) {
                 <button mat-raised-button color="primary" (click)="onRegister()">Procesar</button>
                 }@else {
                 <button mat-raised-button color="primary" disabled>Procesar</button>
-                }
+                } -->
             </div>
         </div>
     </form>

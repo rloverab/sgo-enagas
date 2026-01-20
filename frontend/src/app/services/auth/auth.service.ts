@@ -37,8 +37,9 @@ export interface RegisterRequest {
   lastName2?: string;
   docId?: string;
   // birthdate?: Date;
-  birthdate?: string;
+  birthDate?: Date | string;
   assignment?: string;
+  sex?: string;
   role?: string;
 }
 
@@ -52,57 +53,46 @@ export class AuthService {
   private _isLoggedIn = new BehaviorSubject<boolean>(this.hasToken());
   public readonly isLoggedIn$ = this._isLoggedIn.asObservable() // Por convención, las variables Observables llevan el símbolo $ al final
 
-  constructor() {}
+  constructor() { }
 
   async register(registerData: RegisterRequest) {
     const url = `${this.API_URL}/auth/register`;
-    // const body = JSON.stringify({ email, password })
-    const body = JSON.stringify(registerData)
-    console.log(body)
 
-    try{
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body
-      });
+    console.log(JSON.stringify(registerData))
 
-      if (!response.ok) {
-        const error = await response
-        .json()
-        .catch(() => ({ detail: 'Error desconocido'}));
-        throw new Error(error.detail || 'Credenciales incorrectas')
-      }
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(registerData)
+    });
 
-      const data: UserResponse = await response.json()
-      console.log(data)      
-      return data
-    }catch(error){
-      console.log('Register failed:', error);
-      return null;
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({ detail: 'Error desconocido' }));
+      throw new Error(errorData.detail || 'Error al registrar el usuario')
     }
+
+    return await response.json()
   }
 
   async login(email: string, password: string) {
     const url = `${this.API_URL}/auth/login`;
-    const body = JSON.stringify({ email, password })    
+    const body = JSON.stringify({ email, password })
 
-    try{
+    try {
       const response = await fetch(url, {
         method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body
+        headers: { 'Content-Type': 'application/json' },
+        body: body
       });
 
       if (!response.ok) {
         const error = await response
-        .json()
-        .catch(() => ({ detail: 'Error desconocido'}));
+          .json()
+          .catch(() => ({ detail: 'Error desconocido' }));
         throw new Error(error.detail || 'Credenciales incorrectas')
       }
 
       const data: LoginResponse = await response.json()
-      console.log(data)
 
       // Guardar tokens y usuario en LocalStorage (solo por desarrollo, luego sera algo mejor)
       localStorage.setItem('accessToken', data.accessToken);
@@ -111,9 +101,9 @@ export class AuthService {
 
       this._isLoggedIn.next(true)
       return data
-    }catch(error){
+    } catch (error) {
       console.log('Login failed:', error);
-      return null;
+      throw error
     }
 
     // if (email && password) {
@@ -130,7 +120,7 @@ export class AuthService {
   }
 
   // Métodos de utilidad
-  private hasToken(): boolean{
+  private hasToken(): boolean {
     const token = localStorage.getItem('accessToken');
     // return !!localStorage.getItem('auth_token'); // El uso de la doble negación es para convertir cualquier valor a su equivalente booleana
     if (!token) {
@@ -140,7 +130,7 @@ export class AuthService {
     try {
       const payload = JSON.parse(atob(token.split('.')[1]));
       return payload.exp * 1000 > Date.now()
-    }catch(error){
+    } catch (error) {
       return false
     }
   }

@@ -75,7 +75,7 @@ async def register_user(register_data: RegisterRequest):
             last_name_1=register_data.last_name_1,
             last_name_2=register_data.last_name_2,
             doc_id=register_data.doc_id,
-            birthdate=register_data.birthdate,
+            birthdate=register_data.birth_date,
             assignment=register_data.assignment,
             sex=register_data.sex,
             password_hash=hashed_password

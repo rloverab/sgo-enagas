@@ -26,7 +26,7 @@ class RegisterRequest(BaseModel):
     last_name_1: str = Field(..., alias="lastName1", min_length=1, max_length=50)
     last_name_2: Optional[str] = Field(default=None, alias="lastName2", min_length=1, max_length=50)
     doc_id: str = Field(..., alias="docId", description="Documento de identidad")
-    birthdate: date = Field(..., description="Fecha de nacimiento")
+    birth_date: date = Field(..., alias="birthDate", description="Fecha de nacimiento")
     sex: str = Field(..., description="Sexo")
     assignment: str = Field(..., description="Unidad de adscripción")
     role: str = "user"

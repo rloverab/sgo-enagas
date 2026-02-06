@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, status
 # from pycouchdb.exceptions import NotFound, Conflict
-from backend.core.database import NotFound, Conflict
+from backend.core.database.manager import NotFound, Conflict
 
 from backend.auth.security import create_access_token, create_refresh_token, get_password_hash, verify_password
 

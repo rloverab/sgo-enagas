@@ -1,18 +1,18 @@
 <div class="login-container">
-    <form class="login-form" [formGroup]="form">
+    <form class="login-form" [formGroup]="loginForm" (submit)="onLogin()">
+        <!-- Dentro del <form>, antes de los campos reales -->
+        <input style="display:none; visibility:hidden;" tabindex="-1" aria-hidden="true" />
         <h4>Iniciar Sesión</h4>
         <mat-form-field appearance="outline" class="full-width">
             <mat-label>Correo electrónico</mat-label>
-            <input matInput type="email" name="email" formControlName="email">
+            <input matInput type="email" name="login_email" formControlName="loginEmail" autocomplete="email">
         </mat-form-field>
         <mat-form-field appearance="outline" class="full-width">
             <mat-label>Contraseña</mat-label>
-            <input matInput type="password" name="password" formControlName="password">
+            <input matInput type="password" name="login_password" formControlName="loginPassword"
+                autocomplete="current-password">
         </mat-form-field>
-        @if(form.invalid){
-            <button mat-raised-button color="primary" type="button" class="full-width" disabled>Ingresar</button>
-        }@else {            
-            <button mat-raised-button color="primary" type="button" class="full-width" (click)="onLogin()">Ingresar</button>
-        }        
+        <button mat-raised-button color="primary" type="submit" class="full-width"
+            [disabled]="loginForm.invalid">Ingresar</button>
     </form>
 </div>

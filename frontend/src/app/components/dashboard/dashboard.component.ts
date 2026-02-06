@@ -5,9 +5,10 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterModule, RouterOutlet } from "@angular/router";
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { map, shareReplay } from 'rxjs';
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '../../services/auth/auth.service';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-dashboard',
@@ -18,13 +19,16 @@ import { AuthService } from '../../services/auth/auth.service';
     RouterModule,
     RouterOutlet,
     AsyncPipe,
-    MatIconModule
+    MatIconModule,
+    UpperCasePipe,
+    TitleCasePipe
   ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css'
 })
 export class DashboardComponent {  
   private readonly authService = inject(AuthService)
+  protected user = toSignal(this.authService.user$)
   @ViewChild('sidenav') sidenav!: MatSidenav
   #breakpointObserver = inject(BreakpointObserver)
   isMobile$ = this.#breakpointObserver.observe([Breakpoints.Handset])

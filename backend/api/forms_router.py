@@ -8,7 +8,7 @@ from fastapi import APIRouter
 from backend.models.forms.base_form_model import BaseForm
 from backend.services.form_service import FormService
 # from main import app
-from backend.core.database import database_manager as dbm, Database, NotFound
+from backend.core.database.manager import database_manager as dbm, Database, NotFound
 from backend.core.config import settings
 
 router = APIRouter(

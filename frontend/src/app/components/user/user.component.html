@@ -1,6 +1,6 @@
 <div class="row mb-3">
     <h2>Crear Usuario</h2>
-    <form [formGroup]="form">
+    <form [formGroup]="form" autocomplete="off">
         <mat-divider class="spacer"></mat-divider>
         <h4>Datos personales</h4>
         <div class="row">
@@ -60,7 +60,7 @@
             </mat-form-field>
             <mat-form-field appearance="outline" class="col-lg">
                 <mat-label>Correo electrónico</mat-label>
-                <input matInput type="text" id="email" formControlName="email" [errorStateMatcher]="matcher">
+                <input matInput type="text" id="email" formControlName="email" [errorStateMatcher]="matcher" autocomplete="username">
                 @if (form.get("email")?.hasError("email") && !form.get("email")?.hasError("required")) {
                 <mat-error>Por favor, ingrese un correo válido</mat-error>
                 }
@@ -89,7 +89,7 @@
         <div class="row">
             <mat-form-field appearance="outline" class="col-lg">
                 <mat-label>Contraseña</mat-label>
-                <input matInput type="password" id="password" formControlName="password" [errorStateMatcher]="matcher">
+                <input matInput type="password" id="password" formControlName="password" [errorStateMatcher]="matcher" autocomplete="new-password">
                 @if (form.get("password")?.hasError("required")) {
                 <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
                 }
@@ -100,7 +100,7 @@
 
             <mat-form-field appearance="outline" class="col-lg">
                 <mat-label>Confirmar contraseña</mat-label>
-                <input matInput type="password" id="confirmPassword" formControlName="confirmPassword" [errorStateMatcher]="matcher">
+                <input matInput type="password" id="confirmPassword" formControlName="confirmPassword" [errorStateMatcher]="matcher" autocomplete="new-password">
                 @if (form.get("confirmPassword")?.hasError("required") && !form.hasError("mustMatch")) {
                 <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
                 }

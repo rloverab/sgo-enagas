@@ -36,7 +36,6 @@ export interface RegisterRequest {
   lastName1?: string;
   lastName2?: string;
   docId?: string;
-  // birthdate?: Date;
   birthDate?: Date | string;
   assignment?: string;
   sex?: string;
@@ -51,9 +50,26 @@ export class AuthService {
   // private readonly API_URL = "http://sgo.enagas.gob.ve";
 
   private _isLoggedIn = new BehaviorSubject<boolean>(this.hasToken());
+  private _user = new BehaviorSubject<UserResponse | null>(this.loadUserFromStorage())
+  public readonly user$ = this._user.asObservable();
   public readonly isLoggedIn$ = this._isLoggedIn.asObservable() // Por convención, las variables Observables llevan el símbolo $ al final
 
-  constructor() { }
+  constructor() {
+    // Al iniciar, carga el usuario si existe
+    const user = this.loadUserFromStorage();
+    if (user && this.hasToken()) {
+      this._user.next(user);
+      this._isLoggedIn.next(true);
+    } else {
+      this._user.next(null);
+      this._isLoggedIn.next(false);
+    }
+  }
+
+  private loadUserFromStorage(): UserResponse | null {
+    const userStr = localStorage.getItem('user');
+    return userStr ? JSON.parse(userStr) : null;
+  }
 
   async register(registerData: RegisterRequest) {
     const url = `${this.API_URL}/auth/register`;
@@ -76,13 +92,13 @@ export class AuthService {
 
   async login(email: string, password: string) {
     const url = `${this.API_URL}/auth/login`;
-    const body = JSON.stringify({ email, password })
+    // const body = JSON.stringify({ email, password })
 
     try {
       const response = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: body
+        body: JSON.stringify({ email, password })
       });
 
       if (!response.ok) {
@@ -99,6 +115,7 @@ export class AuthService {
       localStorage.setItem('refreshToken', data.refreshToken);
       localStorage.setItem('user', JSON.stringify(data.user));
 
+      this._user.next(data.user)
       this._isLoggedIn.next(true)
       return data
     } catch (error) {
@@ -116,6 +133,7 @@ export class AuthService {
     localStorage.removeItem('accessToken');
     localStorage.removeItem('refreshToken');
     localStorage.removeItem('user');
+    this._user.next(null)
     this._isLoggedIn.next(false)
   }
 

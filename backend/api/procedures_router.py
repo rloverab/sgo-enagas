@@ -5,7 +5,7 @@ import re
 from typing import Optional
 from fastapi import APIRouter, HTTPException, Query, status
 
-from backend.core.database import database_manager as dbm, Database, NotFound, Conflict
+from backend.core.database.manager import database_manager as dbm, Database, NotFound, Conflict
 from backend.core.config import settings
 from backend.core.email_sender import EmailSender
 from backend.models.procedures.gau_ph_model import GauPHProcedure

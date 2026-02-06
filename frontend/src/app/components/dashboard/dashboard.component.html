@@ -8,7 +8,10 @@
     }
   }
 
-  <span>pNombre pApellido - Unidad de adscripción</span>
+  @if(user(); as currentUser){
+    <span>{{currentUser.lastName1 | uppercase}}{{currentUser.lastName2 ? " " : ""}}{{currentUser.lastName2 | uppercase}}, {{currentUser.name1 | titlecase}}{{currentUser.name2 ? " " : ""}}{{ currentUser.name2 ? currentUser.name2 : "" | titlecase}} | {{currentUser.assignment}}</span>
+  }
+  
   <span class="spacer"></span>
   <!-- otros botones si los tienes -->
 </mat-toolbar>

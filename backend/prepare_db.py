@@ -1,7 +1,7 @@
 from typing import List
 from models.identity_model import Department
 from core.config import settings
-from core.database import database_manager as dbm, NotFound
+from backend.core.database.manager import database_manager as dbm, NotFound
 
 # def create_design_doc_users():
 #     DB_NAME = settings.DB_NAME

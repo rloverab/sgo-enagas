@@ -4,7 +4,7 @@ from backend.models.forms.base_form_model import BaseForm
 from backend.repositories.base_repository import BaseRepository
 from backend.services.counter_service import CounterService
 from backend.core.config import settings
-from backend.core.database import database_manager as dbm
+from backend.core.database.manager import database_manager as dbm
 
 class FormService:
     def __init__(self):

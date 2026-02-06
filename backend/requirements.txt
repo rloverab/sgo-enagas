@@ -9,3 +9,4 @@ fastapi[standard]==0.116.1
 # passlib
 pyjwt
 couchdb3
+bcrypt

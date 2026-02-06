@@ -1,7 +1,7 @@
 from typing import Dict, Optional
 from pydantic import BaseModel, Field
 from backend.auth.schemas import UserInDB
-from backend.core.database import database_manager as dbm, NotFound, Conflict
+from backend.core.database.manager import database_manager as dbm, NotFound, Conflict
 from backend.core.config import settings
 # from pycouchdb.exceptions import NotFound, Conflict
 

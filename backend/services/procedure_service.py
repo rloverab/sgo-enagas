@@ -5,7 +5,7 @@ from backend.models.procedures.base_procedure_model import BaseProcedure
 from backend.models.procedures.gau_ph_model import GauPHProcedure
 from backend.services.counter_service import CounterService
 from backend.core.config import settings
-from backend.core.database import database_manager as dbm
+from backend.core.database.manager import database_manager as dbm
 
 Procedure = Union[
     BaseProcedure, 
@@ -49,6 +49,7 @@ class ProcedureService:
 
         # Obtener el proximo ID secuencial
         counter_id = f"counter:{procedure.metadata.office.code}:{procedure.metadata.type.code}:{procedure.metadata.year:04d}:{procedure.metadata.month:02d}"
+        print(counter_id)
         seq_id = counter_service.get_next_id(counter_id=counter_id)
 
         # Convertir a dic listo para CouchDB

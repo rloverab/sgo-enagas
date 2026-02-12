@@ -2,7 +2,7 @@ from couchdb3 import Server as _Server
 from couchdb3.exceptions import NotFoundError as _NotFoundError, PreconditionFailedError as _PreconditionFailedError
 from couchdb3.database import Database
 
-from backend.core.database.exceptions import Conflict, NotFound, DatabaseConfigurationError
+from .exceptions import Conflict, NotFound, DatabaseConfigurationError
 
 from ..config import settings
 

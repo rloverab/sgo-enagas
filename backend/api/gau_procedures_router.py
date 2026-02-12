@@ -2,11 +2,16 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from fastapi import APIRouter
 
-from backend.core.email_sender import EmailSender
-from backend.core.config import settings
-from backend.models.log_model import Log
-from backend.models.procedures.gau_ph_model import GauPHProcedure
-from backend.services.procedure_service import ProcedureService
+# from backend.core.email_sender import EmailSender
+# from backend.core.config import settings
+# from backend.models.log_model import Log
+# from backend.models.procedures.gau_ph_model import GauPHProcedure
+# from backend.services.procedure_service import ProcedureService
+
+from ..core.email_sender import EmailSender
+from ..core.config import settings
+from ..models.procedures.gau_ph_model import GauPHProcedure
+from ..services.procedure_service import ProcedureService
 
 
 

@@ -1,7 +1,7 @@
-from typing import List
-from models.identity_model import Department
+
+from core.database.exceptions import NotFound
 from core.config import settings
-from backend.core.database.manager import database_manager as dbm, NotFound
+from core.database.manager import database_manager as dbm
 
 # def create_design_doc_users():
 #     DB_NAME = settings.DB_NAME
@@ -322,108 +322,108 @@ def create_users_database():
     #     db.save(design_doc)
     #     print("✅ Design document '_design/users' creado.")
 
-def preload_departments():
-    DB_NAME = settings.DB_NAME
+# def preload_departments():
+#     DB_NAME = settings.DB_NAME
 
-    try:
-        db = dbm.get_database(DB_NAME)
-        print(f"✅ Base de datos '{DB_NAME}' ya existe.")
-    except NotFound as e:
-        db = dbm._server.create(DB_NAME)
-        print(str(e))
+#     try:
+#         db = dbm.get_database(DB_NAME)
+#         print(f"✅ Base de datos '{DB_NAME}' ya existe.")
+#     except NotFound as e:
+#         db = dbm._server.create(DB_NAME)
+#         print(str(e))
 
-    departments: List[Department] = [        
-        Department(
-            _id= "dep:p",
-            name= "Presidencia",
-            code= "P"
-        ),
-        Department(
-            _id= "dep:vp",
-            name= "Vicepresidencia",
-            code= "VP"
-        ),
-        Department(
-            _id= "dep:oal",
-            name= "Oficina de Asistencia Legal",
-            code= "OAL"
-        ),
-        Department(
-            _id= "dep:se",
-            name= "Secretaría Ejecutiva",
-            code= "SE"
-        ),
-        Department(
-            _id= "dep:oas",
-            name= "Oficina de Administración y Servicios",
-            code= "OAS"
-        ),
-        Department(
-            _id= "dep:uas",
-            name= "Unidad de Administración y Servicios",
-            code= "OAS"
-        ),
-        Department(
-            _id= "dep:uf",
-            name= "Unidad de Finanzas",
-            code= "UF"
-        ),
-        Department(
-            _id= "dep:urh",
-            name= "Unidad de Recursos Humanos",
-            code= "URH"
-        ),
-        Department(
-            _id= "dep:us",
-            name= "Unidad de Sistemas",
-            code= "US"
-        ),
-        Department(
-            _id= "dep:cpp",
-            name= "Coordinación de Planes y Presupuesto",
-            code= "CPP"
-        ),
-        Department(
-            _id= "dep:cap",
-            name= "Coordinación de Asuntos Públicos",
-            code= "CAP"
-        ),
-        Department(
-            _id= "dep:cac",
-            name= "Coordinación de Archivo Central",
-            code= "CAC"
-        ),
-        Department(
-            _id= "dep:go",
-            name= "Gerencia de Operaciones",
-            code= "GO"
-        ),
-        Department(
-            _id= "dep:ge",
-            name= "Gerencia de Economía",
-            code= "GE"
-        ),
-        Department(
-            _id= "dep:gau",
-            name= "Gerencia de Atención a Usuarios",
-            code= "GAU"
-        )
-    ]
+#     departments: List[Department] = [        
+#         Department(
+#             _id= "dep:p",
+#             name= "Presidencia",
+#             code= "P"
+#         ),
+#         Department(
+#             _id= "dep:vp",
+#             name= "Vicepresidencia",
+#             code= "VP"
+#         ),
+#         Department(
+#             _id= "dep:oal",
+#             name= "Oficina de Asistencia Legal",
+#             code= "OAL"
+#         ),
+#         Department(
+#             _id= "dep:se",
+#             name= "Secretaría Ejecutiva",
+#             code= "SE"
+#         ),
+#         Department(
+#             _id= "dep:oas",
+#             name= "Oficina de Administración y Servicios",
+#             code= "OAS"
+#         ),
+#         Department(
+#             _id= "dep:uas",
+#             name= "Unidad de Administración y Servicios",
+#             code= "OAS"
+#         ),
+#         Department(
+#             _id= "dep:uf",
+#             name= "Unidad de Finanzas",
+#             code= "UF"
+#         ),
+#         Department(
+#             _id= "dep:urh",
+#             name= "Unidad de Recursos Humanos",
+#             code= "URH"
+#         ),
+#         Department(
+#             _id= "dep:us",
+#             name= "Unidad de Sistemas",
+#             code= "US"
+#         ),
+#         Department(
+#             _id= "dep:cpp",
+#             name= "Coordinación de Planes y Presupuesto",
+#             code= "CPP"
+#         ),
+#         Department(
+#             _id= "dep:cap",
+#             name= "Coordinación de Asuntos Públicos",
+#             code= "CAP"
+#         ),
+#         Department(
+#             _id= "dep:cac",
+#             name= "Coordinación de Archivo Central",
+#             code= "CAC"
+#         ),
+#         Department(
+#             _id= "dep:go",
+#             name= "Gerencia de Operaciones",
+#             code= "GO"
+#         ),
+#         Department(
+#             _id= "dep:ge",
+#             name= "Gerencia de Economía",
+#             code= "GE"
+#         ),
+#         Department(
+#             _id= "dep:gau",
+#             name= "Gerencia de Atención a Usuarios",
+#             code= "GAU"
+#         )
+#     ]
 
-    for d in departments:
-        existing = db.get(docid=d.id)
+#     for d in departments:
+#         existing = db.get(docid=d.id)
         
-        if existing:
-            d.rev = existing["_rev"]                
+#         if existing:
+#             d.rev = existing["_rev"]                
         
-        result = db.save(doc=d.model_dump(mode="json", exclude_none=True, by_alias=True),)
-        print(result)
+#         result = db.save(doc=d.model_dump(mode="json", exclude_none=True, by_alias=True),)
+#         print(result)
 
-    # print(docs)
+#     # print(docs)
 
 
 # create_design_doc_users()
 # create_forms_database()
 create_activities_database()
 create_users_database()
-preload_departments()
+# preload_departments()

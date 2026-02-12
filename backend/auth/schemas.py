@@ -2,7 +2,7 @@ from datetime import date
 from typing import Optional
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
-from backend.models.base_document_model import BaseDocument
+from ..models.base_document_model import BaseDocument
 
 
 # Entrada

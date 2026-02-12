@@ -12,6 +12,7 @@ import { KeyValue } from '../../models/key-value';
 import { MatButtonModule } from '@angular/material/button';
 import { AuthService, RegisterRequest } from '../../services/auth/auth.service';
 import { Router } from '@angular/router';
+import { Department } from '../../interfaces/deparment';
 
 export class CustomErrorStateMatcher implements ErrorStateMatcher {
   isErrorState(control: AbstractControl | null, form: FormGroupDirective | NgForm | null): boolean {
@@ -66,7 +67,9 @@ export class UserComponent {
   private router = inject(Router)
 
   minLengthPassword = 8
-  dependencias: KeyValue[] = []
+  // dependencias: KeyValue[] = []
+  dependencias: Department[] = []
+  selectedDependencia: Department | null = null
   form: FormGroup = new FormGroup({
     name1: new FormControl(null, [Validators.required]),
     name2: new FormControl(null, []),
@@ -77,6 +80,7 @@ export class UserComponent {
     birthDate: new FormControl(null, [Validators.required]),
     email: new FormControl(null, [Validators.required, Validators.email]),
     assignment: new FormControl(null, [Validators.required]),
+    position: new FormControl(null, [Validators.required]),
     password: new FormControl(null, [Validators.required, Validators.minLength(this.minLengthPassword)]),
     confirmPassword: new FormControl(null, [Validators.required]),
   }, { validators: mustMatch('password', 'confirmPassword') })
@@ -94,6 +98,17 @@ export class UserComponent {
     this.form.get("confirmPassword")?.valueChanges.subscribe(() => {
       this.form.updateValueAndValidity()
     })
+
+    this.form.get('assignment')?.valueChanges.subscribe(selectedDependencia => {
+      if (selectedDependencia) {
+        const dept = this.dependencias.find(d => d.name === selectedDependencia);
+        this.selectedDependencia = dept ?? null;
+      } else {
+        this.selectedDependencia = null;
+      }
+
+      this.form.get('position')?.reset()
+    })
   }
 
   async onRegister(): Promise<void> {
@@ -107,7 +122,7 @@ export class UserComponent {
     const rawData = this.form.getRawValue(); // Angular FormGroup method
 
     // Mapear solo los campos que existen en RegisterRequest
-    let registerData: RegisterRequest = {      
+    let registerData: RegisterRequest = {
       ...rawData,
     };
 
@@ -118,24 +133,24 @@ export class UserComponent {
 
     try {
       await this.authService.register(registerData);
-      
+
       this.snackBar.open("Usuario registrado exitósamente.", undefined, {
-        duration: 3000, 
+        duration: 3000,
         verticalPosition: 'top'
       })
       this.router.navigate(["/dashboard"])
     } catch (error) {
       if (error instanceof Error) {
         this.snackBar.open(`Error de registro: ${error.message}`, undefined, {
-          duration: 3000, 
+          duration: 3000,
           verticalPosition: 'top'
         })
       } else {
         this.snackBar.open(
           "Ocurrió un error inesperado al registrar.", undefined, {
-            duration: 3000, 
-            verticalPosition: 'top'
-          })
+          duration: 3000,
+          verticalPosition: 'top'
+        })
       }
     }
   }

@@ -60,7 +60,8 @@
             </mat-form-field>
             <mat-form-field appearance="outline" class="col-lg">
                 <mat-label>Correo electrónico</mat-label>
-                <input matInput type="text" id="email" formControlName="email" [errorStateMatcher]="matcher" autocomplete="username">
+                <input matInput type="text" id="email" formControlName="email" [errorStateMatcher]="matcher"
+                    autocomplete="username">
                 @if (form.get("email")?.hasError("email") && !form.get("email")?.hasError("required")) {
                 <mat-error>Por favor, ingrese un correo válido</mat-error>
                 }
@@ -76,7 +77,7 @@
                 <mat-label>Unidad de adscripción</mat-label>
                 <mat-select id="assignment" formControlName="assignment" [errorStateMatcher]="matcher">
                     @for (item of dependencias; track item.id) {
-                    <mat-option [value]="item.value">{{item.value}}</mat-option>
+                    <mat-option [value]="item.name">{{item.name}}</mat-option>
                     }
                 </mat-select>
                 @if (form.get("assignment")?.hasError("required")) {
@@ -84,23 +85,38 @@
                 }
             </mat-form-field>
         </div>
+        @if (selectedDependencia && selectedDependencia.positions && selectedDependencia.positions.length > 0) {
+        <div class="row">            
+            <mat-form-field appearance="outline" class="col-lg">
+                <mat-label>Función</mat-label>
+                <mat-select id="position" formControlName="position" [errorStateMatcher]="matcher">
+                    @for (item of selectedDependencia.positions; track $index) {
+                    <mat-option [value]="item.title">{{item.title}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        </div>
+        }
         <mat-divider class="spacer"></mat-divider>
         <h4>Acceso</h4>
         <div class="row">
             <mat-form-field appearance="outline" class="col-lg">
                 <mat-label>Contraseña</mat-label>
-                <input matInput type="password" id="password" formControlName="password" [errorStateMatcher]="matcher" autocomplete="new-password">
+                <input matInput type="password" id="password" formControlName="password" [errorStateMatcher]="matcher"
+                    autocomplete="new-password">
                 @if (form.get("password")?.hasError("required")) {
                 <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
                 }
                 @if (form.get("password")?.hasError("minlength")) {
-                <mat-error>La contraseña debe tener por lo menos <strong>{{minLengthPassword}} caracteres</strong></mat-error>
+                <mat-error>La contraseña debe tener por lo menos <strong>{{minLengthPassword}}
+                        caracteres</strong></mat-error>
                 }
             </mat-form-field>
 
             <mat-form-field appearance="outline" class="col-lg">
                 <mat-label>Confirmar contraseña</mat-label>
-                <input matInput type="password" id="confirmPassword" formControlName="confirmPassword" [errorStateMatcher]="matcher" autocomplete="new-password">
+                <input matInput type="password" id="confirmPassword" formControlName="confirmPassword"
+                    [errorStateMatcher]="matcher" autocomplete="new-password">
                 @if (form.get("confirmPassword")?.hasError("required") && !form.hasError("mustMatch")) {
                 <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
                 }

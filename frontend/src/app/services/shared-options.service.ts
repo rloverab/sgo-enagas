@@ -19,7 +19,9 @@ import { DIAMETRO_TUBERIAS } from '../data/diametro_tuberias.constants';
 import { SENALES_PANEL_CONTROL } from '../data/senales_panel_control.constants';
 import { CONDICIONES_DEMARCACIONES } from '../data/condiciones_demarcaciones.constants';
 import { CUANTIFICADORES_2 } from '../data/cuantificadores_2.constants';
-import { DEPENDENCIAS } from '../data/dependencias_constants';
+import { DEPENDENCIAS } from '../data/dependencias_v2_constants';
+import { Department } from '../interfaces/deparment';
+// import { DEPENDENCIAS } from '../data/dependencias_constants';
 
 @Injectable({
   providedIn: 'root'
@@ -100,7 +102,7 @@ export class SharedOptionsService {
     return CONDICIONES_DEMARCACIONES
   }
 
-  get dependencias(): KeyValue[]{
+  get dependencias(): Department[]{
     return DEPENDENCIAS
   }
 }

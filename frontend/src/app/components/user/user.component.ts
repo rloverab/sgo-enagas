@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { AbstractControl, FormControl, FormGroup, FormGroupDirective, NgForm, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, FormGroupDirective, NgForm, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
 import { ErrorStateMatcher, provideNativeDateAdapter } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatDividerModule } from '@angular/material/divider';
@@ -8,7 +8,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { SharedOptionsService } from '../../services/shared-options.service';
-import { KeyValue } from '../../models/key-value';
 import { MatButtonModule } from '@angular/material/button';
 import { AuthService, RegisterRequest } from '../../services/auth/auth.service';
 import { Router } from '@angular/router';
@@ -80,7 +79,7 @@ export class UserComponent {
     birthDate: new FormControl(null, [Validators.required]),
     email: new FormControl(null, [Validators.required, Validators.email]),
     assignment: new FormControl(null, [Validators.required]),
-    position: new FormControl(null, [Validators.required]),
+    position: new FormControl({ value: null, disabled: true }, [Validators.required]),
     password: new FormControl(null, [Validators.required, Validators.minLength(this.minLengthPassword)]),
     confirmPassword: new FormControl(null, [Validators.required]),
   }, { validators: mustMatch('password', 'confirmPassword') })
@@ -100,14 +99,30 @@ export class UserComponent {
     })
 
     this.form.get('assignment')?.valueChanges.subscribe(selectedDependencia => {
+      const position = this.form.get('position')
+
+      // position?.reset()
+
       if (selectedDependencia) {
         const dept = this.dependencias.find(d => d.name === selectedDependencia);
         this.selectedDependencia = dept ?? null;
+        position?.reset()
+
+
+        if (this.selectedDependencia && this.selectedDependencia.positions && this.selectedDependencia.positions.length > 0) {
+          position?.enable()
+        } else {
+          position?.disable()
+        }
+
       } else {
         this.selectedDependencia = null;
+        position?.reset()
+        position?.disable()
       }
 
-      this.form.get('position')?.reset()
+      // this.form.get('position')?.reset()
+      // position?.reset()
     })
   }
 

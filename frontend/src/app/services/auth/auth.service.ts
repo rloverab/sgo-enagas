@@ -74,10 +74,11 @@ export class AuthService {
   async register(registerData: RegisterRequest) {
     const url = `${this.API_URL}/auth/register`;
 
-    console.log(JSON.stringify(registerData))
+    // console.log(JSON.stringify(registerData))
 
     const response = await fetch(url, {
       method: 'POST',
+      mode: 'cors',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(registerData)
     });

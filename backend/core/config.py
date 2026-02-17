@@ -13,19 +13,17 @@ class Settings(BaseSettings):
     DB_CONN_PASSWORD: Optional[str]
     
     # Database names
-    DB_NAME_USERS: str = "users"
-    DB_NAME_FORMS: str = "forms"
-    DB_NAME_DEPARTMENTS: str = "departments"
-    DB_NAME_PROCEDURES: str = "procedures"
     DB_NAME: str = "sgo_db"
+    # DB_NAME_USERS: str = "users"
+    # DB_NAME_FORMS: str = "forms"
+    # DB_NAME_DEPARTMENTS: str = "departments"
+    # DB_NAME_PROCEDURES: str = "procedures"    
 
     # Security
     JWT_SECRET_KEY: Optional[str]
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
-    
-    
 
     #Email parameters
     EMAIL_ADDRESS: Optional[str]

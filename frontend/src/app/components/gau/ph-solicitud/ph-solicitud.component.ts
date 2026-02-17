@@ -22,16 +22,18 @@ import { Type } from '../../../models/type';
 import { User } from '../../../interfaces/user';
 import { HERMETICIDAD_STEPS_FULL } from '../../../data/hermeticidad_steps_full';
 import { Step } from '../../../interfaces/step_v2';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-ph-solicitud',
   imports: [
-    MatDividerModule, 
-    MatFormFieldModule, 
-    MatInputModule, 
-    MatSelectModule, 
-    FormsModule, 
-    ReactiveFormsModule, 
+    MatDividerModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    FormsModule,
+    ReactiveFormsModule,
     MatButtonModule
   ],
   templateUrl: './ph-solicitud.component.html',
@@ -41,7 +43,11 @@ export class PhSolicitudComponent {
   private sharedOptions: SharedOptionsService = inject(SharedOptionsService)
   readonly dialog = inject(MatDialog)
   private apiService: ApiService = inject(ApiService);
+  private snackBar = inject(MatSnackBar);
+  private router = inject(Router)
+  // private rootForm = inject(FormGroupDirective);
 
+  // matcher = new AppErrorStateMatcher()
   estados?: Estado[];
   municipios?: Municipio[];
   parroquias?: Parroquia[];
@@ -56,7 +62,7 @@ export class PhSolicitudComponent {
     phSolicitante: new FormControl(null, [Validators.required]),
     phDocumentoIdentidad: new FormControl(null, [Validators.required]),
     phTelefono: new FormControl(null, [Validators.required]),
-    phEmail: new FormControl(null, [Validators.required]),
+    phEmail: new FormControl(null, [Validators.required, Validators.email]),
     phEstado: new FormControl(null, [Validators.required]),
     phMunicipio: new FormControl({ value: null, disabled: true }, [Validators.required]),
     phParroquia: new FormControl({ value: null, disabled: true }, [Validators.required]),
@@ -83,7 +89,7 @@ export class PhSolicitudComponent {
   }
 
   ngOnInit() {
-    this.estados = this.sharedOptions.estados    
+    this.estados = this.sharedOptions.estados
     // this.apiService.getStepsPh().then(e => this.steps = e)
     this.steps = HERMETICIDAD_STEPS_FULL
     this.onSelectionChangeParroquia()
@@ -238,17 +244,22 @@ export class PhSolicitudComponent {
   }
 
   resetForm() {
-    const keys = Object.keys(this.form.controls)
+    // const keys = Object.keys(this.form.controls)
 
-    for (const key of keys) {
-      const field = this.form.get(key)
-      field?.setValue(undefined)
-    }
+    // for (const key of keys) {
+    //   const field = this.form.get(key)
+    //   field?.setValue(undefined)
+    // }
+
+    this.form.reset()    
+    // this.form.updateValueAndValidity()
+    // this.rootForm.resetForm()
 
     this.onSelectionChangeEstado()
     this.onSelectionChangeMunicipio()
     this.onSelectionChangeParroquia()
     this.onSelectionChangeTipoInmueble()
+    // this.form.markAsUntouched();
   }
 
   cancel() {
@@ -259,10 +270,14 @@ export class PhSolicitudComponent {
   }
   process() {
     // this.openDialogProcesar("175ms", "100ms")
-    this.submit()
+    this.onSubmit()
   }
 
-  submit() {
+  onSubmit() {
+    if (this.form.invalid) {
+      return;
+    }
+
     // let procedimiento: GauPH = new GauPH();
     let procedimiento: GauPH = {};
     // let solicitud: Solicitud = new Solicitud();
@@ -274,12 +289,12 @@ export class PhSolicitudComponent {
     let form = this.form;
     let keys = Object.keys(this.form.controls)
 
-    
-    metadata.office = new Type("gau","Gerencia de Atención a Usuarios")
-    metadata.type = new Type("ph","Prueba de Hermeticidad")
+
+    metadata.office = new Type("gau", "Gerencia de Atención a Usuarios")
+    metadata.type = new Type("ph", "Prueba de Hermeticidad")
     log.message = this.steps?.at(0)?.description
-    const user:User = {
-      role:[],
+    const user: User = {
+      role: [],
       person: {
         firstName: "Solicitante",
         secondName: undefined,
@@ -290,10 +305,10 @@ export class PhSolicitudComponent {
     }
 
     log.user = user
-    procedimiento.metadata = metadata    
-    
+    procedimiento.metadata = metadata
 
-    if (!procedimiento.logs){
+
+    if (!procedimiento.logs) {
       procedimiento.logs = []
     }
 
@@ -310,9 +325,9 @@ export class PhSolicitudComponent {
 
           k = k.charAt(0).toLocaleLowerCase() + k.slice(1)
 
-          if (value.nombre === undefined) {            
+          if (value.nombre === undefined) {
             solicitud[k as keyof Solicitud] = typeof value == "string" ? value.trim() : value;
-          }else{
+          } else {
             solicitud[k as keyof Solicitud] = value.nombre.trim();
           }
         }
@@ -321,14 +336,38 @@ export class PhSolicitudComponent {
 
     metadata.descrip = `${metadata.type.detail}. ${solicitud.detalleInmueble1}. ${solicitud.estado}. ${solicitud.municipio}. ${solicitud.parroquia}`
     procedimiento.solicitud = solicitud;
-    procedimiento.steps = this.steps    
+    procedimiento.steps = this.steps
     // procedimiento.nextStep = procedimiento.getStep('PH_NOTIFICAR_SA')
     // procedimiento.executedSteps = this.steps && this.steps.length > 0 ? [{ step: this.steps[0], user: user}] : []
-    procedimiento.executedSteps = [{step: this.steps ? this.steps[0] : undefined, user: user}]
+    procedimiento.executedSteps = [{ step: this.steps ? this.steps[0] : undefined, user: user }]
     // procedimiento.nextStep = this.steps ? this.steps[0] : undefined
     procedimiento.currentStepId = "DESIGNACION_PRINCIPAL"
     procedimiento.status = Status.PENDING
-    console.log(procedimiento)
-    this.apiService.createDocumentGauPh(procedimiento)
+
+    // this.apiService.createDocumentGauPh(procedimiento)
+
+    try {
+      this.apiService.createDocumentGauPhV2(procedimiento)
+
+      this.snackBar.open("Solicitud registrada exitósamente.", undefined, {
+        duration: 3000,
+        verticalPosition: 'top'
+      })
+      this.router.navigate(["/dashboard"])
+
+    } catch (error) {
+      if (error instanceof Error) {
+        this.snackBar.open(`Error de registro: ${error.message}`, undefined, {
+          duration: 3000,
+          verticalPosition: 'top'
+        })
+      } else {
+        this.snackBar.open(
+          "Ocurrió un error inesperado al registrar la solicitud.", undefined, {
+          duration: 3000,
+          verticalPosition: 'top'
+        })
+      }
+    }
   }
 }

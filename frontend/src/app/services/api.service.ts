@@ -172,6 +172,26 @@ export class ApiService {
     return result
   }
 
+  async createDocumentGauPhV2(data: GauPH) {
+    const url = `${this.url}/api/activities/`;
+
+    console.log(JSON.stringify(data))
+
+    const response = await fetch(url, {
+      method: 'POST',
+      mode: 'cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({ detail: 'Error desconocido' }));
+      throw new Error(errorData.detail || 'Error al registrar el solicitud')
+    }
+
+    return await response.json()
+  }
+
   // async updateDocumentProcedure(record: Record<string,any>): Promise<ProcessExtract | undefined> {
   async updateDocumentProcedure(record: Record<string, any>): Promise<ProcessExtract> {
     const request = new Request(`${this.url}/api/activities/${record["_id"]}`, {

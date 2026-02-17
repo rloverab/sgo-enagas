@@ -12,6 +12,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { AuthService, RegisterRequest } from '../../services/auth/auth.service';
 import { Router } from '@angular/router';
 import { Department } from '../../interfaces/deparment';
+import { AppErrorStateMatcher } from '../../utils/app-error-state-matcher';
 
 export class CustomErrorStateMatcher implements ErrorStateMatcher {
   isErrorState(control: AbstractControl | null, form: FormGroupDirective | NgForm | null): boolean {
@@ -65,6 +66,7 @@ export class UserComponent {
   private snackBar = inject(MatSnackBar);
   private router = inject(Router)
 
+  matcher = new AppErrorStateMatcher()
   minLengthPassword = 8
   // dependencias: KeyValue[] = []
   dependencias: Department[] = []
@@ -85,7 +87,7 @@ export class UserComponent {
   }, { validators: mustMatch('password', 'confirmPassword') })
 
 
-  matcher = new CustomErrorStateMatcher()
+  // matcher = new CustomErrorStateMatcher()
 
   ngOnInit() {
     this.dependencias = this.sharedOptionsService.dependencias

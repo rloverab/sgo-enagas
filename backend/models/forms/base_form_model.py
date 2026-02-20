@@ -2,8 +2,8 @@ from typing import Optional
 
 from pydantic import ConfigDict, Field
 
-# from backend.models.base_document_model import BaseDocument
-from ..base_document_model import BaseDocument
+from backend.models.base_document_model import BaseDocument
+# from ..base_document_model import BaseDocument
 
 
 

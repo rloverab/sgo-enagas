@@ -4,7 +4,9 @@ import jwt
 import bcrypt
 # from passlib.context import CryptContext
 # from backend.core.config import settings
-from ..core.config import settings
+# from ..core.config import settings
+
+from backend.core.config import settings
 
 # pwd_context = CryptContext(schemes=["bcrypt"]) # Faltó el parametro deprecated. Averiguar para que servía
 

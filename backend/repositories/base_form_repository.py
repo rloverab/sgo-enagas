@@ -1,8 +1,8 @@
-# from backend.models.base_document_model import BaseDocument
-# from backend.repositories.base_repository import BaseRepository
+from backend.models.base_document_model import BaseDocument
+from backend.repositories.base_repository import BaseRepository
 
-from ..models.base_document_model import BaseDocument
-from ..repositories.base_repository import BaseRepository
+# from ..models.base_document_model import BaseDocument
+# from ..repositories.base_repository import BaseRepository
 
 
 class BaseFormRepository(BaseRepository):

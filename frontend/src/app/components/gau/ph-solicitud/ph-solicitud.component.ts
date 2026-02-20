@@ -238,28 +238,17 @@ export class PhSolicitudComponent {
       data: data
     }).afterClosed().subscribe(result => {
       if (result) {
-        this.resetForm()
+        this.onReset()
       }
     });
   }
 
-  resetForm() {
-    // const keys = Object.keys(this.form.controls)
-
-    // for (const key of keys) {
-    //   const field = this.form.get(key)
-    //   field?.setValue(undefined)
-    // }
-
-    this.form.reset()    
-    // this.form.updateValueAndValidity()
-    // this.rootForm.resetForm()
-
+  onReset() {
+    this.form.reset()
     this.onSelectionChangeEstado()
     this.onSelectionChangeMunicipio()
     this.onSelectionChangeParroquia()
     this.onSelectionChangeTipoInmueble()
-    // this.form.markAsUntouched();
   }
 
   cancel() {

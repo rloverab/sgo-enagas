@@ -1,9 +1,14 @@
 from fastapi import APIRouter, HTTPException, status
 
-from ..core.database.exceptions import NotFound, Conflict
-from ..auth.security import create_access_token, create_refresh_token, get_password_hash, verify_password
-from .schemas import LoginRequest, RegisterRequest, TokenResponse, UserInDB, UserResponse
-from .repository import user_repository
+from backend.core.database.exceptions import NotFound, Conflict
+from backend.auth.security import create_access_token, create_refresh_token, get_password_hash, verify_password
+from backend.auth.schemas import LoginRequest, RegisterRequest, TokenResponse, UserInDB, UserResponse
+from backend.auth.repository import user_repository
+
+# from ..core.database.exceptions import NotFound, Conflict
+# from ..auth.security import create_access_token, create_refresh_token, get_password_hash, verify_password
+# from .schemas import LoginRequest, RegisterRequest, TokenResponse, UserInDB, UserResponse
+# from .repository import user_repository
 
 router = APIRouter(prefix="/auth", tags=["Autenticación"])
 
@@ -74,7 +79,8 @@ async def register_user(register_data: RegisterRequest):
             last_name_2=register_data.last_name_2,
             doc_id=register_data.doc_id,
             birthdate=register_data.birth_date,
-            assignment=register_data.assignment,
+            department=register_data.department,
+            position=register_data.position,
             sex=register_data.sex,
             password_hash=hashed_password
         )

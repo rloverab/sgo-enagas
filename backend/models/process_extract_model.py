@@ -2,19 +2,19 @@ from typing import List, Optional
 
 from pydantic import ConfigDict, Field
 
-# from backend.enums.status_enum import Status
-# from backend.models.base_document_model import BaseDocument
-# from backend.models.executed_step_model import ExecutedStep
-# from backend.models.log_model import Log
-# from backend.models.metadata_model import Metadata
-# from backend.models.step_v2_model import Step
+from backend.enums.status_enum import Status
+from backend.models.base_document_model import BaseDocument
+from backend.models.executed_step_model import ExecutedStep
+from backend.models.log_model import Log
+from backend.models.metadata_model import Metadata
+from backend.models.step_v2_model import Step
 
-from ..enums.status_enum import Status
-from ..models.base_document_model import BaseDocument
-from ..models.executed_step_model import ExecutedStep
-from ..models.log_model import Log
-from ..models.metadata_model import Metadata
-from ..models.step_v2_model import Step
+# from ..enums.status_enum import Status
+# from ..models.base_document_model import BaseDocument
+# from ..models.executed_step_model import ExecutedStep
+# from ..models.log_model import Log
+# from ..models.metadata_model import Metadata
+# from ..models.step_v2_model import Step
 
 class ProcessExtract(BaseDocument):
     metadata: Optional[Metadata] = Field(default=None)

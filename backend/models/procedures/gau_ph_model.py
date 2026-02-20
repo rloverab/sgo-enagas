@@ -1,15 +1,15 @@
 from typing import List, Optional
 from pydantic import BaseModel, Field
 
-# from backend.enums.status_enum import Status
-# from backend.models.executed_step_model import ExecutedStep
-# from backend.models.procedures.base_procedure_model import BaseProcedure
-# from backend.models.step_v2_model import Step
+from backend.enums.status_enum import Status
+from backend.models.executed_step_model import ExecutedStep
+from backend.models.procedures.base_procedure_model import BaseProcedure
+from backend.models.step_v2_model import Step
 
-from ...enums.status_enum import Status
-from ..executed_step_model import ExecutedStep
-from .base_procedure_model import BaseProcedure
-from ..step_v2_model import Step
+# from ...enums.status_enum import Status
+# from ..executed_step_model import ExecutedStep
+# from .base_procedure_model import BaseProcedure
+# from ..step_v2_model import Step
 
 class Solicitud(BaseModel):
     origen: Optional[str] = Field(default=None)

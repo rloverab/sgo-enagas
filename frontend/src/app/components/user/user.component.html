@@ -75,12 +75,12 @@
         <div class="row">
             <mat-form-field appearance="outline" class="col-lg">
                 <mat-label>Unidad de adscripción</mat-label>
-                <mat-select id="assignment" formControlName="assignment" [errorStateMatcher]="matcher">
+                <mat-select id="department" formControlName="department" [errorStateMatcher]="matcher">
                     @for (item of dependencias; track item.id) {
                     <mat-option [value]="item.name">{{item.name}}</mat-option>
                     }
                 </mat-select>
-                @if (form.get("assignment")?.hasError("required")) {
+                @if (form.get("department")?.hasError("required")) {
                 <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
                 }
             </mat-form-field>

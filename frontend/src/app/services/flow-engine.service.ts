@@ -150,8 +150,8 @@ export class FlowEngineService {
 
       let component: any;
       switch (currentStep.id) {
-        case 'PH_CONTACTAR':
-          component = PhContactarComponent
+        case 'DESIGNACION_PRINCIPAL':
+          component = PhDesignarComponent
           break;
         // case 'DESIGNACION_PRINCIPAL':
         //   component = PhDesignarComponent

@@ -240,12 +240,23 @@ def create_users_database():
             "by-id-document": {
                 "map": """
                 function(doc) {
-                    if (doc.type === 'user' && doc.idDocument) {
-                        emit(doc.idDocument, doc);
+                    if (doc.type === 'user' && doc.docId) {
+                        emit(doc.docId, doc);
                     }
                 }
                 """
             },
+            # Listar por departamento y posición
+            "by-department-position": {
+                "map": """
+                function(doc) {
+                    if (doc.type === 'user' && doc.department && doc.position) {
+                        emit([doc.department, doc.position],null);
+                    }
+                }
+                """
+            },
+
             # Listar usuarios activos por departamento
             # "active_by_department": {
             #     "map": """

@@ -14,10 +14,6 @@ class Settings(BaseSettings):
     
     # Database names
     DB_NAME: str = "sgo_db"
-    # DB_NAME_USERS: str = "users"
-    # DB_NAME_FORMS: str = "forms"
-    # DB_NAME_DEPARTMENTS: str = "departments"
-    # DB_NAME_PROCEDURES: str = "procedures"    
 
     # Security
     JWT_SECRET_KEY: Optional[str]

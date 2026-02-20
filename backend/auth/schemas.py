@@ -2,8 +2,11 @@ from datetime import date
 from typing import Optional
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
-from ..models.base_document_model import BaseDocument
+from backend.models.base_document_model import BaseDocument
 
+# from models.base_document_model import BaseDocument
+
+# from ..models.base_document_model import BaseDocument
 
 # Entrada
 class LoginRequest(BaseModel):
@@ -28,7 +31,8 @@ class RegisterRequest(BaseModel):
     doc_id: str = Field(..., alias="docId", description="Documento de identidad")
     birth_date: date = Field(..., alias="birthDate", description="Fecha de nacimiento")
     sex: str = Field(..., description="Sexo")
-    assignment: str = Field(..., description="Unidad de adscripción")
+    department: str = Field(..., description="Unidad de adscripción")
+    position: str = Field(..., description="Posición dentro de la unidad")
     role: str = "user"
 
     model_config = ConfigDict(
@@ -59,7 +63,8 @@ class UserInDB(BaseDocument):
     doc_id: str = Field(..., alias="docId")
     birthdate: date
     sex: str
-    assignment: str
+    department: str
+    position: str
     password_hash: str = Field(..., alias="passwordHash")
     role: str = "user"
     type: str = "user"    
@@ -69,7 +74,7 @@ class UserInDB(BaseDocument):
     )
 
     @classmethod
-    def create(cls, *, email: str, name_1: str, name_2: str, last_name_1: str, last_name_2: str, doc_id: str, birthdate: date, sex: str, assignment: str, password_hash: str):
+    def create(cls, *, email: str, name_1: str, name_2: str, last_name_1: str, last_name_2: str, doc_id: str, birthdate: date, sex: str, department: str, position: str, password_hash: str):
         return cls(
             id=email,
             email=email,
@@ -79,7 +84,8 @@ class UserInDB(BaseDocument):
             last_name_2=last_name_2,
             doc_id=doc_id,
             birthdate=birthdate,
-            assignment=assignment,
+            department=department,
+            position=position,
             sex=sex,
             password_hash=password_hash
         )
@@ -93,7 +99,8 @@ class UserResponse(BaseModel):
     name_2: Optional[str] = Field(default=None, alias="name2")
     last_name_1: Optional[str] = Field(default=None, alias="lastName1")
     last_name_2: Optional[str] = Field(default=None, alias="lastName2")
-    assignment: Optional[str] = None
+    department: Optional[str] = None
+    position: Optional[str] = None
     role: str = "user"
 
     model_config = ConfigDict(

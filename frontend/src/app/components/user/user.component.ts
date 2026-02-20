@@ -80,7 +80,7 @@ export class UserComponent {
     sex: new FormControl(null, [Validators.required]),
     birthDate: new FormControl(null, [Validators.required]),
     email: new FormControl(null, [Validators.required, Validators.email]),
-    assignment: new FormControl(null, [Validators.required]),
+    department: new FormControl(null, [Validators.required]),    
     position: new FormControl({ value: null, disabled: true }, [Validators.required]),
     password: new FormControl(null, [Validators.required, Validators.minLength(this.minLengthPassword)]),
     confirmPassword: new FormControl(null, [Validators.required]),
@@ -100,7 +100,7 @@ export class UserComponent {
       this.form.updateValueAndValidity()
     })
 
-    this.form.get('assignment')?.valueChanges.subscribe(selectedDependencia => {
+    this.form.get('department')?.valueChanges.subscribe(selectedDependencia => {
       const position = this.form.get('position')
 
       // position?.reset()

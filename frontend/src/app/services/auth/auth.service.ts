@@ -12,7 +12,7 @@ export interface LoginResponse {
     name2: string;
     lastName1: string;
     lastName2: string;
-    assignment: string;
+    department: string;
     role: string;
     // añade otros campos que devuelva tu API
   };
@@ -24,7 +24,7 @@ export interface UserResponse {
   name2?: string;
   lastName1?: string;
   lastName2?: string;
-  assignment?: string;
+  department?: string;
   role?: string;
 }
 
@@ -37,7 +37,8 @@ export interface RegisterRequest {
   lastName2?: string;
   docId?: string;
   birthDate?: Date | string;
-  assignment?: string;
+  department?: string;
+  function?: string;
   sex?: string;
   role?: string;
 }

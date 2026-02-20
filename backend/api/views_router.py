@@ -13,7 +13,7 @@ router = APIRouter(
 @router.get(
         path="/{doc_id}",
         response_model=List[UserResponse],
-        summary="Obtener un formulario mediante su ID",
+        summary="Obtener una lista de usuarios usando la Unidad de Adscripción y sus función",
         description="Devuelve las respuestas de un formulario determinado"
 )
 async def get_users():

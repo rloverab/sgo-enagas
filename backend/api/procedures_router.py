@@ -2,21 +2,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 import re
 from typing import Optional
-from fastapi import APIRouter, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 
+from backend.auth.security import get_current_user
 from backend.core.database.manager import database_manager as dbm, Database
 from backend.core.database.exceptions import NotFound, Conflict
 from backend.core.config import settings
 from backend.core.email_sender import EmailSender
 from backend.models.procedures.gau_ph_model import GauPHProcedure
 from backend.models.process_extract_model import ProcessExtract
-
-# from ..core.database.manager import database_manager as dbm, Database
-# from ..core.database.exceptions import NotFound, Conflict
-# from ..core.config import settings
-# from ..core.email_sender import EmailSender
-# from ..models.procedures.gau_ph_model import GauPHProcedure
-# from ..models.process_extract_model import ProcessExtract
 
 router = APIRouter(
     prefix="/api/activities",
@@ -43,11 +37,12 @@ async def get_procedure(doc_id: str):
         )
 
 @router.get(
-    path="/",
+    path="",
     summary="Lista de procedimientos registrados",
     description="Devuelve una lista de procedimientos registrados"
 )
 async def get_list_procedures(
+    # current_user: dict = Depends(get_current_user), 
     office: Optional[str] = Query(None, description="Oficina"),
     type: Optional[str] = Query(None, description="Tipo de proceso"),
     year: Optional[int] = Query(None, description="Año"),

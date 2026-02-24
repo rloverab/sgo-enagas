@@ -1,14 +1,12 @@
 from datetime import datetime, timedelta, timezone
-from fastapi import HTTPException
+from fastapi import Depends, HTTPException, status
+from fastapi.security import OAuth2PasswordBearer
 import jwt
 import bcrypt
-# from passlib.context import CryptContext
-# from backend.core.config import settings
-# from ..core.config import settings
 
 from backend.core.config import settings
 
-# pwd_context = CryptContext(schemes=["bcrypt"]) # Faltó el parametro deprecated. Averiguar para que servía
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
 
 def get_password_hash(password: str) -> str:
     salt = bcrypt.gensalt(rounds=12)
@@ -24,7 +22,8 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
 def create_access_token(data: dict) -> str:
     to_encode = data.copy()
     expire = datetime.now(timezone.utc) + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
-    to_encode.update({"exp": expire, "type": "refresh"})
+    # to_encode.update({"exp": expire, "type": "refresh"})
+    to_encode.update({"exp": expire, "type": "access"})
     return jwt.encode(to_encode, settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM)
 
 def create_refresh_token(data: dict) -> str:
@@ -33,10 +32,30 @@ def create_refresh_token(data: dict) -> str:
     to_encode.update({"exp": expire, "type": "refresh"})
     return jwt.encode(to_encode, settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM)
 
-def decode_token(token: str) -> str:
+def decode_token(token: str) -> dict:
+    """Decodifica y valida el token JWT."""
     try:
-        return jwt.encode(token, settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM)
+        payload = jwt.decode(token, settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM)
+        return payload
     except jwt.ExpiredSignatureError:
-        raise HTTPException(status_code=401, detail="Token expired")
+        raise HTTPException(status_code=401, detail="Token expirado")
     except jwt.InvalidTokenError:
-        raise HTTPException(status_code=401, detail="Invalid token")
+        raise HTTPException(status_code=401, detail="Token inválido")
+    
+async def get_current_user(token: str = Depends(oauth2_scheme)) -> dict:
+    """
+    Dependencia para proteger endpoints.
+    Extrae el token del header, lo decodifica y devuelve los datos del usuario.
+    """
+    payload = decode_token(token)
+    
+    # Validar que el payload tenga la información necesaria
+    user_id = payload.get("sub") # O "user_id", según lo que guardes
+    if user_id is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Credenciales no válidas",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    
+    return payload

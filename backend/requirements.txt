@@ -10,3 +10,4 @@ fastapi[standard]==0.116.1
 pyjwt
 couchdb3
 bcrypt
+jsmin

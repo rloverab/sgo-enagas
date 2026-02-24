@@ -31,8 +31,10 @@ from backend.api.forms_router import router as router_forms
 from backend.api.procedures_router import router as router_procedures
 from backend.api.gau_procedures_router import router as router_gau_procedures
 from backend.auth.router import router as router_auth
+from backend.api.users_router import router as router_users
 
 app.include_router(router=router_forms)
 app.include_router(router=router_procedures)
 app.include_router(router=router_gau_procedures)
 app.include_router(router=router_auth)
+app.include_router(router=router_users)

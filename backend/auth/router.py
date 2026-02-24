@@ -3,7 +3,7 @@ from fastapi import APIRouter, HTTPException, status
 from backend.core.database.exceptions import NotFound, Conflict
 from backend.auth.security import create_access_token, create_refresh_token, get_password_hash, verify_password
 from backend.auth.schemas import LoginRequest, RegisterRequest, TokenResponse, UserInDB, UserResponse
-from backend.auth.repository import user_repository
+from backend.repositories.users_repository import users_repository
 
 # from ..core.database.exceptions import NotFound, Conflict
 # from ..auth.security import create_access_token, create_refresh_token, get_password_hash, verify_password
@@ -15,7 +15,7 @@ router = APIRouter(prefix="/auth", tags=["Autenticación"])
 @router.post("/login", response_model=TokenResponse)
 async def login(login_data: LoginRequest):
     try:
-        user_doc = user_repository.get_user_by_email(login_data.email)        
+        user_doc = users_repository.get_user_by_email(login_data.email)        
 
         # Validar existencia
         if not user_doc:            
@@ -86,8 +86,8 @@ async def register_user(register_data: RegisterRequest):
         )
 
         # 3. Guardar en base de datos
-        response = user_repository.save_user(user_doc=user_in_db)
-        saved_doc = user_repository.get_user_by_email(response[0])
+        response = users_repository.save_user(user_doc=user_in_db)
+        saved_doc = users_repository.get_user_by_email(response[0])
 
         # 4. Mapear a respuesta pública
         user_response = UserResponse(**saved_doc)

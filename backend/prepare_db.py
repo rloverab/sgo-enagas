@@ -1,7 +1,8 @@
 
-from core.database.exceptions import NotFound
-from core.config import settings
-from core.database.manager import database_manager as dbm
+from backend.core.database.exceptions import NotFound
+from backend.core.config import settings
+from backend.core.database.manager import database_manager as dbm
+from jsmin import jsmin
 
 # def create_design_doc_users():
 #     DB_NAME = settings.DB_NAME
@@ -65,7 +66,7 @@ def create_forms_database():
         },
         "views": {
             "list_view": {
-            "map": """function(doc) {
+            "map": jsmin("""function(doc) {
                     if (doc.formOffice && doc.formYear && doc.formMonth) {
                         emit(
                             [doc.formOffice, doc.formYear, doc.formMonth, doc.formId],
@@ -83,11 +84,11 @@ def create_forms_database():
                             }
                         );
                     }
-                }"""
+                }""")
             }
         },
         "updates": {
-            "partial_update": """function(doc, req) {
+            "partial_update": jsmin("""function(doc, req) {
                 if (!doc) {
                     return [null, "Documento no existe"]
                 }
@@ -99,7 +100,7 @@ def create_forms_database():
                 }
                 return [doc, "Actualizado"]
             }
-            """
+            """)
         }
     }
 
@@ -112,7 +113,7 @@ def create_forms_database():
         db.save(design_doc)
         print("✅ Design document '_design/forms' creado.")
 
-def create_activities_database():
+def create_activities_ddoc():
     DB_NAME = settings.DB_NAME
 
     try:
@@ -139,7 +140,7 @@ def create_activities_database():
         },
         "views": {
             "list_view": {
-            "map": """function(doc) {
+            "map": jsmin("""function(doc) {
                     if (doc.metadata.office.code && doc.metadata.year && doc.metadata.month) {
                         emit(
                             [doc.metadata.office.code, doc.metadata.year, doc.metadata.month, doc.metadata.seqId],
@@ -165,11 +166,11 @@ def create_activities_database():
                             }
                         );
                     }
-                }"""
+                }""")
             }
         },
         "updates": {
-            "partial_update": """function(doc, req) {
+            "partial_update": jsmin("""function(doc, req) {
                 if (!doc) {
                     return [null, JSON.stringify({error: "not_found", reason: "Documento no existe"})];
                 }
@@ -189,7 +190,7 @@ def create_activities_database():
                 doc.updatedAt = new Date().toISOString();
                 return [doc, JSON.stringify({ok: true, updated: Object.keys(updates)})];
             }
-            """
+            """)
         }
     }
 
@@ -212,7 +213,7 @@ def create_activities_database():
     #     db.save(design_doc)
     #     print("✅ Design document '_design/activities' creado.")    
 
-def create_users_database():
+def create_users_ddoc():
     DB_NAME = settings.DB_NAME
 
     try:
@@ -228,33 +229,45 @@ def create_users_database():
         "views": {
             # Buscar usuario por email (para login)
             "by-email": {
-                "map": """
+                "map": jsmin("""
                 function(doc) {
                     if (doc.type === 'user' && doc.email) {
                         emit(doc.email, doc);
                     }
                 }
-                """
+                """)
             },
             # Buscar usuario por documento de identidad
             "by-id-document": {
-                "map": """
+                "map": jsmin("""
                 function(doc) {
                     if (doc.type === 'user' && doc.docId) {
                         emit(doc.docId, doc);
                     }
                 }
-                """
+                """)
             },
             # Listar por departamento y posición
             "by-department-position": {
-                "map": """
+                "map": jsmin("""
                 function(doc) {
                     if (doc.type === 'user' && doc.department && doc.position) {
-                        emit([doc.department, doc.position],null);
+                        emit(
+                            [doc.department, doc.position],
+                            {
+                                email: doc.email,
+                                name1: doc.name1,
+                                name2: doc.name2,
+                                lastName1: doc.lastName1,
+                                lastName2: doc.lastName2,
+                                department: doc.department,
+                                position: doc.position,
+                                role: doc.role
+                            }
+                        );
                     }
                 }
-                """
+                """)
             },
 
             # Listar usuarios activos por departamento
@@ -292,7 +305,7 @@ def create_users_database():
             # }
         },
         "updates": {
-            "partial_update": """function(doc, req) {
+            "partial_update": jsmin("""function(doc, req) {
                 if (!doc) {
                     return [null, JSON.stringify({error: "not_found", reason: "Documento no existe"})];
                 }
@@ -312,7 +325,7 @@ def create_users_database():
                 doc.updatedAt = new Date().toISOString();
                 return [doc, JSON.stringify({ok: true, updated: Object.keys(updates)})];
             }
-            """
+            """)
         }
     }
 
@@ -435,6 +448,6 @@ def create_users_database():
 
 # create_design_doc_users()
 # create_forms_database()
-create_activities_database()
-create_users_database()
+create_activities_ddoc()
+create_users_ddoc()
 # preload_departments()

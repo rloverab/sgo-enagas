@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { GoFormOptions01 } from '../models/go-form-options-01';
 import { Session } from '../models/session';
 import { GoForm01 } from '../interfaces/go-form-01';
@@ -8,11 +8,14 @@ import { GauPH } from '../interfaces/gau-ph';
 import { Step } from '../interfaces/step';
 import { ProcessExtract } from '../interfaces/process_extract';
 import { GauFormOptions01 } from '../models/gau-form-options-01';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ApiService {
+  private http = inject(HttpClient)
   // private url = "http://sgo.enagas.gob.ve";
   private url = "http://localhost:8000";
 
@@ -215,7 +218,35 @@ export class ApiService {
     year?: Number,
     month?: Number,
     seqId?: Number
-  ): Promise<ProcessExtract[] | []> {
+  ): Promise<ProcessExtract[]> { 
+    let params = new HttpParams();
+    
+    if (office) params = params.set('office', office);
+    if (type) params = params.set('type', type);
+    if (year) params = params.set('year', year.toString());
+    if (month) params = params.set('month', month.toString());
+    if (seqId) params = params.set('seqId', seqId.toString());
+
+    const apiUrl = `${this.url}/api/activities`;
+
+    try{
+      const observable = this.http.get<ProcessExtract[]>(apiUrl, { params });
+      const data = await firstValueFrom(observable);
+      
+      return data;
+    }catch(error){
+      this.handleError('getListProcedures', error);
+      return [];
+    }
+  }
+
+  async getListProceduresOld(
+    office?: string,
+    type?: string,
+    year?: Number,
+    month?: Number,
+    seqId?: Number
+  ): Promise<ProcessExtract[] | []> {    
     const params = new URLSearchParams();
 
     if (office !== undefined) params.append('office', office);
@@ -360,5 +391,26 @@ export class ApiService {
         next: 'FIN_PROCESO'
       }
     ]
+  }
+
+  // Método auxiliar para manejar errores consistentemente
+  private handleError(methodName: string, error: unknown): void {
+    let message = 'Error desconocido';
+
+    if (error instanceof HttpErrorResponse) {
+      // Errores de HTTP (4xx, 5xx)
+      if (error.error?.detail) {
+        message = error.error.detail; // Mensaje del backend FastAPI
+      } else if (error.error?.message) {
+        message = error.error.message;
+      } else {
+        message = `HTTP ${error.status}: ${error.statusText}`;
+      }
+    } else if (error instanceof Error) {
+      message = error.message;
+    }
+
+    console.error(`❌ Error en ${methodName}:`, message);
+    // Aquí podrías añadir un servicio de notificaciones (toast/snackbar)
   }
 }

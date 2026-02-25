@@ -42,7 +42,7 @@ async def get_procedure(doc_id: str):
     description="Devuelve una lista de procedimientos registrados"
 )
 async def get_list_procedures(
-    # current_user: dict = Depends(get_current_user), 
+    current_user: dict = Depends(get_current_user), 
     office: Optional[str] = Query(None, description="Oficina"),
     type: Optional[str] = Query(None, description="Tipo de proceso"),
     year: Optional[int] = Query(None, description="Año"),

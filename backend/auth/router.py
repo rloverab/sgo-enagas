@@ -41,12 +41,16 @@ async def login(login_data: LoginRequest):
         # 5. Mapear usuario a esquema
         user = UserResponse(**user_doc)
 
-        return TokenResponse(
+        token_response = TokenResponse(
             access_token=access_token,
             refresh_token=refresh_token,
             token_type="bearer",
             user=user
-        )    
+        )
+
+        # print(token_response.model_dump_json(indent=4, by_alias=True))
+
+        return token_response
     except NotFound:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

@@ -20,8 +20,15 @@ router = APIRouter(
         description="Devuelve una lista de usuarios usando como filtro opcional la Unidad de Adscripción y sus función"
 )
 def get_users(
-    # current_user: dict = Depends(get_current_user), 
+    current_user: dict = Depends(get_current_user), 
     department: Optional[str] = Query(None), 
     position: Optional[str] = Query(None)
 ):
     return users_repository.get_users(department=department, position=position)
+
+@router.get("/test/decode")
+async def test_decode(token: str):
+    """Endpoint temporal para probar decodificación: /test/decode?token=xyz"""
+    from backend.auth.security import decode_token
+    payload = decode_token(token)
+    return {"payload": payload}

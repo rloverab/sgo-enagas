@@ -1,5 +1,6 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { BehaviorSubject, first, firstValueFrom } from 'rxjs';
 
 export interface LoginResponse {
   accessToken: string;
@@ -47,6 +48,7 @@ export interface RegisterRequest {
   providedIn: 'root'
 })
 export class AuthService {
+  private http = inject(HttpClient)
   private readonly API_URL = "http://127.0.0.1:8000";
   // private readonly API_URL = "http://sgo.enagas.gob.ve";
 
@@ -93,6 +95,29 @@ export class AuthService {
   }
 
   async login(email: string, password: string) {
+    const url = `${this.API_URL}/auth/login`;
+
+    const observable = this.http.post<LoginResponse>(url, {email, password});
+
+    try{
+      const data = await firstValueFrom(observable)
+
+      // Guardar tokens y usuario en LocalStorage (solo por desarrollo, luego sera algo mejor)
+      localStorage.setItem('accessToken', data.accessToken);
+      localStorage.setItem('refreshToken', data.refreshToken);
+      localStorage.setItem('user', JSON.stringify(data.user));
+
+      this._user.next(data.user)
+      this._isLoggedIn.next(true)
+      
+      return data
+    }catch(error){
+      console.error('Login failed:', error);
+      throw error;
+    }
+  }
+
+  async loginOld(email: string, password: string) {
     const url = `${this.API_URL}/auth/login`;
     // const body = JSON.stringify({ email, password })
 

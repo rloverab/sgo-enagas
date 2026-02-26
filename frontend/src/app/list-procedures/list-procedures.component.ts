@@ -73,7 +73,7 @@ export class ListProceduresComponent {
   }
 
   updateDataSources() {
-    this.apiService.getListProcedures(
+    this.apiService.getActivities(
       undefined,
       undefined,
       undefined,

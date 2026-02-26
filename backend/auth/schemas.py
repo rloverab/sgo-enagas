@@ -121,3 +121,12 @@ class TokenResponse(BaseModel):
 
 class LogoutResponse(BaseModel):
     message: str = "Logged out successfully"
+
+# Esquema para la petición de refresh
+class RefreshRequest(BaseModel):
+    refresh_token: str
+
+# Esquema para la respuesta (solo necesitamos el nuevo access token)
+class RefreshResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"

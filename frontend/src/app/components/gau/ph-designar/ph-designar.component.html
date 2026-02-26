@@ -8,7 +8,7 @@
                 <mat-label>Supervisor</mat-label>
                 <mat-select id="phSupervisores" formControlName="phSupervisores">
                     @for (supervisor of supervisores; track $index) {
-                    <mat-option [value]="supervisor">{{supervisor}}</mat-option>
+                    <mat-option [value]="supervisor">{{`${supervisor.name1} ${supervisor.lastName1}` | titlecase}}</mat-option>
                     }
                 </mat-select>
             </mat-form-field>
@@ -18,7 +18,7 @@
                 <mat-label>Técnicos</mat-label>
                 <mat-select id="phTecnicos" formControlName="phTecnicos" multiple>
                     @for (tecnico of tecnicos; track $index) {
-                    <mat-option [value]="tecnico">{{tecnico}}</mat-option>
+                    <mat-option [value]="tecnico">{{`${tecnico.name1} ${tecnico.lastName1}` | titlecase}}</mat-option>
                     }
                 </mat-select>
             </mat-form-field>

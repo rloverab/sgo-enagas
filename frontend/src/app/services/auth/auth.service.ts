@@ -26,6 +26,7 @@ export interface UserResponse {
   lastName1?: string;
   lastName2?: string;
   department?: string;
+  position?: string;
   role?: string;
 }
 
@@ -154,6 +155,39 @@ export class AuthService {
     //   localStorage.setItem('auth_token', 'fake-jwt-token');
     //   this._isLoggedIn.next(true)
     // }
+  }
+
+  /**
+   * Solicita un nuevo access_token usando el refresh_token guardado.
+   */
+  async refreshToken(): Promise<string> {
+    const refreshToken = localStorage.getItem('refreshToken');
+    
+    if (!refreshToken) {
+      throw new Error('No hay refresh token disponible');
+    }
+
+    try {
+      const response = await firstValueFrom(
+        this.http.post<{ accessToken: string }>(`${this.API_URL}/auth/refresh`, {
+          refresh_token: refreshToken
+        })
+      );
+
+      const newAccessToken = response.accessToken;
+      
+      // Actualizar el token en localStorage
+      localStorage.setItem('accessToken', newAccessToken);
+      
+      console.log('✅ Token renovado exitosamente');
+      return newAccessToken;
+
+    } catch (error) {
+      console.error('❌ Fallo al renovar token:', error);
+      // Si falla la renovación (ej. refresh expirado), limpiar sesión
+      this.logout(); 
+      throw error;
+    }
   }
 
   logout(): void {

@@ -10,6 +10,7 @@ import { ProcessExtract } from '../interfaces/process_extract';
 import { GauFormOptions01 } from '../models/gau-form-options-01';
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
+import { UserResponse } from './auth/auth.service';
 
 @Injectable({
   providedIn: 'root'
@@ -212,7 +213,7 @@ export class ApiService {
     return result
   }
 
-  async getListProcedures(
+  async getActivities(
     office?: string,
     type?: string,
     year?: Number,
@@ -235,68 +236,10 @@ export class ApiService {
       
       return data;
     }catch(error){
-      this.handleError('getListProcedures', error);
+      this.handleError('getActivities', error);
       return [];
     }
-  }
-
-  async getListProceduresOld(
-    office?: string,
-    type?: string,
-    year?: Number,
-    month?: Number,
-    seqId?: Number
-  ): Promise<ProcessExtract[] | []> {    
-    const params = new URLSearchParams();
-
-    if (office !== undefined) params.append('office', office);
-    if (type !== undefined) params.append('type', type);
-    if (year !== undefined) params.append('year', year.toString());
-    if (month !== undefined) params.append('month', month.toString());
-    if (seqId !== undefined) params.append('seqId', seqId.toString());
-
-    const queryString = params.toString()
-    const url = `${this.url}/api/activities${queryString ? `?${queryString}` : ''}`;
-
-    try {
-      const request = new Request(url, {
-        method: 'GET',
-        mode: 'cors',
-        headers: { 'Content-Type': 'application/json' }
-      });
-
-      const response = await fetch(request);
-
-      if (!response.ok) {
-        let detail: string | undefined;
-
-        try {
-          const errorData = await response.json();
-          detail = errorData?.message || errorData?.detail || String(errorData);
-        } catch {
-          detail = `HTTP ${response.status} ${response.statusText}`
-        }
-
-        throw new Error(detail || 'Error desconocido en la solicitud');
-      }
-
-      const data: ProcessExtract[] = await response.json();
-      return data;
-    } catch (error) {
-      console.log('Error en getLostProcedures:', error);
-      return []
-    }
-
-
-    // const request = new Request(url, {
-    //   method: "GET",
-    //   mode: "cors",
-    //   headers: { 'Content-Type': 'application/json' },
-    //   // body: JSON.stringify(data)
-    // });
-    // let result = await this.fetch(request)
-    // return result
-  }
+  } 
 
   async getStepsPh(): Promise<Step[]> {
     return [
@@ -391,6 +334,25 @@ export class ApiService {
         next: 'FIN_PROCESO'
       }
     ]
+  }
+
+  async getUsers(department?: string, position?: string ): Promise<UserResponse[]> {
+    let params = new HttpParams();
+    
+    if (department) params = params.set('department', department);
+    if (position) params = params.set('position', position);
+
+    const apiUrl = `${this.url}/api/users`;
+
+    try {
+      const observable = this.http.get<UserResponse[]>(apiUrl, { params });
+      const data = await firstValueFrom(observable);
+
+      return data;
+    }catch(error){
+      this.handleError('getUsers', error)
+      return []
+    }
   }
 
   // Método auxiliar para manejar errores consistentemente

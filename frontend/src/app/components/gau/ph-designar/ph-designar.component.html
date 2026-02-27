@@ -1,7 +1,7 @@
 <h2 mat-dialog-title>{{data.title}}</h2>
 <form [formGroup]="form" (ngSubmit)="onSubmit()">
     <mat-dialog-content>
-        <h6><strong>Departamento: </strong>PLACEHOLDER</h6>
+        <!-- <h6><strong>Departamento: </strong>PLACEHOLDER</h6> -->
 
         <div class="row">
             <mat-form-field appearance="outline" class="col-lg">
@@ -25,8 +25,8 @@
         </div>
 
     </mat-dialog-content>
-    <mat-dialog-actions>
-        <button matButton mat-dialog-close>{{data.cancelText}}</button>
-        <button matButton mat-dialog-close type="submit">{{data.confirmText}}</button>
+    <mat-dialog-actions align="center">
+        <button matButton="elevated" mat-dialog-close>{{data.cancelText}}</button>
+        <button matButton="elevated" mat-dialog-close type="submit" [disabled]="form.invalid" color="primary">{{data.confirmText}}</button>
     </mat-dialog-actions>
 </form>

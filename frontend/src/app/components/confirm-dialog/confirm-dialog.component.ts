@@ -18,9 +18,8 @@ export class ConfirmDialogComponent {
   isDecision: boolean = this.nextStep ? Object.keys(this.nextStep?.transitions).length > 1 : false;
 
   ngOnInit(){    
-    console.log(this.nextStep)
-  }
-  
+    // console.log(this.nextStep)
+  }  
 
   confirm(text: string): void {
     this.dialogRef.close(text);

@@ -111,7 +111,7 @@ export class ListProceduresComponent {
   openDialogEjecutar(processExtract: ProcessExtract) {
     switch (processExtract.metadata?.office?.code) {
       case 'gau': // Solo PH por el momento
-        this.flowEngineService.openDialogForCurrentStep(processExtract)
+        this.flowEngineService.openDialogCurrentStep(processExtract)
         .then(selection => {          
           this.flowEngineService.executeStep(processExtract,this.user,selection)
           .then(result => {

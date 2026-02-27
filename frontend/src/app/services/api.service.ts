@@ -198,6 +198,29 @@ export class ApiService {
 
   // async updateDocumentProcedure(record: Record<string,any>): Promise<ProcessExtract | undefined> {
   async updateDocumentProcedure(record: Record<string, any>): Promise<ProcessExtract> {
+    const cleanRecord = JSON.parse(JSON.stringify(record, (key, value) => {
+      return value === undefined ? null : value;
+    }));
+
+    console.log(cleanRecord)
+    
+    const apiUrl = `${this.url}/api/activities/${record["_id"]}`;
+
+    try {
+      const observable = this.http.patch<ProcessExtract>(apiUrl, cleanRecord);
+
+      const result = await firstValueFrom(observable);
+
+      return result;
+
+    } catch(error) {
+      console.error('❌ Error en updateDocumentProcedure:', error);
+
+      throw error;
+    }
+  }
+
+  async updateDocumentProcedureOld(record: Record<string, any>): Promise<ProcessExtract> {
     const request = new Request(`${this.url}/api/activities/${record["_id"]}`, {
       method: "PATCH",
       mode: "cors",

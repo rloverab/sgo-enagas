@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { DialogData } from '../../../interfaces/dialog-data';
-import { MatButton } from '@angular/material/button';
+import { MatButtonModule } from '@angular/material/button';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
@@ -14,7 +14,7 @@ import { CommonModule } from '@angular/common';
   imports: [
     CommonModule,
     MatDialogModule, 
-    MatButton,
+    MatButtonModule,
     FormsModule,
     ReactiveFormsModule,
     MatFormFieldModule,
@@ -25,22 +25,24 @@ import { CommonModule } from '@angular/common';
 })
 export class PhDesignarComponent {
   data: DialogData = inject(MAT_DIALOG_DATA);
-  apiService: ApiService = inject(ApiService)
-  // supervisores: string[] = ["Suppervisor 1","Suppervisor 1"]
+  apiService: ApiService = inject(ApiService);
   supervisores?: UserResponse[]
-  // tecnicos: string[] = ["Técnico 1", "Técnico 2"]
   tecnicos?: UserResponse[]
 
   form: FormGroup = new FormGroup({
-    phSupervisores: new FormControl([], [Validators.required]),
+    phSupervisores: new FormControl(null, [Validators.required]),
     phTecnicos: new FormControl([], [Validators.required])
   })
 
   ngOnInit(){
-    this.apiService.getUsers()
+    const department = this.data.otherData.department;
+    const supervisor = this.data.otherData.supervisor;
+    const technical = this.data.otherData.technical;
+
+    this.apiService.getUsers(department)
     .then((e) => {
-      this.supervisores = e;
-      this.tecnicos = e;
+      this.supervisores = e.filter(f => f.position === supervisor);
+      this.tecnicos = e.filter(f => f.position === technical);
     })    
   }
 

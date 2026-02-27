@@ -8,7 +8,6 @@ import { Status } from '../enums/status';
 import { DialogData } from '../interfaces/dialog-data';
 import { ConfirmDialogComponent } from '../components/confirm-dialog/confirm-dialog.component';
 import { PhDesignarComponent } from '../components/gau/ph-designar/ph-designar.component';
-import { PhContactarComponent } from '../components/gau/ph-contactar/ph-contactar.component';
 
 @Injectable({
   providedIn: 'root'
@@ -129,7 +128,7 @@ export class FlowEngineService {
   // Diálogos
 
   // openDialogForCurrentStep<T = any>(processExtract: ProcessExtract): Promise<string | undefined> {
-  openDialogForCurrentStep<T = any>(processExtract: ProcessExtract): Promise<string> {
+  openDialogCurrentStep<T = any>(processExtract: ProcessExtract): Promise<string> {
     return new Promise((resolve) => {
       const { steps, currentStepId } = processExtract;
       const currentStep = this.getStepById(steps, currentStepId);
@@ -151,7 +150,13 @@ export class FlowEngineService {
       let component: any;
       switch (currentStep.id) {
         case 'DESIGNACION_PRINCIPAL':
-          component = PhDesignarComponent
+          component = PhDesignarComponent;
+          data.title = "Designar personal";
+          data.otherData = {
+            department: "Unidad de Sistemas",
+            supervisor: "Asistente de Analista de Sistemas",
+            technical: "Asistente de Analista de Sistemas"
+          }                    
           break;
         // case 'DESIGNACION_PRINCIPAL':
         //   component = PhDesignarComponent
@@ -162,11 +167,14 @@ export class FlowEngineService {
 
       const dialogRef = this.dialog.open<T>(component, {
         data: data,
-        disableClose: true
+        disableClose: true,
+        enterAnimationDuration: 200,
+        exitAnimationDuration: 200
       })
 
       dialogRef.afterClosed().subscribe(result => {
         if (result) {
+          // console.log(result)
           resolve(result);          
         }
         // }else{

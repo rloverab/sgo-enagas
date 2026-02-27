@@ -41,7 +41,7 @@ async def get_procedure(doc_id: str):
     summary="Lista de procedimientos registrados",
     description="Devuelve una lista de procedimientos registrados"
 )
-async def get_list_procedures(
+async def get_activities(
     current_user: dict = Depends(get_current_user), 
     office: Optional[str] = Query(None, description="Oficina"),
     type: Optional[str] = Query(None, description="Tipo de proceso"),
@@ -108,8 +108,12 @@ async def get_list_procedures(
     path="/{doc_id}",
     summary="Actualiza parcialmente un procedimiento.",
     description="Modifica un procemientos existente."
-)
-async def update_procedure(doc_id:str, updates:dict):
+)    
+async def update_procedure(
+    doc_id:str, 
+    updates:dict, 
+    current_user: dict = Depends(get_current_user)
+):
     pattern = r'^([a-z]{2,4})-([a-z0-9]{2,4})-(\d{4})-(\d{2})-(\d{3,})$'
     regex = re.compile(pattern=pattern)
 

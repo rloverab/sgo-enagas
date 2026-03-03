@@ -6,12 +6,15 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
   // ─────────────────────────────────────────────────────────────
   {
     id: "SOLICITUD",
-    description: "Gerente AU recibe solicitud y envía correo al Supervisor AU con copia al Gerente OP",
-    action: "Inicia procedimiento por correo",
+    // description: "Gerente AU recibe solicitud y envía correo al Supervisor AU con copia al Gerente OP",
+    description: "El Gerente aprueba la solicitud, notifica al supervisor correspondiente y envía una copia de dicha notificación a la Gerencia de Operaciones.",
+    action: "¿Autorizar la ejecución de la Prueba de Hermeticidad?",
     role: "Gerente AU",
     group: "Gestión",
+    isDecision: true,
     transitions: {
-      "main": "DESIGNACION_PRINCIPAL"
+      "alt1": "DESIGNACION_PRINCIPAL",
+      "alt2": "FIN_PROCESO"
     }
   },
   {

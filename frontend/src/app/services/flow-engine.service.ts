@@ -83,7 +83,7 @@ export class FlowEngineService {
       processExtract.status = Status.COMPLETED;
       processExtract.currentStepId = 'FIN_PROCESO';
       try {
-        return await this.apiService.updateDocumentProcedure(processExtract);
+        return await this.apiService.updateActivity(processExtract);
       } catch (err: any) {
         throw new Error(`Error al guardar estado final: ${err.message || err}`)
       }
@@ -106,7 +106,7 @@ export class FlowEngineService {
     processExtract.status = Status.IN_PROGRESS;
 
     try {
-      return await this.apiService.updateDocumentProcedure(processExtract);
+      return await this.apiService.updateActivity(processExtract);
     } catch (err: any) {
       throw new Error(`Error al avanzar al paso '${nextStepId}': ${err.message || err}`)
     }
@@ -149,13 +149,34 @@ export class FlowEngineService {
 
       let component: any;
       switch (currentStep.id) {
+        case 'SOLICITUD':
+          component = ConfirmDialogComponent;
+          data.title = 'Confirmación';
+          data.cancelText = 'Rechazar';
+          data.confirmText = 'Aprobar';
+          data.message = `<p><strong>${data.message}</strong></p>`;
+          data.message +=  `<p><strong>Solicitud:</strong> <u>${processExtract._id?.toUpperCase()}</u></p>`
+          break;
         case 'DESIGNACION_PRINCIPAL':
           component = PhDesignarComponent;
-          data.title = "Designar personal";
+          data.title = "Designar personal (GAU)";
           data.otherData = {
             department: "Unidad de Sistemas",
             supervisor: "Asistente de Analista de Sistemas",
-            technical: "Asistente de Analista de Sistemas"
+            technical: "Asistente de Analista de Sistemas",
+            processExtract: processExtract,
+            currentStep: currentStep
+          }
+          break;
+        case 'DESIGNACION_OPERACIONES':
+          component = PhDesignarComponent;
+          data.title = "Designar personal (GO)";
+          data.otherData = {
+            department: "Unidad de Sistemas",
+            supervisor: "Asistente de Analista de Sistemas",
+            technical: "Asistente de Analista de Sistemas",
+            processExtract: processExtract,
+            currentStep: currentStep
           }                    
           break;
         // case 'DESIGNACION_PRINCIPAL':

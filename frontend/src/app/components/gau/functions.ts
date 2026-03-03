@@ -86,7 +86,7 @@ export const executeStepGauPH = (
                     }
 
                     if (apiService) {
-                        return apiService.updateDocumentProcedure(processExtract)
+                        return apiService.updateActivity(processExtract)
                     } else {
                         return Promise.resolve(undefined)
                     }

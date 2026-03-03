@@ -197,7 +197,7 @@ export class ApiService {
   }
 
   // async updateDocumentProcedure(record: Record<string,any>): Promise<ProcessExtract | undefined> {
-  async updateDocumentProcedure(record: Record<string, any>): Promise<ProcessExtract> {
+  async updateActivity(record: Record<string, any>): Promise<ProcessExtract> {
     const cleanRecord = JSON.parse(JSON.stringify(record, (key, value) => {
       return value === undefined ? null : value;
     }));
@@ -207,14 +207,21 @@ export class ApiService {
     const apiUrl = `${this.url}/api/activities/${record["_id"]}`;
 
     try {
-      const observable = this.http.patch<ProcessExtract>(apiUrl, cleanRecord);
+      const observable = this.http.patch<ProcessExtract>(
+        apiUrl, 
+        cleanRecord,
+        {
+          headers: {'Content-Type': 'application/json'},
+          withCredentials: true
+        }
+      );
 
       const result = await firstValueFrom(observable);
 
       return result;
 
     } catch(error) {
-      console.error('❌ Error en updateDocumentProcedure:', error);
+      console.error('❌ Error en updateActivity:', error);
 
       throw error;
     }

@@ -6,7 +6,7 @@
         <div class="row">
             <mat-form-field appearance="outline" class="col-lg">
                 <mat-label>Supervisor</mat-label>
-                <mat-select id="phSupervisores" formControlName="phSupervisores">
+                <mat-select id="supervisores" formControlName="supervisores">
                     @for (supervisor of supervisores; track $index) {
                     <mat-option [value]="supervisor">{{`${supervisor.name1} ${supervisor.lastName1}` | titlecase}}</mat-option>
                     }
@@ -16,7 +16,7 @@
         <div class="row">
             <mat-form-field appearance="outline" class="col-lg">
                 <mat-label>Técnicos</mat-label>
-                <mat-select id="phTecnicos" formControlName="phTecnicos" multiple>
+                <mat-select id="tecnicos" formControlName="tecnicos" multiple>
                     @for (tecnico of tecnicos; track $index) {
                     <mat-option [value]="tecnico">{{`${tecnico.name1} ${tecnico.lastName1}` | titlecase}}</mat-option>
                     }
@@ -27,6 +27,6 @@
     </mat-dialog-content>
     <mat-dialog-actions align="center">
         <button matButton="elevated" mat-dialog-close>{{data.cancelText}}</button>
-        <button matButton="elevated" mat-dialog-close type="submit" [disabled]="form.invalid" color="primary">{{data.confirmText}}</button>
+        <button matButton="elevated" type="submit" [disabled]="form.invalid" color="primary">{{data.confirmText}}</button>
     </mat-dialog-actions>
 </form>

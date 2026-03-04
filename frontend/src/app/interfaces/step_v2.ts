@@ -12,6 +12,11 @@ export interface Step {
   /**
    * Descripción clara del paso (puede incluir normas, formatos, acciones clave).
    */
+  title?: string;
+
+  /**
+   * Descripción clara del paso (puede incluir normas, formatos, acciones clave).
+   */
   description: string;
 
   /**

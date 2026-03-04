@@ -179,8 +179,6 @@ export class ApiService {
   async createDocumentGauPhV2(data: GauPH) {
     const url = `${this.url}/api/activities/`;
 
-    console.log(JSON.stringify(data))
-
     const response = await fetch(url, {
       method: 'POST',
       mode: 'cors',

@@ -140,7 +140,7 @@ export class FlowEngineService {
       }
 
       const data: DialogData = {
-        title: 'Actividad',
+        title: currentStep.title || 'Actividad',
         message: currentStep.action || currentStep.description,
         cancelText: currentStep.isDecision ? 'No' : 'Cancelar',
         confirmText: currentStep.isDecision ? 'Si' : 'Aceptar',
@@ -154,27 +154,28 @@ export class FlowEngineService {
           data.title = 'Confirmación';
           data.cancelText = 'Rechazar';
           data.confirmText = 'Aprobar';
-          data.message = `<p><strong>${data.message}</strong></p>`;
-          data.message +=  `<p><strong>Solicitud:</strong> <u>${processExtract._id?.toUpperCase()}</u></p>`
+          data.message = `<p>${data.message}</p>`;
+          data.message +=  `<p>Solicitud: <u>${processExtract._id?.toUpperCase()}</u></p>`
           break;
         case 'DESIGNACION_PRINCIPAL':
-          component = PhDesignarComponent;
-          data.title = "Designar personal (GAU)";
-          data.otherData = {
-            department: "Unidad de Sistemas",
-            supervisor: "Asistente de Analista de Sistemas",
-            technical: "Asistente de Analista de Sistemas",
-            processExtract: processExtract,
-            currentStep: currentStep
-          }
-          break;
+          // component = PhDesignarComponent;
+          // data.title = currentStep.action;
+          // data.otherData = {
+          //   department: "Unidad de Sistemas",
+          //   leaders: "Asistente de Analista de Sistemas",
+          //   supporters: "Asistente de Analista de Sistemas",
+          //   processExtract: processExtract,
+          //   currentStep: currentStep
+          // }
+          // break;
+        case 'DESIGNACION_PRINCIPAL':
         case 'DESIGNACION_OPERACIONES':
           component = PhDesignarComponent;
-          data.title = "Designar personal (GO)";
+          data.title = currentStep.action;
           data.otherData = {
             department: "Unidad de Sistemas",
-            supervisor: "Asistente de Analista de Sistemas",
-            technical: "Asistente de Analista de Sistemas",
+            leaders: "Asistente de Analista de Sistemas",
+            supporters: "Asistente de Analista de Sistemas",
             processExtract: processExtract,
             currentStep: currentStep
           }                    

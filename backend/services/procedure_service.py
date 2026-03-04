@@ -57,7 +57,6 @@ class ProcedureService:
 
         # Obtener el proximo ID secuencial
         counter_id = f"counter:{procedure.metadata.office.code}:{procedure.metadata.type.code}:{procedure.metadata.year:04d}:{procedure.metadata.month:02d}"
-        print(counter_id)
         seq_id = counter_service.get_next_id(counter_id=counter_id)
 
         # Convertir a dic listo para CouchDB

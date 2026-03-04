@@ -19,8 +19,8 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
   },
   {
     id: "DESIGNACION_PRINCIPAL",
-    description: "Supervisor AU designa Técnico Líder y Apoyo (≤1 día hábil)",
-    action: "Designa técnicos líder y apoyo",
+    description: "El Supervisor designa al Técnico Líder y al de Apoyo.", // Usar mat-chip para mostrar esto: (≤1 día hábil)
+    action: "Seleccionar Personal Técnico",
     role: "Supervisor AU",
     group: "Gestión",
     transitions: {
@@ -29,30 +29,32 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
   },
   {
     id: "EVALUACION_COMPLEJIDAD",
-    description: "Evalúa complejidad: ¿Requiere apoyo de Operaciones?",
-    action: "¿Requiere apoyo de Operaciones?",
+    title: "Requerimiento de Soporte",
+    description: "Evaluación de complejidad y necesidad de soporte operativo.",
+    action: "¿Requiere esta prueba apoyo de la Gerencia de Operaciones?",
     role: "Supervisor AU",
     group: "Gestión",
     isDecision: true,
     transitions: {
-      "alt1": "SOLICITUD_OPERACIONES",
+      // "alt1": "SOLICITUD_OPERACIONES",
+      "alt1": "DESIGNACION_OPERACIONES",
       "alt2": "CONFIRMACION_TECNICOS"
     }
   },
-  {
-    id: "SOLICITUD_OPERACIONES",
-    description: "Supervisor AU solicita apoyo a Supervisor OP (copia a Gerentes)",
-    action: "Solicita apoyo a Operaciones",
-    role: "Supervisor AU",
-    group: "Gestión",
-    transitions: {
-      "main": "DESIGNACION_OPERACIONES"
-    }
-  },
+  // {
+  //   id: "SOLICITUD_OPERACIONES",
+  //   description: "Supervisor AU solicita apoyo a Supervisor OP (copia a Gerentes)",
+  //   action: "Solicita apoyo a Operaciones",
+  //   role: "Supervisor AU",
+  //   group: "Gestión",
+  //   transitions: {
+  //     "main": "DESIGNACION_OPERACIONES"
+  //   }
+  // },
   {
     id: "DESIGNACION_OPERACIONES",
-    description: "Supervisor OP designa personal (≤1 día hábil) y responde con copia",
-    action: "Designa personal de Operaciones",
+    description: "El Supervisor designa al Técnico.", // (≤1 día hábil) y responde con copia
+    action: "Seleccionar Personal Técnico de Apoyo",
     role: "Supervisor OP",
     group: "Gestión",
     transitions: {

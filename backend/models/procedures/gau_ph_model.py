@@ -29,8 +29,8 @@ class Solicitud(BaseModel):
     referencia_inmueble: Optional[str] = Field(alias="referenciaInmueble", default=None)
 
 class PersonalDesignado(BaseModel):
-    supervisores: List[UserResponse] = Field(default=list)
-    tecnicos: List[UserResponse] = Field(default=list)
+    lideres: List[UserResponse] = Field(default=list)
+    apoyo: List[UserResponse] = Field(default=list)
 
 class EntrevistaTelefono(BaseModel):
     contacto_solicitante: Optional[str] = Field(alias="contactoSolicitante", default=None)

@@ -5,28 +5,28 @@
 
         <div class="row">
             <mat-form-field appearance="outline" class="col-lg">
-                <mat-label>Supervisor</mat-label>
-                <mat-select id="supervisores" formControlName="supervisores">
-                    @for (supervisor of supervisores; track $index) {
-                    <mat-option [value]="supervisor">{{`${supervisor.name1} ${supervisor.lastName1}` | titlecase}}</mat-option>
+                <mat-label>Líder</mat-label>
+                <mat-select id="leaders" formControlName="leaders" #leadersSelect>
+                    @for (leader of leaders; track $index) {
+                    <mat-option [value]="leader">{{`${leader.name1} ${leader.lastName1}` | titlecase}}</mat-option>
                     }
                 </mat-select>
             </mat-form-field>
         </div>
         <div class="row">
             <mat-form-field appearance="outline" class="col-lg">
-                <mat-label>Técnicos</mat-label>
-                <mat-select id="tecnicos" formControlName="tecnicos" multiple>
-                    @for (tecnico of tecnicos; track $index) {
-                    <mat-option [value]="tecnico">{{`${tecnico.name1} ${tecnico.lastName1}` | titlecase}}</mat-option>
+                <mat-label>Apoyo</mat-label>
+                <mat-select id="supporters" formControlName="supporters" multiple #supportersSelect>
+                    @for (support of supporters; track $index) {
+                    <mat-option [value]="support" [hidden]="leadersSelect.value === support">{{`${support.name1} ${support.lastName1}` | titlecase}}</mat-option>
                     }
                 </mat-select>
             </mat-form-field>
         </div>
 
     </mat-dialog-content>
-    <mat-dialog-actions align="center">
-        <button matButton="elevated" mat-dialog-close>{{data.cancelText}}</button>
+    <mat-dialog-actions align="end">
+        <button matButton="outlined" mat-dialog-close>{{data.cancelText}}</button>
         <button matButton="elevated" type="submit" [disabled]="form.invalid" color="primary">{{data.confirmText}}</button>
     </mat-dialog-actions>
 </form>

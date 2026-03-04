@@ -4,6 +4,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 class Step(BaseModel):
     id: str = Field(description="Identificador único del paso (ej: 'P16', 'VARIACION_OK')")
+    title: Optional[str] = Field(default=None, description="Título descriptivo del paso")
     description: str = Field(description="Descripción del paso (incluye rol si deseas)")
     action: str = Field(description="Instrucción breve en imperativo (para UI)")
     role: Optional[str] = Field(default=None, description="Rol que ejecuta el paso (ej: 'Técnico Líder')")

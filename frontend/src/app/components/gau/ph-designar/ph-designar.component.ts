@@ -30,27 +30,42 @@ export class PhDesignarComponent {
   readonly dialogRef = inject(MatDialogRef<PhDesignarComponent>)
   data: DialogData = inject(MAT_DIALOG_DATA);
   apiService: ApiService = inject(ApiService);
-  supervisores?: UserResponse[]
-  tecnicos?: UserResponse[]
+  leaders?: UserResponse[]
+  supporters?: UserResponse[]
+  users?: UserResponse[]
   readonly processExtract: ProcessExtract = this.data.otherData.processExtract
   readonly currentStep: Step = this.data.otherData.currentStep
 
   form: FormGroup = new FormGroup({
-    supervisores: new FormControl(null, [Validators.required]),
-    tecnicos: new FormControl([], [Validators.required])
+    leaders: new FormControl(null, [Validators.required]),
+    supporters: new FormControl([], [Validators.required])
   })
 
   ngOnInit() {
     // Datos para filtara la lista de personal. Importante para mas adelante
     const department = this.data.otherData.department;
-    const supervisor = this.data.otherData.supervisor;
-    const technical = this.data.otherData.technical;
+    const positionLeaders = this.data.otherData.leaders;
+    const positionSupporters = this.data.otherData.supporters;
 
     this.apiService.getUsers(department)
       .then((e) => {
-        this.supervisores = e.filter(f => f.position === supervisor);
-        this.tecnicos = e.filter(f => f.position === technical);
+        this.leaders = e.filter(f =>  positionLeaders.includes(f.position));
+        this.supporters = e.filter(f => positionSupporters.includes(f.position));
+        // this.leaders = e
+        // this.supporters = e
       })
+
+    this.leaders = this.users
+    this.form.get("leaders")?.valueChanges.subscribe(e => {
+      const leader = this.form.get("leaders")?.value            
+      const selected = this.form.get("supporters")?.value as UserResponse[];
+
+      this.supporters = this.leaders?.filter(e => e !== leader)
+      this.form.get("supporters")?.setValue(selected.filter(e => e !== leader))
+
+      
+    })
+    
   }
 
   onSubmit() {
@@ -71,8 +86,8 @@ export class PhDesignarComponent {
     const record = {
       ...this.processExtract,
       [key]: {
-        supervisores: [this.form.get('supervisores')?.value],
-        tecnicos: this.form.get('tecnicos')?.value
+        lideres: [this.form.get('leaders')?.value],
+        apoyo: this.form.get('supporters')?.value
       }
     }
 

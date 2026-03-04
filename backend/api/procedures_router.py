@@ -114,7 +114,7 @@ async def update_procedure(
     updates:dict, 
     current_user: dict = Depends(get_current_user)
 ):
-    print(updates)
+    # print(updates)
     pattern = r'^([a-z]{2,4})-([a-z0-9]{2,4})-(\d{4})-(\d{2})-(\d{3,})$'
     regex = re.compile(pattern=pattern)
 
@@ -123,7 +123,7 @@ async def update_procedure(
     
     db:Database = dbm.get_database(settings.DB_NAME)    
     doc = dict(db.get(docid=doc_id))
-    print(doc)
+    # print(doc)
 
     if doc:
         now = datetime.now(timezone.utc)

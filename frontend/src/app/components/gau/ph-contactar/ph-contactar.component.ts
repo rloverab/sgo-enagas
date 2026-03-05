@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogActions, MatDialogClose, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
@@ -24,6 +24,7 @@ import { MatCheckboxChange, MatCheckboxModule } from '@angular/material/checkbox
     MatInputModule,
     MatCheckboxModule
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './ph-contactar.component.html',
   styleUrl: './ph-contactar.component.css'
 })

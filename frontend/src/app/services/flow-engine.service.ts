@@ -8,6 +8,7 @@ import { Status } from '../enums/status';
 import { DialogData } from '../interfaces/dialog-data';
 import { ConfirmDialogComponent } from '../components/confirm-dialog/confirm-dialog.component';
 import { PhDesignarComponent } from '../components/gau/ph-designar/ph-designar.component';
+import { PhAgendarPruebaComponent } from '../components/gau/ph-agendar-prueba/ph-agendar-prueba.component';
 
 @Injectable({
   providedIn: 'root'
@@ -158,18 +159,6 @@ export class FlowEngineService {
           data.message +=  `<p>Solicitud: <u>${processExtract._id?.toUpperCase()}</u></p>`
           break;
         case 'DESIGNACION_PRINCIPAL':
-          // component = PhDesignarComponent;
-          // data.title = currentStep.action;
-          // data.otherData = {
-          //   department: "Unidad de Sistemas",
-          //   leaders: "Asistente de Analista de Sistemas",
-          //   supporters: "Asistente de Analista de Sistemas",
-          //   processExtract: processExtract,
-          //   currentStep: currentStep
-          // }
-          // break;
-        case 'DESIGNACION_PRINCIPAL':
-        case 'DESIGNACION_OPERACIONES':
           component = PhDesignarComponent;
           data.title = currentStep.action;
           data.otherData = {
@@ -178,11 +167,24 @@ export class FlowEngineService {
             supporters: "Asistente de Analista de Sistemas",
             processExtract: processExtract,
             currentStep: currentStep
+          }
+          break;
+        case 'DESIGNACION_OPERACIONES':
+          component = PhDesignarComponent;
+          data.title = currentStep.action;
+          data.otherData = {
+            department: "Unidad de Sistemas",
+            leaders: "Asistente de Analista de Sistemas",
+            supporters: "Asistente de Analista de Sistemas",
+            leadersDisabled: true,
+            processExtract: processExtract,
+            currentStep: currentStep
           }                    
           break;
-        // case 'DESIGNACION_PRINCIPAL':
-        //   component = PhDesignarComponent
-        //   break;
+        case 'CONTACTO_SOLICITANTE':
+          component = PhAgendarPruebaComponent;
+          data.confirmText = 'Guardar';
+          break;
         default:
           component = ConfirmDialogComponent
       }

@@ -54,27 +54,29 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
   {
     id: "DESIGNACION_OPERACIONES",
     description: "El Supervisor designa al Técnico.", // (≤1 día hábil) y responde con copia
-    action: "Seleccionar Personal Técnico de Apoyo",
+    action: "Seleccionar Personal Técnico",
     role: "Supervisor OP",
     group: "Gestión",
     transitions: {
-      "main": "CONFIRMACION_TECNICOS"
-    }
-  },
-  {
-    id: "CONFIRMACION_TECNICOS",
-    description: "Técnicos confirman recepción y designación por correo",
-    action: "Confirma designación por correo",
-    role: "Técnico Líder / Apoyo",
-    group: "Gestión",
-    transitions: {
+      // "main": "CONFIRMACION_TECNICOS"
       "main": "CONTACTO_SOLICITANTE"
     }
   },
+  // {
+  //   id: "CONFIRMACION_TECNICOS",
+  //   description: "Técnicos confirman recepción y designación por correo",
+  //   action: "Confirma designación por correo",
+  //   role: "Técnico Líder / Apoyo",
+  //   group: "Gestión",
+  //   transitions: {
+  //     "main": "CONTACTO_SOLICITANTE"
+  //   }
+  // },
   {
     id: "CONTACTO_SOLICITANTE",
-    description: "Técnico Líder contacta al solicitante y programa fecha/hora (≤1 día)",
-    action: "Contacta solicitante y programa hora",
+    description: "Coordinación de fecha y hora de la prueba con el solicitante.", // (≤1 día)
+    action: "Registrar Programación",
+    title: "Programación de Prueba",
     role: "Técnico Líder",
     group: "Gestión",
     transitions: {

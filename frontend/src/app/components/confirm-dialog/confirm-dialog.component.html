@@ -4,12 +4,12 @@
 </mat-dialog-content>
 <mat-dialog-actions align="end">
     @if (isDecision) {
-        <button matButton="elevated" mat-dialog-close>Cancelar</button>
+        <button matButton="outlined" mat-dialog-close>Cancelar</button>
         <button matButton="elevated" mat-dialog-close (click)="confirm('alt2')" color="warn">{{data.cancelText}}</button>
         <!-- <button mat-button mat-dialog-close (click)="confirm()" cdkFocusInitial>{{data.confirmText}}</button> -->
         <button matButton="elevated" mat-dialog-close (click)="confirm('alt1')" color="primary">{{data.confirmText}}</button>
     }@else{
-        <button matButton="elevated" mat-dialog-close>{{data.cancelText}}</button>
+        <button matButton="outlined" mat-dialog-close>{{data.cancelText}}</button>
         <!-- <button mat-button mat-dialog-close (click)="confirm()" cdkFocusInitial>{{data.confirmText}}</button> -->
         <button matButton="elevated" mat-dialog-close (click)="confirm('main')" color="primary">{{data.confirmText}}</button>
     }    

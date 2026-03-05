@@ -1,0 +1,44 @@
+<h2 mat-dialog-title>
+    <!-- Placeholder -->
+    {{data.title}}
+</h2>
+<form [formGroup]="form">
+    <mat-dialog-content>
+        <h6>Complete los datos acordados con el solicitante:</h6>
+        <div class="row">
+            <mat-form-field appearance="outline" class="col-lg-4">
+                <mat-label>Fecha</mat-label>
+                <input matInput [matDatepicker]="datePicker" formControlName="fecha">
+                <mat-datepicker-toggle matIconSuffix [for]="datePicker"></mat-datepicker-toggle>
+                <mat-datepicker #datePicker></mat-datepicker>
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="col-lg-4">
+                <mat-label>Hora</mat-label>
+
+                <input matInput [matTimepicker]="timePicker" formControlName="hora">
+                <mat-timepicker-toggle matIconSuffix [for]="timePicker" />
+                <mat-timepicker #timePicker />
+            </mat-form-field>            
+        </div>
+        <div class="row">
+            <mat-form-field appearance="outline" class="col-lg">
+                <mat-label>Medio de contacto</mat-label>
+                <mat-select id="medioContacto" formControlName="medioContacto">
+                    <mat-option value="Teléfono">Teléfono</mat-option>
+                    <mat-option value="Correo electrónico">Correo electrónico</mat-option>
+                    <mat-option value="Presencial">Presencial</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <div class="row">
+            <mat-form-field appearance="outline" class="col-lg">
+                <mat-label>Observaciones</mat-label>
+                <textarea matInput formControlName="observaciones"></textarea>
+            </mat-form-field>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+        <button matButton="outlined" mat-dialog-close cdk>{{data.cancelText}}</button>
+        <button matButton="elevated" color="primary" type="submit" [disabled]="form.invalid">{{data.confirmText}}</button>
+    </mat-dialog-actions>
+</form>

@@ -36,7 +36,7 @@ export const routes: Routes = [
             // {path:'gau-form-01', loadComponent: () => import("./gau/form-01/form-01.component").then(c => c.GauForm01Component)},
             {
                 path: 'activities',
-                loadComponent: () => import("./list-procedures/list-procedures.component").then(c => c.ListProceduresComponent),
+                loadComponent: () => import("./components/list-procedures/list-procedures.component").then(c => c.ListProceduresComponent),
                 // canActivate: [canActivate]
             },
             {

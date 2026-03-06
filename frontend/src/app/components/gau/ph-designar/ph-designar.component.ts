@@ -28,24 +28,69 @@ import { Step } from '../../../interfaces/step_v2';
 })
 export class PhDesignarComponent {
   readonly dialogRef = inject(MatDialogRef<PhDesignarComponent>)
-  data: DialogData = inject(MAT_DIALOG_DATA);
-  apiService: ApiService = inject(ApiService);
+  readonly data: DialogData = inject(MAT_DIALOG_DATA);
+  readonly processExtract: ProcessExtract = this.data.otherData.processExtract
+  readonly currentStep: Step = this.data.otherData.currentStep
+  readonly apiService: ApiService = inject(ApiService);
   leaders?: UserResponse[]
   supporters?: UserResponse[]
   users?: UserResponse[]
-  readonly processExtract: ProcessExtract = this.data.otherData.processExtract
-  readonly currentStep: Step = this.data.otherData.currentStep
-
+  
   form: FormGroup = new FormGroup({
     leaders: new FormControl(null, [Validators.required]),
     supporters: new FormControl([], [Validators.required])
   })
+
+
+  onSubmit() {
+    let key = "";
+    let record = {...this.processExtract}
+
+    switch (this.currentStep.id) {
+      case 'DESIGNACION_PRINCIPAL':
+        key = "personalGau"
+        record[key] = {
+          lideres: [this.form.get('leaders')?.value],
+          apoyo: this.form.get('supporters')?.value
+        }
+        break;
+      case 'DESIGNACION_OPERACIONES':
+        key = "personalGo"
+        record[key] = {
+          apoyo: this.form.get('supporters')?.value
+        }
+        break;
+      default:
+        this.dialogRef.close(undefined);
+        return
+    }
+
+    this.apiService.updateActivity(record)
+      .then(() => {
+        this.confirm('main')
+      })
+      .catch(e => {
+        console.error(e)
+        this.cancel()
+      })
+
+    this.confirm('main')
+  }
+
+  confirm(text: string): void {
+    this.dialogRef.close(text);
+  }
+
+  cancel(): void {
+    this.dialogRef.close(undefined);
+  }
 
   ngOnInit() {
     // Datos para filtara la lista de personal. Importante para mas adelante
     const department = this.data.otherData.department;
     const positionLeaders = this.data.otherData.leaders;
     const positionSupporters = this.data.otherData.supporters;
+    
     const fieldLeaders = this.form.get("leaders");
     const fieldSupporters = this.form.get("supporters");
 
@@ -71,55 +116,5 @@ export class PhDesignarComponent {
       // fieldLeaders?.clearValidators();
       // fieldLeaders?.updateValueAndValidity();
     }
-
-
-
-  }
-
-  onSubmit() {
-    let key = "";
-    let record = {...this.processExtract}
-
-    switch (this.currentStep.id) {
-      case 'DESIGNACION_PRINCIPAL':
-        key = "personalGau"
-        record[key] = {
-          lideres: [this.form.get('leaders')?.value],
-          apoyo: this.form.get('supporters')?.value
-        }
-        break;
-      case 'DESIGNACION_OPERACIONES':
-        key = "personalGo"
-        record[key] = {
-          apoyo: this.form.get('supporters')?.value
-        }
-        break;
-      default:
-        this.dialogRef.close(undefined);
-        return
-    }
-
-    
-    console.log(record)
-
-    this.apiService.updateActivity(record)
-      .then(() => {
-        this.confirm('main')
-      })
-      .catch(e => {
-        console.error(e)
-        this.cancel()
-      })
-
-    this.confirm('main')
-    // this.dialogRef.close(this.processExtract.nextStep?.id);
-  }
-
-  confirm(text: string): void {
-    this.dialogRef.close(text);
-  }
-
-  cancel(): void {
-    this.dialogRef.close(undefined);
-  }
+  }  
 }

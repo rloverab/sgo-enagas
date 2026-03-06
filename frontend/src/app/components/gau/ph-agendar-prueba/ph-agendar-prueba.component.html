@@ -2,22 +2,23 @@
     <!-- Placeholder -->
     {{data.title}}
 </h2>
-<form [formGroup]="form">
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
     <mat-dialog-content>
         <h6>Complete los datos acordados con el solicitante:</h6>
         <div class="row">
-            <mat-form-field appearance="outline" class="col-lg-4">
+            <mat-form-field appearance="outline" class="col-lg-5">
                 <mat-label>Fecha</mat-label>
-                <input matInput [matDatepicker]="datePicker" formControlName="fecha">
+                <input matInput [matDatepicker]="datePicker" formControlName="fechaHora">
                 <mat-datepicker-toggle matIconSuffix [for]="datePicker"></mat-datepicker-toggle>
                 <mat-datepicker #datePicker></mat-datepicker>
+                <mat-error>La fecha es obligatoria</mat-error>
             </mat-form-field>
-            <mat-form-field appearance="outline" class="col-lg-4">
+            <mat-form-field appearance="outline" class="col-lg-5">
                 <mat-label>Hora</mat-label>
-
-                <input matInput [matTimepicker]="timePicker" formControlName="hora">
+                <input matInput [matTimepicker]="timePicker" formControlName="fechaHora" matTimepickerMin="07:00" matTimepickerMax="18:00">
                 <mat-timepicker-toggle matIconSuffix [for]="timePicker" />
                 <mat-timepicker #timePicker />
+                <mat-error>La hora es obligatoria</mat-error>
             </mat-form-field>            
         </div>
         <div class="row">
@@ -28,6 +29,7 @@
                     <mat-option value="Correo electrónico">Correo electrónico</mat-option>
                     <mat-option value="Presencial">Presencial</mat-option>
                 </mat-select>
+                <mat-error>El medio de contacto es obligatoria</mat-error>
             </mat-form-field>
         </div>
         <div class="row">

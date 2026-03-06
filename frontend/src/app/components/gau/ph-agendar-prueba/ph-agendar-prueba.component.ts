@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import {MatTimepickerModule} from '@angular/material/timepicker';
+import { MatTimepickerModule } from '@angular/material/timepicker';
 import { MatButton } from '@angular/material/button';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MAT_DIALOG_DATA, MatDialogActions, MatDialogClose, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
@@ -10,6 +10,8 @@ import { MatSelectModule } from '@angular/material/select';
 import { DialogData } from '../../../interfaces/dialog-data';
 import { ApiService } from '../../../services/api.service';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ProcessExtract } from '../../../interfaces/process_extract';
+import { Step } from '../../../interfaces/step_v2';
 
 @Component({
   selector: 'app-ph-agendar-prueba',
@@ -35,15 +37,45 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 })
 export class PhAgendarPruebaComponent {
   readonly dialogRef = inject(MatDialogRef<PhAgendarPruebaComponent>);
-  data: DialogData = inject(MAT_DIALOG_DATA);
-  apiService: ApiService = inject(ApiService);
+  readonly data: DialogData = inject(MAT_DIALOG_DATA);
+  readonly processExtract: ProcessExtract = this.data.otherData.processExtract
+  readonly currentStep: Step = this.data.otherData.currentStep
+  readonly apiService: ApiService = inject(ApiService);
 
   form = new FormGroup({
-    fecha: new FormControl<Date | null>(null, [Validators.required]),
-    hora: new FormControl<string | null>(null, [Validators.required]),
+    fechaHora: new FormControl<Date | null>(null, [Validators.required]),
+    // fecha: new FormControl<Date | null>(null, [Validators.required]),
+    // hora: new FormControl<string | null>(null, [Validators.required]),
     medioContacto: new FormControl<string | null>(null, [Validators.required]),
-    observacion: new FormControl<string | null>(null, [Validators.required])
+    observaciones: new FormControl<string | null>(null)
   })
+
+  onSubmit() {
+    if (this.form.valid) {
+      const {fechaHora, medioContacto, observaciones} = this.form.value
+      let key = "programacion";
+      let record = { ...this.processExtract }
+
+      record[key] = {
+        fechaHoraUtc: fechaHora,
+        fechaHoraLocal: fechaHora?.toLocaleString(),
+        tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        medioContacto: medioContacto,
+        observaciones: observaciones
+      }
+
+      console.log(record)
+
+      this.apiService.updateActivity(record)
+        .then(() => {
+          this.confirm('main')
+        })
+        .catch(e => {
+          console.error(e)
+          this.cancel()
+        })
+    }
+  }
 
   confirm(text: string): void {
     this.dialogRef.close(text);

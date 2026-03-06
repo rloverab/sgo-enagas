@@ -184,6 +184,10 @@ export class FlowEngineService {
         case 'CONTACTO_SOLICITANTE':
           component = PhAgendarPruebaComponent;
           data.confirmText = 'Guardar';
+          data.otherData = {
+            processExtract: processExtract,
+            currentStep: currentStep
+          }
           break;
         default:
           component = ConfirmDialogComponent

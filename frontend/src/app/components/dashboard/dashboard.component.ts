@@ -1,4 +1,4 @@
-import { Component, inject, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, ViewChild } from '@angular/core';
 import { MatListModule } from '@angular/material/list';
 import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -23,6 +23,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
     UpperCasePipe,
     TitleCasePipe
   ],
+  changeDetection: ChangeDetectionStrategy.Default,
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css'
 })

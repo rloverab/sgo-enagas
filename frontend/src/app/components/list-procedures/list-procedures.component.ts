@@ -1,17 +1,15 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatDividerModule } from '@angular/material/divider';
-import { ApiService } from '../services/api.service';
+import { ApiService } from '../../services/api.service';
 import { MatTableModule } from '@angular/material/table';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { UpperCasePipe } from '@angular/common';
-import { ProcessExtract } from '../interfaces/process_extract';
+import { ProcessExtract } from '../../interfaces/process_extract';
 import { MatDialog } from '@angular/material/dialog';
-import { LogsComponent } from '../core/logs/logs.component';
-import { executeStepGauPH, openDialogStepGauPH } from '../components/gau/functions';
-import { User } from '../interfaces/user';
-import { Step } from '../interfaces/step_v2';
-import { FlowEngineService } from '../services/flow-engine.service';
+import { LogsComponent } from '../../core/logs/logs.component';
+import { User } from '../../interfaces/user';
+import { FlowEngineService } from '../../services/flow-engine.service';
 
 @Component({
   selector: 'app-list-procedures',
@@ -22,6 +20,7 @@ import { FlowEngineService } from '../services/flow-engine.service';
     MatButtonModule,
     UpperCasePipe
   ],
+  changeDetection: ChangeDetectionStrategy.Default,
   templateUrl: './list-procedures.component.html',
   styleUrl: './list-procedures.component.css'
 })
@@ -46,6 +45,7 @@ export class ListProceduresComponent {
     }
   }
 
+  
   /** Checks whether an element is expanded. */
   isExpanded(element: ProcessExtract): boolean {
     return this.expandedElement?._id === element._id;
@@ -83,10 +83,6 @@ export class ListProceduresComponent {
         const dataSource = this.enhancedProcessExtract(e)
         this.dataSource = [...dataSource].sort((a, b) => (b._id ?? '').localeCompare(a._id ?? ''))
       })
-  }
-
-  ngOnInit() {
-    this.updateDataSources()
   }
 
   private enhancedProcessExtract(processExtracts: ProcessExtract[]): ProcessExtract[] {
@@ -128,5 +124,9 @@ export class ListProceduresComponent {
         })
         break;
     }
+  }
+
+  ngOnInit() {
+    this.updateDataSources()
   }
 }

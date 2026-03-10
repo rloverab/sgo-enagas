@@ -1,7 +1,29 @@
-<h2 mat-dialog-title>Title</h2>
+<h2 mat-dialog-title>{{data.title}}</h2>
 <mat-dialog-content class="container-fluid">
-
+    <mat-stepper orientation="vertical">
+        <mat-step>
+            <ng-template matStepLabel>Equipo de Protección Personal (EPP)</ng-template>
+            <ng-template matStepContent>
+                <form [formGroup]="form1" class="grid-container">
+                    @for (item of itemsForm1 | keyvalue; track $index) {
+                        <mat-checkbox [formControlName]="item.key">{{item.value}}</mat-checkbox>
+                    }                    
+                </form>
+            </ng-template>
+        </mat-step>
+        <mat-step>
+            <ng-template matStepLabel>Equipos y materiales para la prueba</ng-template>
+            <ng-template matStepContent>
+                <form [formGroup]="form2" class="grid-container">
+                    @for (item of itemsForm2 | keyvalue; track $index) {
+                        <mat-checkbox [formControlName]="item.key">{{item.value}}</mat-checkbox>
+                    }                    
+                </form>
+            </ng-template>
+        </mat-step>
+    </mat-stepper>
 </mat-dialog-content>
-<mat-dialog-actions>
-
+<mat-dialog-actions align="end">
+    <button matButton="outlined" mat-dialog-close>Cancelar</button>
+    <button matButton="elevated" color="primary">Guardar</button>
 </mat-dialog-actions>

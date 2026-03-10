@@ -9,6 +9,7 @@ import { DialogData } from '../interfaces/dialog-data';
 import { ConfirmDialogComponent } from '../components/confirm-dialog/confirm-dialog.component';
 import { PhDesignarComponent } from '../components/gau/ph-designar/ph-designar.component';
 import { PhAgendarPruebaComponent } from '../components/gau/ph-agendar-prueba/ph-agendar-prueba.component';
+import { PhCheckListComponent } from '../components/gau/ph-check-list/ph-check-list.component';
 
 @Injectable({
   providedIn: 'root'
@@ -133,6 +134,7 @@ export class FlowEngineService {
     return new Promise((resolve) => {
       const { steps, currentStepId } = processExtract;
       const currentStep = this.getStepById(steps, currentStepId);
+      let width = "";
 
       if (!currentStep) {
         // resolve(undefined);
@@ -158,7 +160,7 @@ export class FlowEngineService {
           data.message = `<p>${data.message}</p>`;
           data.message +=  `<p>Solicitud: <u>${processExtract._id?.toUpperCase()}</u></p>`
           break;
-        case 'DESIGNACION_PRINCIPAL':
+        case 'DESIGNACION_PRINCIPAL':          
           component = PhDesignarComponent;
           data.title = currentStep.action;
           data.otherData = {
@@ -187,7 +189,16 @@ export class FlowEngineService {
           data.otherData = {
             processExtract: processExtract,
             currentStep: currentStep
-          }
+          }          
+          break;
+        case 'VERIFICACION_EQUIPOS':
+          component = PhCheckListComponent;
+          width = "600px"
+          data.confirmText = 'Guardar';
+          data.otherData = {
+            processExtract: processExtract,
+            currentStep: currentStep
+          }          
           break;
         default:
           component = ConfirmDialogComponent
@@ -197,7 +208,8 @@ export class FlowEngineService {
         data: data,
         disableClose: true,
         enterAnimationDuration: 200,
-        exitAnimationDuration: 200
+        exitAnimationDuration: 200,
+        width: width
       })
 
       dialogRef.afterClosed().subscribe(result => {

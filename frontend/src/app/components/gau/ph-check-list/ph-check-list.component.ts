@@ -7,6 +7,9 @@ import { Step } from '../../../interfaces/step_v2';
 import { ApiService } from '../../../services/api.service';
 import { MatStepperModule } from '@angular/material/stepper';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { KeyValuePipe } from '@angular/common';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-ph-check-list',
@@ -14,7 +17,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
     ReactiveFormsModule,
     MatDialogModule,
     MatStepperModule,
-    MatFormFieldModule
+    MatFormFieldModule,
+    MatCheckboxModule,
+    KeyValuePipe,
+    MatButtonModule
   ],
   templateUrl: './ph-check-list.component.html',
   styleUrl: './ph-check-list.component.css',
@@ -25,6 +31,45 @@ export class PhCheckListComponent {
   readonly processExtract: ProcessExtract = this.data.otherData.processExtract
   readonly currentStep: Step = this.data.otherData.currentStep
   readonly apiService: ApiService = inject(ApiService);
+  
+  itemsForm1 = {
+    cascos: "Cascos de seguridad",
+    guantes: "Guantes de seguridad",
+    gafas: "Gafas de seguridad",
+    calzado: "Calzado de seguridad",
+    protectores: "Protectores auditivos"
+  }
+
+  itemsForm2 = {
+    arregloMecanico: "Arreglo mecánico",
+    compresor: "Compresor",
+    mangueraAltaPresion: "Manguera de alta presión",
+    radios: "Walkie-Talkies",
+    infladorPortatil: "Inflador portatil",
+    linterna: "Linterna",
+    flexometro: "Cinta métrica de 5m",
+    extensionElectrica: "Extensión eléctrica industrial",
+    extintor: "Extintor (PQS) 10lbs (4kg)",
+    solucionJabonosa: "Solución jabonosa",
+    esponja: "Esponja",
+    cajaHerramientas: "Caja de herramientas metálica (19\")",
+    alicate: "Alicate de 8\"",
+    llavesAjustables15p: "Llaves ajustables 15\"",
+    llavesAjustables12p: "Llaves ajustables 12\"",
+    llavesTubo12p: "Llave de tubo 12\"",
+    llavesTubo8p: "Llave de tubo 8\"",
+    martillo: "Martillo de bola 540g",
+    destornilladores: "Kit de destornilladores",
+    llavesFijas: "Juegos de llaves fijas (5/16\" - 3/4\")",
+    llavesCombinadas: "Juego de llaves combinadas (7mm a 24mm)",
+    acopladorAire: "Kit acoplador de aire (coenctor 1/4\" NPT",
+    codos: "3 Codos 90\" - 1/2\" - HG - NPT",
+    taponesMacho: "3 Tapones macho - 1/2\" - HG - NPT",
+    taponesCapa: "3 Tapones capa (tapón hembra) - 1/4\" - HG - NPT",
+    selladorRoscaLiquido: "Sellador de rosca líquido (118 ml)",
+    cintaSelladoPtfe: "Cinta de sellado de PTFE (1/2\"x520\")",
+    cintaEnmascarar: "Cinta de enmascarar (tirro papel) (3/4\"x30mts)"
+  }
 
   form1 = new FormGroup({
     casco: new FormControl(false),
@@ -42,7 +87,7 @@ export class PhCheckListComponent {
     cantidadRadios: new FormControl(0),
     infladorPortatil: new FormControl(false),
     linterna: new FormControl(false),
-    cintaMetrica: new FormControl(false),
+    flexometro: new FormControl(false),
     extensionElectrica: new FormControl(false),
     extintor: new FormControl(false),
     solucionJabonosa: new FormControl(false),
@@ -64,5 +109,10 @@ export class PhCheckListComponent {
     selladorRoscaLiquido: new FormControl(false),
     cintaSelladoPtfe: new FormControl(false),
     cintaEnmascarar: new FormControl(false)
+  })
+
+  form = new FormGroup({
+    form1: this.form1,
+    form2: this.form2
   })
 }

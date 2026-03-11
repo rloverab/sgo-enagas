@@ -6,10 +6,11 @@ import { ProcessExtract } from '../interfaces/process_extract';
 import { User } from '../interfaces/user';
 import { Status } from '../enums/status';
 import { DialogData } from '../interfaces/dialog-data';
-import { ConfirmDialogComponent } from '../components/confirm-dialog/confirm-dialog.component';
+import { ConfirmDialogComponent } from '../components/common/confirm-dialog/confirm-dialog.component';
 import { PhDesignarComponent } from '../components/gau/ph-designar/ph-designar.component';
 import { PhAgendarPruebaComponent } from '../components/gau/ph-agendar-prueba/ph-agendar-prueba.component';
 import { PhCheckListComponent } from '../components/gau/ph-check-list/ph-check-list.component';
+import { GestionLogisticaComponent } from '../components/common/gestion-logistica/gestion-logistica.component';
 
 @Injectable({
   providedIn: 'root'
@@ -147,7 +148,11 @@ export class FlowEngineService {
         message: currentStep.action || currentStep.description,
         cancelText: currentStep.isDecision ? 'No' : 'Cancelar',
         confirmText: currentStep.isDecision ? 'Si' : 'Aceptar',
-        otherData: currentStep
+        // otherData: currentStep
+        otherData: {
+          processExtract: processExtract,
+          currentStep: currentStep
+        }
       }
 
       let component: any;
@@ -158,9 +163,9 @@ export class FlowEngineService {
           data.cancelText = 'Rechazar';
           data.confirmText = 'Aprobar';
           data.message = `<p>${data.message}</p>`;
-          data.message +=  `<p>Solicitud: <u>${processExtract._id?.toUpperCase()}</u></p>`
+          data.message += `<p>Solicitud: <u>${processExtract._id?.toUpperCase()}</u></p>`
           break;
-        case 'DESIGNACION_PRINCIPAL':          
+        case 'DESIGNACION_PRINCIPAL':
           component = PhDesignarComponent;
           data.title = currentStep.action;
           data.otherData = {
@@ -181,7 +186,7 @@ export class FlowEngineService {
             leadersDisabled: true,
             processExtract: processExtract,
             currentStep: currentStep
-          }                    
+          }
           break;
         case 'CONTACTO_SOLICITANTE':
           component = PhAgendarPruebaComponent;
@@ -189,7 +194,11 @@ export class FlowEngineService {
           data.otherData = {
             processExtract: processExtract,
             currentStep: currentStep
-          }          
+          }
+          break;
+        case 'GESTION_LOGISTICA':
+          component = GestionLogisticaComponent
+          data.confirmText = "Registrar"
           break;
         case 'VERIFICACION_EQUIPOS':
           component = PhCheckListComponent;
@@ -198,7 +207,7 @@ export class FlowEngineService {
           data.otherData = {
             processExtract: processExtract,
             currentStep: currentStep
-          }          
+          }
           break;
         default:
           component = ConfirmDialogComponent
@@ -215,7 +224,7 @@ export class FlowEngineService {
       dialogRef.afterClosed().subscribe(result => {
         if (result) {
           // console.log(result)
-          resolve(result);          
+          resolve(result);
         }
         // }else{
         //   throw new Error(`Sin respuesta del cuadro de dialogo`);

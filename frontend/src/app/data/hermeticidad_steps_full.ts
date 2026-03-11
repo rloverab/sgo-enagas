@@ -85,8 +85,9 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
   },
   {
     id: "GESTION_LOGISTICA",
+    title: "Gestión de Logística y Viáticos",
     description: "Gestiona transporte y viáticos (si aplica)",
-    action: "Gestiona transporte y viáticos",
+    action: "Registrar Transporte y Viáticos",
     role: "Supervisor AU / OP",
     group: "Gestión",
     transitions: {

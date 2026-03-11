@@ -17,7 +17,6 @@ import { Step } from '../../../interfaces/step_v2';
     CommonModule,
     MatDialogModule,
     MatButtonModule,
-    // FormsModule,
     ReactiveFormsModule,
     MatFormFieldModule,
     MatSelectModule

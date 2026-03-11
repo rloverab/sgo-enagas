@@ -6,7 +6,6 @@ import { MatSelectModule } from "@angular/material/select";
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
-import { ConfirmDialogComponent } from '../../confirm-dialog/confirm-dialog.component';
 import { Status } from '../../../enums/status';
 import { DialogData } from '../../../interfaces/dialog-data';
 import { MessageDialogComponent } from '../../../message-dialog/message-dialog.component';
@@ -24,6 +23,7 @@ import { HERMETICIDAD_STEPS_FULL } from '../../../data/hermeticidad_steps_full';
 import { Step } from '../../../interfaces/step_v2';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
+import { ConfirmDialogComponent } from '../../common/confirm-dialog/confirm-dialog.component';
 
 @Component({
   selector: 'app-ph-solicitud',

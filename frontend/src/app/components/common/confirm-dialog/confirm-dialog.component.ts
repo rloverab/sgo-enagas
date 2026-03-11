@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialogContent, MatDialogActions, MatDialogRef, MatDialogTitle, MatDialogClose, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { DialogData } from '../../interfaces/dialog-data';
-import { Step } from '../../interfaces/step_v2';
-import { ApiService } from '../../services/api.service';
+import { DialogData } from '../../../interfaces/dialog-data';
+import { Step } from '../../../interfaces/step_v2';
+import { ApiService } from '../../../services/api.service';
 
 @Component({
   selector: 'app-confirm-dialog',
@@ -22,7 +22,7 @@ export class ConfirmDialogComponent {
   readonly dialogRef = inject(MatDialogRef<ConfirmDialogComponent>)
   readonly apiService = inject(ApiService)
   data: DialogData = inject(MAT_DIALOG_DATA);
-  nextStep: Step | undefined = this.data.otherData  
+  nextStep: Step | undefined = this.data.otherData.currentStep
   isDecision: boolean = this.nextStep ? Object.keys(this.nextStep?.transitions).length > 1 : false;
 
   ngOnInit(){    

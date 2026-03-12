@@ -2,41 +2,41 @@
 <form [formGroup]="form" (ngSubmit)="onSubmit()">
     <mat-dialog-content>
         <mat-label id="logistica">¿El equipo técnico requiere transporte o viáticos?</mat-label>
-        <mat-radio-group formControlName="requiereLogistica" aria-labelledby="logistica" >
-            <p><mat-radio-button [value]="false">No, el equipo cuenta con recursos propios</mat-radio-button></p>
-            <p><mat-radio-button [value]="true">Sí, gestionar logística</mat-radio-button></p>
+        <mat-radio-group formControlName="logistica" aria-labelledby="logistica">
+            <p class="mb"><mat-radio-button [value]="false">No, el equipo cuenta con recursos propios</mat-radio-button>
+            </p>
+            <p class="mb"><mat-radio-button [value]="true">Sí, gestionar logística</mat-radio-button></p>
         </mat-radio-group>
-        @if (form.get("requiereLogistica")?.value) {
+        @if (logisticaSi()) {
         <div class="row">
-            <form [formGroup]="formLogistica">                
-                <section class="grid-container">
-                    <mat-label>Tipo de logistica</mat-label>
-                    <mat-checkbox formControlName="transporte">Transporte</mat-checkbox>
-                    <mat-checkbox formControlName="viaticos" #viaticos>Viáticos</mat-checkbox>
-                </section>
+            <form [formGroup]="formLogistica">
+                <mat-label>Tipo de logistica</mat-label>
+                <!-- <section class="grid-container"> -->
+                <p class="mb"><mat-checkbox formControlName="viaticos" #viaticos>Viáticos</mat-checkbox></p>                
+                <p class="mb"><mat-checkbox formControlName="transporte">Transporte</mat-checkbox></p>
+                <!-- </section> -->
             </form>
         </div>
-        @if(formLogistica.get("viaticos")?.value){
-        <div class="row">
-            <mat-form-field appearance="outline">
+        <!-- <div class="row">
+            <mat-form-field appearance="outline" [hidden]="!formLogistica.get('viaticos')?.value">
                 <mat-label>Monto estimado</mat-label>
-                <input matInput type="number" step="0.01" min="0.00" placeholder="0.00" formControlName="montoEstimado">
+                <input matInput type="text" formControlName="montoEstimado">
             </mat-form-field>
-        </div>        
-        }
+        </div> -->
+
         <div class="row">
             <mat-form-field appearance="outline">
                 <mat-label>Destino</mat-label>
                 <input matInput type="text" formControlName="destino">
             </mat-form-field>
         </div>
+        }
         <div class="row">
             <mat-form-field appearance="outline">
                 <mat-label>Observaciones</mat-label>
                 <textarea matInput formControlName="observaciones"></textarea>
             </mat-form-field>
         </div>
-        }
     </mat-dialog-content>
     <mat-dialog-actions align="end">
         <button matButton="outlined" mat-dialog-close>{{data.cancelText}}</button>

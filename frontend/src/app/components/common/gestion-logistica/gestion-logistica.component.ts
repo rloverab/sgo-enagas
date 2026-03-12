@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { DialogData } from '../../../interfaces/dialog-data';
 import { ProcessExtract } from '../../../interfaces/process_extract';
@@ -22,7 +22,7 @@ import { MatInput } from "@angular/material/input";
     MatRadioModule,
     MatCheckboxModule,
     MatInput,
-],
+  ],
   templateUrl: './gestion-logistica.component.html',
   styleUrl: './gestion-logistica.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -34,21 +34,38 @@ export class GestionLogisticaComponent {
   readonly currentStep: Step = this.data.otherData.currentStep
   readonly apiService: ApiService = inject(ApiService);
 
+  logisticaSi = signal<boolean>(false)
+
   formLogistica = new FormGroup({
-      transporte: new FormControl(false),
-      viaticos: new FormControl(false),
-    }, { validators: [minSelectedCheckbox(1)] })
+    transporte: new FormControl(false),
+    viaticos: new FormControl(false),
+  }, { validators: [minSelectedCheckbox(1)] })  
 
   form = new FormGroup({
-    requiereLogistica: new FormControl(null, [Validators.required]),
+    logistica: new FormControl(null, [Validators.required]),
     formLogistica: this.formLogistica,
     montoEstimado: new FormControl(null, [Validators.required]),
     destino: new FormControl(null, [Validators.required]),
-    observaciones: new FormControl(null, [Validators.required])
+    observaciones: new FormControl({value: null, disabled:true})
   })
+  
+  ngOnInit() {
+    const logistica = this.form.get('logistica')
+
+    logistica?.valueChanges.subscribe(e => {
+      let control = this.form.get('observaciones')
+      
+      if (e !== null) {
+        control?.enable()
+        this.logisticaSi.set(e)
+      }else{
+        control?.disable()
+      }
+    })
+  }
 
   onSubmit() {
-
+    console.log(this.form.get("requiereLogistica")?.value)
   }
 
   confirm(text: string): void {

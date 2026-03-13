@@ -10,7 +10,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { minSelectedCheckbox } from '../../../validators/selected-checkbox.validator';
-import { MatInput } from "@angular/material/input";
+import { MatInputModule } from "@angular/material/input";
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-gestion-logistica',
@@ -21,7 +22,8 @@ import { MatInput } from "@angular/material/input";
     MatFormFieldModule,
     MatRadioModule,
     MatCheckboxModule,
-    MatInput,
+    MatInputModule,
+    MatIconModule
   ],
   templateUrl: './gestion-logistica.component.html',
   styleUrl: './gestion-logistica.component.css',
@@ -34,38 +36,143 @@ export class GestionLogisticaComponent {
   readonly currentStep: Step = this.data.otherData.currentStep
   readonly apiService: ApiService = inject(ApiService);
 
-  logisticaSi = signal<boolean>(false)
+  sigLogistica = signal<boolean>(false)
+  sigViaticos = signal<boolean>(false)
+  sigTransporte = signal<boolean>(false)
 
-  formLogistica = new FormGroup({
-    transporte: new FormControl(false),
-    viaticos: new FormControl(false),
-  }, { validators: [minSelectedCheckbox(1)] })  
+  ctlLogistica = new FormControl(null, [Validators.required]);
+  ctlViaticos = new FormControl(false)
+  ctlTransporte = new FormControl(false)
+  ctlMontoEstimado = new FormControl(null, [Validators.required])
+  ctlDestino = new FormControl(null, [Validators.required])
+  ctlObservaciones = new FormControl({ value: null, disabled: true })
 
-  form = new FormGroup({
-    logistica: new FormControl(null, [Validators.required]),
-    formLogistica: this.formLogistica,
-    montoEstimado: new FormControl(null, [Validators.required]),
-    destino: new FormControl(null, [Validators.required]),
-    observaciones: new FormControl({value: null, disabled:true})
+  frmLogistica = new FormGroup({
+    viaticos: this.ctlViaticos,
+    transporte: this.ctlTransporte
+  }, { validators: [minSelectedCheckbox(1)] })
+  frmMain = new FormGroup({
+    logistica: this.ctlLogistica,
+    formLogistica: this.frmLogistica,
+    montoEstimado: this.ctlMontoEstimado,
+    destino: this.ctlDestino,
+    observaciones: this.ctlObservaciones
   })
-  
-  ngOnInit() {
-    const logistica = this.form.get('logistica')
 
-    logistica?.valueChanges.subscribe(e => {
-      let control = this.form.get('observaciones')
-      
+  ngOnInit() {
+    this.ctlLogistica.valueChanges.subscribe(e => {
       if (e !== null) {
-        control?.enable()
-        this.logisticaSi.set(e)
-      }else{
-        control?.disable()
+        this.ctlObservaciones.enable()
+        if (e) {
+          this.enableField()
+        } else {
+          this.disableFields()
+        }
+      } else {
+        this.ctlObservaciones.disable()
+        this.disableFields()
+      }
+    })
+
+    this.ctlViaticos.valueChanges.subscribe(e => {
+      this.sigViaticos.set(!!e)
+
+      if (e) {
+        this.ctlMontoEstimado.enable();
+      } else {
+        this.ctlMontoEstimado.disable();
+        this.ctlMontoEstimado.reset()
+        this.ctlMontoEstimado.updateValueAndValidity();
+      }
+    })
+
+    this.ctlTransporte.valueChanges.subscribe(e => {
+      this.sigTransporte.set(!!e)
+
+      if (e) {
+        this.ctlDestino.enable();
+      } else {
+        this.ctlDestino.disable();
+        this.ctlDestino.reset()
+        this.ctlDestino.updateValueAndValidity();
       }
     })
   }
 
+  enableField() {
+    this.sigLogistica.set(true)
+    this.frmLogistica.enable()
+  }
+
+  disableFields() {
+    this.sigLogistica.set(false)
+
+    this.frmLogistica.disable()
+    this.ctlMontoEstimado.disable()
+    this.ctlDestino.disable()
+
+    this.frmLogistica.reset()
+    this.ctlMontoEstimado.reset()
+    this.ctlDestino.reset()
+
+    this.frmLogistica.updateValueAndValidity
+    this.ctlMontoEstimado.updateValueAndValidity()
+    this.ctlDestino.updateValueAndValidity()
+  }
+
   onSubmit() {
-    console.log(this.form.get("requiereLogistica")?.value)
+    let key = "logistica";
+    let record = { ...this.processExtract }
+
+    record[key] = {
+      "seRequiereLogistica": this.ctlLogistica.value
+    }
+
+    if (this.ctlLogistica.value) {
+      record[key] = {
+        ...record[key],
+        "seRequiereViaticos": this.ctlViaticos.value
+      }
+
+      if (this.ctlViaticos.value) {
+        record[key] = {
+          ...record[key],
+          "montoEstimadoViaticos": this.ctlMontoEstimado.value
+        }
+      }
+    }
+
+    if (this.ctlTransporte.value) {
+      record[key] = {
+        ...record[key],
+        "seRequiereTransporte": this.ctlTransporte.value
+      }
+
+      if (this.ctlTransporte.value) {
+        record[key] = {
+          ...record[key],
+          "destinoTransporte": this.ctlDestino.value
+        }
+      }
+    }
+
+    if (this.ctlObservaciones.value) {
+      record[key] = {
+        ...record[key],
+        "observaciones": this.ctlObservaciones.value
+      }
+    }
+
+    this.apiService.updateActivity(record)
+      .then(() => {
+        this.confirm('main')
+      })
+      .catch(e => {
+        console.error(e)
+        this.cancel()
+      })
+
+    this.confirm('main')
   }
 
   confirm(text: string): void {

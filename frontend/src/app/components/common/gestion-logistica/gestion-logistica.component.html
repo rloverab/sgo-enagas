@@ -1,46 +1,45 @@
 <h2 mat-dialog-title>{{data.title}}</h2>
-<form [formGroup]="form" (ngSubmit)="onSubmit()">
+<form [formGroup]="frmMain" (ngSubmit)="onSubmit()">
     <mat-dialog-content>
         <mat-label id="logistica">¿El equipo técnico requiere transporte o viáticos?</mat-label>
-        <mat-radio-group formControlName="logistica" aria-labelledby="logistica">
+        <mat-radio-group [formControl]="ctlLogistica" aria-labelledby="logistica">
             <p class="mb"><mat-radio-button [value]="false">No, el equipo cuenta con recursos propios</mat-radio-button>
             </p>
             <p class="mb"><mat-radio-button [value]="true">Sí, gestionar logística</mat-radio-button></p>
         </mat-radio-group>
-        @if (logisticaSi()) {
+        @if (sigLogistica()) {
+        <mat-label>Tipo de logística</mat-label>
+        <p class="mb"><mat-checkbox [formControl]="ctlViaticos">Viáticos</mat-checkbox></p>
+        @if (sigViaticos()) {
         <div class="row">
-            <form [formGroup]="formLogistica">
-                <mat-label>Tipo de logistica</mat-label>
-                <!-- <section class="grid-container"> -->
-                <p class="mb"><mat-checkbox formControlName="viaticos" #viaticos>Viáticos</mat-checkbox></p>                
-                <p class="mb"><mat-checkbox formControlName="transporte">Transporte</mat-checkbox></p>
-                <!-- </section> -->
-            </form>
-        </div>
-        <!-- <div class="row">
-            <mat-form-field appearance="outline" [hidden]="!formLogistica.get('viaticos')?.value">
+            <mat-form-field appearance="outline" [floatLabel]="'always'">
                 <mat-label>Monto estimado</mat-label>
-                <input matInput type="text" formControlName="montoEstimado">
+                <span matTextPrefix>Bs.</span>
+                <input matInput type="number" [formControl]="ctlMontoEstimado" min="0.0" step="0.01" placeholder="0.00" style="text-align: right;">
+                <mat-icon matSuffix>money</mat-icon>
             </mat-form-field>
-        </div> -->
-
+        </div>
+        }
+        <p class="mb"><mat-checkbox [formControl]="ctlTransporte">Transporte</mat-checkbox></p>
+        @if (sigTransporte()) {
         <div class="row">
             <mat-form-field appearance="outline">
                 <mat-label>Destino</mat-label>
-                <input matInput type="text" formControlName="destino">
+                <input matInput type="text" [formControl]="ctlDestino">
             </mat-form-field>
         </div>
+        }
         }
         <div class="row">
             <mat-form-field appearance="outline">
                 <mat-label>Observaciones</mat-label>
-                <textarea matInput formControlName="observaciones"></textarea>
+                <textarea matInput [formControl]="ctlObservaciones"></textarea>
             </mat-form-field>
         </div>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
         <button matButton="outlined" mat-dialog-close>{{data.cancelText}}</button>
-        <button matButton="elevated" type="submit" [disabled]="form.invalid"
+        <button matButton="elevated" type="submit" [disabled]="frmMain.invalid"
             color="primary">{{data.confirmText}}</button>
     </mat-dialog-actions>
 </form>

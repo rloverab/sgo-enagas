@@ -2,13 +2,13 @@ from datetime import datetime, timezone
 from typing import Optional
 from pydantic import BaseModel, ConfigDict, Field
 
+from backend.models.common.step_v2_model import Step
 from backend.models.user_model_v1 import User
-# from ..models.user_model_v1 import User
 
 
-class Log(BaseModel):
+class ExecutedStep(BaseModel):
+    step: Optional[Step] = Field(default=None)
     user: Optional[User] = Field(default=None)
-    message: Optional[str] = Field(default=None)
     created_at: Optional[datetime] = Field(alias='createdAt', default=None)
 
     model_config = ConfigDict(

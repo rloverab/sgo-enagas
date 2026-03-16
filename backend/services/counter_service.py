@@ -1,6 +1,6 @@
 from backend.core.database.manager import Database
 from backend.core.database.exceptions import NotFound, Conflict
-from backend.models.counter_model import Counter
+from backend.models.common.counter_model import Counter
 
 # from ..core.database.manager import Database
 # from ..core.database.exceptions import NotFound, Conflict

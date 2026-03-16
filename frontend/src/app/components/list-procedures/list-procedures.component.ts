@@ -7,9 +7,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { UpperCasePipe } from '@angular/common';
 import { ProcessExtract } from '../../interfaces/process_extract';
 import { MatDialog } from '@angular/material/dialog';
-import { LogsComponent } from '../../core/logs/logs.component';
 import { User } from '../../interfaces/user';
 import { FlowEngineService } from '../../services/flow-engine.service';
+import { LogsComponent } from '../common/logs/logs.component';
 
 @Component({
   selector: 'app-list-procedures',

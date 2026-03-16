@@ -1,11 +1,10 @@
 import { Component, inject } from '@angular/core';
-import { Log } from '../../interfaces/log';
 import { MAT_DIALOG_DATA, MatDialogContent, MatDialogRef, MatDialogTitle, MatDialogActions, MatDialogClose } from '@angular/material/dialog';
-import { DialogData } from '../../interfaces/dialog-data';
 import { MatTableModule } from '@angular/material/table';
 import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
-import { ExecutedStep } from '../../interfaces/executedStep';
+import { DialogData } from '../../../interfaces/dialog-data';
+import { ExecutedStep } from '../../../interfaces/executedStep';
 
 @Component({
   selector: 'app-logs',

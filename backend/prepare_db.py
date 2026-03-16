@@ -53,7 +53,7 @@ def create_forms_database():
         "_id": "_design/forms",
         "language": "query",
         "indexes": {
-            "base-form-idx": {
+            "base_form_idx": {
                 "index": {"fields": [
                     {"formOffice": "desc"},
                     {"formForm": "desc"},
@@ -65,7 +65,7 @@ def create_forms_database():
             }                
         },
         "views": {
-            "list_view": {
+            "all_forms": {
             "map": jsmin("""function(doc) {
                     if (doc.formOffice && doc.formYear && doc.formMonth) {
                         emit(
@@ -139,7 +139,7 @@ def create_activities_ddoc():
             }                
         },
         "views": {
-            "list_view": {
+            "all_activities": {
             "map": jsmin("""function(doc) {
                     if (doc.metadata.office.code && doc.metadata.year && doc.metadata.month) {
                         emit(
@@ -228,7 +228,7 @@ def create_users_ddoc():
         "_id": "_design/users",
         "views": {
             # Buscar usuario por email (para login)
-            "by-email": {
+            "by_email": {
                 "map": jsmin("""
                 function(doc) {
                     if (doc.type === 'user' && doc.email) {
@@ -238,7 +238,7 @@ def create_users_ddoc():
                 """)
             },
             # Buscar usuario por documento de identidad
-            "by-id-document": {
+            "by_id_document": {
                 "map": jsmin("""
                 function(doc) {
                     if (doc.type === 'user' && doc.docId) {
@@ -248,7 +248,7 @@ def create_users_ddoc():
                 """)
             },
             # Listar por departamento y posición
-            "by-department-position": {
+            "by_department_position": {
                 "map": jsmin("""
                 function(doc) {
                     if (doc.type === 'user' && doc.department && doc.position) {

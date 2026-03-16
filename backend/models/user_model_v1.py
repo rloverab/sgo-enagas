@@ -1,7 +1,7 @@
 from typing import List, Optional
 from pydantic import ConfigDict, EmailStr, Field
 
-from backend.models.base_document_model import BaseDocument
+from backend.models.common.base_document_model import BaseDocument
 from backend.models.person_model import Person
 
 # from ..models.base_document_model import BaseDocument

@@ -3,11 +3,11 @@ from typing import List, Optional
 from pydantic import ConfigDict, Field
 
 from backend.enums.status_enum import Status
-from backend.models.base_document_model import BaseDocument
-from backend.models.executed_step_model import ExecutedStep
-from backend.models.log_model import Log
-from backend.models.metadata_model import Metadata
-from backend.models.step_v2_model import Step
+from backend.models.common.base_document_model import BaseDocument
+from backend.models.common.executed_step_model import ExecutedStep
+from backend.models.common.log_model import Log
+from backend.models.common.metadata_model import Metadata
+from backend.models.common.step_v2_model import Step
 
 # from ..enums.status_enum import Status
 # from ..models.base_document_model import BaseDocument

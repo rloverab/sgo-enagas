@@ -3,7 +3,8 @@ from fastapi import APIRouter, Depends, Query
 
 from backend.auth.schemas import UserResponse
 from backend.auth.security import get_current_user
-from backend.repositories.users_repository import users_repository
+from backend.stores.user_store import user_store
+
 
 
 
@@ -24,7 +25,7 @@ def get_users(
     department: Optional[str] = Query(None), 
     position: Optional[str] = Query(None)
 ):
-    return users_repository.get_users(department=department, position=position)
+    return user_store.get_users(department=department, position=position)
 
 @router.get("/test/decode")
 async def test_decode(token: str):

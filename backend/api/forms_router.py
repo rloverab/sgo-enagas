@@ -3,7 +3,7 @@ import re
 
 from fastapi import APIRouter
 
-from backend.models.forms.base_form_model import BaseForm
+from backend.models.common.base_form_model import BaseForm
 from backend.services.form_service import FormService
 from backend.core.database.manager import database_manager as dbm, Database, NotFound
 from backend.core.config import settings

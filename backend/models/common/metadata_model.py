@@ -1,8 +1,7 @@
 from typing import Optional
 from pydantic import BaseModel, ConfigDict, Field
 
-from backend.models.type_model import Type
-# from ..models.type_model import Type
+from backend.models.common.type_model import Type
 
 
 

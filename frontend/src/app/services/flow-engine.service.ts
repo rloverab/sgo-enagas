@@ -10,7 +10,7 @@ import { ConfirmDialogComponent } from '../components/common/confirm-dialog/conf
 import { PhDesignarComponent } from '../components/gau/ph-designar/ph-designar.component';
 import { PhAgendarPruebaComponent } from '../components/gau/ph-agendar-prueba/ph-agendar-prueba.component';
 import { PhCheckListComponent } from '../components/gau/ph-check-list/ph-check-list.component';
-import { GestionLogisticaComponent } from '../components/common/gestion-logistica/gestion-logistica.component';
+import { GestionLogisticaComponent } from '../components/oas/gestion-logistica/gestion-logistica.component';
 
 @Injectable({
   providedIn: 'root'

@@ -3,14 +3,9 @@ from pydantic import BaseModel, Field
 
 from backend.auth.schemas import UserResponse
 from backend.enums.status_enum import Status
-from backend.models.executed_step_model import ExecutedStep
-from backend.models.procedures.base_procedure_model import BaseProcedure
-from backend.models.step_v2_model import Step
-
-# from ...enums.status_enum import Status
-# from ..executed_step_model import ExecutedStep
-# from .base_procedure_model import BaseProcedure
-# from ..step_v2_model import Step
+from backend.models.common.executed_step_model import ExecutedStep
+from backend.models.common.base_procedure_model import BaseProcedure
+from backend.models.common.step_v2_model import Step
 
 class Solicitud(BaseModel):
     origen: Optional[str] = Field(default=None)
@@ -39,7 +34,7 @@ class EntrevistaTelefono(BaseModel):
     opciones_fallo_contacto: Optional[List[str]] = Field(alias="opcionesFalloContacto", default=None)
     fallo_otro_descripcion: Optional[List[str]] = Field(alias="falloOtroDescripcion", default=None)
 
-class GauPHProcedure(BaseProcedure):
+class PhProcedure(BaseProcedure):
     solicitud: Optional[Solicitud] = Field(default=None)
     entrevista_telefono: Optional[EntrevistaTelefono] = Field(alias="entrevistaTelefono", default=None)
     personal_gau: Optional[PersonalDesignado] = Field(alias="personalGau", default=None)

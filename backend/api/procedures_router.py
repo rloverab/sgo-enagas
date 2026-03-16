@@ -9,8 +9,8 @@ from backend.core.database.manager import database_manager as dbm, Database
 from backend.core.database.exceptions import NotFound, Conflict
 from backend.core.config import settings
 from backend.core.email_sender import EmailSender
-from backend.models.procedures.gau_ph_model import GauPHProcedure
-from backend.models.process_extract_model import ProcessExtract
+from backend.models.gau.ph_procedure_model import PhProcedure
+from backend.models.common.process_extract_model import ProcessExtract
 
 router = APIRouter(
     prefix="/api/activities",
@@ -175,7 +175,7 @@ def send_notification_email(obj: dict, step_name:str):
         html = f.read()
 
     if step_name == 'PH_NOTIFICAR_SA':
-        php = GauPHProcedure(**obj)
+        php = PhProcedure(**obj)
         subject = "Instrucción para activar protocolo – Prueba de Hermeticidad"
         body = f"""                
 <p>Estimado Supervisor de Área:</p>
@@ -201,7 +201,7 @@ Gerente de Atención a Usuarios</p>
             banner_path=banner_path
         )
     elif step_name in ["PH_NOTIFICAR_SOLICITANTE_SI", "PH_NOTIFICAR_GAU_NO_FACTIBLE_NO"]:
-        php = GauPHProcedure(**obj)
+        php = PhProcedure(**obj)
         result: str = ""
         details: str = ""
 

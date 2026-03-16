@@ -1,9 +1,6 @@
-# from pycouchdb.client import Database
 from backend.core.database.manager import Database
 
-# from ..core.database.manager import Database
-
-class BaseRepository:  # CRUD común
+class BaseStore:  # CRUD común
     def __init__(self, db:Database):
         self._db = db
 

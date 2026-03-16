@@ -1,9 +1,9 @@
 from datetime import datetime
 from typing import Any, Dict, Union
 
-from backend.models.forms.base_form_model import BaseForm
-from backend.models.procedures.base_procedure_model import BaseProcedure
-from backend.models.procedures.gau_ph_model import GauPHProcedure
+from backend.models.common.base_form_model import BaseForm
+from backend.models.common.base_procedure_model import BaseProcedure
+from backend.models.gau.ph_procedure_model import PhProcedure
 from backend.services.counter_service import CounterService
 from backend.core.config import settings
 from backend.core.database.manager import database_manager as dbm
@@ -17,7 +17,7 @@ from backend.core.database.manager import database_manager as dbm
 
 Procedure = Union[
     BaseProcedure, 
-    GauPHProcedure
+    PhProcedure
 ]
 
 class ProcedureService:

@@ -1,13 +1,12 @@
 import json
-from typing import Dict, List, Optional
-from pydantic import BaseModel, Field
+from typing import Dict, List
 
 from backend.auth.schemas import UserInDB, UserResponse
 from backend.core.database.manager import database_manager as dbm
 from backend.core.database.exceptions import NotFound, Conflict
 from backend.core.config import settings
 
-class UserRepository:
+class UserStore:
     def __init__(self) -> Dict:
         self._db = dbm.get_database(settings.DB_NAME)
         
@@ -55,4 +54,4 @@ class UserRepository:
         return [UserResponse(**row.value) for row in view_result.rows]
 
 # Patrón Singleton
-users_repository = UserRepository()
+user_store = UserStore()

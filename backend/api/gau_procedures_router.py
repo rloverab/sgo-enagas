@@ -4,7 +4,7 @@ from fastapi import APIRouter
 
 from backend.core.email_sender import EmailSender
 from backend.core.config import settings
-from backend.models.procedures.gau_ph_model import GauPHProcedure
+from backend.models.gau.ph_procedure_model import PhProcedure
 from backend.services.procedure_service import ProcedureService
 
 router = APIRouter(
@@ -18,10 +18,10 @@ router = APIRouter(
     summary="Crea una nuevo procedimiento de prueba de hermeticidad.",
     description="Genera un nuevo procedimiento con datos de identificación básicos (ID único, fecha de creación, etc.), listo para ser utilizado."
 )
-async def create_document_ph(procedure: GauPHProcedure) -> GauPHProcedure:
+async def create_document_ph(procedure: PhProcedure) -> PhProcedure:
     procedure_service = ProcedureService()    
     doc_dict = procedure_service.create_sequential_procedure(procedure=procedure)    
-    result:GauPHProcedure = GauPHProcedure(**doc_dict)    
+    result:PhProcedure = PhProcedure(**doc_dict)    
     email_sender = EmailSender(
         _from= settings.EMAIL_ADDRESS,
         password=settings.EMAIL_PASSWORD,

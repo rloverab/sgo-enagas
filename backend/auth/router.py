@@ -11,7 +11,7 @@ router = APIRouter(prefix="/auth", tags=["Autenticación"])
 async def login(login_data: LoginRequest):
     try:
         try:
-            user_doc = user_store.get_user_by_email(login_data.email)        
+            user_doc = await user_store.get_user_by_email(login_data.email)        
 
             # Validar existencia
             if not user_doc:            

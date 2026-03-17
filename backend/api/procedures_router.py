@@ -91,7 +91,7 @@ async def get_activities(
     # )    
     docs = db.view(
         ddoc="activities",
-        view="list_view",
+        view="all_activities",
         startkey=[""],
         endkey=["\ufff0"]
     )   

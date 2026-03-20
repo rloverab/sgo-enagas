@@ -8,11 +8,20 @@ from backend.core.database.exceptions import NotFound, Conflict
 from backend.core.config import settings
 
 class UserStore:
-    def __init__(self) -> Dict:
-        self._db = dbm.get_database(settings.DB_NAME)
-        
+    def __init__(self):
+        # self._db = dbm.get_database(settings.DB_NAME)
+        self._db = None
+
+    async def _get_db(self):
+        """Helper para obtener la DB solo si es necesario"""
+        if self._db is None:
+            self._db = await dbm.get_database(settings.DB_NAME)
+        return self._db
+            
     async def save_user(self, user_doc: UserInDB):
         """Guardar usuario"""
+        await self._get_db()
+
         loop = asyncio.get_running_loop()
 
         def _save_user_sync():
@@ -25,7 +34,9 @@ class UserStore:
     
     async def get_user_by_email(self, email: str):
         """Obtener usurio mediante email"""
-        loop = asyncio.get_running_loop()
+        await self._get_db()
+
+        loop = asyncio.get_running_loop()        
 
         def _get_user_by_email_sync():
             try:
@@ -33,36 +44,40 @@ class UserStore:
             except NotFound:
                 raise NotFound(f"User with email '{email}' not found")
             
-        return await loop.
+        return await loop.run_in_executor(None, _get_user_by_email_sync)
         
     async def get_users(self, department: str = None, position: str = None) -> List[UserResponse]:
+        await self._get_db()
+
         loop = asyncio.get_running_loop()
         params = {}
 
-        if department:
-            startkey = [department]
-            endkey = [department]
+        
 
-            if position:
-                startkey.append(position)
-                endkey.append(position)
-            else:
-                endkey.append({})
+        def _get_users_sync():
+            if department:
+                startkey = [department]
+                endkey = [department]
 
-            params["startkey"] = json.dumps(startkey)
-            params["endkey"] = json.dumps(endkey)
+                if position:
+                    startkey.append(position)
+                    endkey.append(position)
+                else:
+                    endkey.append({})
 
-        view_result = await loop.run_in_executor(
-            executor=None,
-            func=lambda: self._db.view(
+                params["startkey"] = json.dumps(startkey)
+                params["endkey"] = json.dumps(endkey)
+
+            view_result = self._db.view(
                 ddoc="users",
                 view="by_department_position",
                 include_docs=False,
                 **params
             )
-        )
 
-        return [UserResponse(**row.value) for row in view_result.rows]
+            return [UserResponse(**row.value) for row in view_result.rows]
+        
+        return await loop.run_in_executor(None, _get_users_sync)
 
 # Patrón Singleton
 user_store = UserStore()

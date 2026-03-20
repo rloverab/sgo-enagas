@@ -11,6 +11,7 @@ from backend.core.config import settings
 from backend.core.email_sender import EmailSender
 from backend.models.gau.ph_procedure_model import PhProcedure
 from backend.models.common.process_extract_model import ProcessExtract
+from backend.stores.activity_store import activity_store
 
 router = APIRouter(
     prefix="/api/activities",
@@ -23,23 +24,19 @@ router = APIRouter(
         summary="Obtener un procedimiento mediante su ID",
         description="Devuelve las datos registrados de un procedimiento determinado"
 )
-async def get_procedure(doc_id: str):    
-    db = dbm.get_database(name=settings.DB_NAME)
-    
+async def get_activity(doc_id: str):    
     try:    
-        doc = db.get(doc_id=doc_id)
-        return doc
-
-    except NotFound:
+        return await activity_store.get_activity(doc_id=doc_id)
+    except NotFound as e:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, 
-            detail="Procedimiento no encontrado"
+            detail=e
         )
 
 @router.get(
     path="",
-    summary="Lista de procedimientos registrados",
-    description="Devuelve una lista de procedimientos registrados"
+    summary="Lista de actividades registradas",
+    description="Devuelve una lista de actividades registradas"
 )
 async def get_activities(
     current_user: dict = Depends(get_current_user), 
@@ -49,67 +46,20 @@ async def get_activities(
     month: Optional[int] = Query(None, description="Mes"),
     seqId: Optional[int] = Query(None, description="Identificador único")
 ):
-    
-    # db_forms = app.state.db_forms
-    db = dbm.get_database(name=settings.DB_NAME)
-    view_params = {}
-
-# \ufff0
-
-    if office:
-        view_params["startkey"] = [office]
-        view_params["endkey"] = [office,"\ufff0"]
-
-        if type:
-            view_params["startkey"].append(type)
-            view_params["endkey"][-1] = type
-            view_params["endkey"].append("\ufff0")
-
-            if year:
-                view_params["startkey"].append(year)
-                view_params["endkey"][-1] = year
-                view_params["endkey"].append("\ufff0")
-
-                if month:
-                    view_params["startkey"].append(month)
-                    view_params["endkey"][-1] = month
-                    view_params["endkey"].append("\ufff0")
-
-                    if seqId:
-                        view_params["startkey"].append(seqId)
-                        view_params["endkey"][-1] = seqId
-                        view_params["endkey"].append("\ufff0")
-
-    else:
-        view_params["startkey"] = [""]
-        view_params["endkey"] = ["\ufff0"]
-    
-    # docs = db_procedures.query(        
-    #     name="activities/list_view",
-    #     **view_params
-
-    # )    
-    docs = db.view(
-        ddoc="activities",
-        view="all_activities",
-        startkey=[""],
-        endkey=["\ufff0"]
-    )   
-
-    # print("- "*40)
-    # for row in docs.rows:
-    #     print(json.dumps(dict(row), indent=4))
-    #     break
-    # print("- "*40)
-
-    return [ProcessExtract(**dict(doc)["value"]) for doc in docs.rows]    
+    return await activity_store.get_activities(
+        office=office,
+        type=type,
+        year=year,
+        month=month,
+        seqId=seqId
+    )
 
 @router.patch(
     path="/{doc_id}",
     summary="Actualiza parcialmente un procedimiento.",
     description="Modifica un procemientos existente."
 )    
-async def update_procedure(
+async def update_activity(
     doc_id:str, 
     updates:dict, 
     current_user: dict = Depends(get_current_user)

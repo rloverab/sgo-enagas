@@ -55,6 +55,8 @@ async def login(login_data: LoginRequest):
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Invalid credentials"
             )
+        except Exception as e:
+            raise
     except HTTPException:
         # Re-lanzar excepciones HTTP tal cual (para no envolverlas en 500)
         raise

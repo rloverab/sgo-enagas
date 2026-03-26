@@ -2,8 +2,8 @@ from datetime import datetime
 from typing import Any, Dict, Union
 
 from backend.models.common.base_form_model import BaseForm
-from backend.models.common.base_procedure_model import BaseProcedure
-from backend.models.gau.ph_procedure_model import PhProcedure
+from backend.models.common.base_activity_model import BaseActivity
+from backend.models.gau.ph_procedure_model import PhActivity
 from backend.services.counter_service import CounterService
 from backend.core.config import settings
 from backend.core.database.manager import database_manager as dbm
@@ -16,15 +16,15 @@ from backend.core.database.manager import database_manager as dbm
 # from ..core.database.manager import database_manager as dbm
 
 Procedure = Union[
-    BaseProcedure, 
-    PhProcedure
+    BaseActivity, 
+    PhActivity
 ]
 
 class ProcedureService:
     def __init__(self):
-        self._database = dbm.get_database(settings.DB_NAME)
+        self._db = dbm.get_database(settings.DB_NAME)
 
-    def create_sequential_procedure(self, procedure: Procedure) -> Dict[str, Any]:
+    async def create_sequential_procedure(self, procedure: Procedure) -> Dict[str, Any]:
         """
         Guarda cualquier documento que herede de BaseProcedure
         con un ID secuencial basado en año y mes.
@@ -44,7 +44,7 @@ class ProcedureService:
             raise ValueError("type es obligatorio")
         
         # Obtenemos el servicio de contador
-        counter_service = CounterService(db=self._database)
+        counter_service = CounterService()
 
         # Aseguramos que tenga los campos necesarios
         now = datetime.now()
@@ -57,7 +57,7 @@ class ProcedureService:
 
         # Obtener el proximo ID secuencial
         counter_id = f"counter:{procedure.metadata.office.code}:{procedure.metadata.type.code}:{procedure.metadata.year:04d}:{procedure.metadata.month:02d}"
-        seq_id = counter_service.get_next_id(counter_id=counter_id)
+        seq_id = await counter_service.get_next_id(counter_id=counter_id)
 
         # Convertir a dic listo para CouchDB
         doc = procedure.model_dump(mode="json", by_alias=True, exclude_none=True)
@@ -67,8 +67,8 @@ class ProcedureService:
         doc["_id"] = f"{procedure.metadata.office.code}-{procedure.metadata.type.code}-{procedure.metadata.year:04d}-{procedure.metadata.month:02d}-{seq_id:03d}".lower()
 
         # Guardar        
-        doc_id, status, doc_rev = self._database.save(doc=doc)
-        new_doc = dict(self._database.get(docid=doc_id))
+        doc_id, status, doc_rev = self._db.save(doc=doc)
+        new_doc = dict(self._db.get(docid=doc_id))
         return new_doc
 
     
@@ -82,7 +82,7 @@ class ProcedureService:
         
         if not form.rev:
             # doc = self._repository.get(doc_id=form.doc_id)
-            doc = self._database.get(doc_id=form.id)
+            doc = self._db.get(doc_id=form.id)
         
         if partial:
             dict = form.model_dump()
@@ -92,10 +92,10 @@ class ProcedureService:
                     doc[key] = dict[key]
 
             # self._repository.save(doc)
-            self._database.save(doc=doc)
+            self._db.save(doc=doc)
         else:
             # self._repository.save(form.model_dump(by_alias=True))
-            self._database.save(form.model_dump(by_alias=True))
+            self._db.save(form.model_dump(by_alias=True))
         
     def _create_indexes(self):
         """Crear índices para mejor performance"""
@@ -155,9 +155,9 @@ class ProcedureService:
         }
 
         try:
-            doc = self._database.get("_design/forms")
+            doc = self._db.get("_design/forms")
             design["_rev"] = doc["_rev"]
         except:   
             pass
 
-        doc = self._database.save(design)
+        doc = self._db.save(design)

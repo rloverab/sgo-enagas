@@ -4,6 +4,7 @@ from fastapi.security import OAuth2PasswordBearer
 import jwt
 import bcrypt
 
+from backend.auth.schemas import TokenResponse, UserInDB, UserResponse
 from backend.core.config import settings
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
@@ -63,3 +64,20 @@ async def get_current_user(token: str = Depends(oauth2_scheme)) -> dict:
         )
     
     return payload
+
+def get_token_response(user: UserInDB):
+    token_claims = {
+        "sub": user.id, 
+        "docId": user.doc_id
+    }
+    access_token = create_access_token(token_claims)
+    refresh_token = create_refresh_token({"sub": user.id})    
+    user = UserResponse.model_validate(user)
+    token_response = TokenResponse(
+        access_token=access_token,
+        refresh_token=refresh_token,
+        token_type="bearer",
+        user=user
+    )
+    return token_response
+

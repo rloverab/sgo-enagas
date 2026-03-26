@@ -6,6 +6,6 @@ from backend.models.common.base_document_model import BaseDocument
 from backend.models.common.log_model import Log
 from backend.models.common.metadata_model import Metadata
 
-class BaseProcedure(BaseDocument):
+class BaseActivity(BaseDocument):
     metadata: Optional[Metadata] = Field(default=None)
     logs: Optional[List[Log]] = Field(default=[])

@@ -29,7 +29,7 @@ class RegisterRequest(BaseModel):
     last_name_1: str = Field(..., alias="lastName1", min_length=1, max_length=50)
     last_name_2: Optional[str] = Field(default=None, alias="lastName2", min_length=1, max_length=50)
     doc_id: str = Field(..., alias="docId", description="Documento de identidad")
-    birth_date: date = Field(..., alias="birthDate", description="Fecha de nacimiento")
+    birthdate: date = Field(..., alias="birthDate", description="Fecha de nacimiento")
     sex: str = Field(..., description="Sexo")
     department: str = Field(..., description="Unidad de adscripción")
     position: str = Field(..., description="Posición dentro de la unidad")
@@ -74,7 +74,7 @@ class UserInDB(BaseDocument):
     )
 
     @classmethod
-    def create(cls, *, email: str, name_1: str, name_2: str, last_name_1: str, last_name_2: str, doc_id: str, birthdate: date, sex: str, department: str, position: str, password_hash: str):
+    def create(cls, *, email: str, name_1: str, name_2: str, last_name_1: str, last_name_2: str, doc_id: str, birthdate: date, sex: str, department: str, position: str, password_hash: str, role: str = "user"):
         return cls(
             id=email,
             email=email,
@@ -87,13 +87,14 @@ class UserInDB(BaseDocument):
             department=department,
             position=position,
             sex=sex,
-            password_hash=password_hash
+            role=role,
+            password_hash=password_hash            
         )
 
 
 # Salida
 class UserResponse(BaseModel):
-    # id: str = Field(alias="_id")
+    # id: str = Field(alias="_id")    
     email: EmailStr
     name_1: Optional[str] = Field(default=None, alias="name1")
     name_2: Optional[str] = Field(default=None, alias="name2")
@@ -102,11 +103,14 @@ class UserResponse(BaseModel):
     department: Optional[str] = None
     position: Optional[str] = None
     role: str = "user"
-
+    
     model_config = ConfigDict(
         from_attributes=True,
-        populate_by_name=True
+        populate_by_name=True,
+        # extra="ignore"
     )
+
+    
 
 class TokenResponse(BaseModel):
     access_token: str = Field(..., alias="accessToken")

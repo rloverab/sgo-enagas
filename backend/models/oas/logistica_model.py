@@ -5,7 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from backend.auth.schemas import UserResponse
 from backend.models.common.base_document_model import BaseDocument
-from backend.models.common.base_procedure_model import BaseProcedure
+from backend.models.common.base_activity_model import BaseActivity
 
 class Registro(BaseModel):
     accion: str

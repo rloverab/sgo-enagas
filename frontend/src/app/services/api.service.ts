@@ -177,7 +177,7 @@ export class ApiService {
   }
 
   async createDocumentGauPhV2(data: GauPH) {
-    const url = `${this.url}/api/activities/`;
+    const url = `${this.url}/api/activities/gau/ph/`;
 
     const response = await fetch(url, {
       method: 'POST',

@@ -1,11 +1,15 @@
 import asyncio
+from datetime import datetime, timezone
 import re
 from typing import Optional
 
-from backend.core.database.exceptions import NotFound
+from backend.core.database.exceptions import Conflict, NotFound
 from backend.core.database.manager import Database, database_manager as dbm
 from backend.core.config import settings
+from backend.models.common.base_activity_model import BaseActivity
 from backend.models.common.process_extract_model import ProcessExtract
+from backend.models.gau.ph_procedure_model import PhActivity
+from backend.services.counter_service import CounterService
 
 class ActivityStore:
     def __init__(self):
@@ -84,7 +88,7 @@ class ActivityStore:
 
         loop = asyncio.get_event_loop()
 
-        def _update_activity():
+        def _update_activity_sync():
             # print(updates)
             pattern = r'^([a-z]{2,4})-([a-z0-9]{2,4})-(\d{4})-(\d{2})-(\d{3,})$'
             regex = re.compile(pattern=pattern)
@@ -92,23 +96,13 @@ class ActivityStore:
             if not regex.match(doc_id):
                 raise ValueError("El ID debe tener el formato: oficina-prodedimiento-aaaa-mm-nnn")
             
-            db:Database = dbm.get_database(settings.DB_NAME)    
-            doc = dict(db.get(docid=doc_id))
+            # db:Database = dbm.get_database(settings.DB_NAME)    
+            doc = dict(self._db.get(docid=doc_id))
             # print(doc)
 
             if doc:
-                now = datetime.now(timezone.utc)
-                # php = ProcessExtract(**doc)
-                # next_step = Step(**doc["nextStep"])
-                # suffix = updates["nextStep"]["current"][-3:]
-                # suffix = updates["executedSteps"][-1]["step"]["current"][-3:]
-                
-                # if suffix in ["_SI","_NO"]:
-                #     step_name = updates["nextStep"]["current"]
-                # else:
-                #     step_name = doc["nextStep"]["current"]
-                # step_name = updates["nextStep"]["current"]
-                step_name = updates["executedSteps"][-1]["step"]["id"]        
+                now = datetime.now(timezone.utc)                
+                # step_name = updates["executedSteps"][-1]["step"]["id"]        
 
                 for key in updates.keys():
                     if key not in ["_id", "_rev"]:
@@ -125,10 +119,66 @@ class ActivityStore:
                 
                 doc["updatedAt"] = now.isoformat().replace("+00:00", "Z")
                 try:
-                    updated = db.save(doc=doc)
-                    send_notification_email(updated, step_name)
+                    updated = self._db.save(doc=doc)
+                    # send_notification_email(updated, step_name)
                 except (Conflict, NotFound):
                     pass
                 return updated
+        return await loop.run_in_executor(None, _update_activity_sync)
+    
+    async def _create_activity(self, activity: dict):                
+        await self._get_db()
+
+        loop = asyncio.get_event_loop()
+
+        # Validación de campos obligatorios
+        if not activity:
+            raise ValueError("activity debe estar instanciado")
+        
+        if not activity["metadata"]:
+            raise ValueError("activity.metadata debe estar instanciado")
+
+        if not activity["metadata"]["office"]:
+            raise ValueError("office es obligatorio")
+        
+        if not activity["metadata"]["type"]:
+            raise ValueError("type es obligatorio")
+        
+        # Obtenemos el servicio de contador
+        counter_service = CounterService()
+
+        # Aseguramos que tenga los campos necesarios
+        now = datetime.now()
+
+        if "year" not in activity["metadata"]:
+            activity["metadata"]["year"] = now.year
+
+        if "month" not in activity["metadata"]:
+            activity["metadata"]["month"] = now.month
+
+        # Obtener el proximo ID secuencial
+        office_code = activity["metadata"]["office"]["code"]
+        type_code = activity["metadata"]["type"]["code"]
+        year = activity["metadata"]["year"]
+        month = activity["metadata"]["month"]
+        counter_id = f"counter:{office_code}:{type_code}:{year:04d}:{month:02d}"
+        seq_id = await counter_service.get_next_id(counter_id=counter_id)
+
+        # Convertir a dic listo para CouchDB
+        # doc = activity.model_dump(mode="json", by_alias=True, exclude_none=True)
+        
+        # Generar el _id con el patrón
+        activity["metadata"]["seqId"] = seq_id
+        activity["_id"] = f"{office_code}-{type_code}-{year:04d}-{month:02d}-{seq_id:03d}".lower()
+
+        # Guardar        
+        doc_id, status, doc_rev = self._db.save(doc=activity)
+        new_doc = dict(self._db.get(docid=doc_id))
+        return new_doc
+    
+    async def create_gau_ph_activity(self, activity: PhActivity):        
+        return await self._create_activity(
+            activity.model_dump(mode="json", by_alias=True, exclude_none=True, exclude=["rev"])
+        )
 
 activity_store = ActivityStore()

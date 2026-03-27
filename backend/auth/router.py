@@ -4,51 +4,36 @@ from backend.core.database.exceptions import NotFound, Conflict
 from backend.auth.security import create_access_token, create_refresh_token, decode_token, get_password_hash, verify_password, get_token_response
 from backend.auth.schemas import LoginRequest, RefreshRequest, RefreshResponse, RegisterRequest, TokenResponse, UserInDB, UserResponse
 from backend.stores.user_store import user_store
+# from couchdb3.exceptions import NotFoundError, ConflictError
 
 router = APIRouter(prefix="/auth", tags=["Autenticación"])
 
 @router.post("/login", response_model=TokenResponse)
 async def login(login_data: LoginRequest):
     try:
-        try:
-            user = await user_store.get_user_by_email(login_data.email)    
-            
-            # Validar existencia
-            if not user:
-                raise HTTPException(
-                    status_code=status.HTTP_401_UNAUTHORIZED,
-                    detail="Invalid credentials",
-                    headers={"WWW-Authenticate": "Bearer"}
-                )
-            
-            # 2. Validar contraseña        
-            if not verify_password(login_data.password, user.password_hash):
-                raise HTTPException(
-                    status_code=status.HTTP_401_UNAUTHORIZED,
-                    detail="Invalid credentials",
-                    headers={"WWW-Authenticate": "Bearer"}
-                )
+        # 1. Validar existencia
+        user = await user_store.get_user_by_email(login_data.email)
 
-            # 3. Generar tokens
-            return get_token_response(user)
-        except NotFound:
-            raise HTTPException(
-                status_code=status.HTTP_401_UNAUTHORIZED,
-                detail="Invalid credentials"
-            )
-        except Exception as e:
-            print(e)
-            raise
-    except HTTPException:
-        # Re-lanzar excepciones HTTP tal cual (para no envolverlas en 500)
-        raise
+        # 2. Validar contraseña        
+        if not verify_password(login_data.password, user.password_hash):
+            raise NotFound
+
+        # 3. Generar tokens
+        return get_token_response(user)
+    except NotFound:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Credenciales inválidas",
+            headers={"WWW-Authenticate": "Bearer"}
+        )    
     except Exception as e:
         # Catch-all para errores inesperados (ej. campos faltantes en user_doc)
         # print(f"❌ [LOGIN] Error inesperado: {str(e)}")
+        print(e)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Error interno durante el login"
-        )    
+        )
     
 @router.post("/register", response_model=UserResponse, status_code = status.HTTP_201_CREATED)
 async def register_user(register_data: RegisterRequest):
@@ -81,7 +66,8 @@ async def register_user(register_data: RegisterRequest):
             status_code=status.HTTP_409_CONFLICT,
             detail="El correo electrónico ya está registrado."
         )
-    except Exception:
+    except Exception as e:
+        print(e)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Error interno del servidor"

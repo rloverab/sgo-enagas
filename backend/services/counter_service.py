@@ -1,23 +1,8 @@
-import asyncio
 
-from backend.core.database.manager import Database
-from backend.core.database.manager import database_manager as dbm
-from backend.core.database.exceptions import NotFound, Conflict
-from backend.models.common.counter_model import Counter
-from backend.core.config import settings
+from backend.stores.counter_store import counter_store
 
 
-class CounterService():
-    def __init__(self):
-        self._db:Database = None
-
-    async def _get_db(self) -> Database:
-        """Helper para obtener la DB solo si es necesario"""
-        if self._db is None:
-            self._db = await dbm.get_database(settings.DB_NAME)
-        return self._db
-
-
+class CounterService():    
     async def get_next_id(self, counter_id:str, max_retries: int = 5) -> int:
         """
         Obtiene el siguiente ID para un contador, con reintento en caso de conflicto.
@@ -29,40 +14,8 @@ class CounterService():
         :param max_retries: Máximo número de reintentos en caso de conflicto
         :return: el próximo valor del contador (entero mayor a 0)
         :raises RuntimeError: Si falla después de max_retries intentos
-        """
-        await self._get_db()
-
-        loop = asyncio.get_running_loop()
-
-        def _get_next_id_sync():
-            if not counter_id:
-                raise ValueError("counter_id no puede ser vacío")
-
-            for attemp in range(max_retries):
-                try:
-                    saved = self._db.get(docid=counter_id)
-
-                    if saved:
-                        counter_saved = Counter(**saved)
-                        counter_saved.last_id += 1                
-                    else:
-                        counter_saved = Counter(id=counter_id)
-                
-                except Exception as error:
-                    raise error
-                
-                try:
-                    doc_id, status, doc_rev = self._db.save(doc=counter_saved.model_dump(mode="json", exclude_none=True, by_alias=True))
-                    doc = dict(self._db.get(docid=doc_id))
-                    counter_saved = Counter(**doc)
-                    return counter_saved.last_id
-                
-                except Conflict:
-                    continue
-
-            raise Exception(f"No se pudo obtener el contador '{counter_id}' después de {max_retries} intentos")
-        
-        return await loop.run_in_executor(None, _get_next_id_sync)
+        """        
+        return await counter_store.get_next_id(counter_id, max_retries)
 
 # Espacio para pruebas rápidas    
 # if __name__ == "__main__":

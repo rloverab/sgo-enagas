@@ -3,7 +3,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from backend.auth.security import get_current_user
-from backend.core.database.exceptions import NotFound
+from backend.core.database.exceptions import Conflict, NotFound
 from backend.core.config import settings
 from backend.core.email_sender import EmailSender
 from backend.models.gau.ph_procedure_model import PhActivity
@@ -22,14 +22,14 @@ router = APIRouter(
 )
 async def get_activity(
     doc_id: str, 
-    current_user: dict = Depends(get_current_user), 
+    current_user: dict = Depends(get_current_user) 
 ):    
     try:    
         return await activity_store.get_activity(doc_id=doc_id)
     except NotFound as e:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, 
-            detail=e
+            detail="Actividad no encontrada"
         )
 
 @router.get(
@@ -63,56 +63,29 @@ async def update_activity(
     updates:dict, 
     current_user: dict = Depends(get_current_user)
 ):
-    print(updates)
-    return await activity_store.update_activity(
-        doc_id=doc_id,
-        updates=updates
-    )
-    # # print(updates)
-    # pattern = r'^([a-z]{2,4})-([a-z0-9]{2,4})-(\d{4})-(\d{2})-(\d{3,})$'
-    # regex = re.compile(pattern=pattern)
+    try:
 
-    # if not regex.match(doc_id):
-    #     raise ValueError("El ID debe tener el formato: oficina-prodedimiento-aaaa-mm-nnn")
-    
-    # db:Database = dbm.get_database(settings.DB_NAME)    
-    # doc = dict(db.get(docid=doc_id))
-    # # print(doc)
-
-    # if doc:
-    #     now = datetime.now(timezone.utc)
-    #     # php = ProcessExtract(**doc)
-    #     # next_step = Step(**doc["nextStep"])
-    #     # suffix = updates["nextStep"]["current"][-3:]
-    #     # suffix = updates["executedSteps"][-1]["step"]["current"][-3:]
-        
-    #     # if suffix in ["_SI","_NO"]:
-    #     #     step_name = updates["nextStep"]["current"]
-    #     # else:
-    #     #     step_name = doc["nextStep"]["current"]
-    #     # step_name = updates["nextStep"]["current"]
-    #     step_name = updates["executedSteps"][-1]["step"]["id"]        
-
-    #     for key in updates.keys():
-    #         if key not in ["_id", "_rev"]:
-    #             doc[key] = updates[key]                
-
-    #     for log in doc["logs"]:
-    #         if "createdAt" not in log:
-    #             log["createdAt"] = now.isoformat().replace("+00:00", "Z")
-
-    #     for executedStep in doc["executedSteps"]:
-    #         if "createdAt" not in executedStep:
-    #             executedStep["createdAt"] = now.isoformat().replace("+00:00", "Z")
-
-        
-    #     doc["updatedAt"] = now.isoformat().replace("+00:00", "Z")
-    #     try:
-    #         updated = db.save(doc=doc)
-    #         send_notification_email(updated, step_name)
-    #     except (Conflict, NotFound):
-    #         pass
-    #     return updated
+        activity = await activity_store.update_activity(
+            doc_id=doc_id,
+            updates=updates
+        )
+        # send_notification_email(updated, step_name)
+        return activity
+    except Conflict as error:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT, 
+            detail="El documento ha sido modificado por otro usuario"
+        )
+    except NotFound:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, 
+            detail="Actividad no encontrada"
+        )
+    except Exception as error:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, 
+            detail=error
+        )
     
 def send_notification_email(obj: dict, step_name:str):
     email_sender = EmailSender(
@@ -155,7 +128,7 @@ Gerente de Atención a Usuarios</p>
             banner_path=banner_path
         )
     elif step_name in ["PH_NOTIFICAR_SOLICITANTE_SI", "PH_NOTIFICAR_GAU_NO_FACTIBLE_NO"]:
-        php = PhActivity(**obj)
+        php = PhActivity.model_validate(obj)
         result: str = ""
         details: str = ""
 
@@ -227,4 +200,15 @@ async def create_gau_ph_activity(
     activity: PhActivity,
     current_user: dict = Depends(get_current_user)
 ):
-    return await activity_store.create_gau_ph_activity(activity)
+    try:
+        return await activity_store.create_gau_ph_activity(activity)
+    except Conflict:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT, 
+            detail="El identificador (_id) del documento existente"
+        )
+    except Exception as error:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, 
+            detail=error
+        )

@@ -2,7 +2,7 @@ import asyncio
 import logging
 
 from couchdb3 import Server as _Server
-from couchdb3.exceptions import NotFoundError as _NotFoundError, PreconditionFailedError as _PreconditionFailedError
+from couchdb3.exceptions import NotFoundError, PreconditionFailedError
 from couchdb3.database import Database
 
 from backend.core.database.exceptions import Conflict, NotFound, DatabaseConfigurationError
@@ -48,7 +48,7 @@ class DatabaseManager:
         def _get_db_sync():
             try:
                 return self._server.get(name=name, check=True)
-            except _NotFoundError as e:
+            except NotFoundError as e:
                 logger.warning("Base de datos '%s' no encontrada: %s", name, str(e))
                 raise NotFound(f"Base de datos {name} no existe") from e
             
@@ -64,7 +64,7 @@ class DatabaseManager:
                 db =  self._server.create(name=name)
                 logger.info("Base de datos '%s' creada exitosamente", name)
                 return db
-            except _PreconditionFailedError as e:
+            except PreconditionFailedError as e:
                 logger.warning("Intento de crear base de datos '%s' fallido: ya existe", name)
                 raise Conflict(f"Base de datos {name} ya existe") from e
             
@@ -79,7 +79,7 @@ class DatabaseManager:
             try:
                 self._server.delete(resource=name)
                 logger.warning("Base de datos '%s' eliminada exitosamente", name)
-            except _NotFoundError as e:
+            except NotFoundError as e:
                 logger.warning("Intento de eliminar base de datos '%s' fallido: no existe", name)
                 raise NotFound(f"Base de datos {name} no existe") from e
             except Exception as e:

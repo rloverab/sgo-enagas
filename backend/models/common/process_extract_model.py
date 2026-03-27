@@ -9,13 +9,6 @@ from backend.models.common.log_model import Log
 from backend.models.common.metadata_model import Metadata
 from backend.models.common.step_v2_model import Step
 
-# from ..enums.status_enum import Status
-# from ..models.base_document_model import BaseDocument
-# from ..models.executed_step_model import ExecutedStep
-# from ..models.log_model import Log
-# from ..models.metadata_model import Metadata
-# from ..models.step_v2_model import Step
-
 class ProcessExtract(BaseDocument):
     metadata: Optional[Metadata] = Field(default=None)
     logs: Optional[List[Log]] = Field(default=None)

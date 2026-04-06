@@ -335,7 +335,7 @@ export class PhSolicitudComponent {
     // this.apiService.createDocumentGauPh(procedimiento)
 
     try {
-      this.apiService.createDocumentGauPhV2(procedimiento)
+      this.apiService.createDocumentGauPh(procedimiento)
 
       this.snackBar.open("Solicitud registrada exitósamente.", undefined, {
         duration: 3000,

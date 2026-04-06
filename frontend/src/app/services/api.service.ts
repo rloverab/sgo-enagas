@@ -165,33 +165,45 @@ export class ApiService {
     return result
   }
 
-  async createDocumentGauPh(data: GauPH): Promise<GauPH | undefined> {
-    const request = new Request(`${this.url}/api/activities/`, {
-      method: "POST",
-      mode: "cors",
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    });
-    let result = await this.fetch(request)
-    return result
-  }
+  // async createDocumentGauPh(data: GauPH): Promise<GauPH | undefined> {
+  //   const request = new Request(`${this.url}/api/activities/`, {
+  //     method: "POST",
+  //     mode: "cors",
+  //     headers: { 'Content-Type': 'application/json' },
+  //     body: JSON.stringify(data)
+  //   });
+  //   let result = await this.fetch(request)
+  //   return result
+  // }
 
-  async createDocumentGauPhV2(data: GauPH) {
+  async createDocumentGauPh(data: GauPH) {
     const url = `${this.url}/api/activities/gau/ph/`;
 
-    const response = await fetch(url, {
-      method: 'POST',
-      mode: 'cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    });
-
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => ({ detail: 'Error desconocido' }));
-      throw new Error(errorData.detail || 'Error al registrar el solicitud')
+    try {
+      const observable = this.http.post<GauPH>(url,data, {
+        headers: {'Content-Type': 'application/json'},
+        withCredentials: true
+      })
+      const result = await firstValueFrom(observable);
+      return result;
+    }catch(error){
+      this.handleError('createDocumentGauPhV2', error)
+      throw error;
     }
 
-    return await response.json()
+    // const response = await fetch(url, {
+    //   method: 'POST',
+    //   mode: 'cors',
+    //   headers: { 'Content-Type': 'application/json' },
+    //   body: JSON.stringify(data)
+    // });
+
+    // if (!response.ok) {
+    //   const errorData = await response.json().catch(() => ({ detail: 'Error desconocido' }));
+    //   throw new Error(errorData.detail || 'Error al registrar el solicitud')
+    // }
+
+    // return await response.json()
   }
 
   // async updateDocumentProcedure(record: Record<string,any>): Promise<ProcessExtract | undefined> {
@@ -225,21 +237,21 @@ export class ApiService {
     }
   }
 
-  async updateDocumentProcedureOld(record: Record<string, any>): Promise<ProcessExtract> {
-    const request = new Request(`${this.url}/api/activities/${record["_id"]}`, {
-      method: "PATCH",
-      mode: "cors",
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(record, function (key, value) {
-        if (value === undefined) {
-          return null; // Reemplaza undefined por null
-        }
-        return value;
-      })
-    });
-    let result = await this.fetch(request)
-    return result
-  }
+  // async updateDocumentProcedureOld(record: Record<string, any>): Promise<ProcessExtract> {
+  //   const request = new Request(`${this.url}/api/activities/${record["_id"]}`, {
+  //     method: "PATCH",
+  //     mode: "cors",
+  //     headers: { 'Content-Type': 'application/json' },
+  //     body: JSON.stringify(record, function (key, value) {
+  //       if (value === undefined) {
+  //         return null; // Reemplaza undefined por null
+  //       }
+  //       return value;
+  //     })
+  //   });
+  //   let result = await this.fetch(request)
+  //   return result
+  // }
 
   async getActivities(
     office?: string,

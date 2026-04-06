@@ -200,6 +200,7 @@ async def create_gau_ph_activity(
     activity: PhActivity,
     current_user: dict = Depends(get_current_user)
 ):
+    print(activity.model_dump_json(indent=4))
     try:
         return await activity_store.create_gau_ph_activity(activity)
     except Conflict:

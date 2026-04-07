@@ -1,15 +1,11 @@
-import asyncio
 from datetime import datetime, timezone
 import re
 from typing import Optional
 
 from backend.core.database.exceptions import Conflict, NotFound
-from backend.core.database.manager import Database, database_manager as dbm
-from backend.core.config import settings
-from backend.models.common.base_activity_model import BaseActivity
 from backend.models.common.metadata_model import Metadata
 from backend.models.common.process_extract_model import ProcessExtract
-from backend.models.gau.ph_procedure_model import PhActivity
+from backend.models.gau.ph_activity_model import PhActivity
 from backend.services.counter_service import CounterService
 from backend.stores.base_store import BaseStore
 
@@ -131,12 +127,13 @@ class ActivityStore(BaseStore):
         # Generar el _id con el patrón
         metadata.seq_id = seq_id
         activity["_id"] = f"{office_code}-{type_code}-{year:04d}-{month:02d}-{seq_id:03d}".lower()
+        activity["metadata"] = metadata.model_dump(exclude=["id"])
+
 
         # Guardar
         try:
             _, _, doc_rev = await self.save(doc=activity)
             activity["_rev"] = doc_rev
-            activity["metadata"] = metadata.model_dump(exclude=["id"])
             return activity
         except NotFound:
             raise

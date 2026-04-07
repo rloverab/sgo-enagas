@@ -4,7 +4,7 @@ from fastapi import APIRouter
 
 from backend.core.email_sender import EmailSender
 from backend.core.config import settings
-from backend.models.gau.ph_procedure_model import PhActivity
+from backend.models.gau.ph_activity_model import PhActivity
 from backend.services.procedure_service import ProcedureService
 from backend.stores.activity_store import activity_store
 
@@ -23,7 +23,8 @@ async def create_document_ph(activity: PhActivity) -> PhActivity:
     procedure_service = ProcedureService()    
     # doc_dict = await procedure_service.create_sequential_procedure(procedure=procedure)    
     doc_dict = await activity_store._create_activity(activity)
-    result:PhActivity = PhActivity(**doc_dict)    
+    # result:PhActivity = PhActivity(**doc_dict)    
+    result:PhActivity = PhActivity.model_validate(doc_dict)
     email_sender = EmailSender(
         _from= settings.EMAIL_ADDRESS,
         password=settings.EMAIL_PASSWORD,

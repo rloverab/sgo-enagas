@@ -1,4 +1,3 @@
-from typing import List, Optional
 from fastapi import APIRouter, Depends, Query
 
 from backend.auth.schemas import UserResponse
@@ -16,14 +15,14 @@ router = APIRouter(
 
 @router.get(
         path="",
-        response_model=List[UserResponse],
+        response_model=list[UserResponse],
         summary="Obtener una lista de usuarios usando la Unidad de Adscripción y sus función",
         description="Devuelve una lista de usuarios usando como filtro opcional la Unidad de Adscripción y sus función"
 )
 def get_users(
     current_user: dict = Depends(get_current_user), 
-    department: Optional[str] = Query(None), 
-    position: Optional[str] = Query(None)
+    department: str | None = Query(None), 
+    position: str | None = Query(None)
 ):
     return user_store.get_users(department=department, position=position)
 

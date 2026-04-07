@@ -187,7 +187,7 @@ export class ApiService {
       const result = await firstValueFrom(observable);
       return result;
     }catch(error){
-      this.handleError('createDocumentGauPhV2', error)
+      this.handleError('createDocumentGauPh', error)
       throw error;
     }
 

@@ -1,9 +1,9 @@
 from datetime import datetime
-from typing import Any, Dict, Union
+from typing import Union
 
 from backend.models.common.base_form_model import BaseForm
 from backend.models.common.base_activity_model import BaseActivity
-from backend.models.gau.ph_procedure_model import PhActivity
+from backend.models.gau.ph_activity_model import PhActivity
 from backend.services.counter_service import CounterService
 from backend.core.config import settings
 from backend.core.database.manager import database_manager as dbm
@@ -24,7 +24,7 @@ class ProcedureService:
     def __init__(self):
         self._db = dbm.get_database(settings.DB_NAME)
 
-    async def create_sequential_procedure(self, procedure: Procedure) -> Dict[str, Any]:
+    async def create_sequential_procedure(self, procedure: Procedure) -> dict[str, any]:
         """
         Guarda cualquier documento que herede de BaseProcedure
         con un ID secuencial basado en año y mes.

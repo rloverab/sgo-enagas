@@ -1,12 +1,11 @@
 from pathlib import Path
-from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from backend.auth.security import get_current_user
 from backend.core.database.exceptions import Conflict, NotFound
 from backend.core.config import settings
 from backend.core.email_sender import EmailSender
-from backend.models.gau.ph_procedure_model import PhActivity
+from backend.models.gau.ph_activity_model import PhActivity
 from backend.stores.activity_store import activity_store
 
 router = APIRouter(
@@ -39,11 +38,11 @@ async def get_activity(
 )
 async def get_activities(
     current_user: dict = Depends(get_current_user), 
-    office: Optional[str] = Query(None, description="Oficina"),
-    type: Optional[str] = Query(None, description="Tipo de proceso"),
-    year: Optional[int] = Query(None, description="Año"),
-    month: Optional[int] = Query(None, description="Mes"),
-    seqId: Optional[int] = Query(None, description="Identificador único")
+    office: str | None = Query(None, description="Oficina"),
+    type: str | None = Query(None, description="Tipo de proceso"),
+    year: int | None = Query(None, description="Año"),
+    month: int | None = Query(None, description="Mes"),
+    seqId: int | None = Query(None, description="Identificador único")
 ):
     return await activity_store.get_activities(
         office=office,
@@ -102,7 +101,8 @@ def send_notification_email(obj: dict, step_name:str):
         html = f.read()
 
     if step_name == 'PH_NOTIFICAR_SA':
-        php = PhActivity(**obj)
+        # php = PhActivity(**obj)
+        php = PhActivity.model_validate(obj)
         subject = "Instrucción para activar protocolo – Prueba de Hermeticidad"
         body = f"""                
 <p>Estimado Supervisor de Área:</p>
@@ -200,7 +200,6 @@ async def create_gau_ph_activity(
     activity: PhActivity,
     current_user: dict = Depends(get_current_user)
 ):
-    print(activity.model_dump_json(indent=4))
     try:
         return await activity_store.create_gau_ph_activity(activity)
     except Conflict:

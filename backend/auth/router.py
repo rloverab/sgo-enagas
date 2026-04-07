@@ -1,10 +1,9 @@
 from fastapi import APIRouter, HTTPException, status
 
 from backend.core.database.exceptions import NotFound, Conflict
-from backend.auth.security import create_access_token, create_refresh_token, decode_token, get_password_hash, verify_password, get_token_response
-from backend.auth.schemas import LoginRequest, RefreshRequest, RefreshResponse, RegisterRequest, TokenResponse, UserInDB, UserResponse
+from backend.auth.security import create_access_token, decode_token, get_password_hash, verify_password, get_token_response
+from backend.auth.schemas import LoginRequest, RefreshRequest, RefreshResponse, RegisterRequest, TokenResponse, UserResponse
 from backend.stores.user_store import user_store
-# from couchdb3.exceptions import NotFoundError, ConflictError
 
 router = APIRouter(prefix="/auth", tags=["Autenticación"])
 

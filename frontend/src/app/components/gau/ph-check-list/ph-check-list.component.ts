@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DialogData } from '../../../interfaces/dialog-data';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { ProcessExtract } from '../../../interfaces/process_extract';
@@ -8,20 +8,21 @@ import { ApiService } from '../../../services/api.service';
 import { MatStepperModule } from '@angular/material/stepper';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { KeyValuePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
+import { MatListModule } from '@angular/material/list';
 
 @Component({
   selector: 'app-ph-check-list',
   imports: [
     ReactiveFormsModule,
+    FormsModule,
     MatDialogModule,
     MatStepperModule,
     MatFormFieldModule,
     MatCheckboxModule,
-    KeyValuePipe,
-    MatButtonModule
-  ],
+    MatButtonModule,
+    MatListModule
+],
   templateUrl: './ph-check-list.component.html',
   styleUrl: './ph-check-list.component.css',
 })
@@ -71,48 +72,91 @@ export class PhCheckListComponent {
     cintaEnmascarar: "Cinta de enmascarar (tirro papel) (3/4\"x30mts)"
   }
 
-  form1 = new FormGroup({
-    casco: new FormControl(false),
-    guantes: new FormControl(false),
-    gafas: new FormControl(false),
-    calzado: new FormControl(false),
-    braga: new FormControl(false),
-    protectores: new FormControl(false)
-  })
-  form2 = new FormGroup({
-    arregloMecanico: new FormControl(false),
-    compresor: new FormControl(false),
-    mangueraAltaPresion: new FormControl(false),
-    radios: new FormControl(false),
-    cantidadRadios: new FormControl(0),
-    infladorPortatil: new FormControl(false),
-    linterna: new FormControl(false),
-    flexometro: new FormControl(false),
-    extensionElectrica: new FormControl(false),
-    extintor: new FormControl(false),
-    solucionJabonosa: new FormControl(false),
-    esponja: new FormControl(false),
-    cajaHerramientas: new FormControl(false),
-    alicate: new FormControl(false),
-    llavesAjustables15p: new FormControl(false),
-    llavesAjustables12p: new FormControl(false),
-    llavesTubo12p: new FormControl(false),
-    llavesTubo8p: new FormControl(false),
-    martillo: new FormControl(false),
-    destornilladores: new FormControl(false),
-    llavesFijas: new FormControl(false),
-    llavesCombinadas: new FormControl(false),
-    acopladorAire: new FormControl(false),
-    codos: new FormControl(false),
-    taponesMacho: new FormControl(false),
-    taponesCapa: new FormControl(false),
-    selladorRoscaLiquido: new FormControl(false),
-    cintaSelladoPtfe: new FormControl(false),
-    cintaEnmascarar: new FormControl(false)
-  })
+  listValues1: string[] = Object.values(this.itemsForm1)
+  listValues2: string[] = Object.values(this.itemsForm2)
+
+  // form1 = new FormGroup({
+  //   casco: new FormControl(false),
+  //   guantes: new FormControl(false),
+  //   gafas: new FormControl(false),
+  //   calzado: new FormControl(false),
+  //   braga: new FormControl(false),
+  //   protectores: new FormControl(false)
+  // })
+  // form2 = new FormGroup({
+  //   arregloMecanico: new FormControl(false),
+  //   compresor: new FormControl(false),
+  //   mangueraAltaPresion: new FormControl(false),
+  //   radios: new FormControl(false),
+  //   cantidadRadios: new FormControl(0),
+  //   infladorPortatil: new FormControl(false),
+  //   linterna: new FormControl(false),
+  //   flexometro: new FormControl(false),
+  //   extensionElectrica: new FormControl(false),
+  //   extintor: new FormControl(false),
+  //   solucionJabonosa: new FormControl(false),
+  //   esponja: new FormControl(false),
+  //   cajaHerramientas: new FormControl(false),
+  //   alicate: new FormControl(false),
+  //   llavesAjustables15p: new FormControl(false),
+  //   llavesAjustables12p: new FormControl(false),
+  //   llavesTubo12p: new FormControl(false),
+  //   llavesTubo8p: new FormControl(false),
+  //   martillo: new FormControl(false),
+  //   destornilladores: new FormControl(false),
+  //   llavesFijas: new FormControl(false),
+  //   llavesCombinadas: new FormControl(false),
+  //   acopladorAire: new FormControl(false),
+  //   codos: new FormControl(false),
+  //   taponesMacho: new FormControl(false),
+  //   taponesCapa: new FormControl(false),
+  //   selladorRoscaLiquido: new FormControl(false),
+  //   cintaSelladoPtfe: new FormControl(false),
+  //   cintaEnmascarar: new FormControl(false)
+  // })
+
+  itemList1 = new FormControl()
+  itemList2 = new FormControl()
+
+  // form1 = new FormGroup({
+  //   itemList: new FormControl()
+  // })
+  // form2 = new FormGroup({
+  //   itemList: new FormControl()
+  // })
 
   form = new FormGroup({
-    form1: this.form1,
-    form2: this.form2
+    itemList1: this.itemList1,
+    itemList2: this.itemList2
   })
+
+  onSubmit(){
+    let key = "";
+    let record = {...this.processExtract}
+
+    key = "checkList"
+    record[key] = {
+      itemList1: this.itemList1.value,
+      itemList2: this.itemList2.value
+    }
+
+    this.apiService.updateActivity(record)
+      .then(() => {
+        this.confirm('alt2')
+      })
+      .catch(e => {
+        console.error(e)
+        this.cancel()
+      })
+
+    // this.confirm('main')
+  }
+
+  confirm(text: string): void {
+    this.dialogRef.close(text);
+  }
+
+  cancel(): void {
+    this.dialogRef.close(undefined);
+  }
 }

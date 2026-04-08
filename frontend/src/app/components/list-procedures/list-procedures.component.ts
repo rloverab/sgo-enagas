@@ -113,7 +113,7 @@ export class ListProceduresComponent {
           .then(result => {
             if (result) {
               this.updateDataSources()
-            }            
+            }
           })
           .catch(e => {
             console.error(e)

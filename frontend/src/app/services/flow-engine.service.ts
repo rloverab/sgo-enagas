@@ -204,6 +204,7 @@ export class FlowEngineService {
           component = PhCheckListComponent;
           width = "600px"
           data.confirmText = 'Guardar';
+          data.cancelText = 'Cancelar';
           data.otherData = {
             processExtract: processExtract,
             currentStep: currentStep

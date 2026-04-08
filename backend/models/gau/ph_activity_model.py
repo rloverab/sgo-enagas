@@ -33,15 +33,21 @@ class EntrevistaTelefono(BaseModel):
     opciones_fallo_contacto: list[str] | None = Field(alias="opcionesFalloContacto", default=None)
     fallo_otro_descripcion: list[str] | None = Field(alias="falloOtroDescripcion", default=None)
 
+class CheckList(BaseModel):
+    item_list_1: list[str] = Field(default_factory=list)
+    item_list_2: list[str] = Field(default_factory=list)
+
 class PhActivity(BaseActivity):
     solicitud: Solicitud | None = Field(default=None)
     entrevista_telefono: EntrevistaTelefono | None = Field(alias="entrevistaTelefono", default=None)
     personal_gau: PersonalDesignado | None = Field(alias="personalGau", default=None)
     personal_go: PersonalDesignado | None = Field(alias="personalGo", default=None)
+    check_list: CheckList | None = Field(alias="checkList", default=None)
+
     steps: list[Step] | None = Field(default=None)
     executed_steps: list[ExecutedStep] | None = Field(alias="executedSteps", default=[])
     current_step_id: str | None = Field(alias="currentStepId", default=None)
-    status: Status | None = Field(default=None)
+    # status: Status | None = Field(default=None)
 
     def model_post_init(self, context):
         self.type = "activity"

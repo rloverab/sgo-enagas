@@ -1,29 +1,31 @@
 <h2 mat-dialog-title>{{data.title}}</h2>
-<mat-dialog-content class="container-fluid">
-    <mat-stepper orientation="vertical">
-        <mat-step>
-            <ng-template matStepLabel>Equipo de Protección Personal (EPP)</ng-template>
-            <ng-template matStepContent>
-                <form [formGroup]="form1" class="grid-container">
-                    @for (item of itemsForm1 | keyvalue; track $index) {
-                        <mat-checkbox [formControlName]="item.key">{{item.value}}</mat-checkbox>
-                    }                    
-                </form>
-            </ng-template>
-        </mat-step>
-        <mat-step>
-            <ng-template matStepLabel>Equipos y materiales para la prueba</ng-template>
-            <ng-template matStepContent>
-                <form [formGroup]="form2" class="grid-container">
-                    @for (item of itemsForm2 | keyvalue; track $index) {
-                        <mat-checkbox [formControlName]="item.key">{{item.value}}</mat-checkbox>
-                    }                    
-                </form>
-            </ng-template>
-        </mat-step>
-    </mat-stepper>
-</mat-dialog-content>
-<mat-dialog-actions align="end">
-    <button matButton="outlined" mat-dialog-close>Cancelar</button>
-    <button matButton="elevated" color="primary">Guardar</button>
-</mat-dialog-actions>
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <mat-dialog-content class="container-fluid">
+        <mat-stepper orientation="vertical">
+            <mat-step>
+                <ng-template matStepLabel>Equipo de Protección Personal (EPP)</ng-template>
+                <ng-template matStepContent>
+                    <mat-selection-list #list1 [formControl]="itemList1">
+                        @for (value of listValues1; track $index) {
+                        <mat-list-option [value]="value">{{value}}</mat-list-option> }
+                    </mat-selection-list>
+                </ng-template>
+            </mat-step>
+            <mat-step>
+                <ng-template matStepLabel>Equipos y materiales para la prueba</ng-template>
+                <ng-template matStepContent>
+                    <mat-selection-list #list2 [formControl]="itemList2">
+                        @for (value of listValues2; track $index) {
+                        <mat-list-option [value]="value">{{value}}</mat-list-option> }
+                    </mat-selection-list>
+                </ng-template>
+            </mat-step>
+        </mat-stepper>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+        <button matButton="outlined" mat-dialog-close>{{data.cancelText}}</button>
+        <button matButton="elevated" color="primary" type="submit">{{data.confirmText}}</button>
+        <!-- <button matButton="outlined" mat-dialog-close>{{data.cancelText}}</button>
+        <button matButton="elevated" type="submit" [disabled]="form.invalid" color="primary">{{data.confirmText}}</button> -->
+    </mat-dialog-actions>
+</form>

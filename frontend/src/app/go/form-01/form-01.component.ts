@@ -26,6 +26,7 @@ import { SharedOptionsService } from '../../services/shared-options.service';
 
 @Component({
   selector: 'app-form-01',
+  standalone: true,
   imports: [
     MatFormFieldModule,
     MatSelectModule,

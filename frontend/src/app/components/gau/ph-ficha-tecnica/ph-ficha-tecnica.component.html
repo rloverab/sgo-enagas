@@ -1,19 +1,30 @@
-<h2 mat-dialog-title>{{data.title}}</h2>
+<!-- <h2 mat-dialog-title>{{data.title}}</h2> -->
+<h2 mat-dialog-title>Ficha Técnica</h2>
 <form action="">
     <mat-dialog-content class="container-fluid">
         <mat-stepper orientation="vertical">
             <mat-step>
-                <h2>Lista de chequeo</h2>
+                <ng-template matStepLabel>Lista de chequeo</ng-template>
+                <ng-template matStepContent>
+
+                </ng-template>
             </mat-step>
             <mat-step>
-                <h2>Prueba de hermeticidad</h2>
+                <ng-template matStepLabel>Prueba de hermeticidad</ng-template>
+                <ng-template matStepContent>
+
+                </ng-template>                
             </mat-step>
             <mat-step>
-                <h2>Recomendaciones</h2>
+                <ng-template matStepLabel>Recomendaciones</ng-template>
+                <ng-template matStepContent>
+
+                </ng-template>                
             </mat-step>
         </mat-stepper>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-
+        <button matButton="outlined" mat-dialog-close>Cancelar</button>
+        <button matButton="elevated" color="primary" type="submit">Confirmar</button>
     </mat-dialog-actions>
 </form>

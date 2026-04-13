@@ -13,6 +13,7 @@ import { Step } from '../../../interfaces/step_v2';
 
 @Component({
   selector: 'app-ph-designar',
+  standalone: true,
   imports: [
     CommonModule,
     MatDialogModule,

@@ -12,6 +12,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-dashboard',
+  standalone: true,
   imports: [
     MatSidenavModule,
     MatToolbarModule,

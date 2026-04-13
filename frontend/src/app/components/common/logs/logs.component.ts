@@ -8,6 +8,7 @@ import { ExecutedStep } from '../../../interfaces/executedStep';
 
 @Component({
   selector: 'app-logs',
+  standalone: true,
   imports: [
     MatTableModule,
     MatDialogTitle,

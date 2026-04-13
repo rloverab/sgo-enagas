@@ -1,5 +1,15 @@
-import { Routes } from '@angular/router';
+import { Route, Routes } from '@angular/router';
 import { canActivate, redirectToDashboardIfLoggedIn } from './services/auth/auth.guard';
+import { DevPlaygroundComponent } from './components/dev-playground/dev-playground.component';
+import { environment } from '../environments/environment';
+
+const devRoute: Route = {
+    path: 'dev',
+    component: DevPlaygroundComponent
+    // loadComponent: () => import("./components/dev-playground/dev-playground.component").then(c => c.DevPlaygroundComponent)
+    // Opcional: protege esta ruta para que no sea accesible públicamente incluso en dev
+    // canActivate: [canActivate] 
+};
 
 export const routes: Routes = [
     {
@@ -51,6 +61,8 @@ export const routes: Routes = [
         loadComponent: () => import("./components/user/user.component").then(c => c.UserComponent),
         // canActivate: [canActivate]
     }
+    ,
+    (!environment.production ? devRoute : {})
     // {
     //     path: 'designar',
     //     loadComponent: () => import("./components/gau/ph-designar/ph-designar.component").then(c => c.PhDesignarComponent),

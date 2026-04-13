@@ -14,6 +14,7 @@ import { SharedOptionsService } from '../../../services/shared-options.service';
 
 @Component({
   selector: 'app-ph-check-list',
+  standalone: true,
   imports: [
     ReactiveFormsModule,
     FormsModule,

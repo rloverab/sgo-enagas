@@ -27,6 +27,7 @@ import { ConfirmDialogComponent } from '../../common/confirm-dialog/confirm-dial
 
 @Component({
   selector: 'app-ph-solicitud',
+  standalone: true,
   imports: [
     MatDividerModule,
     MatFormFieldModule,

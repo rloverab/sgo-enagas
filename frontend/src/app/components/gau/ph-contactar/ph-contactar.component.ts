@@ -10,6 +10,7 @@ import { MatCheckboxChange, MatCheckboxModule } from '@angular/material/checkbox
 
 @Component({
   selector: 'app-ph-contactar',
+  standalone: true,
   imports: [
     FormsModule,
     ReactiveFormsModule,

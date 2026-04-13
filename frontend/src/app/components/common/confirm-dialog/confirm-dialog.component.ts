@@ -7,6 +7,7 @@ import { ApiService } from '../../../services/api.service';
 
 @Component({
   selector: 'app-confirm-dialog',
+  standalone: true,
   imports: [
     MatDialogContent, 
     MatDialogActions, 

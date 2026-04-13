@@ -15,6 +15,7 @@ import { Step } from '../../../interfaces/step_v2';
 
 @Component({
   selector: 'app-ph-agendar-prueba',
+  standalone: true,
   providers: [provideNativeDateAdapter()],
   imports: [
     MatDialogTitle,

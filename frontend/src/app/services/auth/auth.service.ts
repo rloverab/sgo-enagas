@@ -1,7 +1,6 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { BehaviorSubject, first, firstValueFrom } from 'rxjs';
-import { environment } from '../../../environments/environment';
+import { BehaviorSubject, firstValueFrom } from 'rxjs';
 
 export interface LoginResponse {
   accessToken: string;
@@ -51,11 +50,6 @@ export interface RegisterRequest {
 })
 export class AuthService {
   private http = inject(HttpClient)
-  // private readonly API_URL = "http://127.0.0.1:8000";
-  // private readonly API_URL = "http://sgo.enagas.gob.ve";
-  private readonly API_URL = environment.apiUrl;
-
-
   private _isLoggedIn = new BehaviorSubject<boolean>(this.hasToken());
   private _user = new BehaviorSubject<UserResponse | null>(this.loadUserFromStorage())
   public readonly user$ = this._user.asObservable();
@@ -70,8 +64,7 @@ export class AuthService {
     } else {
       this._user.next(null);
       this._isLoggedIn.next(false);
-    }
-    console.log(this.API_URL)
+    }    
   }
 
   private loadUserFromStorage(): UserResponse | null {
@@ -80,31 +73,24 @@ export class AuthService {
   }
 
   async register(registerData: RegisterRequest) {
-    const url = `${this.API_URL}/auth/register`;
+    const url = '/auth/register';
 
-    // console.log(JSON.stringify(registerData))
+    try {
+      const observable = this.http.post<UserResponse[]>(url, registerData);
+      const data = await firstValueFrom(observable);
 
-    const response = await fetch(url, {
-      method: 'POST',
-      mode: 'cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(registerData)
-    });
-
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => ({ detail: 'Error desconocido' }));
-      throw new Error(errorData.detail || 'Error al registrar el usuario')
+      return data;
+    }catch(error){
+      this.handleError('register', error)
+      throw error
     }
-
-    return await response.json()
   }
 
   async login(email: string, password: string) {
-    const url = `${this.API_URL}/auth/login`;
-
-    const observable = this.http.post<LoginResponse>(url, {email, password});
+    const url = '/auth/login';
 
     try{
+      const observable = this.http.post<LoginResponse>(url, {email, password});
       const data = await firstValueFrom(observable)
 
       // Guardar tokens y usuario en LocalStorage (solo por desarrollo, luego sera algo mejor)
@@ -122,45 +108,6 @@ export class AuthService {
     }
   }
 
-  async loginOld(email: string, password: string) {
-    const url = `${this.API_URL}/auth/login`;
-    // const body = JSON.stringify({ email, password })
-
-    try {
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password })
-      });
-
-      if (!response.ok) {
-        const error = await response
-          .json()
-          .catch(() => ({ detail: 'Error desconocido' }));
-        throw new Error(error.detail || 'Credenciales incorrectas')
-      }
-
-      const data: LoginResponse = await response.json()
-
-      // Guardar tokens y usuario en LocalStorage (solo por desarrollo, luego sera algo mejor)
-      localStorage.setItem('accessToken', data.accessToken);
-      localStorage.setItem('refreshToken', data.refreshToken);
-      localStorage.setItem('user', JSON.stringify(data.user));
-
-      this._user.next(data.user)
-      this._isLoggedIn.next(true)
-      return data
-    } catch (error) {
-      console.log('Login failed:', error);
-      throw error
-    }
-
-    // if (email && password) {
-    //   localStorage.setItem('auth_token', 'fake-jwt-token');
-    //   this._isLoggedIn.next(true)
-    // }
-  }
-
   /**
    * Solicita un nuevo access_token usando el refresh_token guardado.
    */
@@ -173,7 +120,7 @@ export class AuthService {
 
     try {
       const response = await firstValueFrom(
-        this.http.post<{ accessToken: string }>(`${this.API_URL}/auth/refresh`, {
+        this.http.post<{ accessToken: string }>('/auth/refresh', {
           refresh_token: refreshToken
         })
       );
@@ -232,19 +179,24 @@ export class AuthService {
     return localStorage.getItem('accessToken');
   }
 
-  // private async fetch(request: Request): Promise<any> {
-  //   try {
-  //     const response = await fetch(request);
+  // Método auxiliar para manejar errores consistentemente
+  private handleError(methodName: string, error: unknown): void {
+    let message = 'Error desconocido';
 
-  //     if ([200, 401].includes(response.status)) {
-  //       return response.json()
-  //     } else {
-  //       console.log(response.status)
-  //       console.log(response.json())
-  //       throw new Error("¡Algo anda mal en el servidor API!")
-  //     }
-  //   } catch (error) {
-  //     console.error(error)
-  //   }
-  // }
+    if (error instanceof HttpErrorResponse) {
+      // Errores de HTTP (4xx, 5xx)
+      if (error.error?.detail) {
+        message = error.error.detail; // Mensaje del backend FastAPI
+      } else if (error.error?.message) {
+        message = error.error.message;
+      } else {
+        message = `HTTP ${error.status}: ${error.statusText}`;
+      }
+    } else if (error instanceof Error) {
+      message = error.message;
+    }
+
+    console.error(`❌ Error en ${methodName}:`, message);
+    // Aquí podrías añadir un servicio de notificaciones (toast/snackbar)
+  }
 }

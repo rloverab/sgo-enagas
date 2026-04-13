@@ -52,32 +52,32 @@ export class ApiService {
     }
   }
 
-  async verifyUser(user: string | null | undefined, password: string | null | undefined): Promise<Session> {
-    const _user = typeof (user) == 'string' ? user : ""
-    const _password = typeof (password) == 'string' ? password : ""
-    const request = new Request(`${this.API_URL}/api/login`, {
-      method: "POST",
-      mode: "cors",
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ 'user': _user, 'password': _password })
-    });
+  // async verifyUser(user: string | null | undefined, password: string | null | undefined): Promise<Session> {
+  //   const _user = typeof (user) == 'string' ? user : ""
+  //   const _password = typeof (password) == 'string' ? password : ""
+  //   const request = new Request(`${this.API_URL}/api/login`, {
+  //     method: "POST",
+  //     mode: "cors",
+  //     headers: { 'Content-Type': 'application/json' },
+  //     body: JSON.stringify({ 'user': _user, 'password': _password })
+  //   });
 
-    return await this.fetch(request);
-  }
+  //   return await this.fetch(request);
+  // }
 
   /**
    * Devuelve las alternativas de los items de selección simple o múltiple del formulario "Inspección Técnica de Estación GNV"
    * @returns Promise<GoFormOptions01>
    */
-  async getGoFormOptions01(): Promise<GoFormOptions01 | undefined> {
-    const request = new Request(`${this.API_URL}/api/go-form-01`, {
-      method: "GET",
-      mode: "cors",
-      headers: { 'Content-Type': 'application/json' }
-    });
-    let result = await this.fetch(request);
-    return result
-  }
+  // async getGoFormOptions01(): Promise<GoFormOptions01 | undefined> {
+  //   const request = new Request(`${this.API_URL}/api/go-form-01`, {
+  //     method: "GET",
+  //     mode: "cors",
+  //     headers: { 'Content-Type': 'application/json' }
+  //   });
+  //   let result = await this.fetch(request);
+  //   return result
+  // }
 
   async createDocumentGoForm01(): Promise<BaseForm | undefined> {
     const request = new Request(`${this.API_URL}/api/forms/go/1`, {
@@ -167,19 +167,8 @@ export class ApiService {
     return result
   }
 
-  // async createDocumentGauPh(data: GauPH): Promise<GauPH | undefined> {
-  //   const request = new Request(`${this.url}/api/activities/`, {
-  //     method: "POST",
-  //     mode: "cors",
-  //     headers: { 'Content-Type': 'application/json' },
-  //     body: JSON.stringify(data)
-  //   });
-  //   let result = await this.fetch(request)
-  //   return result
-  // }
-
-  async createDocumentGauPh(data: GauPH) {
-    const url = `${this.API_URL}/api/activities/gau/ph/`;
+async createDocumentGauPh(data: GauPH) {
+    const url = '/api/activities/gau/ph/';
 
     try {
       const observable = this.http.post<GauPH>(url,data, {
@@ -216,7 +205,8 @@ export class ApiService {
 
     console.log(cleanRecord)
     
-    const apiUrl = `${this.API_URL}/api/activities/${record["_id"]}`;
+    // const apiUrl = `${this.API_URL}/api/activities/${record["_id"]}`;
+    const apiUrl = `/api/activities/${record["_id"]}`;
 
     try {
       const observable = this.http.patch<ProcessExtract>(
@@ -270,10 +260,11 @@ export class ApiService {
     if (month) params = params.set('month', month.toString());
     if (seqId) params = params.set('seqId', seqId.toString());
 
-    const apiUrl = `${this.API_URL}/api/activities`;
+    // const apiUrl = `${this.API_URL}/api/activities`;
+    const url = '/api/activities';
 
     try{
-      const observable = this.http.get<ProcessExtract[]>(apiUrl, { params });
+      const observable = this.http.get<ProcessExtract[]>(url, { params });
       const data = await firstValueFrom(observable);
       
       return data;
@@ -384,10 +375,11 @@ export class ApiService {
     if (department) params = params.set('department', department);
     if (position) params = params.set('position', position);
 
-    const apiUrl = `${this.API_URL}/api/users`;
+    // const apiUrl = `${this.API_URL}/api/users`;
+    const url = '/api/users';
 
     try {
-      const observable = this.http.get<UserResponse[]>(apiUrl, { params });
+      const observable = this.http.get<UserResponse[]>(url, { params });
       const data = await firstValueFrom(observable);
 
       return data;

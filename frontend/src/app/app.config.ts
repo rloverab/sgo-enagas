@@ -6,6 +6,7 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from './interceptors/auth.interceptor';
+import { apiBaseUrlInterceptor } from './interceptors/api-base-url.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [    
@@ -13,6 +14,6 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes), 
     provideAnimationsAsync(), 
     {provide: MAT_DATE_LOCALE, useValue: 'es-VE'},
-    provideHttpClient(withInterceptors([authInterceptor]))
+    provideHttpClient(withInterceptors([authInterceptor,apiBaseUrlInterceptor]))
   ]
 };

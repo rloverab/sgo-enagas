@@ -1,4 +1,4 @@
-
+from asyncio import run
 from backend.core.database.exceptions import NotFound
 from backend.core.config import settings
 from backend.core.database.manager import database_manager as dbm
@@ -39,11 +39,11 @@ from jsmin import jsmin
 #         db.save(design_doc)
 #         print("✅ Design document '_design/users' creado.")
 
-def create_forms_database():
+async def create_forms_database():
     DB_NAME = settings.DB_NAME
 
     try:
-        db = dbm.get_database(DB_NAME)
+        db = await dbm.get_database(DB_NAME)
         print(f"✅ Base de datos '{DB_NAME}' ya existe.")
     except NotFound as e:
         db = dbm._server.create(DB_NAME)
@@ -113,11 +113,11 @@ def create_forms_database():
         db.save(design_doc)
         print("✅ Design document '_design/forms' creado.")
 
-def create_activities_ddoc():
+async def create_activities_ddoc():
     DB_NAME = settings.DB_NAME
 
     try:
-        db = dbm.get_database(DB_NAME)
+        db = await dbm.get_database(DB_NAME)
         print(f"✅ Base de datos '{DB_NAME}' ya existe.")
     except NotFound as e:
         db = dbm._server.create(DB_NAME)
@@ -213,11 +213,11 @@ def create_activities_ddoc():
     #     db.save(design_doc)
     #     print("✅ Design document '_design/activities' creado.")    
 
-def create_users_ddoc():
+async def create_users_ddoc():
     DB_NAME = settings.DB_NAME
 
     try:
-        db = dbm.get_database(DB_NAME)
+        db = await dbm.get_database(DB_NAME)
         print(f"✅ Base de datos '{DB_NAME}' ya existe.")
     except NotFound as e:
         db = dbm._server.create(DB_NAME)
@@ -448,6 +448,6 @@ def create_users_ddoc():
 
 # create_design_doc_users()
 # create_forms_database()
-create_activities_ddoc()
-create_users_ddoc()
+run(create_activities_ddoc())
+run(create_users_ddoc())
 # preload_departments()

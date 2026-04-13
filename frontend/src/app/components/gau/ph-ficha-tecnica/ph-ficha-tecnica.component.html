@@ -1,7 +1,17 @@
 <h2 mat-dialog-title>{{data.title}}</h2>
 <form action="">
     <mat-dialog-content class="container-fluid">
-
+        <mat-stepper orientation="vertical">
+            <mat-step>
+                <h2>Lista de chequeo</h2>
+            </mat-step>
+            <mat-step>
+                <h2>Prueba de hermeticidad</h2>
+            </mat-step>
+            <mat-step>
+                <h2>Recomendaciones</h2>
+            </mat-step>
+        </mat-stepper>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
 

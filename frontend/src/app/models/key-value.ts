@@ -6,6 +6,5 @@ export class KeyValue implements BaseObject{
         public key: string,
         public value: string
     ){
-        // super()
     }
 }

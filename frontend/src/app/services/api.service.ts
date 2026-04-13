@@ -11,6 +11,7 @@ import { GauFormOptions01 } from '../models/gau-form-options-01';
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { UserResponse } from './auth/auth.service';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -18,7 +19,8 @@ import { UserResponse } from './auth/auth.service';
 export class ApiService {
   private http = inject(HttpClient)
   // private url = "http://sgo.enagas.gob.ve";
-  private url = "http://localhost:8000";
+  // private url = "http://localhost:8000";
+  private readonly API_URL = environment.apiUrl;
 
   private filterAtributes(object: any, prefixes: string[]) {
     if (prefixes.length > 0) {
@@ -53,7 +55,7 @@ export class ApiService {
   async verifyUser(user: string | null | undefined, password: string | null | undefined): Promise<Session> {
     const _user = typeof (user) == 'string' ? user : ""
     const _password = typeof (password) == 'string' ? password : ""
-    const request = new Request(`${this.url}/api/login`, {
+    const request = new Request(`${this.API_URL}/api/login`, {
       method: "POST",
       mode: "cors",
       headers: { 'Content-Type': 'application/json' },
@@ -68,7 +70,7 @@ export class ApiService {
    * @returns Promise<GoFormOptions01>
    */
   async getGoFormOptions01(): Promise<GoFormOptions01 | undefined> {
-    const request = new Request(`${this.url}/api/go-form-01`, {
+    const request = new Request(`${this.API_URL}/api/go-form-01`, {
       method: "GET",
       mode: "cors",
       headers: { 'Content-Type': 'application/json' }
@@ -78,7 +80,7 @@ export class ApiService {
   }
 
   async createDocumentGoForm01(): Promise<BaseForm | undefined> {
-    const request = new Request(`${this.url}/api/forms/go/1`, {
+    const request = new Request(`${this.API_URL}/api/forms/go/1`, {
       method: "POST",
       mode: "cors",
       headers: { 'Content-Type': 'application/json' },
@@ -89,7 +91,7 @@ export class ApiService {
 
   async updateDocumentGoForm01(data: GoForm01, prefixes: string[]): Promise<Boolean> {
     const r = this.filterAtributes(data, prefixes)
-    const request = new Request(`${this.url}/api/forms/${data._id}`, {
+    const request = new Request(`${this.API_URL}/api/forms/${data._id}`, {
       method: "PATCH",
       mode: "cors",
       headers: { 'Content-Type': 'application/json' },
@@ -108,7 +110,7 @@ export class ApiService {
     //   return values
     // }))
     let query = {}
-    const request = new Request(`${this.url}/api/forms`, {
+    const request = new Request(`${this.API_URL}/api/forms`, {
       method: "get",
       mode: "cors",
       headers: { 'Content-Type': 'application/json' },
@@ -124,7 +126,7 @@ export class ApiService {
   // async getForm(doc_id: string, data: BaseForm): Promise<any>{    
   async getForm(data: BaseForm): Promise<any> {
     // const request = new Request(`${this.url}/api/data-go-form-01`, {
-    const request = new Request(`${this.url}/api/forms/${data._id}`, {
+    const request = new Request(`${this.API_URL}/api/forms/${data._id}`, {
       method: "GET",
       mode: "cors",
       headers: { 'Content-Type': 'application/json' },
@@ -156,7 +158,7 @@ export class ApiService {
    * @returns Promise<GoFormOptions01>
    */
   async getGauFormOptions01(): Promise<GauFormOptions01 | undefined> {
-    const request = new Request(`${this.url}/api/gau-form-01`, {
+    const request = new Request(`${this.API_URL}/api/gau-form-01`, {
       method: "GET",
       mode: "cors",
       headers: { 'Content-Type': 'application/json' },
@@ -177,7 +179,7 @@ export class ApiService {
   // }
 
   async createDocumentGauPh(data: GauPH) {
-    const url = `${this.url}/api/activities/gau/ph/`;
+    const url = `${this.API_URL}/api/activities/gau/ph/`;
 
     try {
       const observable = this.http.post<GauPH>(url,data, {
@@ -214,7 +216,7 @@ export class ApiService {
 
     console.log(cleanRecord)
     
-    const apiUrl = `${this.url}/api/activities/${record["_id"]}`;
+    const apiUrl = `${this.API_URL}/api/activities/${record["_id"]}`;
 
     try {
       const observable = this.http.patch<ProcessExtract>(
@@ -268,7 +270,7 @@ export class ApiService {
     if (month) params = params.set('month', month.toString());
     if (seqId) params = params.set('seqId', seqId.toString());
 
-    const apiUrl = `${this.url}/api/activities`;
+    const apiUrl = `${this.API_URL}/api/activities`;
 
     try{
       const observable = this.http.get<ProcessExtract[]>(apiUrl, { params });
@@ -382,7 +384,7 @@ export class ApiService {
     if (department) params = params.set('department', department);
     if (position) params = params.set('position', position);
 
-    const apiUrl = `${this.url}/api/users`;
+    const apiUrl = `${this.API_URL}/api/users`;
 
     try {
       const observable = this.http.get<UserResponse[]>(apiUrl, { params });

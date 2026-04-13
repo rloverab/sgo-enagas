@@ -21,6 +21,8 @@ import { CONDICIONES_DEMARCACIONES } from '../data/condiciones_demarcaciones.con
 import { CUANTIFICADORES_2 } from '../data/cuantificadores_2.constants';
 import { DEPENDENCIAS } from '../data/dependencias_v2_constants';
 import { Department } from '../interfaces/deparment';
+import { EQUIPOS_SEGURIDAD } from '../data/equipos_seguridad.constants';
+import { HERRAMIENTAS } from '../data/herramientas.constants';
 // import { DEPENDENCIAS } from '../data/dependencias_constants';
 
 @Injectable({
@@ -30,79 +32,87 @@ export class SharedOptionsService {
 
   constructor() { }
 
-  get estados(): Estado[]{
-    return ESTADOS
+  get estados(): Estado[] {
+    return ESTADOS;
   }
 
-  get ubicaciones(): KeyValue[]{
-    return UBICACIONES
+  get ubicaciones(): KeyValue[] {
+    return UBICACIONES;
   }
 
-  get tiposEstacion(): KeyValue[]{
-    return TIPOS_ESTACION
+  get tiposEstacion(): KeyValue[] {
+    return TIPOS_ESTACION;
   }
 
-  get servicios(): KeyValue[]{
-    return SERVICIOS
+  get servicios(): KeyValue[] {
+    return SERVICIOS;
   }
 
-  get accesos(): KeyValue[]{
-    return ACCESOS
+  get accesos(): KeyValue[] {
+    return ACCESOS;
   }
 
-  get horariosTrabajo(): KeyValue[]{
-    return HORARIOS_TRABAJO
+  get horariosTrabajo(): KeyValue[] {
+    return HORARIOS_TRABAJO;
   }
 
-  get tiposIsla(): KeyValue[]{
-    return TIPOS_ISLA
+  get tiposIsla(): KeyValue[] {
+    return TIPOS_ISLA;
   }
 
-  get siNo(): KeyValue[]{
-    return SI_NO
+  get siNo(): KeyValue[] {
+    return SI_NO;
   }
 
-  get senalesHorizontales(): KeyValue[]{
-    return SENALES_HORIZONTALES
+  get senalesHorizontales(): KeyValue[] {
+    return SENALES_HORIZONTALES;
   }
 
-  get senalesVerticales(): KeyValue[]{
-    return SENALES_VERTICALES
+  get senalesVerticales(): KeyValue[] {
+    return SENALES_VERTICALES;
   }
 
-  get tiposPavimento(): KeyValue[]{
-    return TIPOS_PAVIMENTO
+  get tiposPavimento(): KeyValue[] {
+    return TIPOS_PAVIMENTO;
   }
 
-  get delimitacionesPerimetrales(): KeyValue[]{
-    return DELIMITACIONES_PERIMETRALES
+  get delimitacionesPerimetrales(): KeyValue[] {
+    return DELIMITACIONES_PERIMETRALES;
   }
 
-  get infraestructuras(): KeyValue[]{
-    return INFRAESTRUCTURAS
-  }  
-
-  get cuantificadores(): KeyValue[]{
-    return CUANTIFICADORES
+  get infraestructuras(): KeyValue[] {
+    return INFRAESTRUCTURAS;
   }
 
-  get cuantificadores2(): KeyValue[]{
-    return CUANTIFICADORES_2
+  get cuantificadores(): KeyValue[] {
+    return CUANTIFICADORES;
   }
 
-  get diametroTuberias(): KeyValue[]{
-    return DIAMETRO_TUBERIAS
+  get cuantificadores2(): KeyValue[] {
+    return CUANTIFICADORES_2;
   }
 
-  get senalesPanelControl(): KeyValue[]{
-    return SENALES_PANEL_CONTROL
+  get diametroTuberias(): KeyValue[] {
+    return DIAMETRO_TUBERIAS;
   }
 
-  get condicionesDemarcaciones(): KeyValue[]{
-    return CONDICIONES_DEMARCACIONES
+  get senalesPanelControl(): KeyValue[] {
+    return SENALES_PANEL_CONTROL;
   }
 
-  get dependencias(): Department[]{
-    return DEPENDENCIAS
+  get condicionesDemarcaciones(): KeyValue[] {
+    return CONDICIONES_DEMARCACIONES;
+  }
+
+  get dependencias(): Department[] {
+    return DEPENDENCIAS;
+  }
+
+  get equiposSeguridad(): KeyValue[] {
+    return EQUIPOS_SEGURIDAD;
+  }
+
+  get herramientas(): KeyValue[] {
+    return HERRAMIENTAS
   }
 }

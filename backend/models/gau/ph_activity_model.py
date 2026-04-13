@@ -34,8 +34,8 @@ class EntrevistaTelefono(BaseModel):
     fallo_otro_descripcion: list[str] | None = Field(alias="falloOtroDescripcion", default=None)
 
 class CheckList(BaseModel):
-    item_list_1: list[str] = Field(default_factory=list)
-    item_list_2: list[str] = Field(default_factory=list)
+    equipos_seguridad: list[str] = Field(default_factory=list, alias="equiposSeguridad")
+    herramientas: list[str] = Field(default_factory=list)
 
 class PhActivity(BaseActivity):
     solicitud: Solicitud | None = Field(default=None)

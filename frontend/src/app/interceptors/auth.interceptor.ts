@@ -1,6 +1,6 @@
 import { HttpErrorResponse, HttpHandlerFn, HttpInterceptorFn, HttpRequest } from "@angular/common/http";
 import { inject } from "@angular/core";
-import { BehaviorSubject, catchError, from, switchMap, throwError } from "rxjs";
+import { catchError, from, switchMap, throwError } from "rxjs";
 import { AuthService } from "../services/auth/auth.service";
 
 let isRefreshing = false;

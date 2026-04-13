@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { BehaviorSubject, first, firstValueFrom } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 export interface LoginResponse {
   accessToken: string;
@@ -50,8 +51,10 @@ export interface RegisterRequest {
 })
 export class AuthService {
   private http = inject(HttpClient)
-  private readonly API_URL = "http://127.0.0.1:8000";
+  // private readonly API_URL = "http://127.0.0.1:8000";
   // private readonly API_URL = "http://sgo.enagas.gob.ve";
+  private readonly API_URL = environment.apiUrl;
+
 
   private _isLoggedIn = new BehaviorSubject<boolean>(this.hasToken());
   private _user = new BehaviorSubject<UserResponse | null>(this.loadUserFromStorage())
@@ -68,6 +71,7 @@ export class AuthService {
       this._user.next(null);
       this._isLoggedIn.next(false);
     }
+    console.log(this.API_URL)
   }
 
   private loadUserFromStorage(): UserResponse | null {

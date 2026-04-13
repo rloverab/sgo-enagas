@@ -10,6 +10,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 import { MatListModule } from '@angular/material/list';
+import { SharedOptionsService } from '../../../services/shared-options.service';
 
 @Component({
   selector: 'app-ph-check-list',
@@ -32,48 +33,52 @@ export class PhCheckListComponent {
   readonly processExtract: ProcessExtract = this.data.otherData.processExtract
   readonly currentStep: Step = this.data.otherData.currentStep
   readonly apiService: ApiService = inject(ApiService);
+  readonly shareOptions: SharedOptionsService = inject(SharedOptionsService);
+
+  readonly equiposSeguridad = this.shareOptions.equiposSeguridad;
+  readonly herramientas = this.shareOptions.herramientas;
   
-  itemsForm1 = {
-    cascos: "Cascos de seguridad",
-    guantes: "Guantes de seguridad",
-    gafas: "Gafas de seguridad",
-    calzado: "Calzado de seguridad",
-    protectores: "Protectores auditivos"
-  }
+  // itemsForm1 = {
+  //   cascos: "Cascos de seguridad",
+  //   guantes: "Guantes de seguridad",
+  //   gafas: "Gafas de seguridad",
+  //   calzado: "Calzado de seguridad",
+  //   protectores: "Protectores auditivos"
+  // }
 
-  itemsForm2 = {
-    arregloMecanico: "Arreglo mecánico",
-    compresor: "Compresor",
-    mangueraAltaPresion: "Manguera de alta presión",
-    radios: "Walkie-Talkies",
-    infladorPortatil: "Inflador portatil",
-    linterna: "Linterna",
-    flexometro: "Cinta métrica de 5m",
-    extensionElectrica: "Extensión eléctrica industrial",
-    extintor: "Extintor (PQS) 10lbs (4kg)",
-    solucionJabonosa: "Solución jabonosa",
-    esponja: "Esponja",
-    cajaHerramientas: "Caja de herramientas metálica (19\")",
-    alicate: "Alicate de 8\"",
-    llavesAjustables15p: "Llaves ajustables 15\"",
-    llavesAjustables12p: "Llaves ajustables 12\"",
-    llavesTubo12p: "Llave de tubo 12\"",
-    llavesTubo8p: "Llave de tubo 8\"",
-    martillo: "Martillo de bola 540g",
-    destornilladores: "Kit de destornilladores",
-    llavesFijas: "Juegos de llaves fijas (5/16\" - 3/4\")",
-    llavesCombinadas: "Juego de llaves combinadas (7mm a 24mm)",
-    acopladorAire: "Kit acoplador de aire (coenctor 1/4\" NPT",
-    codos: "3 Codos 90\" - 1/2\" - HG - NPT",
-    taponesMacho: "3 Tapones macho - 1/2\" - HG - NPT",
-    taponesCapa: "3 Tapones capa (tapón hembra) - 1/4\" - HG - NPT",
-    selladorRoscaLiquido: "Sellador de rosca líquido (118 ml)",
-    cintaSelladoPtfe: "Cinta de sellado de PTFE (1/2\"x520\")",
-    cintaEnmascarar: "Cinta de enmascarar (tirro papel) (3/4\"x30mts)"
-  }
+  // itemsForm2 = {
+  //   arregloMecanico: "Arreglo mecánico",
+  //   compresor: "Compresor",
+  //   mangueraAltaPresion: "Manguera de alta presión",
+  //   radios: "Walkie-Talkies",
+  //   infladorPortatil: "Inflador portatil",
+  //   linterna: "Linterna",
+  //   flexometro: "Cinta métrica de 5m",
+  //   extensionElectrica: "Extensión eléctrica industrial",
+  //   extintor: "Extintor (PQS) 10lbs (4kg)",
+  //   solucionJabonosa: "Solución jabonosa",
+  //   esponja: "Esponja",
+  //   cajaHerramientas: "Caja de herramientas metálica (19\")",
+  //   alicate: "Alicate de 8\"",
+  //   llavesAjustables15p: "Llaves ajustables 15\"",
+  //   llavesAjustables12p: "Llaves ajustables 12\"",
+  //   llavesTubo12p: "Llave de tubo 12\"",
+  //   llavesTubo8p: "Llave de tubo 8\"",
+  //   martillo: "Martillo de bola 540g",
+  //   destornilladores: "Kit de destornilladores",
+  //   llavesFijas: "Juegos de llaves fijas (5/16\" - 3/4\")",
+  //   llavesCombinadas: "Juego de llaves combinadas (7mm a 24mm)",
+  //   acopladorAire: "Kit acoplador de aire (coenctor 1/4\" NPT",
+  //   codos: "3 Codos 90\" - 1/2\" - HG - NPT",
+  //   taponesMacho: "3 Tapones macho - 1/2\" - HG - NPT",
+  //   taponesCapa: "3 Tapones capa (tapón hembra) - 1/4\" - HG - NPT",
+  //   selladorRoscaLiquido: "Sellador de rosca líquido (118 ml)",
+  //   cintaSelladoPtfe: "Cinta de sellado de PTFE (1/2\"x520\")",
+  //   cintaEnmascarar: "Cinta de enmascarar (tirro papel) (3/4\"x30mts)"
+  // }
 
-  listValues1: string[] = Object.values(this.itemsForm1)
-  listValues2: string[] = Object.values(this.itemsForm2)
+  // listValues1: string[] = Object.values(this.itemsForm1)
+  // listValues2: string[] = Object.values(this.itemsForm2)
 
   // form1 = new FormGroup({
   //   casco: new FormControl(false),
@@ -115,8 +120,8 @@ export class PhCheckListComponent {
   //   cintaEnmascarar: new FormControl(false)
   // })
 
-  itemList1 = new FormControl()
-  itemList2 = new FormControl()
+  ctrlEquiposSeguridad = new FormControl()
+  ctrlHerramientas = new FormControl()
 
   // form1 = new FormGroup({
   //   itemList: new FormControl()
@@ -126,8 +131,8 @@ export class PhCheckListComponent {
   // })
 
   form = new FormGroup({
-    itemList1: this.itemList1,
-    itemList2: this.itemList2
+    equiposSeguridad: this.ctrlEquiposSeguridad,
+    herramientas: this.ctrlHerramientas
   })
 
   onSubmit(){
@@ -136,8 +141,8 @@ export class PhCheckListComponent {
 
     key = "checkList"
     record[key] = {
-      itemList1: this.itemList1.value,
-      itemList2: this.itemList2.value
+      equiposSeguridad: this.ctrlEquiposSeguridad.value,
+      herramientas: this.ctrlHerramientas.value
     }
 
     this.apiService.updateActivity(record)

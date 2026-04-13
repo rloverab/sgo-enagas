@@ -1,0 +1,32 @@
+import { KeyValue } from '../models/key-value';
+
+export const HERRAMIENTAS: KeyValue[] = [
+    { id: "0", key: "arregloMecanico", value: "Arreglo mecánico" },
+    { id: "1", key: "compresor", value: "Compresor" },
+    { id: "2", key: "mangueraAltaPresion", value: "Manguera de alta presión" },
+    { id: "3", key: "radios", value: "Walkie-Talkies" },
+    { id: "4", key: "infladorPortatil", value: "Inflador portatil" },
+    { id: "5", key: "linterna", value: "Linterna" },
+    { id: "6", key: "flexometro", value: "Cinta métrica de 5m" },
+    { id: "7", key: "extensionElectrica", value: "Extensión eléctrica industrial" },
+    { id: "8", key: "extintor", value: "Extintor (PQS) 10lbs (4kg)" },
+    { id: "9", key: "solucionJabonosa", value: "Solución jabonosa" },
+    { id: "10", key: "esponja", value: "Esponja" },
+    { id: "11", key: "cajaHerramientas", value: "Caja de herramientas metálica (19\")" },
+    { id: "12", key: "alicate", value: "Alicate de 8\"" },
+    { id: "13", key: "llavesAjustables15p", value: "Llaves ajustables 15\"" },
+    { id: "14", key: "llavesAjustables12p", value: "Llaves ajustables 12\"" },
+    { id: "15", key: "llavesTubo12p", value: "Llave de tubo 12\"" },
+    { id: "16", key: "llavesTubo8p", value: "Llave de tubo 8\"" },
+    { id: "17", key: "martillo", value: "Martillo de bola 540g" },
+    { id: "18", key: "destornilladores", value: "Kit de destornilladores" },
+    { id: "19", key: "llavesFijas", value: "Juegos de llaves fijas (5/16\" - 3/4\")" },
+    { id: "20", key: "llavesCombinadas", value: "Juego de llaves combinadas (7mm a 24mm)" },
+    { id: "21", key: "acopladorAire", value: "Kit acoplador de aire (coenctor 1/4\" NPT" },
+    { id: "22", key: "codos", value: "3 Codos 90\" - 1/2\" - HG - NPT" },
+    { id: "23", key: "taponesMacho", value: "3 Tapones macho - 1/2\" - HG - NPT" },
+    { id: "24", key: "taponesCapa", value: "3 Tapones capa (tapón hembra) - 1/4\" - HG - NPT" },
+    { id: "25", key: "selladorRoscaLiquido", value: "Sellador de rosca líquido (118 ml)" },
+    { id: "26", key: "cintaSelladoPtfe", value: "Cinta de sellado de PTFE (1/2\"x520\")" },
+    { id: "27", key: "cintaEnmascarar", value: "Cinta de enmascarar (tirro papel) (3/4\"x30mts)" }
+];

@@ -5,18 +5,18 @@
             <mat-step>
                 <ng-template matStepLabel>Equipo de Protección Personal (EPP)</ng-template>
                 <ng-template matStepContent>
-                    <mat-selection-list #list1 [formControl]="itemList1">
-                        @for (value of listValues1; track $index) {
-                        <mat-list-option [value]="value">{{value}}</mat-list-option> }
+                    <mat-selection-list #list1 [formControl]="ctrlEquiposSeguridad">
+                        @for (equipo of equiposSeguridad; track $index) {
+                        <mat-list-option [value]="equipo.value">{{equipo.value}}</mat-list-option> }
                     </mat-selection-list>
                 </ng-template>
             </mat-step>
             <mat-step>
                 <ng-template matStepLabel>Equipos y materiales para la prueba</ng-template>
                 <ng-template matStepContent>
-                    <mat-selection-list #list2 [formControl]="itemList2">
-                        @for (value of listValues2; track $index) {
-                        <mat-list-option [value]="value">{{value}}</mat-list-option> }
+                    <mat-selection-list #list2 [formControl]="ctrlHerramientas">
+                        @for (herramienta of herramientas; track $index) {
+                        <mat-list-option [value]="herramienta.value">{{herramienta.value}}</mat-list-option> }
                     </mat-selection-list>
                 </ng-template>
             </mat-step>

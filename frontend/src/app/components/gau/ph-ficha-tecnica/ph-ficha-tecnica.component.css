@@ -1,0 +1,61 @@
+.tab-scroll-container {
+    height: 400px;
+    /* Altura fija obligatoria para que el scroll funcione */
+    overflow-y: auto;
+    /* Muestra el scroll solo si es necesario */
+    padding: 16px;
+    /* Opcional: para que el texto no pegue a los bordes */
+}
+
+.button-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.tramo-card {
+    margin-bottom: 16px;
+}
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+mat-card-header {
+    justify-content: space-between;
+    align-items: center;
+}
+
+.actions-bar {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    justify-content: flex-end;
+}
+
+/* FORZAR ESTÉTICA MATERIAL 3 EN CHIPS */
+.mat-mdc-chip {
+    border-radius: 8px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 12px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+}
+
+/* Asegurar que NO se apliquen estilos legacy */
+.mat-chip,
+.mdc-evolution-chip--leading-trailing-action {
+    border-radius: 8px !important;
+}
+
+/* Eliminar cualquier border-radius excesivo */
+[class*="chip"] {
+    border-radius: 8px !important;
+}

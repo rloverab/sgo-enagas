@@ -1,30 +1,87 @@
 <!-- <h2 mat-dialog-title>{{data.title}}</h2> -->
 <h2 mat-dialog-title>Ficha Técnica</h2>
-<form action="">
-    <mat-dialog-content class="container-fluid">
-        <mat-stepper orientation="vertical">
-            <mat-step>
-                <ng-template matStepLabel>Lista de chequeo</ng-template>
-                <ng-template matStepContent>
+<mat-dialog-content class="container-fluid">
+    <mat-stepper orientation="horizontal">
+        <mat-step>
+            <ng-template matStepLabel>Lista de chequeo</ng-template>
+            <ng-template matStepContent>
+                <mat-tab-group>
+                    <mat-tab label="Equipos de seguridad">
+                        <div class="tab-scroll-container">
+                            <mat-selection-list>
+                                @for (item of equiposSeguridad; track $index) {
+                                <mat-list-option>{{item.value}}</mat-list-option>
+                                }
+                            </mat-selection-list>
+                        </div>
+                    </mat-tab>
+                    <mat-tab label="Herramientas">
+                        <div class="tab-scroll-container">
+                            <mat-selection-list>
+                                @for (item of herramientas; track $index) {
+                                <mat-list-option>{{item.value}}</mat-list-option>
+                                }
+                            </mat-selection-list>
+                        </div>
+                    </mat-tab>
+                    <mat-tab label="Protocolos previos">
+                        <div class="tab-scroll-container">
 
-                </ng-template>
-            </mat-step>
-            <mat-step>
-                <ng-template matStepLabel>Prueba de hermeticidad</ng-template>
-                <ng-template matStepContent>
+                            <mat-checkbox>Prueba de hermeticidad al arreglo mecánico</mat-checkbox>
 
-                </ng-template>                
-            </mat-step>
-            <mat-step>
-                <ng-template matStepLabel>Recomendaciones</ng-template>
-                <ng-template matStepContent>
+                            <div class="button-container">
+                                <button matButton="elevated" (click)="addTramo()"
+                                    color="primary"><mat-icon>add</mat-icon>Agregar tramo</button>
+                                <mat-chip-set>
+                                    <mat-chip >{{tramos.length}} tramo{{tramos.length != 1 ? 's' : ''}}</mat-chip>
+                                </mat-chip-set>
+                                <!-- <button matButton="elevated">Continuar</button> -->
+                            </div>
+                            <!-- <div class="tab-scroll-container"> -->
+                                <div [formArray]="tramos">
+                                    @for (tramo of tramos.controls; track $index; let i = $index) {
+                                    <mat-card appearance="outlined" class="tramo-card">
+                                        <mat-card-header>
+                                            <mat-card-title>Tramo {{i + 1}}</mat-card-title>
+                                            <button mat-icon-button color="warn" (click)="removeTramo(i)"
+                                                [disabled]="tramos.length <= 1" matTooltip="Eliminar este tramo">
+                                                <mat-icon>delete</mat-icon>
+                                            </button>
+                                        </mat-card-header>
 
-                </ng-template>                
-            </mat-step>
-        </mat-stepper>
-    </mat-dialog-content>
-    <mat-dialog-actions align="end">
-        <button matButton="outlined" mat-dialog-close>Cancelar</button>
-        <button matButton="elevated" color="primary" type="submit">Confirmar</button>
-    </mat-dialog-actions>
-</form>
+                                        <mat-card-content [formGroupName]="i">
+                                            <div class="checkbox-grid">
+                                                @for (label of LABELS; track label; let idx = $index) {
+                                                <mat-checkbox [formControlName]="'check' + (idx + 1)">
+                                                    {{label}}
+                                                </mat-checkbox>
+                                                }
+                                            </div>
+                                        </mat-card-content>
+                                    </mat-card>
+                                    }
+                                </div>
+                            </div>
+                        <!-- </div> -->
+                    </mat-tab>
+                </mat-tab-group>
+            </ng-template>
+        </mat-step>
+        <mat-step>
+            <ng-template matStepLabel>Prueba de hermeticidad</ng-template>
+            <ng-template matStepContent>
+
+            </ng-template>
+        </mat-step>
+        <mat-step>
+            <ng-template matStepLabel>Recomendaciones</ng-template>
+            <ng-template matStepContent>
+
+            </ng-template>
+        </mat-step>
+    </mat-stepper>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button matButton="outlined" mat-dialog-close>Cancelar</button>
+    <button matButton="elevated" color="primary" type="submit">Confirmar</button>
+</mat-dialog-actions>

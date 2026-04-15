@@ -1,9 +1,11 @@
-from pydantic import BaseModel, Field
+from datetime import time
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from backend.auth.schemas import UserResponse
-from backend.enums.status_enum import Status
 from backend.models.common.executed_step_model import ExecutedStep
 from backend.models.common.base_activity_model import BaseActivity
+from backend.models.common.item_model import ItemModel
 from backend.models.common.step_v2_model import Step
 
 class Solicitud(BaseModel):
@@ -34,8 +36,48 @@ class EntrevistaTelefono(BaseModel):
     fallo_otro_descripcion: list[str] | None = Field(alias="falloOtroDescripcion", default=None)
 
 class CheckList(BaseModel):
-    equipos_seguridad: list[str] = Field(default_factory=list, alias="equiposSeguridad")
-    herramientas: list[str] = Field(default_factory=list)
+    # equipos_seguridad: list[str] = Field(default_factory=list, alias="equiposSeguridad")
+    # herramientas: list[str] = Field(default_factory=list)
+    equipos_seguridad: list[ItemModel] = Field(default_factory=list, alias="equiposSeguridad")
+    herramientas: list[ItemModel] = Field(default_factory=list)
+
+class CheckListPrueba(CheckList):
+    protocolo: list[ItemModel] = Field(default_factory=list)
+
+class PsiTime(BaseModel):
+    p: float
+    t: time
+
+class Tramo(BaseModel):
+    tramo: int | None = None
+    descripcion: str | None = None
+    especificacion: str | None = None
+    lecturas: list[PsiTime] = Field(default_factory=list)
+    variaciones: list[float] = Field(default_factory=list)
+    observaciones: str | None = None 
+    recomendaciones: list[ItemModel] = Field(default_factory=list)    
+
+    model_config = ConfigDict(
+        validate_assignment=True
+    )    
+
+    @model_validator(mode="after")
+    def recalcular_todo(self) -> "Tramo":
+        if self.lecturas:
+            base = self.lecturas[0].p
+            self.__dict__['variaciones'] = [round((base - l.p)/base, 2) for l in self.lecturas[1:]]
+        else:
+            self.__dict__['variaciones'] = []
+
+        return self
+
+class PruebaHermeticidad(BaseModel):
+    # Lista de Chequeo
+    check_list: CheckListPrueba | None = None
+    
+    # Prueba de Hermeticidad
+    tramos: list[Tramo] = []
+    
 
 class PhActivity(BaseActivity):
     solicitud: Solicitud | None = Field(default=None)
@@ -52,3 +94,12 @@ class PhActivity(BaseActivity):
     def model_post_init(self, context):
         self.type = "activity"
         return super().model_post_init(context)
+    
+
+# tramo = Tramo()
+# tramo.lecturas.append(PsiTime(p=207, t=time(1,0,0)))
+# tramo.lecturas.append(PsiTime(p=206.5, t=time(1,0,0)))
+# tramo.lecturas.append(PsiTime(p=205, t=time(1,0,0)))
+# aux = tramo.lecturas
+# tramo.lecturas = aux
+# print(tramo.model_dump_json(indent=4))

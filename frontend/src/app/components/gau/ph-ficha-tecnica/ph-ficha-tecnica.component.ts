@@ -12,6 +12,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { FormArray, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { Item } from '../../../interfaces/item';
 
 @Component({
   selector: 'app-ph-ficha-tecnica',
@@ -39,7 +40,7 @@ export class PhFichaTecnicaComponent {
   private readonly data: DialogData = inject(MAT_DIALOG_DATA);
   private readonly sharedOptions = inject(SharedOptionsService);
   readonly LABELS: string[] = ["Protocolo de seguridad", "Barrido de tubería", "Instalación de equipos", "Acondicionamiento"];
-  readonly equiposSeguridad: KeyValue[] = this.sharedOptions.equiposSeguridad;
+  readonly equiposSeguridad: Item[] = this.sharedOptions.equiposSeguridad;
   readonly herramientas: KeyValue[] = this.sharedOptions.herramientas;
   readonly labels: string[] = ["Lista de chequeo", "Prueba de hermeticidad", "Recomendación"];
 
@@ -66,7 +67,7 @@ export class PhFichaTecnicaComponent {
     if (this.tramos.length > 1) {
       this.tramos.removeAt(index);
     }
-  }
+  }  
 
   ngOnInit(){
     this.addTramo()

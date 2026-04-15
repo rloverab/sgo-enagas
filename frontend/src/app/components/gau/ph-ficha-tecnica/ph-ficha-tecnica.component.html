@@ -10,7 +10,7 @@
                         <div class="tab-scroll-container">
                             <mat-selection-list>
                                 @for (item of equiposSeguridad; track $index) {
-                                <mat-list-option>{{item.value}}</mat-list-option>
+                                <mat-list-option [value]="item">{{item.value}}</mat-list-option>
                                 }
                             </mat-selection-list>
                         </div>
@@ -19,7 +19,7 @@
                         <div class="tab-scroll-container">
                             <mat-selection-list>
                                 @for (item of herramientas; track $index) {
-                                <mat-list-option>{{item.value}}</mat-list-option>
+                                <mat-list-option [value]="item">{{item.value}}</mat-list-option>
                                 }
                             </mat-selection-list>
                         </div>

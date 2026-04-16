@@ -5,8 +5,6 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 import smtplib
 
-from typing import List
-
 
 class EmailSender:
     def __init__(self, _from:str, password:str, smtp_server:str, port: int):
@@ -15,7 +13,7 @@ class EmailSender:
         self.smpt_server = smtp_server
         self.port = port
 
-    def send_mail(self, to:List[str], subject:str, body_html: str = None, body_plain: str = None, banner_path: str = None, email:str = None,use_tls:bool = False) -> bool:
+    def send_mail(self, to:list[str], subject:str, body_html: str = None, body_plain: str = None, banner_path: str = None, email:str = None,use_tls:bool = False) -> bool:
         message = MIMEMultipart("related")
         message["From"] = email if email else self.email
         message["To"] = to

@@ -17,6 +17,6 @@ export class DevPlaygroundComponent {
   constructor(private dialog: MatDialog) {}
 
   abrirDialogo() {
-    this.dialog.open(PhFichaTecnicaComponent, {});
+    this.dialog.open(PhFichaTecnicaComponent, {disableClose: true});
   }
 }

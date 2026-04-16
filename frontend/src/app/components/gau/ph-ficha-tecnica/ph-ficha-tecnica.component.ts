@@ -12,7 +12,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { FormArray, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { Item } from '../../../interfaces/item';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-ph-ficha-tecnica',
@@ -29,7 +29,8 @@ import { Item } from '../../../interfaces/item';
     MatButtonModule,
     MatIconModule,
     MatCardModule,
-    MatChipsModule
+    MatChipsModule,
+    MatTooltipModule
   ],
   templateUrl: './ph-ficha-tecnica.component.html',
   styleUrl: './ph-ficha-tecnica.component.css',
@@ -40,36 +41,89 @@ export class PhFichaTecnicaComponent {
   private readonly data: DialogData = inject(MAT_DIALOG_DATA);
   private readonly sharedOptions = inject(SharedOptionsService);
   readonly LABELS: string[] = ["Protocolo de seguridad", "Barrido de tubería", "Instalación de equipos", "Acondicionamiento"];
-  readonly equiposSeguridad: Item[] = this.sharedOptions.equiposSeguridad;
-  readonly herramientas: KeyValue[] = this.sharedOptions.herramientas;
+  readonly PROTOCOLO_SEGURIDAD = this.sharedOptions.PROTOCOLO_SEGURIDAD;
+  readonly EQUIPOS_SEGURIDAD: KeyValue[] = this.sharedOptions.EQUIPOS_SEGURIDAD;
+  readonly HERRAMIENTAS: KeyValue[] = this.sharedOptions.HERRAMIENTAS;
   readonly labels: string[] = ["Lista de chequeo", "Prueba de hermeticidad", "Recomendación"];
 
-  tramos = new FormArray<any>([])
+  faTramos = new FormArray<any>([])
+  lstEquiposSeguridad = new FormControl([]);
+  lstHerramientas = new FormControl([]);
+  fcArregloMecanico = new FormControl(false);
+  fgEquiposSeguridad: FormGroup<any> = new FormGroup<any>({})
+  fgHerramientas: FormGroup<any> = new FormGroup<any>({})
 
   // get tramos(): FormArray {
   //   return this.form.get('tramos') as FormArray;
   // }
 
-  private createTramo(): FormGroup {
-    return new FormGroup<any>({
-      check1: new FormControl(false),
-      check2: new FormControl(false),
-      check3: new FormControl(false),
-      check4: new FormControl(false)
-    });
+  private createHerramientas(){
+    return this.createFormGroup(this.HERRAMIENTAS)
   }
 
+  private createEquiposSeguridad(){
+    return this.createFormGroup(this.EQUIPOS_SEGURIDAD)
+  }
+
+  private createTramo(): FormGroup {    
+    return this.createFormGroup(this.PROTOCOLO_SEGURIDAD)
+  }
+
+  private createFormGroup(items: KeyValue[]){
+    const record: Record<string, FormControl> = {}
+
+    items.forEach(e => {
+      record[e.key] = new FormControl(false)
+    })
+
+    return new FormGroup<any>(record)
+  }
+
+  private createFormGroupTramo(){
+    const record: Record<string, FormControl> = {}
+
+    this.PROTOCOLO_SEGURIDAD.forEach(e => {
+      record[e.key] = new FormControl(false)
+    })
+
+    record["descripcion"] = new FormControl("")
+    record["especificaciones"] = new FormControl("")
+
+    // Medida inicial
+    record["p0"] = new FormControl(null);
+    record["t0"] = new FormControl(null);
+    
+    for (let i = 1; i < 3; i++){
+      record["p"+i] = new FormControl(null);
+      record["t"+i] = new FormControl(null);
+      record["v"+i] = new FormControl(null);
+    }
+
+    return new FormGroup<any>(record)
+  }
+
+
+
   addTramo(): void {
-    this.tramos.push(this.createTramo());
+    this.faTramos.push(this.createTramo());
   }
 
   removeTramo(index: number): void {
-    if (this.tramos.length > 1) {
-      this.tramos.removeAt(index);
+    if (this.faTramos.length > 1) {
+      this.faTramos.removeAt(index);
     }
-  }  
+  }
 
-  ngOnInit(){
+  ngOnInit() {
+    this.fgEquiposSeguridad = this.createEquiposSeguridad()
+    this.fgHerramientas = this.createHerramientas()
     this.addTramo()
+  }
+
+  onSubmit() {
+    console.log(this.fcArregloMecanico.value)
+    console.log(this.faTramos.value)
+    console.log(this.fgEquiposSeguridad.value)
+    console.log(this.fgHerramientas.value)
   }
 }

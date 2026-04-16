@@ -36,8 +36,8 @@ export class PhCheckListComponent {
   readonly apiService: ApiService = inject(ApiService);
   readonly shareOptions: SharedOptionsService = inject(SharedOptionsService);
 
-  readonly equiposSeguridad = this.shareOptions.equiposSeguridad;
-  readonly herramientas = this.shareOptions.herramientas;
+  readonly equiposSeguridad = this.shareOptions.EQUIPOS_SEGURIDAD;
+  readonly herramientas = this.shareOptions.HERRAMIENTAS;
   
   // itemsForm1 = {
   //   cascos: "Cascos de seguridad",

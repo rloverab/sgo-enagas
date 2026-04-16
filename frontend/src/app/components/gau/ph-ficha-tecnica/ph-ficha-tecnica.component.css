@@ -22,7 +22,21 @@
 
 .checkbox-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    grid-template-columns: repeat(2, minmax(160px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+/* Ajuste para móviles (menos de 768px es el estándar común) */
+@media (max-width: 768px) {
+    .checkbox-grid {
+        grid-template-columns: 1fr; /* Una sola columna que ocupa todo el ancho */
+    }
+}
+
+.checkbox-grid-tramo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(160px, 1fr));
     gap: 12px;
     margin-top: 12px;
 }
@@ -58,4 +72,12 @@ mat-card-header {
 /* Eliminar cualquier border-radius excesivo */
 [class*="chip"] {
     border-radius: 8px !important;
+}
+
+mat-selection-list {
+  display: grid;
+  /* Crea 3 columnas de igual tamaño */
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 8px; /* Espaciado entre elementos */
+  align-items: start;
 }

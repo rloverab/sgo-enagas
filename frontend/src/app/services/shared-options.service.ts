@@ -23,6 +23,7 @@ import { DEPENDENCIAS } from '../data/dependencias_v2_constants';
 import { Department } from '../interfaces/deparment';
 import { EQUIPOS_SEGURIDAD } from '../data/equipos_seguridad.constants';
 import { HERRAMIENTAS } from '../data/herramientas.constants';
+import { PROTOCOLO_SEGURIDAD } from '../data/protocolo-seguridad.constants';
 // import { DEPENDENCIAS } from '../data/dependencias_constants';
 
 @Injectable({
@@ -108,11 +109,15 @@ export class SharedOptionsService {
     return DEPENDENCIAS;
   }
 
-  get equiposSeguridad(): KeyValue[] {
+  get EQUIPOS_SEGURIDAD(): KeyValue[] {
     return EQUIPOS_SEGURIDAD;
   }
 
-  get herramientas(): KeyValue[] {
+  get HERRAMIENTAS(): KeyValue[] {
     return HERRAMIENTAS
+  }
+
+  get PROTOCOLO_SEGURIDAD(): KeyValue[]{
+    return PROTOCOLO_SEGURIDAD
   }
 }

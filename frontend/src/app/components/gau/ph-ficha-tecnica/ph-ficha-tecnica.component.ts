@@ -105,7 +105,8 @@ export class PhFichaTecnicaComponent {
 
 
   addTramo(): void {
-    this.faTramos.push(this.createTramo());
+    // this.faTramos.push(this.createTramo());
+    this.faTramos.push(this.createFormGroupTramo());
   }
 
   removeTramo(index: number): void {

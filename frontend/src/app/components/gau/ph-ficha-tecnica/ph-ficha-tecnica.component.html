@@ -80,25 +80,28 @@
         <mat-step>
             <ng-template matStepLabel>Prueba de hermeticidad</ng-template>
             <ng-template matStepContent>
-                <div class="tab-scroll-container">
+                <div class="tab-scroll-container" [formArray]="faTramos">
                     @for (tramo of faTramos.controls; track $index; let i = $index) {
                     <mat-card appearance="outlined" class="tramo-card">
                         <mat-card-header>
                             <mat-card-title>Tramo {{i + 1}}</mat-card-title>
                         </mat-card-header>
 
-                        <mat-card-content>
+                        <mat-card-content [formGroupName]="i">
+                            <!-- <mat-card-content> -->
                             <!-- <form class="param-grid"> -->
 
                             <!-- Fila 1 -->
                             <div class="row">
                                 <mat-form-field appearance="outline" class="col-lg">
                                     <mat-label>Descripción</mat-label>
-                                    <input matInput>
+                                    <input matInput formControlName="descripcion">
+                                    <!-- <input matInput> -->
                                 </mat-form-field>
                                 <mat-form-field appearance="outline" class="col-lg">
                                     <mat-label>Especificaciones</mat-label>
-                                    <input matInput>
+                                    <input matInput formControlName="especificaciones">
+                                    <!-- <input matInput> -->
                                 </mat-form-field>
                             </div>
 
@@ -107,55 +110,47 @@
                             <!-- Celda vacía para mantener la cuadrícula -->
                             <!-- <div class="grid-spacer"></div> -->
 
-                            <!-- Fila 2 -->
+                            <!-- Filas -->
+                            @for (item of phTramos; track $index; let j = $index) {
                             <div class="row">
                                 <div class="col-4">
                                     <mat-form-field appearance="outline" class="w-100">
-                                        <mat-label>P<sub>0</sub></mat-label>
-                                        <input matInput type="number" inputmode="numeric">
+                                        <mat-label>P<sub>{{j}}</sub></mat-label>
+                                        <input matInput type="number" inputmode="numeric" [formControlName]="'p'+j">
                                         <span matTextSuffix>PSI</span>
                                     </mat-form-field>
                                 </div>
                                 <div class="col-4">
                                     <mat-form-field appearance="outline" class="w-100">
-                                        <mat-label>T<sub>0</sub></mat-label>
-                                        <input matInput [matTimepicker]="picker">
+                                        <mat-label>T<sub>{{j}}</sub></mat-label>
+                                        <input matInput [matTimepicker]="picker" [formControlName]="'t'+i">
                                         <mat-timepicker-toggle matIconSuffix [for]="picker" />
                                         <mat-timepicker interval="1min" #picker />
                                     </mat-form-field>
                                 </div>
+                                @if (j > 0) {
                                 <div class="col-4">
-                                    <div class="info-badge col-md">
+                                    <div class="percent-badge">
+                                        @let value = getTramoValue(i,j);
+
+                                        @if (value >= 0) {
+                                        <span class="percent-value">{{ value | percent:'1.2-2' }}</span>
+                                        }@else {
+                                        <span class="percent-value">-</span>
+                                        }
+
+                                        <span class="percent-label">Variación</span>
+                                    </div>
+                                </div>
+                                }@else {
+                                <div class="col-4">
+                                    <div class="info-badge">
                                         <!-- <mat-icon fontIcon="bookmark" class="badge-icon"></mat-icon> -->
                                         <span>Valor Inicial<br><small>(Patrón de referencia)</small></span>
                                     </div>
                                 </div>
-                            </div>
+                                }
 
-                            <!-- Fila restantes -->
-                            @for (item of phTramos; track $index; let i = $index) {
-                            <div class="row">
-                                <div class="col-4">
-                                    <mat-form-field appearance="outline" class="w-100">
-                                        <mat-label>P<sub>{{i+1}}</sub></mat-label>
-                                        <input matInput type="number" inputmode="numeric">
-                                        <span matTextSuffix>PSI</span>
-                                    </mat-form-field>
-                                </div>
-                                <div class="col-4">
-                                    <mat-form-field appearance="outline" class="w-100">
-                                        <mat-label>T<sub>{{i+1}}</sub></mat-label>
-                                        <input matInput [matTimepicker]="picker">
-                                        <mat-timepicker-toggle matIconSuffix [for]="picker" />
-                                        <mat-timepicker interval="1min" #picker />
-                                    </mat-form-field>
-                                </div>
-                                <div class="col-4">
-                                    <div class="percent-badge">
-                                        <span class="percent-value">{{ 0.579 | percent:'1.2-2' }}</span>
-                                        <span class="percent-label">Variación</span>
-                                    </div>
-                                </div>
                             </div>
                             }
                         </mat-card-content>

@@ -11,7 +11,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
-import { FormArray, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { FormArray, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from "@angular/forms";
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -56,7 +56,7 @@ export class PhFichaTecnicaComponent {
   readonly EQUIPOS_SEGURIDAD: KeyValue[] = this.sharedOptions.EQUIPOS_SEGURIDAD;
   readonly HERRAMIENTAS: KeyValue[] = this.sharedOptions.HERRAMIENTAS;
   readonly labels: string[] = ["Lista de chequeo", "Prueba de hermeticidad", "Recomendación"];
-  readonly phTramos: number[] = Array(3).fill(0)
+  readonly phTramos: number[] = Array(4).fill(0)
 
   faTramos = new FormArray<any>([])
   lstEquiposSeguridad = new FormControl([]);
@@ -69,19 +69,19 @@ export class PhFichaTecnicaComponent {
   //   return this.form.get('tramos') as FormArray;
   // }
 
-  private createHerramientas(){
+  private createHerramientas() {
     return this.createFormGroup(this.HERRAMIENTAS)
   }
 
-  private createEquiposSeguridad(){
+  private createEquiposSeguridad() {
     return this.createFormGroup(this.EQUIPOS_SEGURIDAD)
   }
 
-  private createTramo(): FormGroup {    
+  private createTramo(): FormGroup {
     return this.createFormGroup(this.PROTOCOLO_SEGURIDAD)
   }
 
-  private createFormGroup(items: KeyValue[]){
+  private createFormGroup(items: KeyValue[]) {
     const record: Record<string, FormControl> = {}
 
     items.forEach(e => {
@@ -91,7 +91,7 @@ export class PhFichaTecnicaComponent {
     return new FormGroup<any>(record)
   }
 
-  private createFormGroupTramo(){
+  private createFormGroupTramo() {
     const record: Record<string, FormControl> = {}
 
     this.PROTOCOLO_SEGURIDAD.forEach(e => {
@@ -101,24 +101,35 @@ export class PhFichaTecnicaComponent {
     record["descripcion"] = new FormControl("")
     record["especificaciones"] = new FormControl("")
 
-    // Medida inicial
-    record["p0"] = new FormControl(null);
-    record["t0"] = new FormControl(null);
-    
-    for (let i = 1; i < 3; i++){
-      record["p"+i] = new FormControl(null);
-      record["t"+i] = new FormControl(null);
-      record["v"+i] = new FormControl(null);
+    for (let i = 0; i < 4; i++) {
+      const fcP = new FormControl(null, [Validators.min(0.0), Validators.max(1000.0)]);
+      const fcT = new FormControl(null);
+      const fcV = new FormControl(i > 0 ? null : 0.0);
+
+      fcP.valueChanges.subscribe(value => {
+        const parent = fcP.parent
+        const base = parent?.get('p0')?.value
+
+        for (let i = 1; i < 4; ++i) {
+          const v = parent?.get("v"+i)
+          const p = parent?.get("p"+i)?.value
+
+          v?.setValue(p ? (base-p)/base : null)
+        }
+      })
+
+      record["p" + i] = fcP;
+      record["t" + i] = fcT;
+      record["v" + i] = fcV;
     }
 
     return new FormGroup<any>(record)
   }
 
-
-
   addTramo(): void {
     // this.faTramos.push(this.createTramo());
-    this.faTramos.push(this.createFormGroupTramo());
+    let tramo = this.createFormGroupTramo()
+    this.faTramos.push(tramo);
   }
 
   removeTramo(index: number): void {
@@ -127,16 +138,22 @@ export class PhFichaTecnicaComponent {
     }
   }
 
+  getTramoValue(i: number, j: number) {
+    return this.faTramos.at(i)?.get("v" + j)?.value;
+  }
+
   ngOnInit() {
     this.fgEquiposSeguridad = this.createEquiposSeguridad()
     this.fgHerramientas = this.createHerramientas()
     this.addTramo()
+
   }
 
   onSubmit() {
-    console.log(this.fcArregloMecanico.value)
-    console.log(this.faTramos.value)
     console.log(this.fgEquiposSeguridad.value)
     console.log(this.fgHerramientas.value)
+    console.log(this.fcArregloMecanico.value)
+    console.log(this.faTramos.value)
+
   }
 }

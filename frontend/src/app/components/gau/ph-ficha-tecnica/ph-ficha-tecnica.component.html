@@ -80,84 +80,88 @@
         <mat-step>
             <ng-template matStepLabel>Prueba de hermeticidad</ng-template>
             <ng-template matStepContent>
-                @for (tramo of faTramos.controls; track $index; let i = $index) {
-                <mat-card appearance="outlined" class="tramo-card">
-                    <mat-card-header>
-                        <mat-card-title>Tramo {{i + 1}}</mat-card-title>
-                    </mat-card-header>
+                <div class="tab-scroll-container">
+                    @for (tramo of faTramos.controls; track $index; let i = $index) {
+                    <mat-card appearance="outlined" class="tramo-card">
+                        <mat-card-header>
+                            <mat-card-title>Tramo {{i + 1}}</mat-card-title>
+                        </mat-card-header>
 
-                    <mat-card-content>
-                        <form class="param-grid">
+                        <mat-card-content>
+                            <!-- <form class="param-grid"> -->
+
                             <!-- Fila 1 -->
-                            <mat-form-field>
-                                <mat-label>Descripción</mat-label>
-                                <input matInput>
-                            </mat-form-field>
-                            <mat-form-field>
-                                <mat-label>Especificaciones</mat-label>
-                                <input matInput>
-                            </mat-form-field>
+                            <div class="row">
+                                <mat-form-field appearance="outline" class="col-lg">
+                                    <mat-label>Descripción</mat-label>
+                                    <input matInput>
+                                </mat-form-field>
+                                <mat-form-field appearance="outline" class="col-lg">
+                                    <mat-label>Especificaciones</mat-label>
+                                    <input matInput>
+                                </mat-form-field>
+                            </div>
+
 
                             <!-- Espaciador -->
                             <!-- Celda vacía para mantener la cuadrícula -->
-                            <div class="grid-spacer"></div>
+                            <!-- <div class="grid-spacer"></div> -->
 
                             <!-- Fila 2 -->
-                            <mat-form-field class="col-md-2">
-                                <mat-label>P<sub>0</sub></mat-label>
-                                <input matInput>
-                            </mat-form-field>
-                            <mat-form-field class="col-md-2">
-                                <mat-label>T<sub>0</sub></mat-label>
-                                <input matInput>
-                            </mat-form-field>
-                            <!-- <mat-chip class="info-chip" color="primary">
-                                <mat-icon fontIcon="bookmark"></mat-icon>
-                                <span>Valor Inicial<br><small>{{ 207 }} PSI</small></span>
-                            </mat-chip> -->
-                            <div class="info-badge">
-                                <mat-icon fontIcon="bookmark" class="badge-icon"></mat-icon>
-                                <span>Valor Inicial<br><small>(Patrón de referencia)</small></span>
+                            <div class="row">
+                                <div class="col-4">
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <mat-label>P<sub>0</sub></mat-label>
+                                        <input matInput type="number" inputmode="numeric">
+                                        <span matTextSuffix>PSI</span>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-4">
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <mat-label>T<sub>0</sub></mat-label>
+                                        <input matInput [matTimepicker]="picker">
+                                        <mat-timepicker-toggle matIconSuffix [for]="picker" />
+                                        <mat-timepicker interval="1min" #picker />
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-4">
+                                    <div class="info-badge col-md">
+                                        <!-- <mat-icon fontIcon="bookmark" class="badge-icon"></mat-icon> -->
+                                        <span>Valor Inicial<br><small>(Patrón de referencia)</small></span>
+                                    </div>
+                                </div>
                             </div>
 
-                            <!-- Fila 2 -->
-                            <mat-form-field>
-                                <mat-label>P<sub>1</sub></mat-label>
-                                <input matInput type="number" inputmode="numeric">
-                                <span matTextSuffix>PSI</span>
-                            </mat-form-field>
-                            <mat-form-field>
-                                <mat-label>T<sub>1</sub></mat-label>
-                                <input matInput>
-                            </mat-form-field>
-                            <div class="percent-badge">
-                                <span class="percent-value">{{ 0.579 | percent:'1.0-2' }}</span>
-                                <span class="percent-label">Variación</span>
+                            <!-- Fila restantes -->
+                            @for (item of phTramos; track $index; let i = $index) {
+                            <div class="row">
+                                <div class="col-4">
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <mat-label>P<sub>{{i+1}}</sub></mat-label>
+                                        <input matInput type="number" inputmode="numeric">
+                                        <span matTextSuffix>PSI</span>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-4">
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <mat-label>T<sub>{{i+1}}</sub></mat-label>
+                                        <input matInput [matTimepicker]="picker">
+                                        <mat-timepicker-toggle matIconSuffix [for]="picker" />
+                                        <mat-timepicker interval="1min" #picker />
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-4">
+                                    <div class="percent-badge">
+                                        <span class="percent-value">{{ 0.579 | percent:'1.2-2' }}</span>
+                                        <span class="percent-label">Variación</span>
+                                    </div>
+                                </div>
                             </div>
-                        </form>
-
-
-
-                        <div class="checkbox-grid-tramo">
-
-                            <div>
-
-                            </div>
-                            <div>
-
-                            </div>
-                        </div>
-
-                        <!-- <div class="checkbox-grid-tramo">
-                            @for (item of PROTOCOLO_SEGURIDAD; track item; let idx = $index) {
-                            <mat-checkbox [formControlName]="item.key">
-                                {{item.value}}
-                            </mat-checkbox>
                             }
-                        </div> -->
-                    </mat-card-content>
-                </mat-card>
-                }
+                        </mat-card-content>
+                    </mat-card>
+                    }
+                </div>
             </ng-template>
         </mat-step>
         <mat-step>

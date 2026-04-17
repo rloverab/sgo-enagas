@@ -16,10 +16,13 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { PercentPipe } from '@angular/common';
+import { provideNativeDateAdapter } from '@angular/material/core';
+import { MatTimepickerModule } from '@angular/material/timepicker';
 
 @Component({
   selector: 'app-ph-ficha-tecnica',
   standalone: true,
+  providers: [provideNativeDateAdapter()],
   imports: [
     ReactiveFormsModule,
     FormsModule,
@@ -37,7 +40,8 @@ import { PercentPipe } from '@angular/common';
     MatFormFieldModule,
     MatInputModule,
     PercentPipe,
-    MatIconModule
+    MatIconModule,
+    MatTimepickerModule
   ],
   templateUrl: './ph-ficha-tecnica.component.html',
   styleUrl: './ph-ficha-tecnica.component.css',
@@ -52,6 +56,7 @@ export class PhFichaTecnicaComponent {
   readonly EQUIPOS_SEGURIDAD: KeyValue[] = this.sharedOptions.EQUIPOS_SEGURIDAD;
   readonly HERRAMIENTAS: KeyValue[] = this.sharedOptions.HERRAMIENTAS;
   readonly labels: string[] = ["Lista de chequeo", "Prueba de hermeticidad", "Recomendación"];
+  readonly phTramos: number[] = Array(3).fill(0)
 
   faTramos = new FormArray<any>([])
   lstEquiposSeguridad = new FormControl([]);

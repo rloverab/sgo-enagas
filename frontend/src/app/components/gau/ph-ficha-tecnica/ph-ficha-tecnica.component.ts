@@ -13,6 +13,9 @@ import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { FormArray, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { PercentPipe } from '@angular/common';
 
 @Component({
   selector: 'app-ph-ficha-tecnica',
@@ -30,7 +33,11 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     MatIconModule,
     MatCardModule,
     MatChipsModule,
-    MatTooltipModule
+    MatTooltipModule,
+    MatFormFieldModule,
+    MatInputModule,
+    PercentPipe,
+    MatIconModule
   ],
   templateUrl: './ph-ficha-tecnica.component.html',
   styleUrl: './ph-ficha-tecnica.component.css',

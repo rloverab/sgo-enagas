@@ -9,42 +9,28 @@
                     <mat-tab label="Equipos de seguridad">
                         <div class="tab-scroll-container">
                             <form class="checkbox-grid" [formGroup]="fgEquiposSeguridad">
-                            <mat-list>
+                                <mat-list>
 
-                                @for (item of EQUIPOS_SEGURIDAD; track $index) {
-                                <mat-list-item>
-                                    <mat-checkbox [formControlName]="item.key">{{item.value}}</mat-checkbox>
-                                </mat-list-item>
-                                }
-                            </mat-list>
+                                    @for (item of EQUIPOS_SEGURIDAD; track $index) {
+                                    <mat-list-item>
+                                        <mat-checkbox [formControlName]="item.key">{{item.value}}</mat-checkbox>
+                                    </mat-list-item>
+                                    }
+                                </mat-list>
                             </form>
-
-                            <!-- <mat-selection-list [formControl]="lstEquiposSeguridad">
-                                @for (item of EQUIPOS_SEGURIDAD; track $index) {
-                                <mat-list-option [value]="item" matTooltip="{{item.value}}">{{item.value}}</mat-list-option>
-                                }
-                            </mat-selection-list> -->
                         </div>
                     </mat-tab>
                     <mat-tab label="Herramientas">
                         <div class="tab-scroll-container">
                             <mat-list>
                                 <form class="checkbox-grid" [formGroup]="fgHerramientas">
-                                    <!-- <form [formGroup]="grpHerramientas" class="checkbox-grid"> -->
                                     @for (item of HERRAMIENTAS; track $index) {
                                     <mat-list-item>
                                         <mat-checkbox [formControlName]="item.key">{{item.value}}</mat-checkbox>
                                     </mat-list-item>
                                     }
-                                    <!-- </form> -->
                                 </form>
                             </mat-list>
-                            <!-- <mat-selection-list [formControl]="lstHerramientas">
-                                @for (item of HERRAMIENTAS; track $index) {
-                                <mat-list-option [value]="item" togglePosition="before"
-                                    matTooltip="{{item.value}}">{{item.value}}</mat-list-option>
-                                }
-                            </mat-selection-list> -->
                         </div>
                     </mat-tab>
                     <mat-tab label="Protocolos">
@@ -94,7 +80,84 @@
         <mat-step>
             <ng-template matStepLabel>Prueba de hermeticidad</ng-template>
             <ng-template matStepContent>
+                @for (tramo of faTramos.controls; track $index; let i = $index) {
+                <mat-card appearance="outlined" class="tramo-card">
+                    <mat-card-header>
+                        <mat-card-title>Tramo {{i + 1}}</mat-card-title>
+                    </mat-card-header>
 
+                    <mat-card-content>
+                        <form class="param-grid">
+                            <!-- Fila 1 -->
+                            <mat-form-field>
+                                <mat-label>Descripción</mat-label>
+                                <input matInput>
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Especificaciones</mat-label>
+                                <input matInput>
+                            </mat-form-field>
+
+                            <!-- Espaciador -->
+                            <!-- Celda vacía para mantener la cuadrícula -->
+                            <div class="grid-spacer"></div>
+
+                            <!-- Fila 2 -->
+                            <mat-form-field class="col-md-2">
+                                <mat-label>P<sub>0</sub></mat-label>
+                                <input matInput>
+                            </mat-form-field>
+                            <mat-form-field class="col-md-2">
+                                <mat-label>T<sub>0</sub></mat-label>
+                                <input matInput>
+                            </mat-form-field>
+                            <!-- <mat-chip class="info-chip" color="primary">
+                                <mat-icon fontIcon="bookmark"></mat-icon>
+                                <span>Valor Inicial<br><small>{{ 207 }} PSI</small></span>
+                            </mat-chip> -->
+                            <div class="info-badge">
+                                <mat-icon fontIcon="bookmark" class="badge-icon"></mat-icon>
+                                <span>Valor Inicial<br><small>(Patrón de referencia)</small></span>
+                            </div>
+
+                            <!-- Fila 2 -->
+                            <mat-form-field>
+                                <mat-label>P<sub>1</sub></mat-label>
+                                <input matInput type="number" inputmode="numeric">
+                                <span matTextSuffix>PSI</span>
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>T<sub>1</sub></mat-label>
+                                <input matInput>
+                            </mat-form-field>
+                            <div class="percent-badge">
+                                <span class="percent-value">{{ 0.579 | percent:'1.0-2' }}</span>
+                                <span class="percent-label">Variación</span>
+                            </div>
+                        </form>
+
+
+
+                        <div class="checkbox-grid-tramo">
+
+                            <div>
+
+                            </div>
+                            <div>
+
+                            </div>
+                        </div>
+
+                        <!-- <div class="checkbox-grid-tramo">
+                            @for (item of PROTOCOLO_SEGURIDAD; track item; let idx = $index) {
+                            <mat-checkbox [formControlName]="item.key">
+                                {{item.value}}
+                            </mat-checkbox>
+                            }
+                        </div> -->
+                    </mat-card-content>
+                </mat-card>
+                }
             </ng-template>
         </mat-step>
         <mat-step>

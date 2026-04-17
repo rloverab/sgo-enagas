@@ -81,3 +81,81 @@ mat-selection-list {
   gap: 8px; /* Espaciado entre elementos */
   align-items: start;
 }
+
+
+/* PRUEBAS */
+
+.param-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 160px; /* Columnas: 2 flexibles + 1 fija */
+  grid-auto-rows: minmax(80px, auto);   /* Altura mínima uniforme por fila */
+  gap: 16px 24px;                       /* Espaciado vertical y horizontal */
+  align-items: stretch;                 /* Todos los hijos de la fila tienen la misma altura */
+  padding: 8px 0;
+}
+
+/* Reset de márgenes nativos de Angular Material para que el gap controle el espaciado */
+.param-grid mat-form-field {
+  margin-bottom: 0 !important;
+  width: 100%;
+}
+
+.grid-spacer {
+  background: transparent;
+}
+
+/* Estilos de los indicadores */
+.info-badge, .percent-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f8f9fa;
+  text-align: center;
+  border-left: 3px solid #3f51b5;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.percent-badge {
+  border-left-color: #4caf50;
+}
+
+.badge-icon {
+  font-size: 20px;
+  height: 20px;
+  width: 20px;
+  color: #3f51b5;
+  margin-bottom: 1px;
+}
+
+.percent-value {
+  font-size: 1.0rem;
+  font-weight: 500;
+  color: #1976d2;
+}
+
+.percent-label {
+  font-size: 0.75rem;
+  color: #616161;
+  margin-top: 1px;
+}
+
+/* Responsive: en tablets/móviles apilamos */
+@media (max-width: 900px) {
+  .param-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .info-badge, .percent-badge, .grid-spacer {
+    margin-top: 1px;
+  }
+}
+
+.unit-suffix {
+  font-weight: 500;
+  color: var(--mat-form-field-disabled-label-text-color);
+  letter-spacing: 0.5px;
+}
+

@@ -128,31 +128,83 @@
                                         <mat-timepicker interval="1min" #picker />
                                     </mat-form-field>
                                 </div>
-                                @if (j > 0) {
+                                @if (j > 1) {
                                 <div class="col-4">
                                     <div class="percent-badge">
-                                        @let value = getTramoValue(i,j);
+                                        @let value = getTramoValue(i, j);
 
-                                        @if (value >= 0) {
-                                        <span class="percent-value">{{ value | percent:'1.2-2' }}</span>
-                                        }@else {
-                                        <span class="percent-value">-</span>
+                                        <!-- Icono Izquierdo -->
+                                        @if (value != null) {
+                                            <mat-icon class="badge-icon" 
+                                            [class]="value <= -0.01 ? 'icon-negative' : value > 0.0 ? 'icon-neutral' : 'icon-positive'">
+                                            {{ value <= -0.01 ? 'trending_down' : value > 0.0 ? 'trending_up' : 'trending_flat' }}
+                                            </mat-icon>
+                                        } @else {
+                                            <div class="badge-icon"></div> <!-- Espaciador si value es null -->
                                         }
 
-                                        <span class="percent-label">Variación</span>
+                                        <!-- Contenido Central -->
+                                        <div class="badge-content">
+                                            @if (value != null) {
+                                            <span class="percent-value">{{ value | percent:'1.2-2' }}</span>
+                                            } @else {
+                                            <span class="percent-value">-</span>
+                                            }
+                                            <span class="percent-label">Variación</span>
+                                        </div>
+
+                                        <!-- Icono Derecho -->
+                                        @if (value != null) {
+                                            <mat-icon class="badge-icon"
+                                            [class]="value <= -0.01 ? 'icon-negative' : value > 0.0 ? 'icon-neutral' : 'icon-positive'">
+                                            {{ value <= -0.01 ? 'error' : value > 0.0 ? 'help_outline' : 'check_circle' }}
+                                            </mat-icon>
+                                        } @else {
+                                            <div class="badge-icon"></div> <!-- Espaciador si value es null -->
+                                        }
                                     </div>
                                 </div>
                                 }@else {
-                                <div class="col-4">
-                                    <div class="info-badge">
-                                        <!-- <mat-icon fontIcon="bookmark" class="badge-icon"></mat-icon> -->
-                                        <span>Valor Inicial<br><small>(Patrón de referencia)</small></span>
+                                    <div class="col-4">                                    
+                                        <div class="info-badge">
+                                            <mat-icon class="badge-icon icon-bookmark">bookmark</mat-icon>
+                                            <div class="badge-content">
+                                                @if (j == 0) {
+                                                    <span>Valor Inicial</span>
+                                                }@else {
+                                                    <span>Valor de referencia</span>
+                                                }
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
                                 }
-
                             </div>
                             }
+                            @let resultState = 'APROBADO';
+                            <div class="test-result-row" [class]="resultState | lowercase">
+                                <!-- @if (isReadingsComplete()) { -->
+                                @if (true) {
+                                <mat-icon class="result-icon">                                    
+                                    {{ resultState === 'APROBADO' ? 'check_circle' : resultState === 'REPROBADO' ? 'error' : 'schedule' }}
+                                </mat-icon>
+                                <div class="result-content">
+                                    <span class="result-label">RESULTADO DE PRUEBA</span>
+                                    <span class="result-value">{{ resultState }}</span>
+                                </div>
+                                <span class="result-note">
+                                    <!-- {{ resultState === 'REPROBADO' ? 'Se completaron todas las lecturas por exigencia normativa' : 'Lecturas completadas según protocolo' }} -->
+                                    {{ true ? 'Se completaron todas las lecturas por exigencia normativa' : 'Lecturas completadas según protocolo' }}
+                                </span>
+                                } @else {
+                                <mat-icon class="result-icon">hourglass_empty</mat-icon>
+                                <div class="result-content">
+                                    <span class="result-label">RESULTADO DE PRUEBA</span>
+                                    <span class="result-value">EN PROCESO</span>
+                                </div>
+                                <!-- <span class="result-note">Faltan {{ pendingReadings() }} lecturas normativas</span> -->
+                                <span class="result-note">Faltan {{ 0 }} lecturas normativas</span>
+                                }
+                            </div>
                         </mat-card-content>
                     </mat-card>
                     }

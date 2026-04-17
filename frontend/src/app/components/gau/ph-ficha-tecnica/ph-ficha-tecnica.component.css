@@ -105,7 +105,7 @@ mat-selection-list {
 }
 
 /* Estilos de los indicadores */
-.info-badge, .percent-badge {
+/* .info-badge, .percent-badge {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -117,6 +117,37 @@ mat-selection-list {
   text-align: center;
   border-left: 3px solid #3f51b5;
   box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+} */
+
+/* Estilos de los indicadores */
+/* .info-badge, .percent-badge {
+  display: flex;
+  flex-direction: row;
+  align-items: center;       
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  height: 55px;
+  min-height: 55px;
+  border-radius: 8px;
+  background: #f8f9fa;
+  border-left: 3px solid #3f51b5;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  box-sizing: border-box;
+} */
+
+.info-badge, .percent-badge {
+  display: flex;
+  align-items: center;
+  /* No usamos justify-content ni gap aquí para dejar que margin:auto tome el control */
+  padding: 10px 12px;
+  height: 55px;
+  min-height: 55px;
+  border-radius: 8px;
+  background: #f8f9fa;
+  border-left: 3px solid #3f51b5;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  box-sizing: border-box;
 }
 
 .info-badge-test {
@@ -128,25 +159,93 @@ mat-selection-list {
   border-left-color: #4caf50;
 }
 
-.badge-icon {
+/* .badge-icon {
   font-size: 20px;
   height: 20px;
   width: 20px;
   color: #3f51b5;
   margin-bottom: 1px;
+} */
+
+/* ── Icono ── */
+/* .badge-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  color: #3f51b5;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+} */
+.badge-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.percent-value {
+/* ── Contenedor de texto interno ── */
+/* .badge-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;             
+  line-height: 1.15;
+  overflow: hidden;
+} */
+.badge-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;    /* Centra el texto horizontalmente */
+  justify-content: center;
+  margin-left: auto;      /* Consume espacio a la izquierda */
+  margin-right: auto;     /* Consume espacio a la derecha */
+  flex-shrink: 0;         /* Evita que se comprima */
+  text-align: center;
+}
+
+/* .badge-content small {
+  font-size: 0.85em;
+  opacity: 0.75;
+  margin-top: 2px;
+} */
+
+/* .percent-value {
   font-size: 1.0rem;
   font-weight: 500;
   color: #1976d2;
+} */
+
+/* ── Estilos específicos para Percent Badge ── */
+.percent-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1e293b;
+  white-space: nowrap;       /* Evita saltos de línea no deseados en decimales */
 }
 
-.percent-label {
+/* .percent-label {
   font-size: 0.75rem;
   color: #616161;
   margin-top: 1px;
+} */
+
+.percent-label {
+  font-size: 0.7rem;
+  color: #64748b;
+  margin-top: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
 }
+
+.icon-positive { color: #059669; }
+.icon-negative { color: #dc2626; }
+.icon-neutral  { color: #64748b; }
+.icon-bookmark { color: #3f51b5}
 
 /* Responsive: en tablets/móviles apilamos */
 @media (max-width: 900px) {
@@ -165,3 +264,73 @@ mat-selection-list {
   letter-spacing: 0.5px;
 }
 
+/* Mismos tokens visuales, adaptados a fila de estado */
+.test-result-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-top: 12px; /* Separación clara de los badges superiores */
+  border-radius: 8px;
+  background: #f8f9fa;
+  border-left: 3px solid;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, border-left-color 0.2s ease;
+}
+
+/* Estados dinámicos */
+.test-result-row.aprobado {
+  background: #f0fdf4;
+  border-left-color: #059669;
+}
+.test-result-row.reprobado {
+  background: #fef2f2;
+  border-left-color: #dc2626;
+}
+.test-result-row.pendiente, .test-result-row.en_proceso {
+  background: #fffbeb;
+  border-left-color: #d97706;
+}
+
+/* Tipografía y espaciado */
+.result-icon {
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.result-icon.aprobado { color: #059669; }
+.result-icon.reprobado { color: #dc2626; }
+.result-icon.pendiente, .result-icon.en_proceso { color: #d97706; }
+
+.result-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+
+.result-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.result-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 2px;
+}
+
+.result-note {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: #94a3b8;
+  font-style: italic;
+  text-align: right;
+  max-width: 45%;
+}

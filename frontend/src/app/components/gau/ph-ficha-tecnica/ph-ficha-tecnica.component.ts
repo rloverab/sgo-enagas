@@ -15,7 +15,7 @@ import { FormArray, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Va
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { PercentPipe } from '@angular/common';
+import { LowerCasePipe, PercentPipe } from '@angular/common';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatTimepickerModule } from '@angular/material/timepicker';
 
@@ -41,7 +41,8 @@ import { MatTimepickerModule } from '@angular/material/timepicker';
     MatInputModule,
     PercentPipe,
     MatIconModule,
-    MatTimepickerModule
+    MatTimepickerModule,
+    LowerCasePipe
   ],
   templateUrl: './ph-ficha-tecnica.component.html',
   styleUrl: './ph-ficha-tecnica.component.css',
@@ -64,6 +65,7 @@ export class PhFichaTecnicaComponent {
   fcArregloMecanico = new FormControl(false);
   fgEquiposSeguridad: FormGroup<any> = new FormGroup<any>({})
   fgHerramientas: FormGroup<any> = new FormGroup<any>({})
+
 
   // get tramos(): FormArray {
   //   return this.form.get('tramos') as FormArray;
@@ -104,17 +106,17 @@ export class PhFichaTecnicaComponent {
     for (let i = 0; i < 4; i++) {
       const fcP = new FormControl(null, [Validators.min(0.0), Validators.max(1000.0)]);
       const fcT = new FormControl(null);
-      const fcV = new FormControl(i > 0 ? null : 0.0);
+      const fcV = new FormControl(i > 1 ? null : 0.0);
 
       fcP.valueChanges.subscribe(value => {
         const parent = fcP.parent
-        const base = parent?.get('p0')?.value
+        const base = parent?.get('p1')?.value
 
-        for (let i = 1; i < 4; ++i) {
+        for (let i = 2; i < 4; ++i) {
           const v = parent?.get("v"+i)
           const p = parent?.get("p"+i)?.value
 
-          v?.setValue(p ? (base-p)/base : null)
+          v?.setValue(p ? (p-base)/base : null)
         }
       })
 
@@ -142,12 +144,17 @@ export class PhFichaTecnicaComponent {
     return this.faTramos.at(i)?.get("v" + j)?.value;
   }
 
+  isreadingComplete(i: number){
+    for (let i = 0; )
+    tramo = this.faTramos.at(i).get()
+  }
+
   ngOnInit() {
     this.fgEquiposSeguridad = this.createEquiposSeguridad()
     this.fgHerramientas = this.createHerramientas()
     this.addTramo()
 
-  }
+  }  
 
   onSubmit() {
     console.log(this.fgEquiposSeguridad.value)

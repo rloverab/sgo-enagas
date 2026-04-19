@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PhFichaTecnicaComponent } from './ph-ficha-tecnica.component';
+import { PhFichaTecnicaFormComponent } from './ph-ficha-tecnica-form.component';
 
 describe('PhFichaTecnicaComponent', () => {
-  let component: PhFichaTecnicaComponent;
-  let fixture: ComponentFixture<PhFichaTecnicaComponent>;
+  let component: PhFichaTecnicaFormComponent;
+  let fixture: ComponentFixture<PhFichaTecnicaFormComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PhFichaTecnicaComponent]
+      imports: [PhFichaTecnicaFormComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(PhFichaTecnicaComponent);
+    fixture = TestBed.createComponent(PhFichaTecnicaFormComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

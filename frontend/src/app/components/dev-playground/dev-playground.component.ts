@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { PhFichaTecnicaComponent } from '../gau/ph-ficha-tecnica/ph-ficha-tecnica.component';
+import { PhFichaTecnicaFormComponent } from '../gau/ph-ficha-tecnica-form/ph-ficha-tecnica-form.component';
 import { MatButtonModule } from '@angular/material/button';
+import { PhFichaTecnicaDisplayComponent } from '../gau/ph-ficha-tecnica-display/ph-ficha-tecnica-display.component';
 // import { MatAnchor } from "@angular/material/button";
 
 @Component({
@@ -14,9 +15,17 @@ import { MatButtonModule } from '@angular/material/button';
   styleUrl: './dev-playground.component.css',
 })
 export class DevPlaygroundComponent {
-  constructor(private dialog: MatDialog) {}
+  constructor(private dialog: MatDialog) { }
 
-  abrirDialogo() {
-    this.dialog.open(PhFichaTecnicaComponent, {disableClose: true});
+  abrirDialogo(i: number) {
+    switch (i) {
+      case 1:
+        this.dialog.open(PhFichaTecnicaFormComponent, { disableClose: true });
+        break;
+      case 2:
+        this.dialog.open(PhFichaTecnicaDisplayComponent, { disableClose: true });
+        break;
+    }
+
   }
 }

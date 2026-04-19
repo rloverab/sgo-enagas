@@ -334,3 +334,9 @@ mat-selection-list {
   text-align: right;
   max-width: 45%;
 }
+
+/* En tu archivo component.scss */
+.dense-list mat-list-option{
+  height: 32px !important; /* Altura estándar es 48px, 32px es más compacto */
+  font-size: 14px;
+}

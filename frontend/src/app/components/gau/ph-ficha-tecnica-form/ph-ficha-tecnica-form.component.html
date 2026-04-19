@@ -1,0 +1,287 @@
+<!-- <h2 mat-dialog-title>{{data.title}}</h2> -->
+<h2 mat-dialog-title>Ficha Técnica</h2>
+<mat-dialog-content class="container-fluid">
+
+    <!-- <mat-dialog-content> -->
+    <mat-stepper orientation="horizontal">
+        <mat-step>
+            <ng-template matStepLabel>Lista de chequeo</ng-template>
+            <ng-template matStepContent>
+                <form [formGroup]="form">
+                    <mat-tab-group>
+                        <mat-tab label="Equipos de seguridad">
+                            <div class="tab-scroll-container">
+                                <form class="checkbox-grid" [formGroup]="fgEquiposSeguridad">
+                                    <mat-list class="dense-list">
+                                        @for (item of EQUIPOS_SEGURIDAD; track $index) {
+                                        <mat-list-item>
+                                            <mat-checkbox [formControlName]="item.key">{{item.value}}</mat-checkbox>
+                                        </mat-list-item>
+                                        }
+                                    </mat-list>
+                                </form>
+                            </div>
+                        </mat-tab>
+                        <mat-tab label="Herramientas">
+                            <div class="tab-scroll-container">
+                                <mat-list class="dense-list">
+                                    <form class="checkbox-grid" [formGroup]="fgHerramientas">
+                                        @for (item of HERRAMIENTAS; track $index) {
+                                        <mat-list-item>
+                                            <mat-checkbox [formControlName]="item.key">{{item.value}}</mat-checkbox>
+                                        </mat-list-item>
+                                        }
+                                    </form>
+                                </mat-list>
+                            </div>
+                        </mat-tab>
+                        <mat-tab label="Protocolos">
+                            <div class="tab-scroll-container">
+                                <mat-checkbox [formControl]="fcArregloMecanico">Prueba de hermeticidad al arreglo
+                                    mecánico</mat-checkbox>
+
+                                <div class="button-container">
+                                    <button matButton="elevated" (click)="addTramo()"
+                                        color="primary"><mat-icon>add</mat-icon>Agregar tramo</button>
+                                    <mat-chip-set>
+                                        <mat-chip>{{faTramos.length}} tramo{{faTramos.length != 1 ? 's' :
+                                            ''}}</mat-chip>
+                                    </mat-chip-set>
+                                    <!-- <button matButton="elevated">Continuar</button> -->
+                                </div>
+                                <!-- <div class="tab-scroll-container"> -->
+                                <div [formArray]="faTramos">
+                                    @for (tramo of faTramos.controls; track $index; let i = $index) {
+                                    <mat-card appearance="outlined" class="tramo-card">
+                                        <mat-card-header>
+                                            <mat-card-title>Tramo {{i + 1}}</mat-card-title>
+                                            <button mat-icon-button color="warn" (click)="removeTramo(i)"
+                                                [disabled]="faTramos.length <= 1" matTooltip="Eliminar este tramo">
+                                                <mat-icon>delete</mat-icon>
+                                            </button>
+                                        </mat-card-header>
+
+                                        <mat-card-content [formGroupName]="i">
+                                            <div class="checkbox-grid-tramo">
+                                                @for (item of PROTOCOLO_SEGURIDAD; track item; let idx = $index) {
+                                                <mat-checkbox [formControlName]="item.key">
+                                                    {{item.value}}
+                                                </mat-checkbox>
+                                                }
+                                            </div>
+                                        </mat-card-content>
+                                    </mat-card>
+                                    }
+                                </div>
+                            </div>
+                            <!-- </div> -->
+                        </mat-tab>
+                    </mat-tab-group>
+                </form>
+
+            </ng-template>
+        </mat-step>
+        <mat-step>
+            <ng-template matStepLabel>Prueba de hermeticidad</ng-template>
+            <ng-template matStepContent>
+                <div class="tab-scroll-container" [formArray]="faTramos">
+                    @for (tramo of faTramos.controls; track $index; let i = $index) {
+                    <mat-card appearance="outlined" class="tramo-card">
+                        <mat-card-header>
+                            <mat-card-title>Tramo {{i + 1}}</mat-card-title>
+                        </mat-card-header>
+
+                        <mat-card-content [formGroupName]="i">
+
+                            <!-- Fila 1 -->
+                            <div class="row">
+                                <mat-form-field appearance="outline" class="col-lg">
+                                    <mat-label>Descripción</mat-label>
+                                    <input matInput formControlName="descripcion">
+                                    <!-- <input matInput> -->
+                                </mat-form-field>
+                                <mat-form-field appearance="outline" class="col-lg">
+                                    <mat-label>Especificaciones</mat-label>
+                                    <input matInput formControlName="especificaciones">
+                                    <!-- <input matInput> -->
+                                </mat-form-field>
+                            </div>
+
+                            <!-- Filas -->
+                            @for (item of phTramos; track $index; let j = $index) {
+                            <div class="row">
+                                <div class="col-4">
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <mat-label>P<sub>{{j}}</sub></mat-label>
+                                        <input matInput type="number" inputmode="numeric" [formControlName]="'p'+j"
+                                            min="0" max="1000" step="0.01">
+                                        <span matTextSuffix>PSI</span>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-4">
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <mat-label>T<sub>{{j}}</sub></mat-label>
+                                        <input matInput [matTimepicker]="picker" [formControlName]="'t'+i">
+                                        <mat-timepicker-toggle matIconSuffix [for]="picker" />
+                                        <mat-timepicker interval="1min" #picker />
+                                    </mat-form-field>
+                                </div>
+                                @if (j > 1) {
+                                <div class="col-4">
+                                    <div class="percent-badge">
+                                        @let value = getTramoValue(i, j);
+
+                                        <!-- Icono Izquierdo -->
+                                        @if (value != null) {
+                                        <mat-icon class="badge-icon"
+                                            [class]="value <= -0.01 ? 'icon-negative' : value > 0.0 ? 'icon-neutral' : 'icon-positive'">
+                                            {{ value <= -0.01 ? 'trending_down' : value> 0.0 ? 'trending_up' :
+                                                'trending_flat' }}
+                                        </mat-icon>
+                                        } @else {
+                                        <div class="badge-icon"></div> <!-- Espaciador si value es null -->
+                                        }
+
+                                        <!-- Contenido Central -->
+                                        <div class="badge-content">
+                                            @if (value != null) {
+                                            <span class="percent-value">{{ value | percent:'1.2-2' }}</span>
+                                            } @else {
+                                            <span class="percent-value">-</span>
+                                            }
+                                            <span class="percent-label">Variación</span>
+                                        </div>
+
+                                        <!-- Icono Derecho -->
+                                        @if (value != null) {
+                                        <mat-icon class="badge-icon"
+                                            [class]="value <= -0.01 ? 'icon-negative' : value > 0.0 ? 'icon-neutral' : 'icon-positive'">
+                                            {{ value <= -0.01 ? 'error' : value> 0.0 ? 'help_outline' :
+                                                'check_circle'
+                                                }}
+                                        </mat-icon>
+                                        } @else {
+                                        <div class="badge-icon"></div> <!-- Espaciador si value es null -->
+                                        }
+                                    </div>
+                                </div>
+                                }@else {
+                                <div class="col-4">
+                                    <div class="info-badge">
+                                        <mat-icon class="badge-icon icon-bookmark">bookmark</mat-icon>
+                                        <div class="badge-content">
+                                            @if (j == 0) {
+                                            <span>Valor Inicial</span>
+                                            }@else {
+                                            <span>Valor de referencia</span>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                                }
+                            </div>
+                            }
+                            <!-- @let resultState = 'APROBADO'; -->
+                            @let resultState = getResultState(i);
+                            <div class="test-result-row" [class]="resultState | lowercase">
+                                @if (isReadingsComplete(i)) {
+                                <!-- @let resultState = getResultState(i); -->
+                                <!-- @if (true) { -->
+                                <mat-icon class="result-icon">
+                                    {{ resultState === 'APROBADO' ? 'check_circle' : resultState === 'REPROBADO' ?
+                                    'error' : 'schedule' }}
+                                </mat-icon>
+                                <div class="result-content">
+                                    <span class="result-label">RESULTADO DE LA PRUEBA</span>
+                                    <span class="result-value">{{ resultState }}</span>
+                                </div>
+                                <span class="result-note">
+                                    {{ resultState === 'REPROBADO' ? 'Se completaron todas las lecturas por
+                                    exigencia
+                                    normativa' : resultState === 'APROBADO' ? 'Lecturas completadas según protocolo'
+                                    :
+                                    'TEST' }}
+                                    <!-- {{ true ? 'Se completaron todas las lecturas por exigencia normativa' : 'Lecturas completadas según protocolo' }} -->
+                                </span>
+                                } @else {
+                                <mat-icon class="result-icon">hourglass_empty</mat-icon>
+                                <div class="result-content">
+                                    <span class="result-label">RESULTADO DE LA PRUEBA</span>
+                                    <span class="result-value">EN PROCESO</span>
+                                </div>
+                                <span class="result-note">Faltan {{ pendingReadings(i) }} lecturas normativas</span>
+                                <!-- <span class="result-note">Faltan {{ 0 }} lecturas normativas</span> -->
+                                }
+                            </div>
+                        </mat-card-content>
+                    </mat-card>
+                    }
+                </div>
+            </ng-template>
+        </mat-step>
+        <mat-step>
+            <ng-template matStepLabel>Recomendaciones</ng-template>
+            <ng-template matStepContent>
+                <div class="tab-scroll-container" [formArray]="faTramos">
+                    @for (tramo of faTramos.controls; track $index; let i = $index) {
+                    <mat-card appearance="outlined" class="tramo-card">
+                        <mat-card-header>
+                            <mat-card-title>Tramo {{i + 1}}</mat-card-title>
+                        </mat-card-header>
+
+                        <mat-card-content [formGroupName]="i">
+                            <span matListItemTitle>Equipos de regulación</span>
+                            <mat-selection-list [multiple]="true" formControlName="observacionesEquiposRegulacion"
+                                class="dense-list">
+                                @for (item of equiposItems; track $index) {
+                                <mat-list-option [value]="item.label"><span
+                                        matListItemLine>{{item.label}}</span></mat-list-option>
+                                }
+                            </mat-selection-list>
+
+                            <span matListItemTitle>Mantenimiento</span>
+                            <mat-selection-list [multiple]="true" formControlName="observacionesMantenimiento"
+                                class="dense-list">
+                                @for (item of mantenimientoItems; track $index) {
+                                <mat-list-option [value]="item.label"><span
+                                        matListItemLine>{{item.label}}</span></mat-list-option>
+                                }
+                            </mat-selection-list>
+
+                            <span matListItemTitle>Reemplazar Lineas del Sistema de Tuberías</span>
+                            <mat-selection-list [multiple]="true" formControlName="observacionesReemplazarLst"
+                                class="dense-list">
+                                @for (item of ubicacionesLineas; track $index) {
+                                <mat-list-option [value]="item"><span matListItemLine>{{item}}</span></mat-list-option>
+                                }
+                            </mat-selection-list>
+
+                            <span matListItemTitle>Reubicar Lineas del Sistema de Tuberías</span>
+                            <mat-selection-list [multiple]="true" formControlName="observacionesReubicarLstT"
+                                class="dense-list">
+                                @for (item of ubicacionesLineas; track $index) {
+                                <mat-list-option [value]="item"><span matListItemLine>{{item}}</span></mat-list-option>
+                                }
+                            </mat-selection-list>
+
+                            <span matListItemTitle>Aplicar Prueba de Hermeticidad Lineas del Sistema de
+                                Tuberías</span>
+                            <mat-selection-list [multiple]="true" formControlName="observacionesAplicarPhLst"
+                                class="dense-list">
+                                @for (item of ubicacionesLineas; track $index) {
+                                <mat-list-option [value]="item"><span matListItemLine>{{item}}</span></mat-list-option>
+                                }
+                            </mat-selection-list>
+                        </mat-card-content>
+                    </mat-card>
+                    }
+
+                </div>
+            </ng-template>
+        </mat-step>
+    </mat-stepper>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button matButton="outlined" mat-dialog-close>Cancelar</button>
+    <button matButton="elevated" color="primary" type="submit" (click)="onSubmit()">Confirmar</button>
+</mat-dialog-actions>

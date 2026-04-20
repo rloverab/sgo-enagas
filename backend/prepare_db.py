@@ -167,6 +167,43 @@ async def create_activities_ddoc():
                         );
                     }
                 }""")
+            },
+            "by_department": {
+                "map": jsmin("""function(doc) {
+                        if (doc.steps && Array.isArray(doc.steps)) {
+                            let emitted = {};
+                            doc.steps.forEach(obj => {
+                            if (Array.isArray(obj.departments)) {
+                                obj.departments.forEach(key => {
+                                if(!emitted[key]){
+                                    const value = {
+                                    "_id": doc._id,
+                                    "_rev": doc._rev,
+                                    "type": doc.type,
+                                    "metadata": {
+                                        "office": doc.metadata.office,
+                                        "type": doc.metadata.type,
+                                        "year": doc.metadata.year,
+                                        "month": doc.metadata.month,
+                                        "seqId": doc.metadata.seqId,
+                                        "descrip": doc.metadata.descrip
+                                    },
+                                    "logs": doc.logs,
+                                    "steps": doc.steps,
+                                    "executedSteps": doc.executedSteps,
+                                    "status": doc.status,
+                                    "currentStepId": doc.currentStepId,
+                                    "createdAt": doc.createdAt,
+                                    "updatedAt": doc.updatedAt
+                                    }
+                                    emitted[key] = true;
+                                    emit(key, value)
+                                };
+                                });
+                            }
+                            });
+                        }
+                }""")
             }
         },
         "updates": {

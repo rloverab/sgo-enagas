@@ -18,12 +18,13 @@ import { Parroquia } from '../../../models/parroquia';
 import { ApiService } from '../../../services/api.service';
 import { SharedOptionsService } from '../../../services/shared-options.service';
 import { Type } from '../../../models/type';
-import { User } from '../../../interfaces/user';
 import { HERMETICIDAD_STEPS_FULL } from '../../../data/hermeticidad_steps_full';
 import { Step } from '../../../interfaces/step_v2';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { ConfirmDialogComponent } from '../../common/confirm-dialog/confirm-dialog.component';
+import { UserResponse } from '../../../services/auth/auth.service';
+// import { UserResponse } from '../../../interfaces/user-response';
 
 @Component({
   selector: 'app-ph-solicitud',
@@ -277,21 +278,34 @@ export class PhSolicitudComponent {
     let log: Log = {};
     let form = this.form;
     let keys = Object.keys(this.form.controls)
-
+    let storeUser = localStorage.getItem("user")
+    let user: UserResponse = storeUser ? JSON.parse(storeUser) : { 
+      email: "string",
+      name1: "string",
+      name2: "string",
+      lastName1: "string",
+      lastName2: "string",
+      department: "string",
+      position: "string",
+      role: "string"
+    }
 
     metadata.office = new Type("gau", "Gerencia de Atención a Usuarios")
     metadata.type = new Type("ph", "Prueba de Hermeticidad")
     log.message = this.steps?.at(0)?.description
-    const user: User = {
-      role: [],
-      person: {
-        firstName: "Solicitante",
-        secondName: undefined,
-        firstLastName: undefined,
-        secondLastName: undefined,
-        idNumber: undefined
-      }
-    }
+    
+
+
+    // const user_aux: User = {
+    //   role: [],
+    //   person: {
+    //     firstName: "Solicitante",
+    //     secondName: undefined,
+    //     firstLastName: undefined,
+    //     secondLastName: undefined,
+    //     idNumber: undefined
+    //   }
+    // }
 
     log.user = user
     procedimiento.metadata = metadata
@@ -326,11 +340,8 @@ export class PhSolicitudComponent {
     metadata.descrip = `${metadata.type.detail}. ${solicitud.detalleInmueble1}. ${solicitud.estado}. ${solicitud.municipio}. ${solicitud.parroquia}`
     procedimiento.solicitud = solicitud;
     procedimiento.steps = this.steps
-    // procedimiento.nextStep = procedimiento.getStep('PH_NOTIFICAR_SA')
-    // procedimiento.executedSteps = this.steps && this.steps.length > 0 ? [{ step: this.steps[0], user: user}] : []
     procedimiento.executedSteps = [{ step: this.steps ? this.steps[0] : undefined, user: user }]
-    // procedimiento.nextStep = this.steps ? this.steps[0] : undefined
-    procedimiento.currentStepId = "SOLICITUD"
+    procedimiento.currentStepId = "EVALUACION_SOLICITUD"
     procedimiento.status = Status.PENDING
 
     // this.apiService.createDocumentGauPh(procedimiento)

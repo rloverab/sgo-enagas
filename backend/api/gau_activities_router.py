@@ -20,7 +20,7 @@ router = APIRouter(
     description="Genera un nuevo procedimiento con datos de identificación básicos (ID único, fecha de creación, etc.), listo para ser utilizado."
 )
 async def create_document_ph(activity: PhActivity) -> PhActivity:
-    procedure_service = ProcedureService()    
+    # procedure_service = ProcedureService()    
     # doc_dict = await procedure_service.create_sequential_procedure(procedure=procedure)    
     doc_dict = await activity_store._create_activity(activity)
     # result:PhActivity = PhActivity(**doc_dict)    

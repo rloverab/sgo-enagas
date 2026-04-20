@@ -7,9 +7,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { UpperCasePipe } from '@angular/common';
 import { ProcessExtract } from '../../interfaces/process_extract';
 import { MatDialog } from '@angular/material/dialog';
-import { User } from '../../interfaces/user';
 import { FlowEngineService } from '../../services/flow-engine.service';
 import { LogsComponent } from '../common/logs/logs.component';
+import { UserResponse } from '../../services/auth/auth.service';
 
 @Component({
   selector: 'app-list-procedures',
@@ -34,18 +34,19 @@ export class ListProceduresComponent {
   columnsToDisplayWithExpand = [...this.columnsId, 'expand'];
   expandedElement: ProcessExtract | null = null;
   dialog = inject(MatDialog)
-  user: User = {
-    role: ["*"],
-    person: {
-      firstName: "Roger",
-      secondName: "Alejandro",
-      firstLastName: "Lovera",
-      secondLastName: "Bonilla",
-      idNumber: "16000000"
-    }
+  readonly storeUser = localStorage.getItem("user")
+  user: UserResponse = this.storeUser ? JSON.parse(this.storeUser) : {
+    email: "string",
+    name1: "string",
+    name2: "string",
+    lastName1: "string",
+    lastName2: "string",
+    department: "string",
+    position: "string",
+    role: "string"
   }
 
-  
+
   /** Checks whether an element is expanded. */
   isExpanded(element: ProcessExtract): boolean {
     return this.expandedElement?._id === element._id;
@@ -108,20 +109,20 @@ export class ListProceduresComponent {
     switch (processExtract.metadata?.office?.code) {
       case 'gau': // Solo PH por el momento
         this.flowEngineService.openDialogCurrentStep(processExtract)
-        .then(selection => {          
-          this.flowEngineService.executeStep(processExtract,this.user,selection)
-          .then(result => {
-            if (result) {
-              this.updateDataSources()
-            }
+          .then(selection => {
+            this.flowEngineService.executeStep(processExtract, this.user, selection)
+              .then(result => {
+                if (result) {
+                  this.updateDataSources()
+                }
+              })
+              .catch(e => {
+                console.error(e)
+              })
           })
           .catch(e => {
             console.error(e)
           })
-        })
-        .catch(e => {
-          console.error(e)
-        })
         break;
     }
   }

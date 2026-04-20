@@ -1,5 +1,4 @@
 from datetime import date
-from typing import Optional
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 from backend.models.common.base_document_model import BaseDocument
@@ -25,9 +24,9 @@ class RegisterRequest(BaseModel):
     email: EmailStr = Field(..., description="Email único del usuario")
     password: str = Field(..., min_length=8, description="Contraseña en texto plano (se hashea en backend)")
     name_1: str = Field(..., alias="name1", min_length=1, max_length=50)
-    name_2: Optional[str] = Field(default=None, alias="name2", min_length=1, max_length=50)
+    name_2: str | None = Field(default=None, alias="name2", min_length=1, max_length=50)
     last_name_1: str = Field(..., alias="lastName1", min_length=1, max_length=50)
-    last_name_2: Optional[str] = Field(default=None, alias="lastName2", min_length=1, max_length=50)
+    last_name_2: str | None = Field(default=None, alias="lastName2", min_length=1, max_length=50)
     doc_id: str = Field(..., alias="docId", description="Documento de identidad")
     birthdate: date = Field(..., alias="birthDate", description="Fecha de nacimiento")
     sex: str = Field(..., description="Sexo")
@@ -57,9 +56,9 @@ class UserInDB(BaseDocument):
     # Campos de dominio
     email: EmailStr
     name_1: str = Field(..., alias="name1")
-    name_2: Optional[str] = Field(default=None, alias="name2")
+    name_2: str | None = Field(default=None, alias="name2")
     last_name_1: str = Field(..., alias="lastName1")
-    last_name_2: Optional[str] = Field(default=None, alias="lastName2")
+    last_name_2: str | None = Field(default=None, alias="lastName2")
     doc_id: str = Field(..., alias="docId")
     birthdate: date
     sex: str
@@ -96,12 +95,12 @@ class UserInDB(BaseDocument):
 class UserResponse(BaseModel):
     # id: str = Field(alias="_id")    
     email: EmailStr
-    name_1: Optional[str] = Field(default=None, alias="name1")
-    name_2: Optional[str] = Field(default=None, alias="name2")
-    last_name_1: Optional[str] = Field(default=None, alias="lastName1")
-    last_name_2: Optional[str] = Field(default=None, alias="lastName2")
-    department: Optional[str] = None
-    position: Optional[str] = None
+    name_1: str | None = Field(default=None, alias="name1")
+    name_2: str | None = Field(default=None, alias="name2")
+    last_name_1: str | None = Field(default=None, alias="lastName1")
+    last_name_2: str | None = Field(default=None, alias="lastName2")
+    department: str | None = None
+    position: str | None = None
     role: str = "user"
     
     model_config = ConfigDict(

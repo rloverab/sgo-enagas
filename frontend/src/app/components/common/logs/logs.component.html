@@ -13,8 +13,8 @@
         </ng-container>
         <ng-container matColumnDef="user">
             <mat-header-cell *matHeaderCellDef>Usuario</mat-header-cell>
-            <mat-cell *matCellDef="let row">{{row.user.person.firstName}}
-                {{row.user.person.firstLastName}}</mat-cell>
+            <mat-cell *matCellDef="let row">{{row.user.name1}}
+                {{row.user.lastName1}}</mat-cell>
             <mat-footer-cell *matFooterCellDef> Filler footer cell </mat-footer-cell>
         </ng-container>
         <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></mat-header-row>

@@ -3,7 +3,6 @@ import { MatDialog } from '@angular/material/dialog';
 import { ApiService } from './api.service';
 import { Step } from '../interfaces/step_v2';
 import { ProcessExtract } from '../interfaces/process_extract';
-import { User } from '../interfaces/user';
 import { Status } from '../enums/status';
 import { DialogData } from '../interfaces/dialog-data';
 import { ConfirmDialogComponent } from '../components/common/confirm-dialog/confirm-dialog.component';
@@ -12,6 +11,7 @@ import { PhAgendarPruebaComponent } from '../components/gau/ph-agendar-prueba/ph
 import { PhCheckListComponent } from '../components/gau/ph-check-list/ph-check-list.component';
 import { GestionLogisticaComponent } from '../components/oas/gestion-logistica/gestion-logistica.component';
 import { PhFichaTecnicaFormComponent } from '../components/gau/ph-ficha-tecnica-form/ph-ficha-tecnica-form.component';
+import { UserResponse } from './auth/auth.service';
 
 @Injectable({
   providedIn: 'root'
@@ -61,7 +61,7 @@ export class FlowEngineService {
    */
   async executeStep(
     processExtract: ProcessExtract,
-    user: User,
+    user: UserResponse,
     selection: string
   ): Promise<ProcessExtract> {
     const { steps, currentStepId } = processExtract;

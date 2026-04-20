@@ -2,11 +2,13 @@ from datetime import datetime, timezone
 from typing import Optional
 from pydantic import BaseModel, ConfigDict, Field
 
-from backend.models.user_model_v1 import User
+from backend.auth.schemas import UserResponse
+
+# from backend.models.user_model_v1 import User
 
 
 class Log(BaseModel):
-    user: Optional[User] = Field(default=None)
+    user: Optional[UserResponse] = Field(default=None)
     message: Optional[str] = Field(default=None)
     created_at: Optional[datetime] = Field(alias='createdAt', default=None)
 

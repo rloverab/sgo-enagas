@@ -3,7 +3,7 @@ import { Department } from '../interfaces/deparment';
 export const DEPENDENCIAS: Department[] = [
     
     {
-        id: "dep:p",        
+        id: "dep:p",
         acronym: "P",
         name: "Presidencia",
         positions: [

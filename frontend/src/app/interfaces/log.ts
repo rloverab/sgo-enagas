@@ -1,7 +1,7 @@
-import { User } from "./user";
+import { UserResponse } from "../services/auth/auth.service";
 
 export interface Log {
-    user?: User;
+    user?: UserResponse;
     message?: string;
     createdAt?: Date;
 }

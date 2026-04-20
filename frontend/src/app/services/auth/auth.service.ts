@@ -6,17 +6,19 @@ export interface LoginResponse {
   accessToken: string;
   refreshToken: string;
   tokenType: string;
-  user: {
-    // id: string;
-    email: string;
-    name1: string;
-    name2: string;
-    lastName1: string;
-    lastName2: string;
-    department: string;
-    role: string;
-    // añade otros campos que devuelva tu API
-  };
+  user: UserResponse;
+  // user: {
+  //   // id: string;
+  //   email: string;
+  //   name1: string;
+  //   name2: string;
+  //   lastName1: string;
+  //   lastName2: string;
+  //   department: string;
+  //   position: string;
+  //   role: string;
+  //   // añade otros campos que devuelva tu API
+  // };
 }
 
 export interface UserResponse {

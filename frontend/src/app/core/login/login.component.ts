@@ -58,16 +58,16 @@ export class LoginComponent {
       }
 
 
-      const result = await this.authService.login(email, password);
+      // const result = await this.authService.login(email, password);
 
-      if (result) {
-        const redirectUrl = localStorage.getItem('redirectUrl') || '/dashboard'
-        localStorage.removeItem('redirectUrl');
-        this.router.navigateByUrl(redirectUrl)
-      } else {
-        this.errorMessage = 'Correo o constraseña incorrectos'
-        console.log(this.errorMessage)
-      }
+      // if (result) {
+      //   const redirectUrl = localStorage.getItem('redirectUrl') || '/dashboard'
+      //   localStorage.removeItem('redirectUrl');
+      //   this.router.navigateByUrl(redirectUrl)
+      // } else {
+      //   this.errorMessage = 'Correo o constraseña incorrectos'
+      //   console.log(this.errorMessage)
+      // }
     }
   }
 }

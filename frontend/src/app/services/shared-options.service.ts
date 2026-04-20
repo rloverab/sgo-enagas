@@ -20,7 +20,7 @@ import { SENALES_PANEL_CONTROL } from '../data/senales_panel_control.constants';
 import { CONDICIONES_DEMARCACIONES } from '../data/condiciones_demarcaciones.constants';
 import { CUANTIFICADORES_2 } from '../data/cuantificadores_2.constants';
 import { DEPENDENCIAS } from '../data/dependencias_v2_constants';
-import { Department } from '../interfaces/deparment';
+import { Department } from '../interfaces/department';
 import { EQUIPOS_SEGURIDAD } from '../data/equipos_seguridad.constants';
 import { HERRAMIENTAS } from '../data/herramientas.constants';
 import { PROTOCOLO_SEGURIDAD } from '../data/protocolo-seguridad.constants';

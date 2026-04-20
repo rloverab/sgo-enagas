@@ -77,7 +77,7 @@
                 <mat-label>Unidad de adscripción</mat-label>
                 <mat-select id="department" formControlName="department" [errorStateMatcher]="matcher">
                     @for (item of dependencias; track item.id) {
-                    <mat-option [value]="item.name">{{item.name}}</mat-option>
+                    <mat-option [value]="item">{{item.name}}</mat-option>
                     }
                 </mat-select>
                 @if (form.get("department")?.hasError("required")) {
@@ -91,7 +91,7 @@
                 <mat-label>Función</mat-label>
                 <mat-select id="position" formControlName="position" [errorStateMatcher]="matcher">
                     @for (item of selectedDependencia.positions; track $index) {
-                    <mat-option [value]="item.title">{{item.title}}</mat-option>
+                    <mat-option [value]="item">{{item.title}}</mat-option>
                     }
                 </mat-select>
             </mat-form-field>

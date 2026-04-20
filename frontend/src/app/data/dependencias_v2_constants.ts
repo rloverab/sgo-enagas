@@ -1,4 +1,4 @@
-import { Department } from '../interfaces/deparment';
+import { Department } from '../interfaces/department';
 
 export const DEPENDENCIAS: Department[] = [
     

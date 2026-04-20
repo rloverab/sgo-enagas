@@ -11,7 +11,7 @@ import { SharedOptionsService } from '../../services/shared-options.service';
 import { MatButtonModule } from '@angular/material/button';
 import { AuthService, RegisterRequest } from '../../services/auth/auth.service';
 import { Router } from '@angular/router';
-import { Department } from '../../interfaces/deparment';
+import { Department } from '../../interfaces/department';
 import { AppErrorStateMatcher } from '../../utils/app-error-state-matcher';
 
 export class CustomErrorStateMatcher implements ErrorStateMatcher {

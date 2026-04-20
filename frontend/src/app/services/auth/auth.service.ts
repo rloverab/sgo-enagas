@@ -1,6 +1,8 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { BehaviorSubject, firstValueFrom } from 'rxjs';
+import { Department } from '../../interfaces/department';
+import { Position } from '../../interfaces/position';
 
 export interface LoginResponse {
   accessToken: string;
@@ -27,8 +29,10 @@ export interface UserResponse {
   name2?: string;
   lastName1?: string;
   lastName2?: string;
-  department?: string;
-  position?: string;
+  // department?: string;
+  department?: Department;
+  // position?: string;
+  position?: Position;
   role?: string;
 }
 

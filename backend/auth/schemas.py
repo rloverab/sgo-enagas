@@ -2,6 +2,8 @@ from datetime import date
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 from backend.models.common.base_document_model import BaseDocument
+from backend.models.common.position_model import Position
+from backend.models.department_model import Department
 
 # from models.base_document_model import BaseDocument
 
@@ -99,8 +101,10 @@ class UserResponse(BaseModel):
     name_2: str | None = Field(default=None, alias="name2")
     last_name_1: str | None = Field(default=None, alias="lastName1")
     last_name_2: str | None = Field(default=None, alias="lastName2")
-    department: str | None = None
-    position: str | None = None
+    # department: str | None = None
+    department: Department | None = None
+    # position: str | None = None
+    position: Position | None = None
     role: str = "user"
     
     model_config = ConfigDict(

@@ -203,7 +203,7 @@ async createDocumentGauPh(data: GauPH) {
       return value === undefined ? null : value;
     }));
 
-    console.log(cleanRecord)
+    // console.log(cleanRecord)
     
     // const apiUrl = `${this.API_URL}/api/activities/${record["_id"]}`;
     const apiUrl = `/api/activities/${record["_id"]}`;

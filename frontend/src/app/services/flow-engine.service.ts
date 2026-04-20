@@ -11,6 +11,7 @@ import { PhDesignarComponent } from '../components/gau/ph-designar/ph-designar.c
 import { PhAgendarPruebaComponent } from '../components/gau/ph-agendar-prueba/ph-agendar-prueba.component';
 import { PhCheckListComponent } from '../components/gau/ph-check-list/ph-check-list.component';
 import { GestionLogisticaComponent } from '../components/oas/gestion-logistica/gestion-logistica.component';
+import { PhFichaTecnicaFormComponent } from '../components/gau/ph-ficha-tecnica-form/ph-ficha-tecnica-form.component';
 
 @Injectable({
   providedIn: 'root'
@@ -202,6 +203,16 @@ export class FlowEngineService {
           break;
         case 'VERIFICACION_EQUIPOS':
           component = PhCheckListComponent;
+          width = "600px"
+          data.confirmText = 'Guardar';
+          data.cancelText = 'Cancelar';
+          data.otherData = {
+            processExtract: processExtract,
+            currentStep: currentStep
+          }
+          break;
+        case 'RESULTADO_FINAL':
+          component = PhFichaTecnicaFormComponent;
           width = "600px"
           data.confirmText = 'Guardar';
           data.cancelText = 'Cancelar';

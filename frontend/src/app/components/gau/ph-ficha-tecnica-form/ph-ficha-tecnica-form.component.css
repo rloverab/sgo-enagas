@@ -1,3 +1,7 @@
+::ng-deep .mat-mdc-list-option .mdc-list-item__primary-text {
+  font-size: 12px !important; /* O el tamaño que prefieras, ej: 0.85rem */
+}
+
 .tab-scroll-container {
     height: 400px;
     /* Altura fija obligatoria para que el scroll funcione */
@@ -337,6 +341,6 @@ mat-selection-list {
 
 /* En tu archivo component.scss */
 .dense-list mat-list-option{
-  height: 32px !important; /* Altura estándar es 48px, 32px es más compacto */
-  font-size: 14px;
+  height: 28px !important; /* Altura estándar es 48px, 32px es más compacto */
+  font-size: 14px; /* 14px*/
 }

@@ -18,6 +18,9 @@ import { MatInputModule } from '@angular/material/input';
 import { LowerCasePipe, PercentPipe } from '@angular/common';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatTimepickerModule } from '@angular/material/timepicker';
+import { ApiService } from '../../../services/api.service';
+import { ProcessExtract } from '../../../interfaces/process_extract';
+import { Step } from '../../../interfaces/step_v2';
 
 interface ChecklistItem {
   codigo: string;
@@ -54,6 +57,9 @@ interface ChecklistItem {
 export class PhFichaTecnicaFormComponent {
   private readonly dialogRef = inject(MatDialogRef<PhFichaTecnicaFormComponent>);
   private readonly data: DialogData = inject(MAT_DIALOG_DATA);
+  private readonly processExtract: ProcessExtract = this.data.otherData.processExtract
+  private readonly currentStep: Step = this.data.otherData.currentStep
+  private readonly apiService: ApiService = inject(ApiService);
   private readonly sharedOptions = inject(SharedOptionsService);
   readonly LABELS: string[] = ["Protocolo de seguridad", "Barrido de tubería", "Instalación de equipos", "Acondicionamiento"];
   readonly PROTOCOLO_SEGURIDAD = this.sharedOptions.PROTOCOLO_SEGURIDAD;
@@ -94,23 +100,21 @@ export class PhFichaTecnicaFormComponent {
   fgEquiposSeguridad: FormGroup<any> = new FormGroup<any>({})
   fgHerramientas: FormGroup<any> = new FormGroup<any>({})
 
-  formChecklist = new FormGroup({
+  listaChequeo = new FormGroup({
     equiposSeguridad: this.lstEquiposSeguridad,
     herramientas: this.lstHerramientas,
   })
 
-  formPruebaHermeticidad = new FormGroup({
+  pruebaHermeticidad = new FormGroup({
     protocoloArregloMecanico: this.fcArregloMecanico,
-    protocoloEquiposSeguridad: this.fgEquiposSeguridad,
-    protocoloHerramientas: this.fgHerramientas,
-    pruebaHermeticidadTramos: this.faTramos
+    tramos: this.faTramos
   })
 
 
 
   form = new FormGroup({
-    formEquiposSeguridad: this.formChecklist,
-    formPruebaHermeticidad: this.formPruebaHermeticidad
+    listaChequeo: this.listaChequeo,
+    pruebaHermeticidad: this.pruebaHermeticidad
   })
 
 
@@ -136,10 +140,7 @@ export class PhFichaTecnicaFormComponent {
   private createFormGroupTramo() {
     const record: Record<string, FormControl> = {}
 
-    this.PROTOCOLO_SEGURIDAD.forEach(e => {
-      record[e.key] = new FormControl(false)
-    })
-
+    record["protocoloTramo"] = new FormControl([])
     record["descripcion"] = new FormControl("")
     record["especificaciones"] = new FormControl("")
 
@@ -151,7 +152,7 @@ export class PhFichaTecnicaFormComponent {
       fcP.valueChanges.subscribe(value => {
         const parent = fcP.parent
         const base = parent?.get('p1')?.value
-        const resultState = parent?.get("resultState")
+        const resultado = parent?.get("resultado")
         let count = 0
 
         for (let i = 2; i < this.phTramos.length; ++i) {
@@ -167,24 +168,24 @@ export class PhFichaTecnicaFormComponent {
         }
 
         if (count === this.phTramos.length - 2) {
-          resultState?.setValue("APROBADO")
+          resultado?.setValue("APROBADO")
 
           for (let j = 2; j < this.phTramos.length; j++) {
             const v = parent?.get('v' + j)?.value
 
             if (v != null) {
               if (v <= -0.01) {
-                resultState?.setValue("REPROBADO");
+                resultado?.setValue("REPROBADO");
                 break;
               } else if (v > 0.0) {
-                resultState?.setValue("");
+                resultado?.setValue("");
                 break;
               }
-              // resultState?.setValue("");
+              // resultado?.setValue("");
             }
           }
         } else {
-          resultState?.setValue("")
+          resultado?.setValue("")
         }
       })
 
@@ -195,7 +196,7 @@ export class PhFichaTecnicaFormComponent {
       }
     }
 
-    record["resultState"] = new FormControl("");
+    record["resultado"] = new FormControl("");
     record["observacionesEquiposRegulacion"] = new FormControl([]);
     record["observacionesMantenimiento"] = new FormControl([]);
     record["observacionesReemplazarLst"] = new FormControl([]);
@@ -233,8 +234,8 @@ export class PhFichaTecnicaFormComponent {
     return true;
   }
 
-  getResultState(i: number) {
-    return this.faTramos.at(i).get('resultState')?.value
+  getResultado(i: number) {
+    return this.faTramos.at(i).get('resultado')?.value
   }
 
   pendingReadings(i: number) {
@@ -257,11 +258,37 @@ export class PhFichaTecnicaFormComponent {
 
   }
 
-  onSubmit() {
-    // console.log(this.fgEquiposSeguridad.value)
-    // console.log(this.fgHerramientas.value)
-    // console.log(this.fcArregloMecanico.value)
-    // console.log(this.faTramos.value)
-    console.log(this.form.value)
+  // onSubmit() {
+  //   // console.log(this.fgEquiposSeguridad.value)
+  //   // console.log(this.fgHerramientas.value)
+  //   // console.log(this.fcArregloMecanico.value)
+  //   // console.log(this.faTramos.value)
+  //   console.log(this.form.getRawValue())
+  // }
+
+  save() {
+    let key = "";
+    let record = { ...this.processExtract }
+
+    record["pruabaHermeticidad"] = this.form.getRawValue()
+
+    this.apiService.updateActivity(record)
+      .then(() => {
+        this.confirm('main')
+      })
+      .catch(e => {
+        console.error(e)
+        // this.cancel()
+      })
+
+    // this.confirm('main')
+  }
+
+  confirm(text: string): void {
+    this.dialogRef.close(text);
+  }
+
+  cancel(): void {
+    this.dialogRef.close(undefined);
   }
 }

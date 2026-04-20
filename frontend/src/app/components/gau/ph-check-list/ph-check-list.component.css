@@ -1,0 +1,8 @@
+::ng-deep .mat-mdc-list-option .mdc-list-item__primary-text {
+  font-size: 14px !important; /* O el tamaño que prefieras, ej: 0.85rem */
+}
+
+.dense-list mat-list-option{
+  height: 32px !important; /* Altura estándar es 48px, 32px es más compacto */
+  font-size: 14px; /* 14px*/
+}

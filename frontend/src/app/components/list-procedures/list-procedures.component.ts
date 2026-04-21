@@ -10,6 +10,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { FlowEngineService } from '../../services/flow-engine.service';
 import { LogsComponent } from '../common/logs/logs.component';
 import { UserResponse } from '../../services/auth/auth.service';
+import { ExecutedStep } from '../../interfaces/executedStep';
+import { Step } from '../../interfaces/step_v2';
 
 @Component({
   selector: 'app-list-procedures',
@@ -35,16 +37,17 @@ export class ListProceduresComponent {
   expandedElement: ProcessExtract | null = null;
   dialog = inject(MatDialog)
   readonly storeUser = localStorage.getItem("user")
-  user: UserResponse = this.storeUser ? JSON.parse(this.storeUser) : {
-    email: "string",
-    name1: "string",
-    name2: "string",
-    lastName1: "string",
-    lastName2: "string",
-    department: "string",
-    position: "string",
-    role: "string"
-  }
+  user: UserResponse = this.storeUser ? JSON.parse(this.storeUser) : {}  
+  // user: UserResponse = this.storeUser ? JSON.parse(this.storeUser) : {
+  //   email: "string",
+  //   name1: "string",
+  //   name2: "string",
+  //   lastName1: "string",
+  //   lastName2: "string",
+  //   department: "string",
+  //   position: "string",
+  //   role: "string"
+  // }
 
 
   /** Checks whether an element is expanded. */
@@ -74,16 +77,16 @@ export class ListProceduresComponent {
   }
 
   updateDataSources() {
-    this.apiService.getActivities(
-      undefined,
-      undefined,
-      undefined,
-      undefined,
-      undefined)
-      .then(e => {
-        const dataSource = this.enhancedProcessExtract(e)
-        this.dataSource = [...dataSource].sort((a, b) => (b._id ?? '').localeCompare(a._id ?? ''))
-      })
+    // this.apiService.getActivities(
+    const department_id = this.user.department?.id
+
+    if (department_id) {
+      this.apiService.getActivitiesByDepartment(department_id)
+        .then(e => {
+          const dataSource = this.enhancedProcessExtract(e)
+          this.dataSource = [...dataSource].sort((a, b) => (b._id ?? '').localeCompare(a._id ?? ''))
+        })
+    }
   }
 
   private enhancedProcessExtract(processExtracts: ProcessExtract[]): ProcessExtract[] {
@@ -125,6 +128,19 @@ export class ListProceduresComponent {
           })
         break;
     }
+  }
+
+  enableBtnEjecutar(processExtract: ProcessExtract){
+    const userDepartmentId = this.user.department?.id
+    const userPositionTitle = this.user.position?.title
+    const departments = processExtract.nextStep?.departments
+    const positions = processExtract.nextStep?.positions
+
+    if (userDepartmentId && userPositionTitle && departments && positions){
+      return departments.includes(userDepartmentId) && positions.includes(userPositionTitle)
+    }
+
+    return true
   }
 
   ngOnInit() {

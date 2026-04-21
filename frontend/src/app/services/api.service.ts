@@ -245,6 +245,21 @@ async createDocumentGauPh(data: GauPH) {
   //   return result
   // }
 
+  async getActivity(doc_id: string){
+    const url = `/api/activities/${doc_id}`;
+
+    try{
+      const observable = this.http.get<GauPH>(url);
+      const data = await firstValueFrom(observable);
+      
+      return data;
+    }catch(error){
+      this.handleError('getActivity', error);
+      return {};
+    }
+
+  }
+
   async getActivities(
     office?: string,
     type?: string,
@@ -272,7 +287,21 @@ async createDocumentGauPh(data: GauPH) {
       this.handleError('getActivities', error);
       return [];
     }
-  } 
+  }
+
+  async getActivitiesByDepartment(id: string): Promise<ProcessExtract[]>{
+    const url = `/api/activities/department/${id}`;
+
+    try{
+      const observable = this.http.get<ProcessExtract[]>(url);
+      const data = await firstValueFrom(observable);
+
+      return data;
+    }catch(error){
+      this.handleError('getActivitiesByDepartment', error);
+      return [];
+    }
+  }
 
   async getStepsPh(): Promise<Step[]> {
     return [

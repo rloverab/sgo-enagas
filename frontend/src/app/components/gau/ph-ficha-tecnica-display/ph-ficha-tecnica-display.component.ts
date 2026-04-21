@@ -4,13 +4,19 @@ import { DialogData } from '../../../interfaces/dialog-data';
 import { PdfGeneratorService } from '../../../services/pdf-generator.service';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { FichaTecnicaTemplateComponent } from '../templates/ficha-tecnica-template/ficha-tecnica-template.component';
+import { ProcessExtract } from '../../../interfaces/process_extract';
+import { ApiService } from '../../../services/api.service';
+import { GauPH } from '../../../interfaces/gau-ph';
 
 @Component({
   selector: 'app-ph-ficha-tecnica-display',
+  standalone:true,
   imports: [
     MatDialogModule,
     MatButtonModule,
-    MatIconModule
+    MatIconModule,
+    FichaTecnicaTemplateComponent
   ],
   templateUrl: './ph-ficha-tecnica-display.component.html',
   styleUrl: './ph-ficha-tecnica-display.component.css',
@@ -18,8 +24,11 @@ import { MatIconModule } from '@angular/material/icon';
 export class PhFichaTecnicaDisplayComponent {
   private readonly dialogRef = inject(MatDialogRef<PhFichaTecnicaDisplayComponent>);
   private readonly data: DialogData = inject(MAT_DIALOG_DATA);
+  private readonly processExtract: ProcessExtract = this.data.otherData.processExtract
+  private readonly apiService: ApiService = inject(ApiService);
   @ViewChild('fichaContent') fichaContent!: ElementRef<HTMLElement>;
   phTramos = Array(5).fill(0);
+  gauPh: GauPH = {}  
 
   private pdfService = inject(PdfGeneratorService);
 
@@ -36,4 +45,18 @@ export class PhFichaTecnicaDisplayComponent {
     window.print();
   }
 
+  ngOnInit() {
+    let id = this.processExtract._id;
+    console.log(id)
+
+    if (id) {
+      this.gauPh = this.apiService.getActivity(id)
+      .then(e => {        
+        this.gauPh = e
+        console.log(e)
+        // console.log(this.gauPh)
+      })
+      
+    }
+  }
 }

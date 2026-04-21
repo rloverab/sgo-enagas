@@ -20,7 +20,7 @@ router = APIRouter(
         description="Devuelve una lista de usuarios usando como filtro opcional la Unidad de Adscripción y sus función"
 )
 async def get_users(
-    current_user: dict = Depends(get_current_user), 
+    # current_user: dict = Depends(get_current_user), 
     department: str | None = Query(None), 
     position: str | None = Query(None)
 ):

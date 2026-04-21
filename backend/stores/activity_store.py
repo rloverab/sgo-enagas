@@ -56,6 +56,17 @@ class ActivityStore(BaseStore):
 
         return [ProcessExtract.model_validate(view_row.value) for view_row in view_rows]
     
+    async def get_activities_by_department(self, id: str):
+        view_rows = await self.view(
+            ddoc="activities",
+            view="by_department",
+            key=f'"{id}"'
+        )
+
+        return [ProcessExtract.model_validate(view_row.value) for view_row in view_rows]
+
+
+    
     async def update_activity(self, doc_id:str, updates:dict):
         """Actualiza parcial o totalmente una actividad"""
         pattern = r'^([a-z]{2,4})-([a-z0-9]{2,4})-(\d{4})-(\d{2})-(\d{3,})$'

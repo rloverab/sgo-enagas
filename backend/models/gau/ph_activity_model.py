@@ -1,4 +1,4 @@
-from datetime import time
+from datetime import datetime, time
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -36,13 +36,15 @@ class EntrevistaTelefono(BaseModel):
     fallo_otro_descripcion: list[str] | None = Field(alias="falloOtroDescripcion", default=None)
 
 class CheckList(BaseModel):
-    # equipos_seguridad: list[str] = Field(default_factory=list, alias="equiposSeguridad")
-    # herramientas: list[str] = Field(default_factory=list)
-    equipos_seguridad: list[ItemModel] = Field(default_factory=list, alias="equiposSeguridad")
-    herramientas: list[ItemModel] = Field(default_factory=list)
+    equipos_seguridad: list[str] = Field(default_factory=list, alias="equiposSeguridad")
+    herramientas: list[str] = Field(default_factory=list)
+    # equipos_seguridad: list[ItemModel] = Field(default_factory=list, alias="equiposSeguridad")
+    # herramientas: list[ItemModel] = Field(default_factory=list)
 
-class CheckListPrueba(CheckList):
-    protocolo: list[ItemModel] = Field(default_factory=list)
+class ListaChequeoPrueba(CheckList):
+    # protocolo: list[ItemModel] = Field(default_factory=list)
+    equipos_seguridad: list[str] = Field(default_factory=list, alias="equiposSeguridad")
+    herramientas: list[str] = Field(default_factory=list)
 
 class PsiTime(BaseModel):
     p: float
@@ -50,12 +52,28 @@ class PsiTime(BaseModel):
 
 class Tramo(BaseModel):
     tramo: int | None = None
+    protocolo_tramo: list[str] = Field(default_factory=list, alias="protocoloTramo")
     descripcion: str | None = None
     especificacion: str | None = None
-    lecturas: list[PsiTime] = Field(default_factory=list)
-    variaciones: list[float] = Field(default_factory=list)
-    observaciones: str | None = None 
-    recomendaciones: list[ItemModel] = Field(default_factory=list)    
+    p0: float | None = None
+    p1: float | None = None
+    p2: float | None = None
+    p3: float | None = None
+    t0: datetime | None = None
+    t1: datetime | None = None
+    t2: datetime | None = None
+    t3: datetime | None = None
+    v2: float | None = None
+    v3: float | None = None
+    resultado: str | None = None
+    # lecturas: list[PsiTime] = Field(default_factory=list)
+    # variaciones: list[float] = Field(default_factory=list)
+    # observaciones: str | None = None 
+    observaciones_equipos_regulacion: list[str] = Field(default_factory=list, alias="observacionesEquiposRegulacion")
+    observaciones_mantenimiento: list[str] = Field(default_factory=list, alias="observacionesMantenimiento")
+    observaciones_reemplazar_lst: list[str] = Field(default_factory=list, alias="observacionesReemplazarLst")
+    observaciones_reubicar_lstT: list[str] = Field(default_factory=list, alias="observacionesReubicarLstT")
+    observaciones_aplicar_ph_lst: list[str] = Field(default_factory=list, alias="observacionesAplicarPhLst")    
 
     model_config = ConfigDict(
         validate_assignment=True
@@ -70,13 +88,18 @@ class Tramo(BaseModel):
             self.__dict__['variaciones'] = []
 
         return self
+    
+class Prueba(BaseModel):
+    protocolo_arreglo_mecanico: bool = Field(default=False, alias="protocoloArregloMecanico")
+    tramos: list[Tramo] = Field(default_factory=list)
 
 class PruebaHermeticidad(BaseModel):
     # Lista de Chequeo
-    check_list: CheckListPrueba | None = None
+    lista_chequeo: ListaChequeoPrueba | None = Field(default=None, alias="listaChequeo")    
     
     # Prueba de Hermeticidad
-    tramos: list[Tramo] = []
+    prueba_hermeticidad: Prueba | None = Field(default=None, alias="pruebaHermeticidad")
+    # tramos: list[Tramo] = []
     
 
 class PhActivity(BaseActivity):
@@ -85,11 +108,12 @@ class PhActivity(BaseActivity):
     personal_gau: PersonalDesignado | None = Field(alias="personalGau", default=None)
     personal_go: PersonalDesignado | None = Field(alias="personalGo", default=None)
     check_list: CheckList | None = Field(alias="checkList", default=None)
-
+    prueba_hermeticidad: PruebaHermeticidad | None = Field(alias="pruebaHermeticidad", default=None)
     steps: list[Step] | None = Field(default=None)
     executed_steps: list[ExecutedStep] | None = Field(alias="executedSteps", default=[])
+    next_step: Step | None = Field(alias="nextStep", default=None)
     current_step_id: str | None = Field(alias="currentStepId", default=None)
-    # status: Status | None = Field(default=None)
+    prueba_hermeticidad: PruebaHermeticidad | None = Field(alias="pruebaHermeticidad", default=None)
 
     def model_post_init(self, context):
         self.type = "activity"

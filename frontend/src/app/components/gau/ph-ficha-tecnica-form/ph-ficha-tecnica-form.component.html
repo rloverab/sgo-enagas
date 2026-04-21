@@ -14,8 +14,8 @@
                                 <div class="tab-scroll-container">
                                     <mat-selection-list class="dense-list" formControlName="equiposSeguridad">
                                         @for (item of EQUIPOS_SEGURIDAD; track $index) {
-                                        <mat-list-option [value]="item.value">
-                                            <span>{{item.value}}</span>
+                                        <mat-list-option [value]="item.value" [matTooltip]="item.value">
+                                            {{item.value}}
                                         </mat-list-option>
                                         }
                                     </mat-selection-list>
@@ -26,7 +26,7 @@
                                 <div class="tab-scroll-container">
                                     <mat-selection-list class="dense-list" formControlName="herramientas">
                                         @for (item of HERRAMIENTAS; track $index) {
-                                        <mat-list-option [value]="item.value">
+                                        <mat-list-option [value]="item.value" [matTooltip]="item.value">
                                             {{item.value}}
                                         </mat-list-option>
                                         }
@@ -64,7 +64,7 @@
                                             <mat-card-content [formGroupName]="i">
                                                 <mat-selection-list  class="dense-list" formControlName="protocoloTramo">
                                                     @for (item of PROTOCOLO_SEGURIDAD; track item; let idx = $index) {
-                                                    <mat-list-option [value]="item.value">
+                                                    <mat-list-option [value]="item.value" [matTooltip]="item.value">
                                                         {{item.value}}
                                                     </mat-list-option>
                                                     }
@@ -234,7 +234,7 @@
                             <mat-selection-list [multiple]="true" formControlName="observacionesEquiposRegulacion"
                                 class="dense-list">
                                 @for (item of equiposItems; track $index) {
-                                <mat-list-option [value]="item.label">{{item.label}}</mat-list-option>
+                                <mat-list-option [value]="item.label" [matTooltip]="item.label">{{item.label}}</mat-list-option>
                                 }
                             </mat-selection-list>
 
@@ -242,7 +242,7 @@
                             <mat-selection-list [multiple]="true" formControlName="observacionesMantenimiento"
                                 class="dense-list">
                                 @for (item of mantenimientoItems; track $index) {
-                                <mat-list-option [value]="item.label">{{item.label}}</mat-list-option>
+                                <mat-list-option [value]="item.label" [matTooltip]="item.label">{{item.label}}</mat-list-option>
                                 }
                             </mat-selection-list>
 
@@ -250,7 +250,7 @@
                             <mat-selection-list [multiple]="true" formControlName="observacionesReemplazarLst"
                                 class="dense-list">
                                 @for (item of ubicacionesLineas; track $index) {
-                                <mat-list-option [value]="item">{{item}}</mat-list-option>
+                                <mat-list-option [value]="item" [matTooltip]="item">{{item}}</mat-list-option>
                                 }
                             </mat-selection-list>
 
@@ -258,7 +258,7 @@
                             <mat-selection-list [multiple]="true" formControlName="observacionesReubicarLstT"
                                 class="dense-list">
                                 @for (item of ubicacionesLineas; track $index) {
-                                <mat-list-option [value]="item">{{item}}</mat-list-option>
+                                <mat-list-option [value]="item" [matTooltip]="item">{{item}}</mat-list-option>
                                 }
                             </mat-selection-list>
 
@@ -266,7 +266,7 @@
                             <mat-selection-list [multiple]="true" formControlName="observacionesAplicarPhLst"
                                 class="dense-list">
                                 @for (item of ubicacionesLineas; track $index) {
-                                <mat-list-option [value]="item">{{item}}</mat-list-option>
+                                <mat-list-option [value]="item" [matTooltip]="item">{{item}}</mat-list-option>
                                 }
                             </mat-selection-list>
                         </mat-card-content>

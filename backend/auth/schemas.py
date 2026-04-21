@@ -3,7 +3,7 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 from backend.models.common.base_document_model import BaseDocument
 from backend.models.common.position_model import Position
-from backend.models.department_model import Department
+from backend.models.common.department_model import Department
 
 # from models.base_document_model import BaseDocument
 
@@ -32,8 +32,10 @@ class RegisterRequest(BaseModel):
     doc_id: str = Field(..., alias="docId", description="Documento de identidad")
     birthdate: date = Field(..., alias="birthDate", description="Fecha de nacimiento")
     sex: str = Field(..., description="Sexo")
-    department: str = Field(..., description="Unidad de adscripción")
-    position: str = Field(..., description="Posición dentro de la unidad")
+    # department: str = Field(..., description="Unidad de adscripción")
+    department: Department = Field(..., description="Unidad de adscripción")
+    # position: str = Field(..., description="Posición dentro de la unidad")
+    position: Position = Field(..., description="Posición dentro de la unidad")
     role: str = "user"
 
     model_config = ConfigDict(
@@ -64,8 +66,10 @@ class UserInDB(BaseDocument):
     doc_id: str = Field(..., alias="docId")
     birthdate: date
     sex: str
-    department: str
-    position: str
+    # department: str
+    department: Department
+    # position: str
+    position: Position
     password_hash: str = Field(..., alias="passwordHash")
     role: str = "user"
     type: str = "user"    
@@ -75,7 +79,7 @@ class UserInDB(BaseDocument):
     )
 
     @classmethod
-    def create(cls, *, email: str, name_1: str, name_2: str, last_name_1: str, last_name_2: str, doc_id: str, birthdate: date, sex: str, department: str, position: str, password_hash: str, role: str = "user"):
+    def create(cls, *, email: str, name_1: str, name_2: str, last_name_1: str, last_name_2: str, doc_id: str, birthdate: date, sex: str, department: Department, position: Position, password_hash: str, role: str = "user"):
         return cls(
             id=email,
             email=email,

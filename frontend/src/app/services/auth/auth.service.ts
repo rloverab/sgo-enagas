@@ -45,8 +45,10 @@ export interface RegisterRequest {
   lastName2?: string;
   docId?: string;
   birthDate?: Date | string;
-  department?: string;
-  function?: string;
+  // department?: string;
+  department?: Department;
+  // function?: string;
+  function?: Position;
   sex?: string;
   role?: string;
 }
@@ -148,11 +150,13 @@ export class AuthService {
   }
 
   logout(): void {
-    localStorage.removeItem('accessToken');
-    localStorage.removeItem('refreshToken');
-    localStorage.removeItem('user');
+    // localStorage.removeItem('accessToken');
+    // localStorage.removeItem('refreshToken');
+    // localStorage.removeItem('user');
+    localStorage.clear()
     this._user.next(null)
     this._isLoggedIn.next(false)
+    
   }
 
   // Métodos de utilidad

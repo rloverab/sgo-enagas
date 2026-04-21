@@ -290,7 +290,7 @@ async def create_users_ddoc():
                 function(doc) {
                     if (doc.type === 'user' && doc.department && doc.position) {
                         emit(
-                            [doc.department, doc.position],
+                            [doc.department.name, doc.position.title],
                             {
                                 email: doc.email,
                                 name1: doc.name1,

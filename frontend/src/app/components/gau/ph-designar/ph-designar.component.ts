@@ -96,8 +96,9 @@ export class PhDesignarComponent {
 
     this.apiService.getUsers(department)
       .then((e) => {
-        this.leaders = e.filter(f => positionLeaders.includes(f.position));
-        this.supporters = e.filter(f => positionSupporters.includes(f.position));
+        console.log(e)
+        this.leaders = e.filter(f => positionLeaders === f.position?.title);
+        this.supporters = e.filter(f => positionSupporters === f.position?.title);
         // this.leaders = e
         // this.supporters = e
       })

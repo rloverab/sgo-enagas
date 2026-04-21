@@ -12,6 +12,7 @@ import { PhCheckListComponent } from '../components/gau/ph-check-list/ph-check-l
 import { GestionLogisticaComponent } from '../components/oas/gestion-logistica/gestion-logistica.component';
 import { PhFichaTecnicaFormComponent } from '../components/gau/ph-ficha-tecnica-form/ph-ficha-tecnica-form.component';
 import { UserResponse } from './auth/auth.service';
+import { PhFichaTecnicaDisplayComponent } from '../components/gau/ph-ficha-tecnica-display/ph-ficha-tecnica-display.component';
 
 @Injectable({
   providedIn: 'root'
@@ -170,9 +171,9 @@ export class FlowEngineService {
           component = PhDesignarComponent;
           data.title = currentStep.action;
           data.otherData = {
-            department: "Unidad de Sistemas",
-            leaders: "Asistente de Analista de Sistemas",
-            supporters: "Asistente de Analista de Sistemas",
+            department: "Gerencia de Atención a Usuarios",
+            leaders: "Técnico",
+            supporters: "Técnico",
             processExtract: processExtract,
             currentStep: currentStep
           }
@@ -181,9 +182,9 @@ export class FlowEngineService {
           component = PhDesignarComponent;
           data.title = currentStep.action;
           data.otherData = {
-            department: "Unidad de Sistemas",
-            leaders: "Asistente de Analista de Sistemas",
-            supporters: "Asistente de Analista de Sistemas",
+            department: "Gerencia de Operaciones",
+            leaders: "Técnico",
+            supporters: "Técnico",
             leadersDisabled: true,
             processExtract: processExtract,
             currentStep: currentStep
@@ -203,7 +204,7 @@ export class FlowEngineService {
           break;
         case 'VERIFICACION_EQUIPOS':
           component = PhCheckListComponent;
-          width = "600px"
+          width = "800px"
           data.confirmText = 'Guardar';
           data.cancelText = 'Cancelar';
           data.otherData = {
@@ -213,8 +214,18 @@ export class FlowEngineService {
           break;
         case 'RESULTADO_FINAL':
           component = PhFichaTecnicaFormComponent;
-          width = "600px"
+          width = "800px"
           data.confirmText = 'Guardar';
+          data.cancelText = 'Cancelar';
+          data.otherData = {
+            processExtract: processExtract,
+            currentStep: currentStep
+          }
+          break;
+        case 'ELABORACION_INFORME':
+          component = PhFichaTecnicaDisplayComponent;
+          width = "800px"
+          data.confirmText = 'Finalizar';
           data.cancelText = 'Cancelar';
           data.otherData = {
             processExtract: processExtract,

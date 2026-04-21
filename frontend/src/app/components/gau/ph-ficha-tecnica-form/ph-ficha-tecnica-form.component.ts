@@ -48,7 +48,8 @@ interface ChecklistItem {
     MatInputModule,
     PercentPipe,
     MatTimepickerModule,
-    LowerCasePipe
+    LowerCasePipe,
+    MatTooltipModule
   ],
   templateUrl: './ph-ficha-tecnica-form.component.html',
   styleUrl: './ph-ficha-tecnica-form.component.css',
@@ -61,10 +62,10 @@ export class PhFichaTecnicaFormComponent {
   private readonly currentStep: Step = this.data.otherData.currentStep
   private readonly apiService: ApiService = inject(ApiService);
   private readonly sharedOptions = inject(SharedOptionsService);
-  readonly LABELS: string[] = ["Protocolo de seguridad", "Barrido de tubería", "Instalación de equipos", "Acondicionamiento"];
-  readonly PROTOCOLO_SEGURIDAD = this.sharedOptions.PROTOCOLO_SEGURIDAD;
+  readonly LABELS: string[] = ["Protocolo de seguridad", "Barrido de tubería", "Instalación de equipos", "Acondicionamiento"];  
   readonly EQUIPOS_SEGURIDAD: KeyValue[] = this.sharedOptions.EQUIPOS_SEGURIDAD;
   readonly HERRAMIENTAS: KeyValue[] = this.sharedOptions.HERRAMIENTAS;
+  readonly PROTOCOLO_SEGURIDAD = this.sharedOptions.PROTOCOLO_SEGURIDAD;
   readonly labels: string[] = ["Lista de chequeo", "Prueba de hermeticidad", "Recomendación"];
   readonly phTramos: number[] = Array(4).fill(0)
 

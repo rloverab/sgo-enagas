@@ -33,8 +33,8 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     group: "Gestión",
     isDecision: true,
     transitions: {
-      "Sí": "DESIGNACION_PRINCIPAL",
-      "No": "FIN_PROCESO_RECHAZO"
+      "alt1": "DESIGNACION_PRINCIPAL",
+      "alt2": "FIN_PROCESO_RECHAZO"
     }
   },
   {

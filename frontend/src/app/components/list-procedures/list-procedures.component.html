@@ -59,8 +59,9 @@
                                     }
                                     <div class="row mb-3">
                                         <div class="button-container">
-                                            @if (row.currentStepId !== "FIN_PROCESO") {
-                                            <button mat-raised-button
+                                            <!-- @if (row.currentStepId !== "FIN_PROCESO" && row.nextStep.departments.includes(user.department?.id) && row.nextStep.positions.includes(user.position?.title)) { -->
+                                            @if (row.currentStepId !== "FIN_PROCESO" && enableBtnEjecutar(row)) {
+                                            <button matButton="elevated" color="primary"
                                                 (click)="openDialogEjecutar(row)">Ejecutar</button>
                                             }
                                             <button mat-raised-button (click)="openDialogLogs(row)">Registro</button>

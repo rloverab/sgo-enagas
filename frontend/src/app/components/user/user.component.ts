@@ -106,7 +106,7 @@ export class UserComponent {
       // position?.reset()
 
       if (selectedDependencia) {
-        const dept = this.dependencias.find(d => d.name === selectedDependencia);
+        const dept = this.dependencias.find(d => d === selectedDependencia);
         this.selectedDependencia = dept ?? null;
         position?.reset()
 
@@ -149,6 +149,7 @@ export class UserComponent {
     }
 
     try {
+      console.log(registerData)
       await this.authService.register(registerData);
 
       this.snackBar.open("Usuario registrado exitósamente.", undefined, {

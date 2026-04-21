@@ -1,4 +1,5 @@
 import { Status } from "../enums/status";
+import { UserResponse } from "../services/auth/auth.service";
 import { BaseDocument } from "./base-document";
 import { ExecutedStep } from "./executedStep";
 import { Log } from "./log";
@@ -22,9 +23,56 @@ export interface Solicitud {
     referenciaInmueble?: string;    
 }
 
+export interface PersonalDesignado {
+    lideres: UserResponse[]
+    apoyo: UserResponse[]
+}
+
+export interface ListaChequeoPrueba {
+    equiposSeguridad: string[]
+    herramientas: string[]
+}
+
+export interface Tramo {
+    tramo?: number;
+    protocoloTramo: string[];
+    descripcion?: string;
+    especificacion?: string;
+    p0?: number;
+    p1?: number;
+    p2?: number;
+    p3?: number;
+    t0?: Date;
+    t1?: Date;
+    t2?: Date;
+    t3?: Date;
+    v2?: number;
+    v3?: number;
+    resultado?: string;
+    observacionesEquiposRegulacion: string[];
+    observacionesMantenimiento: string[];
+    observacionesReemplazarLst: string[];
+    observacionesReubicarLstT: string[];
+    observacionesAplicarPhLst: string[];
+}
+
+export interface Prueba {
+    protocoloArregloMecanico: boolean;
+    tramos: Tramo[]
+}
+
+export interface PruebaHermeticidad {
+    listaChequeo: ListaChequeoPrueba;
+    pruebaHermeticidad: Prueba;
+}
+
 export interface GauPH extends BaseDocument {
     metadata?: Metadata;
     solicitud?: Solicitud;
+
+    personalGau?: PersonalDesignado;
+    personalGo?: PersonalDesignado;
+    pruebaHermeticidad?: PruebaHermeticidad;
     logs?: Log[];    
     steps?: Step[];    
     nextStep?: Step;

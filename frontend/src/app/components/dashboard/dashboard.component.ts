@@ -39,9 +39,9 @@ export class DashboardComponent {
       shareReplay(1)
     );
   menuItems = [
-    { label: 'Actividades', route: 'activities' },
-    { label: 'Solicitud', route: 'gau-ph-solicitud' },
-    { label: 'Usuario', route: 'user' },
+    { label: 'Actividades', route: 'activities', deps: ["*"]},
+    { label: 'Solicitud', route: 'gau-ph-solicitud', deps: ["dep:gau"]},
+    { label: 'Usuario', route: 'user', deps: ["dep:us"]},
     // Agrega más aquí
   ];
 
@@ -49,6 +49,7 @@ export class DashboardComponent {
     // Lógica de cierre de sesión (AuthService, redirección, etc.)
     this.authService.logout()
     window.location.reload();
+    window.location.replace("/login");
     console.log('Cerrar sesión');
 
     // Ej: this.authService.logout(); this.router.navigate(['/login']);

@@ -9,7 +9,7 @@
   }
 
   @if(user(); as currentUser){
-    <span>{{currentUser.lastName1 | uppercase}}{{currentUser.lastName2 ? " " : ""}}{{currentUser.lastName2 | uppercase}}, {{currentUser.name1 | titlecase}}{{currentUser.name2 ? " " : ""}}{{ currentUser.name2 ? currentUser.name2 : "" | titlecase}} | {{currentUser.department}} | {{currentUser.position}}</span>
+    <span>{{currentUser.lastName1 | uppercase}}{{currentUser.lastName2 ? " " : ""}}{{currentUser.lastName2 | uppercase}}, {{currentUser.name1 | titlecase}}{{currentUser.name2 ? " " : ""}}{{ currentUser.name2 ? currentUser.name2 : "" | titlecase}} | {{currentUser.department?.name}} | {{currentUser.position?.title}}</span>
   }
   
   <span class="spacer"></span>
@@ -24,11 +24,16 @@
         <!-- <mat-toolbar color="primary">Menú</mat-toolbar> -->
         <!-- <mat-toolbar class="toolbar-custom">Menú</mat-toolbar> -->
         <mat-nav-list>
-            @for (item of menuItems; track item.route) {
-            <a mat-list-item [routerLink]="['/dashboard', item.route]" routerLinkActive="active">
+            @let currentUser = user();
+            @let userDeptId = currentUser?.department?.id;
+            @for (item of menuItems; track item.route) {              
+              @if (userDeptId && item.deps.includes(userDeptId) || item.deps.includes("*")) {
+                <a mat-list-item [routerLink]="['/dashboard', item.route]" routerLinkActive="active">
                 <!-- <a mat-list-item [routerLink]="item.route" routerLinkActive="active"> -->
-                {{ item.label }}
-            </a>
+                    {{ item.label }}
+                </a>
+              }
+            
             }
             <button mat-list-item (click)="onLogout()">
                 Cerrar sesión

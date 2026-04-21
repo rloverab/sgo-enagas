@@ -39,9 +39,9 @@ export class DashboardComponent {
       shareReplay(1)
     );
   menuItems = [
-    { label: 'Actividades', route: 'activities', deps: ["*"]},
-    { label: 'Solicitud', route: 'gau-ph-solicitud', deps: ["dep:gau"]},
-    { label: 'Usuario', route: 'user', deps: ["dep:us"]},
+    { label: 'Actividades', route: 'activities', deps: ["*"], icon:"checklist"},
+    { label: 'Solicitud', route: 'gau-ph-solicitud', deps: ["dep:gau"], icon:"post_add"},
+    { label: 'Usuario', route: 'user', deps: ["dep:us"], icon:"person_add"},
     // Agrega más aquí
   ];
 

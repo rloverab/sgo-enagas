@@ -9,10 +9,13 @@
 </mat-dialog-content>
 <mat-dialog-actions align="end">
     <button matButton="outlined" mat-dialog-close>
-        Cerrar
+        {{data.cancelText}}
     </button>
-    <button matButton="elevated" color="primary" (click)="onDownloadPDF()">
+    <button matButton="elevated" color="accent" (click)="onDownloadPDF()">
         <mat-icon>download</mat-icon>
         <span>Descargar</span>
+    </button>
+    <button matButton="outlined" color="primary">
+        {{data.confirmColor}}
     </button>
 </mat-dialog-actions>

@@ -22,10 +22,10 @@ import { GauPH } from '../../../interfaces/gau-ph';
   styleUrl: './ph-ficha-tecnica-display.component.css',
 })
 export class PhFichaTecnicaDisplayComponent {
-  private readonly dialogRef = inject(MatDialogRef<PhFichaTecnicaDisplayComponent>);
-  private readonly data: DialogData = inject(MAT_DIALOG_DATA);
-  private readonly processExtract: ProcessExtract = this.data.otherData.processExtract
+  private readonly dialogRef = inject(MatDialogRef<PhFichaTecnicaDisplayComponent>);    
   private readonly apiService: ApiService = inject(ApiService);
+  readonly data: DialogData = inject(MAT_DIALOG_DATA);
+  private readonly processExtract: ProcessExtract = this.data.otherData.processExtract
   @ViewChild('fichaContent') fichaContent!: ElementRef<HTMLElement>;
   phTramos = Array(5).fill(0);
   gauPh: GauPH = {}  
@@ -58,5 +58,31 @@ export class PhFichaTecnicaDisplayComponent {
       })
       
     }
+  }
+
+  save() {
+    // let key = "";
+    let record = { ...this.processExtract }
+
+    // record["pruabaHermeticidad"] = this.form.getRawValue()
+
+    this.apiService.updateActivity(record)
+      .then(() => {
+        this.confirm('main')
+      })
+      .catch(e => {
+        console.error(e)
+        // this.cancel()
+      })
+
+    // this.confirm('main')
+  }
+
+  confirm(text: string): void {
+    this.dialogRef.close(text);
+  }
+
+  cancel(): void {
+    this.dialogRef.close(undefined);
   }
 }

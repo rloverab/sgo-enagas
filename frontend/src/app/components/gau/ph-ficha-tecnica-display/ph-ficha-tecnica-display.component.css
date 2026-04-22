@@ -18,7 +18,7 @@ body {
 .documento.carta {
     width: 215mm;
     min-height: 279mm;
-    padding: 10mm;
+    padding: 4mm; /* 10mm */
     margin: 0 auto;
     background: white;
     font-size: 9pt;

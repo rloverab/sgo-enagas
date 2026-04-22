@@ -1,6 +1,6 @@
 import { Component, inject, input } from '@angular/core';
 import { GauPH } from '../../../../interfaces/gau-ph';
-import { DatePipe, DecimalPipe, PercentPipe, UpperCasePipe } from '@angular/common';
+import { DatePipe, DecimalPipe, PercentPipe, TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { SharedOptionsService } from '../../../../services/shared-options.service';
 import { KeyValue } from '../../../../models/key-value';
 
@@ -10,7 +10,8 @@ import { KeyValue } from '../../../../models/key-value';
     // UpperCasePipe,
     DatePipe,
     DecimalPipe,
-    PercentPipe
+    PercentPipe,
+    TitleCasePipe
   ],
   templateUrl: './ficha-tecnica-template.component.html',
   styleUrl: './ficha-tecnica-template.component.css',

@@ -9,23 +9,25 @@ class Settings(BaseSettings):
     # Database
     DB_CONN_URL: str = "localhost"
     DB_CONN_PORT: int = 5984
-    DB_CONN_USER: Optional[str]
-    DB_CONN_PASSWORD: Optional[str]
+    DB_CONN_USER: str | None
+    DB_CONN_PASSWORD: str | None
     
     # Database names
     DB_NAME: str = "sgo_db"
 
     # Security
-    JWT_SECRET_KEY: Optional[str]
+    JWT_SECRET_KEY: str | None
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
 
     #Email parameters
-    EMAIL_ADDRESS: Optional[str]
-    EMAIL_PASSWORD: Optional[str]
-    EMAIL_SMTP: Optional[str]
-    EMAIL_PORT: Optional[int]
+    EMAIL_ADDRESS: str | None
+    EMAIL_PASSWORD: str | None
+    EMAIL_SMTP: str | None
+    EMAIL_PORT: int = 587
+    EMAIL_USE_TLS: bool = True
+    EMAIL_DEFAULT_BANNER_PATH: str = "resources/banner.png"
 
     model_config = {
         "env_file": ".env",

@@ -21,7 +21,7 @@ router = APIRouter(
 )
 async def get_activity(
     doc_id: str, 
-    # current_user: dict = Depends(get_current_user) 
+    current_user: dict = Depends(get_current_user) 
 ):    
     try:    
         return await activity_store.get_activity(doc_id=doc_id)
@@ -58,8 +58,8 @@ async def get_activities(
     description="Devuelve una lista de actividades registradas filtrado por departamentos involucrados"
 )
 async def get_activities_by_department(
-    id: str
-    # current_user: dict = Depends(get_current_user)
+    id: str,
+    current_user: dict = Depends(get_current_user)
 ):
     return await activity_store.get_activities_by_department(id)
 

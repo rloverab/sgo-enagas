@@ -15,7 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 app = FastAPI()
 origins = [
     "http://localhost:4200",
-    "http://sgo.enagas.gob.ve",    
+    "http://sgo.enagas.gob.ve",
 ]
 # origins = ["*"]
 
@@ -32,9 +32,11 @@ from backend.api.activities_router import router as router_activities
 # from backend.api.gau_procedures_router import router as router_gau_procedures
 from backend.auth.router import router as router_auth
 from backend.api.users_router import router as router_users
+from backend.api.notifications_router import router as router_notifications
 
 app.include_router(router=router_forms)
 app.include_router(router=router_activities)
 # app.include_router(router=router_gau_procedures)
 app.include_router(router=router_auth)
 app.include_router(router=router_users)
+app.include_router(router=router_notifications)

@@ -5,9 +5,9 @@ from typing import List
 
 from pydantic import BaseModel
 
-from backend.notifications.registry import register_handler
-from backend.notifications.engine import template_engine
-from backend.notifications.service import email_service
+from backend.notifications_old.registry import register_handler
+from backend.notifications_old.engine import template_engine
+from backend.notifications_old.service import email_service
 
 
 class PHSolicitudContext(BaseModel):

@@ -14,7 +14,9 @@ def send_email(
     banner_path: str | None = None
 ) -> bool:
     msg = EmailMessage()
-    msg['From'] = smtp_config['sender']
+    # msg['From'] = 'notificaciones@enagas.gob.ve', #smtp_config['sender']
+    # msg['From'] = smtp_config['sender']
+    msg['From'] = smtp_config['displayFrom'] or smtp_config['sender']
     msg['To'] = ', '.join([to] if isinstance(to, str) else to)
     msg['Subject'] = subject
     
@@ -27,8 +29,8 @@ def send_email(
 
     try:
         with smtplib.SMTP(smtp_config['host'], smtp_config['port']) as server:
-            # if smtp_config.get('tls', False):
-            if False:
+            if smtp_config.get('tls', False):
+                print(smtp_config.get('tls'))
                 server.starttls()
             server.login(smtp_config['sender'], smtp_config['password'])
             server.send_message(msg)  # ✅ Más seguro que sendmail()

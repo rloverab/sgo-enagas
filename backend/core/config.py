@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
 
     #Email parameters
+    EMAIL_DISPLAY_FROM: str | None
     EMAIL_ADDRESS: str | None
     EMAIL_PASSWORD: str | None
     EMAIL_SMTP: str | None

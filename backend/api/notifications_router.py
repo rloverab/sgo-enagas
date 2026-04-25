@@ -15,7 +15,8 @@ SMTP_CONFIG = {
     "port": settings.EMAIL_PORT,
     "sender": settings.EMAIL_ADDRESS,
     "password": settings.EMAIL_PASSWORD,
-    "tls": True
+    "displayFrom": settings.EMAIL_DISPLAY_FROM,
+    "tls": settings.EMAIL_USE_TLS
 }
 BANNER_PATH = settings.EMAIL_DEFAULT_BANNER_PATH  # o "backend/resources/banner.png"
 

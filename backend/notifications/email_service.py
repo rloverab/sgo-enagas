@@ -32,7 +32,14 @@ def send_email(
             if smtp_config.get('tls', False):
                 print(smtp_config.get('tls'))
                 server.starttls()
-            server.login(smtp_config['sender'], smtp_config['password'])
+            
+            # 🔑 Login condicional: solo si hay credenciales Y el servidor soporta AUTH
+            username = smtp_config.get('username') or smtp_config.get('sender')
+            password = smtp_config.get('password')
+            
+            if username and password and server.has_extn('AUTH'):
+                server.login(username, password)
+            # server.login(smtp_config['sender'], smtp_config['password'])
             server.send_message(msg)  # ✅ Más seguro que sendmail()
         logger.info(f"✅ Email enviado a {msg['To']} | {subject}")
         return True

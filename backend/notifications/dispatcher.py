@@ -9,7 +9,7 @@ logger = logging.getLogger(__name__)
 def _build_registro_solicitud(data: dict) -> dict:
     sol = data.get("solicitud", {})
     return {
-        "template": "ph_notificar_solicitante",
+        "template": "gau_ph_registro_solicitud",
         "subject": "Solicitud Registrada Exitosamente",
         "to": sol.get("email", ""),
         "context": {

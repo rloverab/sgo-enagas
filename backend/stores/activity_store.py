@@ -2,10 +2,13 @@ from datetime import datetime, timezone
 import re
 from typing import Optional
 
+from backend.api import notifications_router
 from backend.core.database.exceptions import Conflict, NotFound
+from backend.models.common.executed_step_model import ExecutedStep
 from backend.models.common.metadata_model import Metadata
 from backend.models.common.process_extract_model import ProcessExtract
-from backend.models.gau.ph_activity_model import PhActivity
+from backend.models.gau.ph_activity_model import PhActivity, Solicitud
+from backend.notifications import dispatcher
 from backend.services.counter_service import CounterService
 from backend.stores.base_store import BaseStore
 
@@ -158,7 +161,17 @@ class ActivityStore(BaseStore):
                 exclude_none=True, 
                 exclude=["rev"]
             )
-            return await self._create_activity(activity)
+            created_activity = await self._create_activity(activity)
+            
+            # # Enviar notificación            
+            # if created_activity:
+            #     executed_steps: list[ExecutedStep] = [ExecutedStep.model_validate(es) for es in created_activity.get('executedSteps', [])]
+            #     last_executed_step = executed_steps[-1]
+            #     solicitud: Solicitud = Solicitud.model_validate(created_activity.get("solicitud", {}))
+            #     print(solicitud.model_dump_json(indent=4))
+                
+
+            return created_activity
         except:
             raise
 

@@ -1,4 +1,5 @@
 # backend/notifications/email_service.py
+from email.mime.image import MIMEImage
 import logging
 import smtplib
 from pathlib import Path
@@ -25,7 +26,15 @@ def send_email(
     
     if banner_path and Path(banner_path).exists():
         with open(banner_path, 'rb') as f:
-            msg.add_related(f.read(), 'image', 'png', cid='<banner>')
+            # related_part = msg.add_related(f.read(), 'image', 'png', cid='<banner>')
+
+            # Configurar explícitamente el Content-Disposition
+            # related_part.replace_header('Content-Disposition', 'inline; filename="banner.png"')
+            
+            img_data = f.read()
+        
+        
+            msg.add_related(img_data, 'image', 'png', cid='<banner>')
 
     try:
         with smtplib.SMTP(smtp_config['host'], smtp_config['port']) as server:

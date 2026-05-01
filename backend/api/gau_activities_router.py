@@ -5,7 +5,6 @@ from fastapi import APIRouter
 from backend.core.email_sender import EmailSender
 from backend.core.config import settings
 from backend.models.gau.ph_activity_model import PhActivity
-from backend.services.procedure_service import ProcedureService
 from backend.stores.activity_store import activity_store
 
 router = APIRouter(
@@ -26,9 +25,9 @@ async def create_document_ph(activity: PhActivity) -> PhActivity:
     # result:PhActivity = PhActivity(**doc_dict)    
     result:PhActivity = PhActivity.model_validate(doc_dict)
     email_sender = EmailSender(
-        _from= settings.EMAIL_ADDRESS,
+        _from= settings.EMAIL_USERNAME,
         password=settings.EMAIL_PASSWORD,
-        smtp_server=settings.EMAIL_SMTP,
+        smtp_server=settings.EMAIL_HOST,
         port=settings.EMAIL_PORT
     )
     current_dir = Path(__file__).parent.parent

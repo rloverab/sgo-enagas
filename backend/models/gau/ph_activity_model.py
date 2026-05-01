@@ -23,6 +23,7 @@ class Solicitud(BaseModel):
     detalle_inmueble2: str | None = Field(alias="detalleInmueble2", default=None)
     detalle_inmueble3: str | None = Field(alias="detalleInmueble3", default=None)
     referencia_inmueble: str | None = Field(alias="referenciaInmueble", default=None)
+    fecha_solicitud: str = Field(default_factory=lambda: datetime.now().isoformat())
 
 class PersonalDesignado(BaseModel):
     lideres: list[UserResponse] = Field(default=list)

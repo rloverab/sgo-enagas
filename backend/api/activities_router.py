@@ -5,20 +5,9 @@ from backend.auth.security import get_current_user
 from backend.core.database.exceptions import Conflict, NotFound
 from backend.core.config import settings
 from backend.core.email_sender import EmailSender
-from backend.models.common.executed_step_model import ExecutedStep
-from backend.models.gau.ph_activity_model import PhActivity, Solicitud
-from backend.notifications.dispatcher import send_notification
+from backend.models.gau.ph_activity_model import PhActivity
 from backend.stores.activity_store import activity_store
-
-SMTP_CONFIG = {
-    "host": settings.EMAIL_SMTP,
-    "port": settings.EMAIL_PORT,
-    "sender": settings.EMAIL_ADDRESS,
-    "password": settings.EMAIL_PASSWORD,
-    "displayFrom": settings.EMAIL_DISPLAY_FROM,
-    "tls": settings.EMAIL_USE_TLS
-}
-BANNER_PATH = settings.EMAIL_DEFAULT_BANNER_PATH  # o "backend/resources/banner.png"
+from backend.notifications.notification_service import notification_service
 
 router = APIRouter(
     prefix="/api/activities",
@@ -111,9 +100,9 @@ async def update_activity(
     
 def send_notification_email(obj: dict, step_name:str):
     email_sender = EmailSender(
-        _from= settings.EMAIL_ADDRESS,
+        _from= settings.EMAIL_USERNAME,
         password=settings.EMAIL_PASSWORD,
-        smtp_server=settings.EMAIL_SMTP,
+        smtp_server=settings.EMAIL_HOST,
         port=settings.EMAIL_PORT
     )
     current_dir = Path(__file__).parent.parent
@@ -221,25 +210,19 @@ Gerente de Atención a Usuarios</p>
 )
 async def create_gau_ph_activity(
     activity: PhActivity,
-    bg_tasks: BackgroundTasks,
+    bg_task: BackgroundTasks = None,
     current_user: dict = Depends(get_current_user)
 ):
     try:
-        created_activity =  await activity_store.create_gau_ph_activity(activity)
-
-        if created_activity:
-            executed_steps: list[ExecutedStep] = [ExecutedStep.model_validate(es) for es in created_activity.get('executedSteps', [])]
-            last_executed_step = executed_steps[-1]
-            solicitud: Solicitud = Solicitud.model_validate(created_activity.get("solicitud", {}))
-            bg_tasks.add_task(
-                send_notification, 
-                last_executed_step.step.id, 
-                solicitud.model_dump(), 
-                SMTP_CONFIG, 
-                BANNER_PATH
-            )
-
-        return create_gau_ph_activity
+        created_activity = await activity_store.create_gau_ph_activity(activity)
+        if bg_task:
+            data = PhActivity.model_validate(created_activity)
+            notification_service.send_async(
+                bg_tasks=bg_task,
+                step_name=data.executed_steps[-1].step.id,
+                payload=created_activity
+            )        
+        return created_activity
     except Conflict:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT, 

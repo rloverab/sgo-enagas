@@ -1,7 +1,6 @@
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Query
 
 from backend.auth.schemas import UserResponse
-from backend.auth.security import get_current_user
 from backend.stores.user_store import user_store
 
 

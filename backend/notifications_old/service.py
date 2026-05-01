@@ -13,9 +13,9 @@ logger = logging.getLogger(__name__)
 
 class EmailService:
     def __init__(self):
-        self.sender = settings.EMAIL_ADDRESS
+        self.sender = settings.EMAIL_USERNAME
         self.password = settings.EMAIL_PASSWORD
-        self.smpt = settings.EMAIL_SMTP
+        self.smpt = settings.EMAIL_HOST
         self.port = settings.EMAIL_PORT
 
     def send(

@@ -21,14 +21,17 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
 
-    #Email parameters
+    # Email parameters
     EMAIL_DISPLAY_FROM: str | None
-    EMAIL_ADDRESS: str | None
+    EMAIL_USERNAME: str | None
     EMAIL_PASSWORD: str | None
-    EMAIL_SMTP: str | None
+    EMAIL_HOST: str | None
     EMAIL_PORT: int = 587
     EMAIL_USE_TLS: bool = True
     EMAIL_DEFAULT_BANNER_PATH: str = "resources/banner.png"
+
+    # Time zone
+    FALLBACK_TIMEZONE: str = "America/Caracas"
 
     model_config = {
         "env_file": ".env",

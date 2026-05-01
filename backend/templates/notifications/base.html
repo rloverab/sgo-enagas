@@ -4,6 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
+  <meta name="supported-color-schemes" content="light">
   <title>Notificación</title>
 </head>
 
@@ -14,7 +16,7 @@
     style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
     <tr>
       <!-- ENCABEZADO: Banner -->
-      <td align="center" style="padding: 0; margin: 0;">
+      <td align="center" bgcolor="#ffffff" style="padding: 0; margin: 0; background-color: #ffffff !important;">
         <img src="cid:banner" alt="Banner"
           style="display: block; width: 100%; max-width: 600px; height: auto; border: 0; outline: none; text-decoration: none; background-color: #ffffff;"
           role="presentation">
@@ -24,30 +26,25 @@
     <!-- CUERPO DEL MENSAJE -->
     <tr>
       <td
-        style="padding: 20px 20px 20px 20px; font-size: 16px; line-height: 1.5; color: #333333; background-color: #ffffff;">
+        style="padding: 20px; font-size: 12px; line-height: 1.5; color: #333333 !important; background-color: #ffffff !important;" bgcolor="#ffffff">
         {% block content %}{% endblock %}
-        <!-- <p><i>Este mensaje ha sido generado automáticamente. Por favor, no responda a este correo.</i></p> -->
       </td>
     </tr>
 
     <!-- PIE DE PÁGINA (opcional) -->
-    <!-- <p
-      style="font-size: 12px; color: #888; font-style: italic; margin-top: 20px; border-top: 1px solid #eee; padding-top: 10px;">
-      Este mensaje ha sido generado automáticamente. Por favor, no responda a este correo.
-    </p> -->
     <tr>
       <td>
         <p
-          style="font-size: 12px; color: #888; font-style: italic; margin-top: 20px; border-top: 1px solid #eee; padding-top: 10px; text-align: center;">
+          style="font-size: 10px; color: #888; font-style: italic; margin-top: 20px; border-top: 1px solid #eee; padding-top: 10px; text-align: center;">
           Este mensaje ha sido generado automáticamente. Por favor, no responda a este correo.
         </p>
       </td>
     </tr>
     <tr>
-      <td style="padding: 15px 20px; background-color: #f0f0f0; font-size: 12px; color: #777777; text-align: center;">
+      <td style="padding: 15px 20px; background-color: #f0f0f0 !important; font-size: 10px; color: #777777 !important; text-align: center;" bgcolor="#f0f0f0">
         Sistema de Gestión Operativa - Ente Nacional del Gas<br>
         RIF: G-200088605 | <a href="http://www.enagas.gob.ve/" target="_blank"
-          style="color: #777777; text-decoration: underline;">www.enagas.gob.ve</a>
+          style="color: #777777 !important; text-decoration: underline;">www.enagas.gob.ve</a>
       </td>
     </tr>
   </table>

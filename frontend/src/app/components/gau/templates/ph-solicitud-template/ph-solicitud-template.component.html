@@ -1,0 +1,114 @@
+<!-- Encabezado Institucional -->
+<header class="encabezado-banner">
+    <img src="/banner.webp" alt="Encabezado Institucional" class="banner-img" loading="eager">
+</header>
+
+<h1 class="titulo-doc">
+    FICHA DE REGISTRO Y SEGUIMIENTO DE SOLICITUD
+</h1>
+
+<!-- Datos Generales -->
+<section class="datos-generales">
+    <div class="campo">
+        <label>IDENTIFICADOR:</label>
+        <span class="valor">{{ "ID" | uppercase }}</span>
+    </div>
+    <div class="campo">
+        <label>FECHA DE SOLICITUD:</label>
+        <span class="valor">{{ "dd/MM/yyy" | date:"dd/MM/yyyy" }}</span>
+    </div>
+    <div class="campo">
+        <label>ORIGEN:</label>
+        <span class="valor">{{ "ORIGEN" }}</span>
+    </div>
+</section>
+
+<!-- 1. DATOS DEL SOLICITANTE -->
+<section class="seccion">
+    <h2>1. DATOS DEL SOLICITANTE</h2>
+    <div class="grid-datos">
+        <div class="campo">
+            <label>NOMBRE COMPLETO:</label>
+            <span class="valor">{{ "NOMBRE COMPLETO}}</span>
+        </div>
+        <div class="campo">
+            <label>DOCUMENTO DE IDENTIDAD:</label>
+            <!-- Nota: Si usas `by_alias=True` en FastAPI, el campo será documentoIdentidad -->
+            <span class="valor">{{ "DOCUMENTO DE IDENTIDAD" }}</span>
+        </div>
+        <div class="campo">
+            <label>TELÉFONO:</label>
+            <span class="valor">{{ "TELÉFONO" }}</span>
+        </div>
+        <div class="campo">
+            <label>CORREO ELECTRÓNICO:</label>
+            <span class="valor">{{ "CORREO ELÉCTRICO" }}</span>
+        </div>
+    </div>
+</section>
+
+<!-- 2. UBICACIÓN GEOGRÁFICA -->
+<section class="seccion">
+    <h2>2. UBICACIÓN GEOGRÁFICA</h2>
+    <div class="grid-datos">
+        <div class="campo">
+            <label>ESTADO:</label>
+            <span class="valor">{{ "UBICACIÓN GRÁFICA" }}</span>
+        </div>
+        <div class="campo">
+            <label>MUNICIPIO:</label>
+            <span class="valor">{{ "MUNICIPIO" }}</span>
+        </div>
+        <div class="campo">
+            <label>PARROQUIA:</label>
+            <span class="valor">{{ "PARROQUIA" }}</span>
+        </div>
+        <div class="campo campo-completo">
+            <label>DIRECCIÓN EXACTA / UBICACIÓN:</label>
+            <span class="valor">{{ "DIRECCIÓN" }}</span>
+        </div>
+    </div>
+</section>
+
+<!-- 3. CARACTERÍSTICAS DEL INMUEBLE -->
+<section class="seccion">
+    <h2>3. CARACTERÍSTICAS DEL INMUEBLE</h2>
+    <div class="grid-datos">
+        <div class="campo campo-completo">
+            <label>TIPO DE INMUEBLE:</label>
+            <span class="valor">{{ "TIPO DE INMUEBLE" }}</span>
+        </div>
+        <div class="campo">
+            <label>DETALLE 1:</label>
+            <span class="valor">{{ "DETALLE 1" }}</span>
+        </div>
+        <div class="campo">
+            <label>DETALLE 2:</label>
+            <span class="valor">{{ "DETALLE 2" }}</span>
+        </div>
+        <div class="campo">
+            <label>DETALLE 3:</label>
+            <span class="valor">{{ "DETALLE 3" }}</span>
+        </div>
+        <div class="campo campo-completo">
+            <label>REFERENCIA ADICIONAL:</label>
+            <span class="valor">{{ "REFERENCIA ADICIONAL" }}</span>
+        </div>
+    </div>
+</section>
+
+<!-- Firmas para impresión -->
+<section class="seccion-firmas">
+    <div class="firma">
+        <div class="linea-firma"></div>
+        <span class="titulo-firma">Firma del Solicitante</span>
+    </div>
+    <div class="firma">
+        <div class="linea-firma"></div>
+        <span class="titulo-firma">Firma del Responsable</span>
+    </div>
+    <div class="firma">
+        <div class="linea-firma"></div>
+        <span class="titulo-firma">Sello Institucional</span>
+    </div>
+</section>

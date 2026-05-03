@@ -27,7 +27,7 @@
             @let currentUser = user();
             @let userDeptId = currentUser?.department?.id;
             @for (item of menuItems; track item.route) {              
-              @if (userDeptId && item.deps.includes(userDeptId) || item.deps.includes("*")) {
+              @if (currentUser && currentUser.roles?.includes("superuser") || userDeptId && item.deps.includes(userDeptId) || item.deps.includes("*")) {
                 <a mat-list-item [routerLink]="['/dashboard', item.route]" routerLinkActive="active">
                   <!-- {{ item.label }} -->
                     <!-- Texto a la izquierda -->

@@ -159,7 +159,8 @@ export class FlowEngineService {
 
       let component: any;
       switch (currentStep.id) {
-        case 'SOLICITUD':
+        // case 'SOLICITUD':
+        case 'EVALUACION_SOLICITUD':
           component = ConfirmDialogComponent;
           data.title = 'Confirmación';
           data.cancelText = 'Rechazar';

@@ -57,7 +57,7 @@ async def register_user(register_data: RegisterRequest):
             department=register_data.department,
             position=register_data.position,
             sex=register_data.sex,
-            role=register_data.role,
+            role=register_data.roles,
             hashed_password=hashed_password
         )    
     except Conflict:

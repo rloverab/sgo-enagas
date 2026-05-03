@@ -36,7 +36,7 @@ class RegisterRequest(BaseModel):
     department: Department = Field(..., description="Unidad de adscripción")
     # position: str = Field(..., description="Posición dentro de la unidad")
     position: Position = Field(..., description="Posición dentro de la unidad")
-    role: str = "user"
+    roles: list[str] = "[user]"
 
     model_config = ConfigDict(
         from_attributes=True,
@@ -71,7 +71,7 @@ class UserInDB(BaseDocument):
     # position: str
     position: Position
     password_hash: str = Field(..., alias="passwordHash")
-    role: str = "user"
+    roles: list[str] = ["user"]
     type: str = "user"    
 
     model_config = ConfigDict(
@@ -109,7 +109,7 @@ class UserResponse(BaseModel):
     department: Department | None = None
     # position: str | None = None
     position: Position | None = None
-    role: str = "user"
+    roles: list[str] = ["user"]
     
     model_config = ConfigDict(
         from_attributes=True,

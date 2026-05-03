@@ -97,111 +97,6 @@ async def update_activity(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, 
             detail=error
         )
-    
-def send_notification_email(obj: dict, step_name:str):
-    email_sender = EmailSender(
-        _from= settings.EMAIL_USERNAME,
-        password=settings.EMAIL_PASSWORD,
-        smtp_server=settings.EMAIL_HOST,
-        port=settings.EMAIL_PORT
-    )
-    current_dir = Path(__file__).parent.parent
-    template_path = current_dir / "templates" / "body_notify.html"
-    banner_path = current_dir / "resources" / "banner.png"
-
-    with open(template_path, "r", encoding="utf-8") as f:
-        html = f.read()
-
-    if step_name == 'PH_NOTIFICAR_SA':
-        # php = PhActivity(**obj)
-        php = PhActivity.model_validate(obj)
-        subject = "Instrucción para activar protocolo – Prueba de Hermeticidad"
-        body = f"""                
-<p>Estimado Supervisor de Área:</p>
-<p>Le solicito activar el protocolo correspondiente para la aplicación de la Prueba de Hermeticidad.</p>
-<p>A continuación, los datos del solicitante con quien deberá coordinar:</p>
-<ul>
-<li><b>Nombre:</b> {php.solicitud.solicitante.title()}</li>
-<li><b>Teléfono:</b> {php.solicitud.telefono}</li>
-<li><b>Correo:</b> {php.solicitud.email.lower()}</li>
-<li><b>Ubicación del sistema:</b> {php.solicitud.estado.title()}. {php.solicitud.municipio.title()}. {php.solicitud.parroquia}. {php.solicitud.ubicacion.title()}</b> </li>
-</ul>
-<p>Quedo atento(a) a cualquier requerimiento.</p>
-<p>Atentamente,<br>
-<b>{php.executed_steps[-1].user.person.first_name.title()} {php.executed_steps[-1].user.person.last_name_1.title()}</b><br>
-Gerente de Atención a Usuarios</p>
-"""
-        html_ = html.replace("{MENSAJE}",body)
-        send = email_sender.send_mail(
-            to=php.solicitud.email.lower(),
-            email="notificaciones@enagas.gob.ve",
-            subject=subject,
-            body_html=html_,
-            banner_path=banner_path
-        )
-    elif step_name in ["PH_NOTIFICAR_SOLICITANTE_SI", "PH_NOTIFICAR_GAU_NO_FACTIBLE_NO"]:
-        php = PhActivity.model_validate(obj)
-        result: str = ""
-        details: str = ""
-
-        if php.entrevista_telefono.contacto_solicitante == "si":
-            result += "Contacto establecido"
-
-            if php.entrevista_telefono.condiciones_cumplidas == "si":
-                result += " - condiciones favorables"
-                details = f"""
-                    <p><b>Detalles:</b></p>
-                    <ul>
-                        <li>Se estableció comunicación telefónica con el solicitante el día INSERTAR_FECHA.</li>
-                        <li>Se verificó que <b>sí se cumplen las condiciones técnicas y logísticas</b> para la aplicación de la prueba.</li>
-                        <li>Próximo paso: designar analista técnico y personal técnico para la aplicación de la prueba. </li>
-                    </ul>
-                    """                
-            elif php.entrevista_telefono.condiciones_cumplidas == "no":
-                result += " - condiciones no favorables"
-                details = f"""
-                    <p><b>Detalles:</b></p>
-                    <ul>
-                        <li>Se estableció comunicación telefónica con el solicitante el día INSERTAR_FECHA.</li>
-                        <li><b>No se cumplen las condiciones</b> para aplicar la prueba.</li>
-                    </ul>
-                    <p>
-                    <p>Motivos reportados:</p>
-                    {php.entrevista_telefono.motivo_no_condiciones.upper()}
-                    </p>
-                    <p>Acción derivada:</p>
-                    <p>Dado que no se cumplen las condiciones mínimas requeridas, <b>se procede al cierre del trámite</b> conforme al protocolo operativo.</p>
-                    """
-        elif php.entrevista_telefono.contacto_solicitante == "no":
-            result += "No se logró contacto"
-            details = f"""
-            <p>
-            <b>Motivos reportados:</b></br>
-            <ul>
-            {[f"<li>{str(m).title()}</li>" for m in php.entrevista_telefono.opciones_fallo_contacto]}
-            </ul>
-            </p>
-            """
-        subject = f"Seguimiento: Contacto con solicitante – Prueba de Hermeticidad ({php.id.upper()})"
-        body = f"""
-            <p>Estimado(a) Gerente de Atención a Usuarios:</p>
-            <p>Se informa el resultado del intento de contacto con el solicitante de la <b>Prueba de Hermeticidad</b> ({php.id.upper()}):</p>
-            <p><b>Resultado del contacto:</b></p>
-            <p>{result}</p>
-            <p>{details}</p>
-            <p>Quedo atento(a) a cualquier observación.</p>
-            <p>Atentamente,<br>
-            <b>Supervisor de Área</b><br>
-            Gerencia de Atención a Usuarios</p>
-            """
-        html_ = html.replace("{MENSAJE}",body)
-        send = email_sender.send_mail(
-            to=php.solicitud.email.lower(),
-            email="notificaciones@enagas.gob.ve",
-            subject=subject,
-            body_html=html_,
-            banner_path=banner_path
-        )
 
 @router.post(
     path="/gau/ph",
@@ -217,9 +112,10 @@ async def create_gau_ph_activity(
         created_activity = await activity_store.create_gau_ph_activity(activity)
         if bg_task:
             data = PhActivity.model_validate(created_activity)
+            step_name = f"GAU_PH_{data.executed_steps[-1].step.id}"
             notification_service.send_async(
                 bg_tasks=bg_task,
-                step_name=data.executed_steps[-1].step.id,
+                step_name=step_name,
                 payload=created_activity
             )        
         return created_activity

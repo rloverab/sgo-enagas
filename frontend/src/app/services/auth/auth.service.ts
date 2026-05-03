@@ -33,7 +33,7 @@ export interface UserResponse {
   department?: Department;
   // position?: string;
   position?: Position;
-  role?: string;
+  roles?: string[];
 }
 
 export interface RegisterRequest {
@@ -50,7 +50,7 @@ export interface RegisterRequest {
   // function?: string;
   function?: Position;
   sex?: string;
-  role?: string;
+  roles?: string[];
 }
 
 @Injectable({

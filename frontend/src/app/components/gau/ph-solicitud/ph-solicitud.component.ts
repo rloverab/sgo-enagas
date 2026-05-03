@@ -287,7 +287,7 @@ export class PhSolicitudComponent {
       lastName2: "string",
       department: "string",
       position: "string",
-      role: "string"
+      roles: ["string"]
     }
 
     metadata.office = new Type("gau", "Gerencia de Atención a Usuarios")

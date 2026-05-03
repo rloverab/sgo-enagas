@@ -9,21 +9,22 @@ from backend.models.common.item_model import ItemModel
 from backend.models.common.step_v2_model import Step
 
 class Solicitud(BaseModel):
-    origen: str | None = Field(default=None)
-    solicitante: str | None = Field(default=None)
+    origen: str | None = None
+    solicitante: str | None = None
     documento_identidad: str | None = Field(alias="documentoIdentidad", default=None)
-    telefono: str | None = Field(default=None)
-    email: str | None = Field(default=None)
-    estado: str | None = Field(default=None)
-    municipio: str | None = Field(default=None)
-    parroquia: str | None = Field(default=None)
-    ubicacion: str | None = Field(default=None)
+    telefono: str | None = None
+    email: str | None = None
+    estado: str | None = None
+    municipio: str | None = None
+    parroquia: str | None = None
+    ubicacion: str | None = None
     tipo_inmueble: str | None = Field(alias="tipoInmueble", default=None)
-    detalle_inmueble1: str | None = Field(alias="detalleInmueble1", default=None)
-    detalle_inmueble2: str | None = Field(alias="detalleInmueble2", default=None)
-    detalle_inmueble3: str | None = Field(alias="detalleInmueble3", default=None)
+    detalle_inmueble_1: str | None = Field(alias="detalleInmueble1", default=None)
+    detalle_inmueble_2: str | None = Field(alias="detalleInmueble2", default=None)
+    detalle_inmueble_3: str | None = Field(alias="detalleInmueble3", default=None)
     referencia_inmueble: str | None = Field(alias="referenciaInmueble", default=None)
     fecha_solicitud: str = Field(default_factory=lambda: datetime.now().isoformat())
+    fecha_aprobacion: str | None = None
 
 class PersonalDesignado(BaseModel):
     lideres: list[UserResponse] = Field(default=list)

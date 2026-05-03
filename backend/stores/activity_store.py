@@ -2,13 +2,10 @@ from datetime import datetime, timezone
 import re
 from typing import Optional
 
-from backend.api import notifications_router
 from backend.core.database.exceptions import Conflict, NotFound
-from backend.models.common.executed_step_model import ExecutedStep
 from backend.models.common.metadata_model import Metadata
 from backend.models.common.process_extract_model import ProcessExtract
-from backend.models.gau.ph_activity_model import PhActivity, Solicitud
-from backend.notifications import dispatcher
+from backend.models.gau.ph_activity_model import PhActivity
 from backend.services.counter_service import CounterService
 from backend.stores.base_store import BaseStore
 

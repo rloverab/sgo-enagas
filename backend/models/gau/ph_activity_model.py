@@ -26,6 +26,14 @@ class Solicitud(BaseModel):
     fecha_solicitud: str = Field(default_factory=lambda: datetime.now().isoformat())
     fecha_aprobacion: str | None = None
 
+    @field_validator("fecha_aprobacion", mode="before")
+    @classmethod
+    def _transform_fecha(cls, v: str | None) -> str | None:
+        if v == "update":
+            # timespéc="seconds" evita microsegundos innecesarios en CouchDB
+            return datetime.now().isoformat(timespec="seconds")
+        return v
+
 class PersonalDesignado(BaseModel):
     lideres: list[UserResponse] = Field(default=list)
     apoyo: list[UserResponse] = Field(default=list)

@@ -87,6 +87,7 @@ class BaseStore:  # CRUD común
             **params
     ):
         await self._get_db()
+        self._db.f
 
         loop = asyncio.get_running_loop()
 
@@ -122,4 +123,37 @@ class BaseStore:  # CRUD común
             return view_result.rows
         
         return await loop.run_in_executor(None, _view_sync)
+    
+    async def find(
+        self,
+        selector: dict,
+        limit: int = 25,
+        skip: int = 0,
+        sort: list[dict] | None = None,
+        fields: list[str] | None = None,
+        use_index: str | list[str] = None,
+        conflicts: bool = False,
+        r: int = 1,
+        bookmark: str = None,
+        update: bool = True,
+        stable: bool = None,
+        execution_stats: bool = False,
+        partition: str = None
+    ) -> dict:
+        await self._get_db()
 
+        return self._db.find(
+            selector=selector,
+            limit=limit,
+            skip=skip,
+            sort=sort,
+            fields=fields,
+            use_index=use_index,
+            conflicts=conflicts,
+            r=r,
+            bookmark=bookmark,
+            update=update,
+            stable=stable,
+            execution_stats=execution_stats,
+            partition=partition
+        )

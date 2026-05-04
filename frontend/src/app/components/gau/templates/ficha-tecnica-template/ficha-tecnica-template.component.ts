@@ -7,7 +7,7 @@ import { KeyValue } from '../../../../models/key-value';
 @Component({
   selector: 'app-ficha-tecnica-template',
   imports: [
-    // UpperCasePipe,
+    UpperCasePipe,
     DatePipe,
     DecimalPipe,
     PercentPipe,

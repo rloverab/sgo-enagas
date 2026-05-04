@@ -20,7 +20,9 @@ export interface Solicitud {
     detalleInmueble1?: string;
     detalleInmueble2?: string;
     detalleInmueble3?: string;
-    referenciaInmueble?: string;    
+    referenciaInmueble?: string;
+    fechaSolicitud?: Date;
+    fechaAprobacion?: Date;
 }
 
 export interface PersonalDesignado {

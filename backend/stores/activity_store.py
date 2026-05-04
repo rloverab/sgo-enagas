@@ -10,11 +10,17 @@ from backend.services.counter_service import CounterService
 from backend.stores.base_store import BaseStore
 
 class ActivityStore(BaseStore):
-    async def get_activity(self, doc_id: str):
+    async def get_activity(self, doc_id: str, fields: list[str] | None = None):
         """Obtener actividad por identificador"""
-        try:    
-            doc = await self.get(doc_id=doc_id)
-            return doc
+        print(fields)
+        try:
+            # doc = await self.get(doc_id=doc_id)
+            results = await self.find(
+                selector={"_id": doc_id},
+                fields=fields
+            )
+            docs: list[dict] | None = results.get("docs")
+            return docs[0]
 
         except NotFound:
             raise NotFound(f"Actividad no encontrada: {doc_id}")

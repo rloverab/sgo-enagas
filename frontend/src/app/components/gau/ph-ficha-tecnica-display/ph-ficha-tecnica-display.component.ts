@@ -47,13 +47,13 @@ export class PhFichaTecnicaDisplayComponent {
 
   ngOnInit() {
     let id = this.processExtract._id;
-    console.log(id)
+    // console.log(id)
 
     if (id) {
       this.gauPh = this.apiService.getActivity(id)
       .then(e => {        
         this.gauPh = e
-        console.log(e)
+        // console.log(e)
         // console.log(this.gauPh)
       })
       

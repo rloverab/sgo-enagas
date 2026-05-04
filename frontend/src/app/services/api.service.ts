@@ -153,8 +153,17 @@ async createDocumentGauPh(data: GauPH) {
     }
   }
 
-  async getActivity(doc_id: string){
-    const url = `/api/activities/${doc_id}`;
+  async getActivity(doc_id: string, fields?: string[]){
+    let f = ""
+
+    if (fields) {
+      f += "?"
+      fields.forEach(e => {
+        f += `fields=${e}&`
+      })
+    }
+
+    const url = `/api/activities/${doc_id}${f}`;
 
     try{
       const observable = this.http.get<GauPH>(url);

@@ -22,10 +22,11 @@ router = APIRouter(
 )
 async def get_activity(
     doc_id: str, 
-    current_user: dict = Depends(get_current_user) 
+    fields: list[str] | None = Query(None, description="Lista de campos a obtener"),
+    # current_user: dict = Depends(get_current_user) 
 ):    
     try:    
-        return await activity_store.get_activity(doc_id=doc_id)
+        return await activity_store.get_activity(doc_id=doc_id,fields=fields)
     except NotFound as e:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, 

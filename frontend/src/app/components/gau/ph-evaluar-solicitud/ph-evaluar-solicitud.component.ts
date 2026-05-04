@@ -16,7 +16,6 @@ import { UpperCasePipe } from '@angular/common';
     MatDialogModule,
     MatButtonModule,
     MatIconModule,
-    // UpperCasePipe,
     PhSolicitudTemplateComponent
 ],
   templateUrl: './ph-evaluar-solicitud.component.html',
@@ -25,12 +24,18 @@ import { UpperCasePipe } from '@angular/common';
 export class PhEvaluarSolicitudComponent {
   readonly dialogRef = inject(MatDialogRef<PhSolicitudTemplateComponent>)
   readonly data: DialogData = inject(MAT_DIALOG_DATA);
-  readonly processExtract: ProcessExtract = this.data.otherData.processExtract
-  readonly currentStep: Step = this.data.otherData.currentStep
+  // readonly processExtract: ProcessExtract = this.data.otherData.processExtract
+  // readonly currentStep: Step = this.data.otherData.currentStep
   readonly apiService: ApiService = inject(ApiService);  
   gauPh: GauPH = {} 
 
-  onDownloadPDF() {
+  ngOnInit(){
+    this.apiService.getActivity("gau-ph-2026-04-001",["_id", "solicitud"])
+    .then(e => this.gauPh = e)
+  }
+  
 
+  onDownloadPDF() {
+    console.log(this.gauPh)
   }
 }

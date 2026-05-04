@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { PhFichaTecnicaFormComponent } from '../gau/ph-ficha-tecnica-form/ph-ficha-tecnica-form.component';
 import { MatButtonModule } from '@angular/material/button';
 import { PhFichaTecnicaDisplayComponent } from '../gau/ph-ficha-tecnica-display/ph-ficha-tecnica-display.component';
+import { PhEvaluarSolicitudComponent } from '../gau/ph-evaluar-solicitud/ph-evaluar-solicitud.component';
 // import { MatAnchor } from "@angular/material/button";
 
 @Component({
@@ -24,6 +25,9 @@ export class DevPlaygroundComponent {
         break;
       case 2:
         this.dialog.open(PhFichaTecnicaDisplayComponent, { disableClose: true });
+        break;
+      case 3:
+        this.dialog.open(PhEvaluarSolicitudComponent, { disableClose: true });
         break;
     }
 

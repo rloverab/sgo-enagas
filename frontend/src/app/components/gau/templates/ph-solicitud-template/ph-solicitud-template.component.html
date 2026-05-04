@@ -4,45 +4,45 @@
 </header>
 
 <h1 class="titulo-doc">
-    FICHA DE REGISTRO Y SEGUIMIENTO DE SOLICITUD
+    SOLICITUD DE APLICACIÓN DE PRUEBA DE HERMETICIDAD
 </h1>
 
 <!-- Datos Generales -->
 <section class="datos-generales">
     <div class="campo">
-        <label>IDENTIFICADOR:</label>
-        <span class="valor">{{ "ID" | uppercase }}</span>
+        <label>Identificador:</label>
+        <span class="valor">{{ data()._id| uppercase }}</span>
     </div>
     <div class="campo">
-        <label>FECHA DE SOLICITUD:</label>
-        <span class="valor">{{ "dd/MM/yyy" | date:"dd/MM/yyyy" }}</span>
+        <label>Fecha de solicitud:</label>
+        <span class="valor">{{ data().solicitud?.fechaSolicitud| date:"dd/MM/yyyy" }}</span>
     </div>
     <div class="campo">
-        <label>ORIGEN:</label>
-        <span class="valor">{{ "ORIGEN" }}</span>
+        <label>Origen:</label>
+        <span class="valor">{{ data().solicitud?.origen }}</span>
     </div>
 </section>
 
 <!-- 1. DATOS DEL SOLICITANTE -->
 <section class="seccion">
     <h2>1. DATOS DEL SOLICITANTE</h2>
-    <div class="grid-datos">
+    <div class="datos-generales">
         <div class="campo">
-            <label>NOMBRE COMPLETO:</label>
-            <span class="valor">{{ "NOMBRE COMPLETO}}</span>
+            <label>Nombre completo:</label>
+            <span class="valor">{{ data().solicitud?.solicitante | uppercase }}</span>
         </div>
         <div class="campo">
-            <label>DOCUMENTO DE IDENTIDAD:</label>
+            <label>Documento de identidad:</label>
             <!-- Nota: Si usas `by_alias=True` en FastAPI, el campo será documentoIdentidad -->
-            <span class="valor">{{ "DOCUMENTO DE IDENTIDAD" }}</span>
+            <span class="valor">{{ data().solicitud?.documentoIdentidad | uppercase }}</span>
         </div>
         <div class="campo">
-            <label>TELÉFONO:</label>
-            <span class="valor">{{ "TELÉFONO" }}</span>
+            <label>Teléfono:</label>
+            <span class="valor">{{ data().solicitud?.telefono }}</span>
         </div>
         <div class="campo">
-            <label>CORREO ELECTRÓNICO:</label>
-            <span class="valor">{{ "CORREO ELÉCTRICO" }}</span>
+            <label>Correo electrónico:</label>
+            <span class="valor">{{ data().solicitud?.email | lowercase }}</span>
         </div>
     </div>
 </section>
@@ -50,7 +50,7 @@
 <!-- 2. UBICACIÓN GEOGRÁFICA -->
 <section class="seccion">
     <h2>2. UBICACIÓN GEOGRÁFICA</h2>
-    <div class="grid-datos">
+    <div class="datos-generales">
         <div class="campo">
             <label>ESTADO:</label>
             <span class="valor">{{ "UBICACIÓN GRÁFICA" }}</span>
@@ -73,7 +73,7 @@
 <!-- 3. CARACTERÍSTICAS DEL INMUEBLE -->
 <section class="seccion">
     <h2>3. CARACTERÍSTICAS DEL INMUEBLE</h2>
-    <div class="grid-datos">
+    <div class="datos-generales">
         <div class="campo campo-completo">
             <label>TIPO DE INMUEBLE:</label>
             <span class="valor">{{ "TIPO DE INMUEBLE" }}</span>
@@ -99,15 +99,15 @@
 
 <!-- Firmas para impresión -->
 <section class="seccion-firmas">
-    <div class="firma">
+    <div class="firmas">
         <div class="linea-firma"></div>
         <span class="titulo-firma">Firma del Solicitante</span>
     </div>
-    <div class="firma">
+    <div class="firmas">
         <div class="linea-firma"></div>
         <span class="titulo-firma">Firma del Responsable</span>
     </div>
-    <div class="firma">
+    <div class="firmas">
         <div class="linea-firma"></div>
         <span class="titulo-firma">Sello Institucional</span>
     </div>

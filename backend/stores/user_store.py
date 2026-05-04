@@ -10,7 +10,7 @@ from backend.stores.base_store import BaseStore
 class UserStore(BaseStore):
     async def save_user(self, user_doc: UserInDB):
         """Guardar usuario"""        
-        try:
+        try:            
             return await self.save(user_doc.model_dump(mode="json", exclude_none=True, by_alias=True))
         except Conflict:
             raise

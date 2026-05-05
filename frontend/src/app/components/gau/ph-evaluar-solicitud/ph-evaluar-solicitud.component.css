@@ -437,3 +437,48 @@ input[type="checkbox"]:disabled {
         break-inside: auto !important;
     }
 }
+
+/* ==================== DIALOG: LAYOUT & SCROLL ==================== */
+.dialog-layout {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* ⛔ Evita que el dialog completo haga scroll */
+    padding: 0 24px 24px; /* Mantiene el padding nativo de Material */
+    max-height: 85vh; /* Altura máxima de referencia */
+}
+
+.dialog-form {
+    flex: 0 0 auto; /* No crece, no encoge */
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e0e0e0;
+    background: #fff; /* Evita transparencia al hacer scroll */
+    z-index: 2;
+}
+
+.dialog-doc-scroll {
+    flex: 1 1 auto; /* Ocupa todo el espacio restante */
+    overflow-y: auto; /* ✅ Scroll solo aquí */
+    overflow-x: hidden;
+    margin-top: 16px;
+    padding: 0; /* Reset para evitar doble padding */
+    
+    /* Adaptación para pantalla: evita desbordamiento horizontal */
+    width: 100% !important;
+    max-width: 215mm;
+    box-sizing: border-box;
+}
+
+/* Scrollbar personalizado (opcional pero recomendado para UX) */
+.dialog-doc-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+.dialog-doc-scroll::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+.dialog-doc-scroll::-webkit-scrollbar-thumb {
+    background: #999;
+    border-radius: 3px;
+}
+.dialog-doc-scroll::-webkit-scrollbar-thumb:hover {
+    background: #666;
+}

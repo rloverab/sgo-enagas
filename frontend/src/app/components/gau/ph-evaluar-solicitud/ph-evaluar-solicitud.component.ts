@@ -1,41 +1,106 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, ElementRef, inject, ViewChild } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { GauPH } from '../../../interfaces/gau-ph';
+import { GauPH, Solicitud } from '../../../interfaces/gau-ph';
 import { PhSolicitudTemplateComponent } from '../templates/ph-solicitud-template/ph-solicitud-template.component';
 import { DialogData } from '../../../interfaces/dialog-data';
 import { ProcessExtract } from '../../../interfaces/process_extract';
 import { Step } from '../../../interfaces/step_v2';
 import { ApiService } from '../../../services/api.service';
 import { MatIconModule } from '@angular/material/icon';
-import { UpperCasePipe } from '@angular/common';
+import { PdfGeneratorService } from '../../../services/pdf-generator.service';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatInputModule } from '@angular/material/input';
 
 @Component({
   selector: 'app-ph-evaluar-solicitud',
   imports: [
+    ReactiveFormsModule,
+    // FormsModule,
     MatDialogModule,
     MatButtonModule,
     MatIconModule,
+    MatRadioModule,
+    MatFormFieldModule,
+    MatInputModule,
     PhSolicitudTemplateComponent
-],
+  ],
   templateUrl: './ph-evaluar-solicitud.component.html',
   styleUrl: './ph-evaluar-solicitud.component.css',
 })
 export class PhEvaluarSolicitudComponent {
   readonly dialogRef = inject(MatDialogRef<PhSolicitudTemplateComponent>)
   readonly data: DialogData = inject(MAT_DIALOG_DATA);
-  // readonly processExtract: ProcessExtract = this.data.otherData.processExtract
-  // readonly currentStep: Step = this.data.otherData.currentStep
-  readonly apiService: ApiService = inject(ApiService);  
-  gauPh: GauPH = {} 
+  readonly processExtract: ProcessExtract = this.data.otherData.processExtract
+  readonly currentStep: Step = this.data.otherData.currentStep
+  readonly apiService: ApiService = inject(ApiService);
+  private pdfService = inject(PdfGeneratorService);
+  @ViewChild('documentContent') documentContent!: ElementRef<HTMLElement>;
+  gauPh: GauPH = {}
 
-  ngOnInit(){
-    this.apiService.getActivity("gau-ph-2026-04-001",["_id", "solicitud"])
-    .then(e => this.gauPh = e)
+  form = new FormGroup({
+    seleccion: new FormControl(null, [Validators.required]),
+    motivo: new FormControl({ value: null, disabled: true }, [Validators.required])
+  })
+
+
+  ngOnInit() {
+    this.form.get("seleccion")?.valueChanges.subscribe(valor => {
+      const motivo = this.form.get("motivo");
+
+      if (valor == 'alt2') {
+        motivo?.enable();
+      } else {
+        motivo?.disable();
+        motivo?.reset();
+      }
+    });
+
+    this.apiService.getActivity(this.processExtract._id!, ["_id", "solicitud"])
+      .then(e => this.gauPh = e);
   }
-  
+
 
   onDownloadPDF() {
-    console.log(this.gauPh)
+    // const fecha = this.ficha().fecha?.replace(/\//g, '-') || 'sin-fecha';
+    this.pdfService.downloadPDF(
+      this.documentContent.nativeElement,
+      `Solicitud-${this.gauPh._id?.toUpperCase()}`
+    );
+  }
+
+  onSubmit() {
+    console.log("submit")
+    const seleccion = this.form.get("seleccion")?.value
+    let record = { ...this.processExtract }    
+
+    if (seleccion) {
+      if (seleccion == "alt1") {
+        let solicitud: Record<string, any> = {...this.gauPh.solicitud}
+        solicitud["fechaAprobacion"] = "update"
+        record["solicitud"] = solicitud
+      }
+
+      this.apiService.updateActivity(record)
+        .then(() => {
+          this.confirm(seleccion)
+        })
+        .catch(e => {
+          console.error(e)
+          this.cancel()
+        })
+
+      // this.confirm('main')
+    }
+  }
+
+  confirm(text: string): void {
+    this.dialogRef.close(text);
+  }
+
+  cancel(): void {
+    this.dialogRef.close(undefined);
   }
 }

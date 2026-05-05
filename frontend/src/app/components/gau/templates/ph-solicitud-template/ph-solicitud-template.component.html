@@ -7,108 +7,137 @@
     SOLICITUD DE APLICACIÓN DE PRUEBA DE HERMETICIDAD
 </h1>
 
-<!-- Datos Generales -->
-<section class="datos-generales">
-    <div class="campo">
-        <label>Identificador:</label>
-        <span class="valor">{{ data()._id| uppercase }}</span>
-    </div>
-    <div class="campo">
-        <label>Fecha de solicitud:</label>
-        <span class="valor">{{ data().solicitud?.fechaSolicitud| date:"dd/MM/yyyy" }}</span>
-    </div>
-    <div class="campo">
-        <label>Origen:</label>
-        <span class="valor">{{ data().solicitud?.origen }}</span>
-    </div>
-</section>
+<!-- Cabecera alineada a la derecha (Estilo PDF institucional) -->
+<table class="tabla-cabecera">
+    <tr>
+        <td>Identificador:</td>
+        <td>{{ data()._id | uppercase }}</td>
+    </tr>
+    <tr>
+        <td>Fecha de solicitud:</td>
+        <td>{{ data().solicitud?.fechaSolicitud | date:"dd/MM/yyyy" }}</td>
+    </tr>
+    <tr>
+        <td>Origen:</td>
+        <td>{{ data().solicitud?.origen | uppercase }}</td>
+    </tr>
+</table>
 
 <!-- 1. DATOS DEL SOLICITANTE -->
 <section class="seccion">
-    <h2>1. DATOS DEL SOLICITANTE</h2>
+    <h2>DATOS DEL SOLICITANTE</h2>
     <div class="datos-generales">
-        <div class="campo">
-            <label>Nombre completo:</label>
-            <span class="valor">{{ data().solicitud?.solicitante | uppercase }}</span>
+        <!-- Fila 1: Nombre (grande) + Documento (pequeño) -->
+        <div class="fila-solicitante">
+            <div class="campo col-grande">
+                <label>Nombre completo:</label>
+                <span class="valor">{{ data().solicitud?.solicitante | uppercase }}</span>
+            </div>
+            <div class="campo col-pequena">
+                <label>Documento de identidad:</label>
+                <span class="valor">{{ data().solicitud?.documentoIdentidad | uppercase }}</span>
+            </div>
         </div>
-        <div class="campo">
-            <label>Documento de identidad:</label>
-            <!-- Nota: Si usas `by_alias=True` en FastAPI, el campo será documentoIdentidad -->
-            <span class="valor">{{ data().solicitud?.documentoIdentidad | uppercase }}</span>
-        </div>
-        <div class="campo">
-            <label>Teléfono:</label>
-            <span class="valor">{{ data().solicitud?.telefono }}</span>
-        </div>
-        <div class="campo">
-            <label>Correo electrónico:</label>
-            <span class="valor">{{ data().solicitud?.email | lowercase }}</span>
+
+        <!-- Fila 2: Teléfono (pequeño) + Correo (grande) -->
+        <div class="fila-solicitante">
+            <div class="campo col-pequena">
+                <label>Teléfono:</label>
+                <span class="valor">{{ data().solicitud?.telefono }}</span>
+            </div>
+            <div class="campo col-grande">
+                <label>Correo electrónico:</label>
+                <span class="valor">{{ data().solicitud?.email | lowercase }}</span>
+            </div>
         </div>
     </div>
 </section>
 
 <!-- 2. UBICACIÓN GEOGRÁFICA -->
 <section class="seccion">
-    <h2>2. UBICACIÓN GEOGRÁFICA</h2>
-    <div class="datos-generales">
+    <h2>UBICACIÓN</h2>
+    <div class="datos-generales ubicacion-grid">
+        <!-- Fila 1: Estado, Municipio, Parroquia (equitativo) -->
         <div class="campo">
-            <label>ESTADO:</label>
-            <span class="valor">{{ "UBICACIÓN GRÁFICA" }}</span>
+            <label>Estado:</label>
+            <span class="valor">{{ data().solicitud?.estado || "UBICACIÓN GRÁFICA" | uppercase }}</span>
         </div>
         <div class="campo">
-            <label>MUNICIPIO:</label>
-            <span class="valor">{{ "MUNICIPIO" }}</span>
+            <label>Municipio:</label>
+            <span class="valor">{{ data().solicitud?.municipio || "MUNICIPIO" | uppercase }}</span>
         </div>
         <div class="campo">
-            <label>PARROQUIA:</label>
-            <span class="valor">{{ "PARROQUIA" }}</span>
+            <label>Parroquia:</label>
+            <span class="valor">{{ data().solicitud?.parroquia || "PARROQUIA" | uppercase }}</span>
         </div>
+
+        <!-- Fila 2: Dirección (ancho completo) -->
         <div class="campo campo-completo">
-            <label>DIRECCIÓN EXACTA / UBICACIÓN:</label>
-            <span class="valor">{{ "DIRECCIÓN" }}</span>
+            <label>Dirección:</label>
+            <span class="valor">{{ data().solicitud?.ubicacion || "DIRECCIÓN" | uppercase }}</span>
         </div>
     </div>
 </section>
 
 <!-- 3. CARACTERÍSTICAS DEL INMUEBLE -->
 <section class="seccion">
-    <h2>3. CARACTERÍSTICAS DEL INMUEBLE</h2>
+    <h2>CARACTERÍSTICAS DEL INMUEBLE</h2>
     <div class="datos-generales">
-        <div class="campo campo-completo">
-            <label>TIPO DE INMUEBLE:</label>
-            <span class="valor">{{ "TIPO DE INMUEBLE" }}</span>
+        @switch (data().solicitud?.tipoInmueble?.trim()?.toLowerCase()) {
+        @case ("casa") {
+        <!-- Fila 1: Tipo (pequeño) + Nombre/Nro Casa (grande) -->
+        <div class="inmueble-fila fila-casa">
+            <div class="campo">
+                <label>Tipo de inmueble:</label>
+                <span class="valor">{{ data().solicitud?.tipoInmueble | uppercase }}</span>
+            </div>
+            <div class="campo">
+                <label>Nombre o número de la casa:</label>
+                <span class="valor">{{ data().solicitud?.detalleInmueble1 | uppercase }}</span>
+            </div>
         </div>
-        <div class="campo">
-            <label>DETALLE 1:</label>
-            <span class="valor">{{ "DETALLE 1" }}</span>
+        }
+        @case ("apartamento") {
+        <!-- Fila 1: Tipo + Edificio (grande) + Piso -->
+        <div class="inmueble-fila fila-apto">
+            <div class="campo">
+                <label>Tipo de inmueble:</label>
+                <span class="valor">{{ data().solicitud?.tipoInmueble | uppercase }}</span>
+            </div>
+            <div class="campo">
+                <label>Nombre del edificio:</label>
+                <span class="valor">{{ data().solicitud?.detalleInmueble1 | uppercase }}</span>
+            </div>
+            <div class="campo">
+                <label>Piso:</label>
+                <span class="valor">{{ data().solicitud?.detalleInmueble3 | uppercase }}</span>
+            </div>
         </div>
-        <div class="campo">
-            <label>DETALLE 2:</label>
-            <span class="valor">{{ "DETALLE 2" }}</span>
+        }
+        @case ("local comercial") {
+        <!-- Fila 1: Tipo (pequeño) + Negocio (grande) + Local (mediano) -->
+        <div class="inmueble-fila fila-local">
+            <div class="campo">
+                <label>Tipo de inmueble:</label>
+                <span class="valor">{{ data().solicitud?.tipoInmueble | uppercase }}</span>
+            </div>
+            <div class="campo">
+                <label>Nombre del negocio o razón social:</label>
+                <span class="valor">{{ data().solicitud?.detalleInmueble1 | uppercase }}</span>
+            </div>
+            <div class="campo">
+                <label>Local:</label>
+                <span class="valor">{{ data().solicitud?.detalleInmueble2 | uppercase }}</span>
+            </div>
         </div>
-        <div class="campo">
-            <label>DETALLE 3:</label>
-            <span class="valor">{{ "DETALLE 3" }}</span>
+        }
+        }
+        <!-- Fila 2: Referencia (ancho completo) -->
+        <div class="inmueble-fila fila-completa">
+            <div class="campo">
+                <label>Punto de referencia:</label>
+                <span class="valor">{{ data().solicitud?.referenciaInmueble | uppercase }}</span>
+            </div>
         </div>
-        <div class="campo campo-completo">
-            <label>REFERENCIA ADICIONAL:</label>
-            <span class="valor">{{ "REFERENCIA ADICIONAL" }}</span>
-        </div>
-    </div>
-</section>
-
-<!-- Firmas para impresión -->
-<section class="seccion-firmas">
-    <div class="firmas">
-        <div class="linea-firma"></div>
-        <span class="titulo-firma">Firma del Solicitante</span>
-    </div>
-    <div class="firmas">
-        <div class="linea-firma"></div>
-        <span class="titulo-firma">Firma del Responsable</span>
-    </div>
-    <div class="firmas">
-        <div class="linea-firma"></div>
-        <span class="titulo-firma">Sello Institucional</span>
     </div>
 </section>

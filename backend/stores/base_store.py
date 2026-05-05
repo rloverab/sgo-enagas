@@ -87,7 +87,7 @@ class BaseStore:  # CRUD común
             **params
     ):
         await self._get_db()
-        self._db.f
+        # self._db.f
 
         loop = asyncio.get_running_loop()
 

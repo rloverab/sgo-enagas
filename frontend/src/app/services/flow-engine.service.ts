@@ -13,6 +13,7 @@ import { GestionLogisticaComponent } from '../components/oas/gestion-logistica/g
 import { PhFichaTecnicaFormComponent } from '../components/gau/ph-ficha-tecnica-form/ph-ficha-tecnica-form.component';
 import { UserResponse } from './auth/auth.service';
 import { PhFichaTecnicaDisplayComponent } from '../components/gau/ph-ficha-tecnica-display/ph-ficha-tecnica-display.component';
+import { PhEvaluarSolicitudComponent } from '../components/gau/ph-evaluar-solicitud/ph-evaluar-solicitud.component';
 
 @Injectable({
   providedIn: 'root'
@@ -161,12 +162,18 @@ export class FlowEngineService {
       switch (currentStep.id) {
         // case 'SOLICITUD':
         case 'EVALUACION_SOLICITUD':
-          component = ConfirmDialogComponent;
-          data.title = 'Confirmación';
-          data.cancelText = 'Rechazar';
-          data.confirmText = 'Aprobar';
-          data.message = `<p>${data.message}</p>`;
-          data.message += `<p>Solicitud: <u>${processExtract._id?.toUpperCase()}</u></p>`
+          // component = ConfirmDialogComponent;
+          component = PhEvaluarSolicitudComponent;
+          data.title = currentStep.action;
+          data.otherData = {
+            processExtract: processExtract,
+            currentStep: currentStep
+
+          };
+          data.cancelText = 'Cancelar';
+          data.confirmText = 'Confirmar';
+          // data.message = `<p>${data.message}</p>`;
+          // data.message += `<p>Solicitud: <u>${processExtract._id?.toUpperCase()}</u></p>`
           break;
         case 'DESIGNACION_PRINCIPAL':
           component = PhDesignarComponent;

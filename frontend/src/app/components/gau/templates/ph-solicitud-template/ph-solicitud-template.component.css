@@ -1,1 +1,152 @@
 @import '../../../../styles/print-pdf.css';
+
+/* ==================== MEJORA PDF: CAMPOS ALINEADOS ==================== */
+/* Aplica esta clase junto a .datos-generales para aislar cambios */
+.campos-pdf-grid .campo {
+    display: grid;
+    grid-template-columns: 145px 1fr;
+    gap: 0 10px;
+    margin-bottom: 6px;
+    align-items: baseline;
+    page-break-inside: avoid;
+}
+
+.campos-pdf-grid label {
+    font-weight: bold;
+    width: auto !important;
+    display: block !important;
+    text-align: right;
+    white-space: nowrap;
+    padding-right: 4px;
+}
+
+.campos-pdf-grid .valor {
+    border-bottom: 1px dotted #000;
+    display: block !important;
+    min-width: 0 !important;
+    padding: 2px 4px;
+    width: 100%;
+}
+
+/* Campos que ocupan todo el ancho (Dirección, Punto de ref, etc.) */
+.campos-pdf-grid .campo-completo {
+    grid-template-columns: 1fr !important;
+}
+.campos-pdf-grid .campo-completo label {
+    text-align: left !important;
+    margin-bottom: 2px;
+}
+
+/* Tabla de cabecera (Identificador/Fecha/Origen) estilo PDF institucional */
+.tabla-cabecera {
+    margin-left: auto;
+    width: auto;
+    border-collapse: collapse;
+    font-size: 8pt;
+    margin-bottom: 12px;
+}
+.tabla-cabecera td {
+    padding: 2px 5px;
+    border: none !important;
+}
+.tabla-cabecera td:first-child {
+    font-weight: bold;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* ==================== FILAS COMPACTAS (Solicitante) ==================== */
+.fila-solicitante {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 6px;
+    align-items: baseline;
+    page-break-inside: avoid; /* Evita que la fila se parta entre páginas */
+}
+
+.fila-solicitante .campo {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 0;
+}
+
+.fila-solicitante .col-grande { flex: 2.2; }
+.fila-solicitante .col-pequena { flex: 1; }
+
+/* Overrides seguros para este bloque únicamente */
+.fila-solicitante label {
+    width: auto !important;
+    margin-right: 4px;
+    white-space: nowrap;
+}
+
+.fila-solicitante .valor {
+    min-width: 0 !important; /* Elimina el forzamiento de 280px */
+    flex: 1; /* Ocupa exactamente el espacio disponible */
+}
+
+/* ==================== UBICACIÓN: 3 COLUMNAS + DIRECCIÓN ==================== */
+.ubicacion-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales */
+    gap: 6px 12px;
+    page-break-inside: avoid; /* Evita cortes entre páginas */
+}
+
+.ubicacion-grid .campo {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 0;
+}
+
+.ubicacion-grid .campo-completo {
+    grid-column: 1 / -1; /* Ocupa las 3 columnas (ancho completo) */
+}
+
+/* Overrides seguros para este bloque */
+.ubicacion-grid label {
+    width: auto !important;
+    margin-right: 4px;
+    white-space: nowrap;
+}
+
+.ubicacion-grid .valor {
+    min-width: 0 !important; /* Elimina el forzamiento de 280px */
+    flex: 1; /* Se estira solo hasta donde llega el texto */
+}
+
+/* ==================== INMUEBLE: LAYOUTS CONDICIONALES ==================== */
+.inmueble-fila {
+    display: grid;
+    gap: 0 12px; /* Espacio horizontal entre columnas */
+    margin-bottom: 6px;
+    align-items: baseline;
+    page-break-inside: avoid; /* Evita cortes entre páginas */
+}
+
+.inmueble-fila .campo {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 0 !important; /* Override seguro a .datos-generales .campo */
+}
+
+.inmueble-fila label {
+    width: auto !important; /* Override a width: 100px global */
+    margin-right: 4px;
+    white-space: nowrap;
+}
+
+.inmueble-fila .valor {
+    min-width: 0 !important; /* Override a min-width: 280px global */
+    flex: 1; /* Ocupa el espacio restante en su columna grid */
+}
+
+/* Proporciones exactas por tipo de inmueble */
+.fila-casa  { grid-template-columns: 1fr 3fr; }      /* Tipo pequeño, Nombre grande */
+.fila-apto  { grid-template-columns: 1fr 4fr 1fr; }   /* Tipo pequeño, Edificio grande, Piso pequeño */
+.fila-local { grid-template-columns: 1fr 5fr 1.5fr; } /* Tipo pequeño, Negocio grande, Local mediano */
+
+/* Fila completa para Punto de Referencia */
+.fila-completa {
+    grid-template-columns: 1fr !important;
+}

@@ -18,7 +18,7 @@ router = APIRouter(
 async def get_datetime(
     # current_user: dict = Depends(get_current_user),
 ):
-    return datetime.now().isoformat()
+    return datetime.now().isoformat(timespec="seconds")
 
 @router.get(
         path="/timestamp",

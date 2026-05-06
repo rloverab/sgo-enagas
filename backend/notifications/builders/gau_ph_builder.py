@@ -1,5 +1,6 @@
 from datetime import datetime
 
+from backend.models.gau.ph_activity_model import Solicitud
 from backend.models.notifications.config_model import Config
 from backend.stores.activity_store import activity_store
 from backend.stores.user_store import user_store
@@ -79,27 +80,63 @@ class GauPhBuilder:
         return config
     
     @staticmethod
-    async def build_solicitante_aprobacion(data: dict) -> Config:
+    async def build_evalucion_solicitud(data: dict) -> Config:
         """
         Notifica al solicitante que su solicitud de Prueba de Hermeticidad fue APROBADA.
         """
         id_solicitud: str = data.get("_id", "ID_SOLICITUD")        
-        activity = await activity_store.get_activity(doc_id=id_solicitud)
-        solicitud = activity.get("solicitud", {})
+        activity = await activity_store.get_activity(doc_id=id_solicitud, fields=["_id", "solicitud", "currentStepId"])
+        solicitud: Solicitud = Solicitud.model_validate(activity.get("solicitud", {}))
+        currentStepId: str = str(activity.get("currentStepId", ""))
+        print(currentStepId)
+
+        if currentStepId == "DESIGNACION_PRINCIPAL": # Aprobado
+            template="gau_ph_solicitante_aprobacion"
+            subject=f"✅ Solicitud APROBADA - Prueba de Hermeticidad {id_solicitud.upper()}"
+            fecha_iso = solicitud.fecha_aprobacion or datetime.now().isoformat()
+            fecha_fmt = datetime.fromisoformat(fecha_iso).strftime("%d/%m/%Y")
+
+            # Construir ubicación legible
+            estado: str = solicitud.estado or "ESTADO"
+            municipio: str = solicitud.municipio or "MUNICIPIO"
+            parroquia: str = solicitud.parroquia or "PARROQUIA"
+            ubicacion: str = solicitud.ubicacion or "UBICACION"
+            detalle_inmueble_1: str | None = solicitud.detalle_inmueble_1
+            detalle_inmueble_2: str | None = solicitud.detalle_inmueble_2
+            detalle_inmueble_3: str | None = solicitud.detalle_inmueble_3
+            referencia_inmueble: str | None = solicitud.referencia_inmueble
+
+            if detalle_inmueble_1:
+                ubicacion = f"{ubicacion}. {detalle_inmueble_1}"
+            
+            if detalle_inmueble_2:
+                ubicacion = f"{ubicacion}. {detalle_inmueble_2}"
+
+            if detalle_inmueble_3:
+                ubicacion = f"{ubicacion}. {detalle_inmueble_3}"
+
+            if referencia_inmueble:
+                ubicacion = f"{ubicacion}. Punto de referencia: {referencia_inmueble}"
+            
+            ubicacion = f"{estado}. {municipio}. {parroquia}. {ubicacion}".strip().upper()
+        else: # Reprobado
+            pass
+
+
         
         # Formatear fechas
-        fecha_iso = data.get("fecha_aprobacion") or datetime.now().isoformat()
+        fecha_iso = solicitud.fecha_aprobacion or datetime.now().isoformat()
         fecha_fmt = datetime.fromisoformat(fecha_iso).strftime("%d/%m/%Y")
         
         # Construir ubicación legible
-        estado: str = solicitud.get("estado", "ESTADO")
-        municipio: str = solicitud.get("municipio", "MUNICIPIO")
-        parroquia: str = solicitud.get("parroquia", "PARROQUIA")
-        ubicacion: str = solicitud.get("ubicacion", "UBICACION")
-        detalle_inmueble_1: str | None = solicitud.get("detalleInmueble1", None)
-        detalle_inmueble_2: str | None = solicitud.get("detalleInmueble2", None)
-        detalle_inmueble_3: str | None = solicitud.get("detalleInmueble3", None)
-        referencia_inmueble: str | None = solicitud.get("referenciaInmueble", None)
+        estado: str = solicitud.estado or "ESTADO"
+        municipio: str = solicitud.municipio or "MUNICIPIO"
+        parroquia: str = solicitud.parroquia or "PARROQUIA"
+        ubicacion: str = solicitud.ubicacion or "UBICACION"
+        detalle_inmueble_1: str | None = solicitud.detalle_inmueble_1
+        detalle_inmueble_2: str | None = solicitud.detalle_inmueble_2
+        detalle_inmueble_3: str | None = solicitud.detalle_inmueble_3
+        referencia_inmueble: str | None = solicitud.referencia_inmueble
 
         if detalle_inmueble_1:
             ubicacion = f"{ubicacion}. {detalle_inmueble_1}"
@@ -124,8 +161,8 @@ class GauPhBuilder:
         }
         
         return Config(
-            template="gau_ph_solicitante_aprobacion",
-            subject=f"✅ Solicitud APROBADA - Prueba de Hermeticidad {id_solicitud.upper()}",
+            template=template,
+            subject=subject,
             to=solicitud.get("email", "").lower(),
             context=context
         )

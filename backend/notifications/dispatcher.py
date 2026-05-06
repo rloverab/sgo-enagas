@@ -20,8 +20,8 @@ STEP_HANDLERS = {
     "GAU_PH_REGISTRO_SOLICITUD_RECORDATORIO": [
         GauPhBuilder.build_gerente_registro_solicitud
     ],
-    "GAU_PH_SOLICITANTE_APROBACION": [
-        GauPhBuilder.build_solicitante_aprobacion
+    "GAU_PH_EVALUACION_SOLICITUD": [
+        GauPhBuilder.build_evalucion_solicitud
     ]
 }
 

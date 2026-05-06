@@ -8,7 +8,7 @@ import { DatePipe, LowerCasePipe, UpperCasePipe } from '@angular/common';
     UpperCasePipe,
     DatePipe,
     LowerCasePipe
-  ],
+],
   templateUrl: './ph-solicitud-template.component.html',
   styleUrl: './ph-solicitud-template.component.css'
 })

@@ -33,6 +33,7 @@ from backend.api.activities_router import router as router_activities
 from backend.auth.router import router as router_auth
 from backend.api.users_router import router as router_users
 from backend.api.notifications_router import router as router_notifications
+from backend.api.server_router import router as router_server
 
 app.include_router(router=router_forms)
 app.include_router(router=router_activities)
@@ -40,3 +41,4 @@ app.include_router(router=router_activities)
 app.include_router(router=router_auth)
 app.include_router(router=router_users)
 app.include_router(router=router_notifications)
+app.include_router(router=router_server)

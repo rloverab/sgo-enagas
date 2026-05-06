@@ -23,8 +23,8 @@ class Solicitud(BaseModel):
     detalle_inmueble_2: str | None = Field(alias="detalleInmueble2", default=None)
     detalle_inmueble_3: str | None = Field(alias="detalleInmueble3", default=None)
     referencia_inmueble: str | None = Field(alias="referenciaInmueble", default=None)
-    fecha_solicitud: str = Field(default_factory=lambda: datetime.now().isoformat())
-    fecha_aprobacion: str | None = None
+    fecha_solicitud: str = Field(alias="fechaSolicitud", default_factory=lambda: datetime.now().isoformat())
+    fecha_aprobacion: str | None = Field(alias="fechaAprobacion", default=None)
 
     @field_validator("fecha_aprobacion", mode="before")
     @classmethod

@@ -43,12 +43,20 @@ export class FlowEngineService {
   getNextById(currentStep: Step, selection: string): string | undefined {
     const { transitions, isDecision } = currentStep
 
-    if (!isDecision) {
-      return transitions["main"] ?? null;
-    } else {
-      return transitions[selection] ?? null
+    const transition: string | null = transitions[selection] ?? null
+
+    if (transition == null) {
       throw new Error(`Selección requerida inválida (${selection}) para paso condicional '${currentStep.id}'`);
     }
+
+    return transition
+
+    // if (!isDecision) {
+    //   return transitions["main"] ?? null;
+    // } else {
+    //   return transitions[selection] ?? null
+    //   throw new Error(`Selección requerida inválida (${selection}) para paso condicional '${currentStep.id}'`);
+    // }
   }
 
   // Navigación

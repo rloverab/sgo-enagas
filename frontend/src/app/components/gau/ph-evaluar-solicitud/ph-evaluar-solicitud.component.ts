@@ -42,7 +42,7 @@ export class PhEvaluarSolicitudComponent {
 
   form = new FormGroup({
     seleccion: new FormControl(null, [Validators.required]),
-    motivo: new FormControl({ value: null, disabled: true }, [Validators.required])
+    motivo: new FormControl({ value: "", disabled: true }, [Validators.required])
   })
 
 
@@ -76,16 +76,15 @@ export class PhEvaluarSolicitudComponent {
     let record: Record<string, any> = {}
     
     if (seleccion) {
-      // if (seleccion == "alt1") {
-        
-      // }
       let solicitud: Record<string, any> = { ...this.gauPh.solicitud }
       record["solicitud"] = solicitud
 
       this.apiService.getServerTime()
         .then(dt => {
           const fechaAprobacion = dt
+          const motivoRechazo = this.form.get("motivo")?.value          
           let solicitud: Record<string, any> = { ...this.gauPh.solicitud, fechaAprobacion }
+          solicitud["motivoRechazo"] = motivoRechazo
           record = { ...this.processExtract, solicitud }
           this.apiService.updateActivity(record)
             .then(() => {

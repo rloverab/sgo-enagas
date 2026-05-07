@@ -12,9 +12,7 @@ from backend.stores.base_store import BaseStore
 class ActivityStore(BaseStore):
     async def get_activity(self, doc_id: str, fields: list[str] | None = None):
         """Obtener actividad por identificador"""
-        print(fields)
         try:
-            # doc = await self.get(doc_id=doc_id)
             results = await self.find(
                 selector={"_id": doc_id},
                 fields=fields

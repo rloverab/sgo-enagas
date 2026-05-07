@@ -29,6 +29,7 @@ export interface Solicitud {
 export interface PersonalDesignado {
     lideres: UserResponse[]
     apoyo: UserResponse[]
+    fechaDesignacion?: Date;
 }
 
 export interface ListaChequeoPrueba {
@@ -69,12 +70,19 @@ export interface PruebaHermeticidad {
     pruebaHermeticidad: Prueba;
 }
 
+export interface Programacion {
+    fechaHoraLoca?: string;
+    medioContacto?: string;
+    observaciones?: string;
+}
+
 export interface GauPH extends BaseDocument {
     metadata?: Metadata;
     solicitud?: Solicitud;
 
     personalGau?: PersonalDesignado;
     personalGo?: PersonalDesignado;
+    programacion?: Programacion;
     pruebaHermeticidad?: PruebaHermeticidad;
     logs?: Log[];    
     steps?: Step[];    

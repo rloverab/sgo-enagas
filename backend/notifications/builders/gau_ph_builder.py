@@ -1,6 +1,7 @@
 from datetime import datetime
 
-from backend.models.gau.ph_activity_model import Solicitud
+from backend.auth.schemas import UserResponse
+from backend.models.gau.ph_activity_model import PersonalDesignado, Solicitud
 from backend.models.notifications.config_model import Config
 from backend.stores.activity_store import activity_store
 from backend.stores.user_store import user_store
@@ -86,10 +87,8 @@ class GauPhBuilder:
         """
         id_solicitud: str = data.get("_id", "ID_SOLICITUD")        
         activity = await activity_store.get_activity(doc_id=id_solicitud, fields=["_id", "solicitud", "currentStepId"])
-        solicitud: Solicitud = Solicitud.model_validate(activity.get("solicitud", {}))
-        
-        currentStepId: str = str(activity.get("currentStepId", ""))
-        print(currentStepId)
+        solicitud: Solicitud = Solicitud.model_validate(activity.get("solicitud", {}))        
+        currentStepId: str = str(activity.get("currentStepId", ""))                
         fecha_iso = solicitud.fecha_evaluacion or datetime.now().isoformat()
         fecha_fmt = datetime.fromisoformat(fecha_iso).strftime("%d/%m/%Y")
 
@@ -143,5 +142,160 @@ class GauPhBuilder:
             template=template,
             subject=subject,
             to=solicitud.email.lower(),
+            context=context
+        )
+
+    @staticmethod
+    async def build_designacion_principal(data: dict) -> Config:
+        """
+        Notifica al personal seleccionado para la aplicación de la prueba de hermeticidad.
+        """
+        template = "gau_ph_designacion_tecnico"
+        personal = "personalGau"
+        return await GauPhBuilder._build_designacion(data=data, template=template, personal=personal)
+    
+    @staticmethod
+    async def build_designacion_operaciones(data: dict) -> Config:
+        """
+        Notifica al personal seleccionado para la aplicación de la prueba de hermeticidad.
+        """
+        template = "gau_ph_designacion_tecnico"
+        personal = "personalGo"
+        return await GauPhBuilder._build_designacion(data=data, template=template, personal=personal)
+    
+    @staticmethod
+    async def build_evaluacion_complejidad(data: dict) -> Config:
+        """
+        Notifica a la Gerencia de Operaciones cuando la evaluación técnica 
+        determina que se requiere su personal para asistir en la prueba.
+        """
+        identificador: str = data.get("_id", "N/A")
+        template="gau_ph_evaluacion_complejidad"
+        subject=f"📊 Requiere apoyo Gerencia de Operaciones - {identificador.upper()}"
+        activity: dict = await activity_store.get_activity(doc_id=identificador, fields=["_id", "solicitud"])
+        gerentes: list[UserResponse] = await user_store.get_users(department="Gerencia de Operaciones",position="Gerente")
+        to = [gerente.email.lower() for gerente in gerentes]
+
+        solicitud = Solicitud.model_validate(activity.get("solicitud",{}))        
+
+        # Ubicación limpia y unificada
+        ubicacion = GauPhBuilder._get_ubicacion(solicitud=solicitud)
+
+        context = {
+            "identificador": identificador.upper(),
+            "ubicacion": ubicacion
+            # "nivel_complejidad": evaluacion.get("nivel_complejidad", "PENDIENTE").upper(),
+            # "justificacion": evaluacion.get("justificacion_tecnica", "Se requiere soporte especializado por condiciones técnicas o logísticas del sistema."),
+            # "enlace_detalle": f"{settings.FRONTEND_URL}/actividades/ph/{payload.get('_id')}/designacion-ops" if settings.FRONTEND_URL else None
+        }
+
+        return Config(
+            template=template,
+            subject=subject,
+            to=to,
+            context=context
+        )
+    
+    @staticmethod
+    def build_gau_ph_contacto_solicitante(data: dict):
+        """
+        Notifica al solicitante que el proceso ha entrado en fase de programación.
+        El técnico asignado lo contactará para acordar fecha y hora.
+        """
+        solicitud = data.get("solicitud", {})
+        
+        # Ubicación unificada y en mayúsculas
+        ubicacion = f"{solicitud.get('estado', '')}. {solicitud.get('municipio', '')}. {solicitud.get('parroquia', '')}. {solicitud.get('ubicacion', '')}".strip('. ').upper()
+        
+        context = {
+            "identificador": data.get("_id", "N/A").upper(),
+            "ubicacion": ubicacion,
+            # "enlace_seguimiento": f"{settings.FRONTEND_URL}/tramites/{data.get('_id')}" if settings.FRONTEND_URL else None
+        }
+        
+        return Config(
+            template="gau_ph_contacto_solicitante",
+            subject=f" Coordinación de fecha y hora - {data.get('_id', 'N/A').upper()}",
+            to=solicitud.get("email", "").lower(),
+            context=context
+        )
+
+    # FUNCIONES AUXILIARES
+    
+    @staticmethod
+    def _get_ubicacion(solicitud: Solicitud) -> str:
+        estado: str = solicitud.estado or "ESTADO"
+        municipio: str = solicitud.municipio or "MUNICIPIO"
+        parroquia: str = solicitud.parroquia or "PARROQUIA"
+        ubicacion: str = solicitud.ubicacion or "UBICACION"
+        detalle_inmueble_1: str | None = solicitud.detalle_inmueble_1
+        detalle_inmueble_2: str | None = solicitud.detalle_inmueble_2
+        detalle_inmueble_3: str | None = solicitud.detalle_inmueble_3
+        referencia_inmueble: str | None = solicitud.referencia_inmueble
+
+        if detalle_inmueble_1:
+            ubicacion = f"{ubicacion}. {detalle_inmueble_1}"
+        
+        if detalle_inmueble_2:
+            ubicacion = f"{ubicacion}. {detalle_inmueble_2}"
+
+        if detalle_inmueble_3:
+            ubicacion = f"{ubicacion}. {detalle_inmueble_3}"
+
+        if referencia_inmueble:
+            ubicacion = f"{ubicacion}. Punto de referencia: {referencia_inmueble}"
+        
+        ubicacion = f"{estado}. {municipio}. {parroquia}. {ubicacion}".strip().upper()
+        return ubicacion
+    
+    @staticmethod 
+    async def _build_designacion(data: dict, template: str, personal: str) -> Config:
+        id_actividad: str = data.get("_id", "ID_ACTIVIDAD")
+        subject=f"🔔 Asignación de Personal Técnico - Prueba de Hermeticidad {id_actividad.upper()}"
+        activity: dict = await activity_store.get_activity(doc_id=id_actividad, fields=["_id", "solicitud", personal])
+        solicitud: Solicitud = Solicitud.model_validate(activity.get("solicitud", {}))
+        personalDesignado: PersonalDesignado = PersonalDesignado.model_validate(activity.get(personal, {}))
+        fecha_designacion = datetime.fromisoformat(personalDesignado.fecha_designacion).strftime("%d/%m/%Y")
+
+        # Construir ubicación legible
+        estado: str = solicitud.estado or "ESTADO"
+        municipio: str = solicitud.municipio or "MUNICIPIO"
+        parroquia: str = solicitud.parroquia or "PARROQUIA"
+        ubicacion: str = solicitud.ubicacion or "UBICACION"
+        detalle_inmueble_1: str | None = solicitud.detalle_inmueble_1
+        detalle_inmueble_2: str | None = solicitud.detalle_inmueble_2
+        detalle_inmueble_3: str | None = solicitud.detalle_inmueble_3
+        referencia_inmueble: str | None = solicitud.referencia_inmueble
+
+        if detalle_inmueble_1:
+            ubicacion = f"{ubicacion}. {detalle_inmueble_1}"
+        
+        if detalle_inmueble_2:
+            ubicacion = f"{ubicacion}. {detalle_inmueble_2}"
+
+        if detalle_inmueble_3:
+            ubicacion = f"{ubicacion}. {detalle_inmueble_3}"
+
+        if referencia_inmueble:
+            ubicacion = f"{ubicacion}. Punto de referencia: {referencia_inmueble}"
+        
+        ubicacion = f"{estado}. {municipio}. {parroquia}. {ubicacion}".strip().upper()
+        lideres = [f"{lider.name_1.upper()} {lider.last_name_1.upper()}" for lider in personalDesignado.lideres]
+        apoyo = [f"{apoyo.name_1.upper()} {apoyo.last_name_1.upper()}" for apoyo in personalDesignado.apoyo]
+        equipo_tecnico = lideres + apoyo
+        email_lideres = [lider.email.lower() for lider in personalDesignado.lideres]
+        email_apoyo = [apoyo.email.lower() for apoyo in personalDesignado.apoyo]
+        to = email_lideres + email_apoyo
+        context = {
+            "id_actividad": id_actividad,            
+            "fecha_designacion": fecha_designacion,
+            "ubicacion": ubicacion,        
+            "equipo_tecnico": ", ".join(equipo_tecnico)
+        }
+
+        return Config(
+            template=template,
+            subject=subject,
+            to=to,
             context=context
         )

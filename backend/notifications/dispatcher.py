@@ -22,7 +22,20 @@ STEP_HANDLERS = {
     ],
     "GAU_PH_EVALUACION_SOLICITUD": [
         GauPhBuilder.build_evalucion_solicitud
+    ],
+    "GAU_PH_DESIGNACION_PRINCIPAL": [
+        GauPhBuilder.build_designacion_principal
+    ],
+    "GAU_PH_DESIGNACION_OPERACIONES": [
+        GauPhBuilder.build_designacion_operaciones
+    ],
+    "GAU_PH_EVALUACION_COMPLEJIDAD": [
+        GauPhBuilder.build_evaluacion_complejidad
+    ],
+    "GAU_PH_CONTACTO_SOLICITANTE": [
+        GauPhBuilder.build_gau_ph_contacto_solicitante
     ]
+
 }
 
 async def send_notification(step_name: str, payload: dict, banner_path: str | None = None) -> bool:

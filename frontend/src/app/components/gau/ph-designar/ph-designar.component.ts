@@ -22,7 +22,7 @@ import { Step } from '../../../interfaces/step_v2';
     MatFormFieldModule,
     MatSelectModule
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush,  
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './ph-designar.component.html',
   styleUrl: './ph-designar.component.css'
 })
@@ -35,7 +35,7 @@ export class PhDesignarComponent {
   leaders?: UserResponse[]
   supporters?: UserResponse[]
   users?: UserResponse[]
-  
+
   form: FormGroup = new FormGroup({
     leaders: new FormControl(null, [Validators.required]),
     supporters: new FormControl([], [Validators.required])
@@ -44,37 +44,75 @@ export class PhDesignarComponent {
 
   onSubmit() {
     let key = "";
-    let record = {...this.processExtract}
+    let record = { ...this.processExtract }
+    let fd = ""
 
-    switch (this.currentStep.id) {
-      case 'DESIGNACION_PRINCIPAL':
-        key = "personalGau"
-        record[key] = {
-          lideres: [this.form.get('leaders')?.value],
-          apoyo: this.form.get('supporters')?.value
-        }
-        break;
-      case 'DESIGNACION_OPERACIONES':
-        key = "personalGo"
-        record[key] = {
-          apoyo: this.form.get('supporters')?.value
-        }
-        break;
-      default:
-        this.dialogRef.close(undefined);
-        return
-    }
+    this.apiService.getServerTime().then(serverTime => {
+      switch (this.currentStep.id) {
+        case 'GAU_PH_DESIGNACION_PRINCIPAL':
+          key = "personalGau"
+          record[key] = {
+            lideres: [this.form.get('leaders')?.value],
+            apoyo: this.form.get('supporters')?.value,
+            fechaDesignacion: serverTime
+          }
+          break;
+        case 'GAU_PH_DESIGNACION_OPERACIONES':
+          key = "personalGo"
+          record[key] = {
+            apoyo: this.form.get('supporters')?.value,
+            fechaDesignacion: serverTime
+          }
+          break;
+        default:
+          this.dialogRef.close(undefined);
+          return
+      }
 
-    this.apiService.updateActivity(record)
-      .then(() => {
-        this.confirm('main')
-      })
-      .catch(e => {
-        console.error(e)
-        this.cancel()
-      })
+      this.apiService.updateActivity(record, false)
+        .then(() => {
+          this.confirm('main')
+        })
+        .catch(e => {
+          console.error(e)
+          this.cancel()
+        })
 
-    this.confirm('main')
+      this.confirm('main')
+
+    })
+
+    // switch (this.currentStep.id) {
+    //   case 'GAU_PH_DESIGNACION_PRINCIPAL':
+    //     key = "personalGau"
+    //     record[key] = {
+    //       lideres: [this.form.get('leaders')?.value],
+    //       apoyo: this.form.get('supporters')?.value,
+    //       fechaDesignacion: fd
+    //     }
+    //     break;
+    //   case 'GAU_PH_DESIGNACION_OPERACIONES':
+    //     key = "personalGo"
+    //     record[key] = {
+    //       apoyo: this.form.get('supporters')?.value,
+    //       fechaDesignacion: fd
+    //     }
+    //     break;
+    //   default:
+    //     this.dialogRef.close(undefined);
+    //     return
+    // }
+
+    // this.apiService.updateActivity(record, false)
+    //   .then(() => {
+    //     this.confirm('main')
+    //   })
+    //   .catch(e => {
+    //     console.error(e)
+    //     this.cancel()
+    //   })
+
+    // this.confirm('main')
   }
 
   confirm(text: string): void {
@@ -90,7 +128,7 @@ export class PhDesignarComponent {
     const department = this.data.otherData.department;
     const positionLeaders = this.data.otherData.leaders;
     const positionSupporters = this.data.otherData.supporters;
-    
+
     const fieldLeaders = this.form.get("leaders");
     const fieldSupporters = this.form.get("supporters");
 
@@ -117,5 +155,5 @@ export class PhDesignarComponent {
       // fieldLeaders?.clearValidators();
       // fieldLeaders?.updateValueAndValidity();
     }
-  }  
+  }
 }

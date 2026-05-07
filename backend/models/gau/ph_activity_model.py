@@ -35,8 +35,9 @@ class Solicitud(BaseModel):
         return v
 
 class PersonalDesignado(BaseModel):
-    lideres: list[UserResponse] = Field(default=list)
-    apoyo: list[UserResponse] = Field(default=list)
+    lideres: list[UserResponse] = Field(default_factory=list)
+    apoyo: list[UserResponse] = Field(default_factory=list)
+    fecha_designacion: str | None = Field(alias="fechaDesignacion", default_factory=lambda: datetime.now().isoformat(timespec="seconds"))
 
 class EntrevistaTelefono(BaseModel):
     contacto_solicitante: str | None = Field(alias="contactoSolicitante", default=None)
@@ -110,6 +111,11 @@ class PruebaHermeticidad(BaseModel):
     # Prueba de Hermeticidad
     prueba_hermeticidad: Prueba | None = Field(default=None, alias="pruebaHermeticidad")
     # tramos: list[Tramo] = []
+
+class Programacion(BaseModel):
+    fecha_hora_local: str | None = Field(alias="fechaHoraLocal", default=None)
+    medio_contacto: str | None = Field(alias="medioContacto", default=None)
+    observaciones: str | None = None
     
 
 class PhActivity(BaseActivity):
@@ -117,13 +123,14 @@ class PhActivity(BaseActivity):
     entrevista_telefono: EntrevistaTelefono | None = Field(alias="entrevistaTelefono", default=None)
     personal_gau: PersonalDesignado | None = Field(alias="personalGau", default=None)
     personal_go: PersonalDesignado | None = Field(alias="personalGo", default=None)
+    programacion: Programacion | None = Field(default=None)
     check_list: CheckList | None = Field(alias="checkList", default=None)
     prueba_hermeticidad: PruebaHermeticidad | None = Field(alias="pruebaHermeticidad", default=None)
     steps: list[Step] | None = Field(default=None)
     executed_steps: list[ExecutedStep] | None = Field(alias="executedSteps", default=[])
     next_step: Step | None = Field(alias="nextStep", default=None)
     current_step_id: str | None = Field(alias="currentStepId", default=None)
-    prueba_hermeticidad: PruebaHermeticidad | None = Field(alias="pruebaHermeticidad", default=None)
+    prueba_hermeticidad: PruebaHermeticidad | None = Field(alias="pruebaHermeticidad", default=None)    
 
     def model_post_init(self, context):
         self.type = "activity"

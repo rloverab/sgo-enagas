@@ -34,7 +34,6 @@ export class ApiService {
     }));
 
     const apiUrl = `/api/activities/${record["_id"]}${notify ? "?notify=true" : "?notify=false"}`;
-    console.log(apiUrl)
 
     try {
       const observable = this.http.patch<ProcessExtract>(

@@ -4,6 +4,7 @@ import { ProcessExtract } from '../interfaces/process_extract';
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { UserResponse } from './auth/auth.service';
+import { F } from '@angular/cdk/keycodes';
 
 @Injectable({
   providedIn: 'root'
@@ -27,12 +28,13 @@ export class ApiService {
     }
   }
 
-  async updateActivity(record: Record<string, any>): Promise<ProcessExtract> {    
+  async updateActivity(record: Record<string, any>, notify: boolean = false): Promise<ProcessExtract> {    
     const cleanRecord = JSON.parse(JSON.stringify(record, (key, value) => {
       return value === undefined ? null : value;
     }));
 
-    const apiUrl = `/api/activities/${record["_id"]}`;
+    const apiUrl = `/api/activities/${record["_id"]}${notify ? "?notify=true" : "?notify=false"}`;
+    console.log(apiUrl)
 
     try {
       const observable = this.http.patch<ProcessExtract>(

@@ -120,7 +120,7 @@ export class FlowEngineService {
     processExtract.status = Status.IN_PROGRESS;
 
     try {
-      return await this.apiService.updateActivity(processExtract);
+      return this.apiService.updateActivity(processExtract);
     } catch (err: any) {
       throw new Error(`Error al avanzar al paso '${nextStepId}': ${err.message || err}`)
     }

@@ -26,7 +26,7 @@ STEP_HANDLERS = {
 }
 
 async def send_notification(step_name: str, payload: dict, banner_path: str | None = None) -> bool:
-    handlers = STEP_HANDLERS.get(step_name)
+    handlers = STEP_HANDLERS.get(step_name, [])
 
     for handler in handlers:
         if not handler:

@@ -72,14 +72,11 @@ export class PhEvaluarSolicitudComponent {
   }
 
   onSubmit() {
-    console.log("submit")
     const seleccion = this.form.get("seleccion")?.value
-    // let record: Record<string, any> = { ...this.processExtract }
     let record: Record<string, any> = {}
 
     if (seleccion) {
       if (seleccion == "alt1") {
-        // console.log(seleccion)
         let solicitud: Record<string, any> = { ...this.gauPh.solicitud }
         record["solicitud"] = solicitud
 
@@ -88,10 +85,7 @@ export class PhEvaluarSolicitudComponent {
             const fechaAprobacion = dt
             let solicitud: Record<string, any> = { ...this.gauPh.solicitud, fechaAprobacion }
             record = { ...this.processExtract, solicitud }
-            // record["solicitud"]["fechaAprobacion"] = dt
-            // console.log(solicitud["fechaAprobacion"], solicitud["fechaAprobacion"])
-
-            this.apiService.updateActivity(record)
+            this.apiService.updateActivity(record, true)
               .then(() => {
                 this.confirm(seleccion)
               })
@@ -103,12 +97,6 @@ export class PhEvaluarSolicitudComponent {
           })
           .catch(e => console.error(e))
       }
-
-      // console.log(record)
-
-
-
-      // this.confirm('main')
     }
   }
 

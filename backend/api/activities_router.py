@@ -72,17 +72,29 @@ async def get_activities_by_department(
 )    
 async def update_activity(
     doc_id:str, 
-    updates:dict, 
+    updates:dict,
+    notify:bool = Query(default=False),
+    bg_task: BackgroundTasks = None,
     current_user: dict = Depends(get_current_user)
 ):
     try:
-
-        activity = await activity_store.update_activity(
+        updated = await activity_store.update_activity(
             doc_id=doc_id,
             updates=updates
         )
-        # send_notification_email(updated, step_name)
-        return activity
+        data = {"_id": doc_id}
+        last_step_name = updates["executedSteps"][-1]["step"]["id"]
+        print(last_step_name)
+        print(notify)
+
+        if updated[1] and notify and bg_task:
+            notification_service.send_async(
+                bg_tasks=bg_task,
+                step_name=f"GAU_PH_{last_step_name}",
+                payload=data
+            )
+
+        return updated
     except Conflict as error:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT, 

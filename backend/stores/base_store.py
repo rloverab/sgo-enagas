@@ -17,45 +17,29 @@ class BaseStore:  # CRUD común
         return self._db
 
     async def save(self, doc):
-        await self._get_db()
-            
-        loop = asyncio.get_running_loop()
-
-        def _save_sync():
-            try:
-                return self._db.save(doc)
-            except ConflictError:
-                raise Conflict
-            except Exception as e:
-                raise
+        await self._get_db()            
         
-        return await loop.run_in_executor(None, _save_sync)
+        try:
+            return self._db.save(doc)
+        except ConflictError:
+            raise Conflict
+        except Exception as e:
+            raise
     
     async def get(self, doc_id: str):
         await self._get_db()
+        doc = self._db.get(doc_id)
 
-        loop = asyncio.get_running_loop()
-
-        def _get_sync():
-            doc = self._db.get(doc_id)
-
-            if doc is None:
-                raise NotFound
+        if doc is None:
+            raise NotFound
             
-            return doc
-        
-        return await loop.run_in_executor(None, _get_sync)
+        return doc
     
     async def delete(self, doc_id):
         await self._get_db()
 
-        loop = asyncio.get_running_loop()
-
-        def _delete_sync():
-            if not self._db.delete(self.get(doc_id)):
-                raise NotFound
-
-        return await loop.run_in_executor(None, _delete_sync)
+        if not self._db.delete(self.get(doc_id)):
+            raise NotFound
     
     async def view(
             self,
@@ -87,42 +71,35 @@ class BaseStore:  # CRUD común
             **params
     ):
         await self._get_db()
-        # self._db.f
+        view_result = self._db.view(
+            ddoc=ddoc,
+            view=view,
+            partition=partition,
+            conflicts=conflicts,
+            descending=descending,
+            endkey=endkey,
+            endkey_docid=endkey_docid,
+            group=group,
+            group_level=group_level,
+            include_docs=include_docs,
+            attachments=attachments,
+            att_encoding_info=att_encoding_info,
+            inclusive_end=inclusive_end,
+            key=key,
+            keys=keys,
+            limit=limit,
+            reduce=reduce,
+            skip=skip,
+            sort=sort,
+            stable=stable,
+            startkey=startkey,
+            startkey_docid=startkey_docid,
+            update=update,
+            update_seq=update_seq,
+            **params
+        )
 
-        loop = asyncio.get_running_loop()
-
-        def _view_sync():
-            view_result = self._db.view(
-                ddoc=ddoc,
-                view=view,
-                partition=partition,
-                conflicts=conflicts,
-                descending=descending,
-                endkey=endkey,
-                endkey_docid=endkey_docid,
-                group=group,
-                group_level=group_level,
-                include_docs=include_docs,
-                attachments=attachments,
-                att_encoding_info=att_encoding_info,
-                inclusive_end=inclusive_end,
-                key=key,
-                keys=keys,
-                limit=limit,
-                reduce=reduce,
-                skip=skip,
-                sort=sort,
-                stable=stable,
-                startkey=startkey,
-                startkey_docid=startkey_docid,
-                update=update,
-                update_seq=update_seq,
-                **params
-            )
-
-            return view_result.rows
-        
-        return await loop.run_in_executor(None, _view_sync)
+        return view_result.rows
     
     async def find(
         self,

@@ -165,15 +165,6 @@ class ActivityStore(BaseStore):
                 exclude=["rev"]
             )
             created_activity = await self._create_activity(activity)
-            
-            # # Enviar notificación            
-            # if created_activity:
-            #     executed_steps: list[ExecutedStep] = [ExecutedStep.model_validate(es) for es in created_activity.get('executedSteps', [])]
-            #     last_executed_step = executed_steps[-1]
-            #     solicitud: Solicitud = Solicitud.model_validate(created_activity.get("solicitud", {}))
-            #     print(solicitud.model_dump_json(indent=4))
-                
-
             return created_activity
         except:
             raise

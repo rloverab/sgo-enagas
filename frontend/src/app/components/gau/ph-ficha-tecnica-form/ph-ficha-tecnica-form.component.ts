@@ -271,7 +271,7 @@ export class PhFichaTecnicaFormComponent {
     let key = "";
     let record = { ...this.processExtract }
 
-    record["pruabaHermeticidad"] = this.form.getRawValue()
+    record["pruebaHermeticidad"] = this.form.getRawValue()
 
     this.apiService.updateActivity(record)
       .then(() => {

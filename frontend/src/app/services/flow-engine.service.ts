@@ -93,7 +93,8 @@ export class FlowEngineService {
     }
 
     // Caso: fin del proceso
-    if (nextStepId === 'FIN_PROCESO') {
+    // if (nextStepId === 'FIN_PROCESO') {
+    if (nextStepId.includes('FIN_PROCESO')) {
       processExtract.status = Status.COMPLETED;
       processExtract.currentStepId = 'FIN_PROCESO';
       try {
@@ -238,16 +239,16 @@ export class FlowEngineService {
             currentStep: currentStep
           }
           break;
-        case 'GAU_PH_ELABORACION_INFORME':
-          component = PhFichaTecnicaDisplayComponent;
-          width = "800px"
-          data.confirmText = 'Finalizar';
-          data.cancelText = 'Cancelar';
-          data.otherData = {
-            processExtract: processExtract,
-            currentStep: currentStep
-          }
-          break;
+        // case 'GAU_PH_ELABORACION_INFORME':
+        //   component = PhFichaTecnicaDisplayComponent;
+        //   width = "800px"
+        //   data.confirmText = 'Finalizar';
+        //   data.cancelText = 'Cancelar';
+        //   data.otherData = {
+        //     processExtract: processExtract,
+        //     currentStep: currentStep
+        //   }
+        //   break;
         default:
           component = ConfirmDialogComponent
       }

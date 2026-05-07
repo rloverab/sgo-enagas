@@ -1,7 +1,7 @@
 from datetime import datetime
 
 from backend.auth.schemas import UserResponse
-from backend.models.gau.ph_activity_model import PersonalDesignado, Solicitud
+from backend.models.gau.ph_activity_model import PersonalDesignado, Programacion, Solicitud
 from backend.models.notifications.config_model import Config
 from backend.stores.activity_store import activity_store
 from backend.stores.user_store import user_store
@@ -197,26 +197,32 @@ class GauPhBuilder:
         )
     
     @staticmethod
-    def build_gau_ph_contacto_solicitante(data: dict):
+    async def build_gau_ph_contacto_solicitante(data: dict):
         """
         Notifica al solicitante que el proceso ha entrado en fase de programación.
         El técnico asignado lo contactará para acordar fecha y hora.
         """
-        solicitud = data.get("solicitud", {})
-        
+        identificador: str = data.get("_id", "N/A")
+        template="gau_ph_contacto_solicitante"
+        subject=f" Coordinación de fecha y hora - {identificador.upper()}"
+        activity: dict = await activity_store.get_activity(doc_id=identificador, fields=["_id", "solicitud", "programacion"])
+        solicitud = Solicitud.model_validate(activity.get("solicitud", {}))
+        programacion = Programacion.model_validate(activity.get("programacion", {}))
+        fecha_hora = programacion.fecha_hora_local
         # Ubicación unificada y en mayúsculas
-        ubicacion = f"{solicitud.get('estado', '')}. {solicitud.get('municipio', '')}. {solicitud.get('parroquia', '')}. {solicitud.get('ubicacion', '')}".strip('. ').upper()
+        ubicacion = GauPhBuilder._get_ubicacion(solicitud=solicitud)
         
         context = {
-            "identificador": data.get("_id", "N/A").upper(),
+            "identificador": identificador.upper(),
             "ubicacion": ubicacion,
+            "fecha_hora": fecha_hora
             # "enlace_seguimiento": f"{settings.FRONTEND_URL}/tramites/{data.get('_id')}" if settings.FRONTEND_URL else None
         }
         
         return Config(
-            template="gau_ph_contacto_solicitante",
-            subject=f" Coordinación de fecha y hora - {data.get('_id', 'N/A').upper()}",
-            to=solicitud.get("email", "").lower(),
+            template=template,
+            subject=subject,
+            to=solicitud.email.lower(),
             context=context
         )
 

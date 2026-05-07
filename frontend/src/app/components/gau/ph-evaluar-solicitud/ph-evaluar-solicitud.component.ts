@@ -31,7 +31,8 @@ import { MatInputModule } from '@angular/material/input';
   styleUrl: './ph-evaluar-solicitud.component.css',
 })
 export class PhEvaluarSolicitudComponent {
-  readonly dialogRef = inject(MatDialogRef<PhSolicitudTemplateComponent>)
+  // readonly dialogRef = inject(MatDialogRef<PhSolicitudTemplateComponent>)
+  readonly dialogRef = inject(MatDialogRef<PhEvaluarSolicitudComponent>)
   readonly data: DialogData = inject(MAT_DIALOG_DATA);
   readonly processExtract: ProcessExtract = this.data.otherData.processExtract
   readonly currentStep: Step = this.data.otherData.currentStep

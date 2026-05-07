@@ -11,23 +11,23 @@
     <table style="width: 100%; background-color: #f0f7ff; border-left: 4px solid #0056b3; padding: 10px 14px; margin: 15px 0; border-collapse: collapse;">
         <tr><td style="padding: 4px 0;"><b>Identificador:</b> {{ identificador }}</td></tr>
         <tr><td style="padding: 4px 0;"><b>Ubicación:</b> {{ ubicacion }}</td></tr>
-        <tr><td style="padding: 4px 0;"><b>Fecha:</b> {{ fecha_acordada }}</td></tr>
-        <tr><td style="padding: 4px 0;"><b>Hora:</b> {{ hora_acordada }}</td></tr>
+        <tr><td style="padding: 4px 0;"><b>Fecha/Hora:</b> {{ fecha_hora }}</td></tr>
+        <!-- <tr><td style="padding: 4px 0;"><b>Hora:</b> {{ hora_acordada }}</td></tr> -->
     </table>
 
     <!-- Sección Condicional: Datos adicionales recolectados por el técnico -->
-    {% if observaciones %}
+    <!-- {% if observaciones %}
     <p style="margin: 15px 0 5px;"><b>Requerimientos adicionales indicados por el técnico:</b></p>
     <div style="background-color: #fff3cd; border: 1px solid #ffeeba; color: #856404; padding: 12px; margin: 10px 0; border-radius: 4px;">
         {{ observaciones }}
     </div>
-    {% endif %}
+    {% endif %} -->
 
     <!-- Cierre -->
-    <p style="margin: 15px 0 5px;"><b>Recordatorio:</b></p>
+    <!-- <p style="margin: 15px 0 5px;"><b>Recordatorio:</b></p>
     <p style="margin: 0;">Por favor, asegúrese de estar presente en la ubicación indicada a la hora acordada y facilite el acceso al personal técnico para la realización de las pruebas.</p>
 
     <p style="color: #888; margin-top: 20px; border-top: 1px solid #eee; padding-top: 10px;">
         Este mensaje fue generado automáticamente. No responda a este correo.
-    </p>
+    </p> -->
 {% endblock %}

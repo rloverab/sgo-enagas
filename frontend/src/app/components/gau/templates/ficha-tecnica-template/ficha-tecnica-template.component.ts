@@ -25,7 +25,7 @@ export class FichaTecnicaTemplateComponent {
   readonly HERRAMIENTAS1 = this.HERRAMIENTAS.slice(0, this.mitad)
   readonly HERRAMIENTAS2 = this.HERRAMIENTAS.slice(this.mitad)
 
-  phTramos = Array(5).fill(0);
+  // phTramos = Array(5).fill(0);
   data = input.required<GauPH>();
   now = new Date()
   equiposSeguridad: string[] = []

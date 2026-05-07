@@ -341,7 +341,7 @@ export class PhSolicitudComponent {
     procedimiento.solicitud = solicitud;
     procedimiento.steps = this.steps
     procedimiento.executedSteps = [{ step: this.steps ? this.steps[0] : undefined, user: user }]
-    procedimiento.currentStepId = "EVALUACION_SOLICITUD"
+    procedimiento.currentStepId = "GAU_PH_EVALUACION_SOLICITUD"
     procedimiento.status = Status.PENDING
 
     // this.apiService.createDocumentGauPh(procedimiento)

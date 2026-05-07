@@ -82,19 +82,16 @@ async def update_activity(
             doc_id=doc_id,
             updates=updates
         )
+
         data = {"_id": doc_id}
         last_step_name = updates["executedSteps"][-1]["step"]["id"]
-        print(last_step_name)
-        print(notify)
 
         if updated[1] and notify and bg_task:
             notification_service.send_async(
                 bg_tasks=bg_task,
-                step_name=f"GAU_PH_{last_step_name}",
+                step_name=f"{last_step_name}",
                 payload=data
-            )
-
-        return updated
+            )   
     except Conflict as error:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT, 
@@ -111,6 +108,8 @@ async def update_activity(
             detail=error
         )
 
+    return updated
+
 @router.post(
     path="/gau/ph",
     summary="Crea una nueva actividad de prueba de hermeticidad.",
@@ -125,7 +124,7 @@ async def create_gau_ph_activity(
         created_activity = await activity_store.create_gau_ph_activity(activity)
         if bg_task:
             data = PhActivity.model_validate(created_activity)
-            step_name = f"GAU_PH_{data.executed_steps[-1].step.id}"
+            step_name = f"{data.executed_steps[-1].step.id}"
             notification_service.send_async(
                 bg_tasks=bg_task,
                 step_name=step_name,

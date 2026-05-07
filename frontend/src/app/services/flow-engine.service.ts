@@ -69,7 +69,7 @@ export class FlowEngineService {
    * @param selection 
    * @returns ProcessExtract actualizado (resuelto en Promise)
    */
-  async executeStep(
+  executeStep(
     processExtract: ProcessExtract,
     user: UserResponse,
     selection: string
@@ -97,7 +97,7 @@ export class FlowEngineService {
       processExtract.status = Status.COMPLETED;
       processExtract.currentStepId = 'FIN_PROCESO';
       try {
-        return await this.apiService.updateActivity(processExtract);
+        return this.apiService.updateActivity(processExtract,true);
       } catch (err: any) {
         throw new Error(`Error al guardar estado final: ${err.message || err}`)
       }
@@ -120,7 +120,7 @@ export class FlowEngineService {
     processExtract.status = Status.IN_PROGRESS;
 
     try {
-      return this.apiService.updateActivity(processExtract);
+      return this.apiService.updateActivity(processExtract, true);
     } catch (err: any) {
       throw new Error(`Error al avanzar al paso '${nextStepId}': ${err.message || err}`)
     }
@@ -169,7 +169,7 @@ export class FlowEngineService {
       let component: any;
       switch (currentStep.id) {
         // case 'SOLICITUD':
-        case 'EVALUACION_SOLICITUD':
+        case 'GAU_PH_EVALUACION_SOLICITUD':
           // component = ConfirmDialogComponent;
           component = PhEvaluarSolicitudComponent;
           data.title = currentStep.action;
@@ -183,7 +183,7 @@ export class FlowEngineService {
           // data.message = `<p>${data.message}</p>`;
           // data.message += `<p>Solicitud: <u>${processExtract._id?.toUpperCase()}</u></p>`
           break;
-        case 'DESIGNACION_PRINCIPAL':
+        case 'GAU_PH_DESIGNACION_PRINCIPAL':
           component = PhDesignarComponent;
           data.title = currentStep.action;
           data.otherData = {
@@ -194,7 +194,7 @@ export class FlowEngineService {
             currentStep: currentStep
           }
           break;
-        case 'DESIGNACION_OPERACIONES':
+        case 'GAU_PH_DESIGNACION_OPERACIONES':
           component = PhDesignarComponent;
           data.title = currentStep.action;
           data.otherData = {
@@ -206,7 +206,7 @@ export class FlowEngineService {
             currentStep: currentStep
           }
           break;
-        case 'CONTACTO_SOLICITANTE':
+        case 'GAU_PH_CONTACTO_SOLICITANTE':
           component = PhAgendarPruebaComponent;
           data.confirmText = 'Guardar';
           data.otherData = {
@@ -214,11 +214,11 @@ export class FlowEngineService {
             currentStep: currentStep
           }
           break;
-        case 'GESTION_LOGISTICA':
+        case 'GAU_PH_GESTION_LOGISTICA':
           component = GestionLogisticaComponent
           data.confirmText = "Registrar"
           break;
-        case 'VERIFICACION_EQUIPOS':
+        case 'GAU_PH_VERIFICACION_EQUIPOS':
           component = PhCheckListComponent;
           width = "800px"
           data.confirmText = 'Guardar';
@@ -228,7 +228,7 @@ export class FlowEngineService {
             currentStep: currentStep
           }
           break;
-        case 'RESULTADO_FINAL':
+        case 'GAU_PH_RESULTADO_FINAL':
           component = PhFichaTecnicaFormComponent;
           width = "800px"
           data.confirmText = 'Guardar';
@@ -238,7 +238,7 @@ export class FlowEngineService {
             currentStep: currentStep
           }
           break;
-        case 'ELABORACION_INFORME':
+        case 'GAU_PH_ELABORACION_INFORME':
           component = PhFichaTecnicaDisplayComponent;
           width = "800px"
           data.confirmText = 'Finalizar';

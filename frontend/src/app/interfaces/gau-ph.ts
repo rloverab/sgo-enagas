@@ -22,7 +22,8 @@ export interface Solicitud {
     detalleInmueble3?: string;
     referenciaInmueble?: string;
     fechaSolicitud?: Date;
-    fechaAprobacion?: Date;
+    fechaEvaluacion?: Date;
+    motivoRechazo?: string;
 }
 
 export interface PersonalDesignado {

@@ -5,7 +5,6 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from backend.auth.schemas import UserResponse
 from backend.models.common.executed_step_model import ExecutedStep
 from backend.models.common.base_activity_model import BaseActivity
-from backend.models.common.item_model import ItemModel
 from backend.models.common.step_v2_model import Step
 
 class Solicitud(BaseModel):
@@ -24,9 +23,10 @@ class Solicitud(BaseModel):
     detalle_inmueble_3: str | None = Field(alias="detalleInmueble3", default=None)
     referencia_inmueble: str | None = Field(alias="referenciaInmueble", default=None)
     fecha_solicitud: str = Field(alias="fechaSolicitud", default_factory=lambda: datetime.now().isoformat(timespec="seconds"))
-    fecha_aprobacion: str | None = Field(alias="fechaAprobacion", default=None)
+    fecha_evaluacion: str | None = Field(alias="fechaEvaluacion", default=None)
+    motivo_rechazo: str | None = Field(alias="motivoRechazo", default=None)
 
-    @field_validator("fecha_aprobacion", mode="before")
+    @field_validator("fecha_evaluacion", mode="before")
     @classmethod
     def _transform_fecha(cls, v: str | None) -> str | None:
         if v == "update":

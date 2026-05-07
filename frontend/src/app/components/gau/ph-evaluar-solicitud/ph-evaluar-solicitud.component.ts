@@ -74,29 +74,29 @@ export class PhEvaluarSolicitudComponent {
   onSubmit() {
     const seleccion = this.form.get("seleccion")?.value
     let record: Record<string, any> = {}
-
+    
     if (seleccion) {
-      if (seleccion == "alt1") {
-        let solicitud: Record<string, any> = { ...this.gauPh.solicitud }
-        record["solicitud"] = solicitud
+      // if (seleccion == "alt1") {
+        
+      // }
+      let solicitud: Record<string, any> = { ...this.gauPh.solicitud }
+      record["solicitud"] = solicitud
 
-        this.apiService.getServerTime()
-          .then(dt => {
-            const fechaAprobacion = dt
-            let solicitud: Record<string, any> = { ...this.gauPh.solicitud, fechaAprobacion }
-            record = { ...this.processExtract, solicitud }
-            this.apiService.updateActivity(record, true)
-              .then(() => {
-                this.confirm(seleccion)
-              })
-              .catch(e => {
-                console.error(e)
-                this.cancel()
-              })
-
-          })
-          .catch(e => console.error(e))
-      }
+      this.apiService.getServerTime()
+        .then(dt => {
+          const fechaAprobacion = dt
+          let solicitud: Record<string, any> = { ...this.gauPh.solicitud, fechaAprobacion }
+          record = { ...this.processExtract, solicitud }
+          this.apiService.updateActivity(record)
+            .then(() => {
+              this.confirm(seleccion)
+            })
+            .catch(e => {
+              console.error(e)
+              this.cancel()
+            })
+        })
+        .catch(e => console.error(e))
     }
   }
 

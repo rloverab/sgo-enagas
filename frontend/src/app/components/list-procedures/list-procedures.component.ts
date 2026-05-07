@@ -10,8 +10,6 @@ import { MatDialog } from '@angular/material/dialog';
 import { FlowEngineService } from '../../services/flow-engine.service';
 import { LogsComponent } from '../common/logs/logs.component';
 import { UserResponse } from '../../services/auth/auth.service';
-import { ExecutedStep } from '../../interfaces/executedStep';
-import { Step } from '../../interfaces/step_v2';
 
 @Component({
   selector: 'app-list-procedures',

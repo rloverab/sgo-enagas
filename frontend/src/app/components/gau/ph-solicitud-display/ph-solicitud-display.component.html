@@ -1,0 +1,38 @@
+<!-- <h2 mat-dialog-title>Evaluar solicitud</h2> -->
+<mat-dialog-content>
+    <!-- <form [formGroup]="form">
+        <div class="row">
+            <label id="example-radio-group-label">{{currentStep.action}}</label>
+            <mat-radio-group aria-labelledby="example-radio-group-label" [aria-label]="currentStep.action" formControlName="seleccion">
+                <mat-radio-button value="alt1">Si</mat-radio-button>
+                <mat-radio-button value="alt2">No</mat-radio-button>
+            </mat-radio-group>
+        </div>
+        @if (form.get("motivo")?.enabled) {
+        <div class="row">
+            <mat-form-field appearance="outline" class="col-lg">
+                <mat-label>Justificar motivo del rechazo</mat-label>
+                <textarea matInput formControlName="motivo"></textarea>
+            </mat-form-field>
+        </div>
+        }
+
+    </form> -->
+
+    <article #documentContent class="documento carta">
+        <app-ph-solicitud-template [data]="gauPh"></app-ph-solicitud-template>
+    </article>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button matButton="outlined" mat-dialog-close>
+        <!-- {{data.cancelText}} -->
+        {{data.cancelText}}
+    </button>
+    <button matButton="elevated" color="accent" (click)="onDownloadPDF()">
+        <mat-icon>download</mat-icon>
+        <span>Descargar</span>
+    </button>
+    <!-- <button matButton="elevated" color="primary" [disabled]="form.invalid" (click)="onSubmit()">
+        {{data.confirmText}}
+    </button> -->
+</mat-dialog-actions>

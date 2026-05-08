@@ -8,8 +8,15 @@ import { UpperCasePipe } from '@angular/common';
 import { ProcessExtract } from '../../interfaces/process_extract';
 import { MatDialog } from '@angular/material/dialog';
 import { FlowEngineService } from '../../services/flow-engine.service';
+import { MatMenuModule } from '@angular/material/menu';
 import { LogsComponent } from '../common/logs/logs.component';
 import { UserResponse } from '../../services/auth/auth.service';
+import { ShowDocumentService } from '../../services/show-document.service';
+
+interface ExtractDoc {
+  stepName: string;
+  documentName: string;
+}
 
 @Component({
   selector: 'app-list-procedures',
@@ -18,6 +25,7 @@ import { UserResponse } from '../../services/auth/auth.service';
     MatTableModule,
     MatIconModule,
     MatButtonModule,
+    MatMenuModule,
     UpperCasePipe
   ],
   changeDetection: ChangeDetectionStrategy.Default,
@@ -27,6 +35,7 @@ import { UserResponse } from '../../services/auth/auth.service';
 export class ListProceduresComponent {
   private apiService: ApiService = inject(ApiService)
   private flowEngineService: FlowEngineService = inject(FlowEngineService)
+  private showDocumentService: ShowDocumentService = inject(ShowDocumentService)
   // dataSource = ELEMENT_DATA;
   dataSource: ProcessExtract[] = [];
   columnsToDisplay = ['Identificador', 'Descripción', 'Estado'];
@@ -74,6 +83,24 @@ export class ListProceduresComponent {
     })
   }
 
+  getDocumentName(processExtract: ProcessExtract): ExtractDoc[]{
+    let es = processExtract.executedSteps
+    let documents: ExtractDoc[] = []
+    
+    if (es && es.length > 0) {
+      es.forEach(e => {
+        if (e.step?.documentName != undefined){
+          documents.push({
+            stepName: e.step.id,
+            documentName: e.step.documentName
+          })
+        }
+      })
+    }
+
+    return documents
+  }
+
   updateDataSources() {
     const department_id = this.user.department?.id
     const roles = this.user.roles
@@ -87,9 +114,9 @@ export class ListProceduresComponent {
 
     if (promise) {
       promise.then(e => {
-          const dataSource = this.enhancedProcessExtract(e)
-          this.dataSource = [...dataSource].sort((a, b) => (b._id ?? '').localeCompare(a._id ?? ''))
-        })
+        const dataSource = this.enhancedProcessExtract(e)
+        this.dataSource = [...dataSource].sort((a, b) => (b._id ?? '').localeCompare(a._id ?? ''))
+      })
     }
 
     // if (department_id) {
@@ -140,6 +167,10 @@ export class ListProceduresComponent {
           })
         break;
     }
+  }
+
+  openDialogDocument(processExtract: ProcessExtract, stepId: string) {
+    this.showDocumentService.openDialog(processExtract, stepId)
   }
 
   enableBtnEjecutar(processExtract: ProcessExtract) {

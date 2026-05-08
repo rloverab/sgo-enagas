@@ -18,7 +18,9 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     isDecision: false,
     transitions: {
       "main": "GAU_PH_EVALUACION_SOLICITUD"
-    }
+    },
+    documentName: "Solicitud"
+
   },
   // ✅ PASO RENOMBRADO: De SOLICITUD → EVALUACION_SOLICITUD
   {
@@ -177,7 +179,8 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     group: "Campo",
     transitions: {
       "main": "GAU_PH_ELABORACION_INFORME"
-    }
+    },
+    documentName: "Ficha técnica"
   },
   // ─────────────────────────────────────────────────────────────
   // MÓDULO: CIERRE (Pasos 20 – 25)

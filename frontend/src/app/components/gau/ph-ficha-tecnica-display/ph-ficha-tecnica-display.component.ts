@@ -36,7 +36,6 @@ export class PhFichaTecnicaDisplayComponent {
     // const fecha = this.ficha().fecha?.replace(/\//g, '-') || 'sin-fecha';
     this.pdfService.downloadPDF(
       this.fichaContent.nativeElement,
-      // `ficha-hermeticidad-${fecha}`
       `ficha-hermeticidad-`
     );
   }
@@ -47,15 +46,11 @@ export class PhFichaTecnicaDisplayComponent {
 
   ngOnInit() {
     let id = this.processExtract._id;
-    // console.log(id)
 
     if (id) {
       this.gauPh = this.apiService.getActivity(id)
       .then(e => {
-        console.log(e)
         this.gauPh = e
-        // console.log(e)
-        // console.log(this.gauPh)
       })
       
     }

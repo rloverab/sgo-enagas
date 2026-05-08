@@ -16,4 +16,5 @@ export interface ProcessExtract extends BaseDocument {
     executedSteps?: ExecutedStep[];    
     status?: Status;
     currentStepId: string;
+    [key: string]: any;
 }

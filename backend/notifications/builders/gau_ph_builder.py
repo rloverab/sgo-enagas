@@ -18,7 +18,7 @@ class GauPhBuilder:
         solicitud = data.get("solicitud", {})
         solicitante_nombre: str = solicitud.get("solicitante", "SOLICITANTE_NOMBRE")
         solicitante_nombre = solicitante_nombre.upper()
-        fecha_solicitud_iso = solicitud.get("fecha_solicitud", "")    
+        fecha_solicitud_iso = solicitud.get("fechaSolicitud", "")    
         fecha_solicitud = datetime.fromisoformat(fecha_solicitud_iso).strftime("%d/%m/%Y") if fecha_solicitud_iso else "dd/MM/yyyy"
         estado: str = solicitud.get("estado", "ESTADO")
         municipio: str = solicitud.get("municipio", "MUNICIPIO")
@@ -43,7 +43,7 @@ class GauPhBuilder:
         
         ubicacion = f"{estado}. {municipio}. {parroquia}. {ubicacion}".strip().upper()
         context = {
-            "id_solicitud": id_solicitud,
+            "id_solicitud": id_solicitud.upper(),
             "solicitante_nombre": solicitante_nombre,
             "ubicacion": ubicacion,
             "fecha_solicitud": fecha_solicitud,
@@ -65,10 +65,10 @@ class GauPhBuilder:
         to = to.strip().lower()
         solicitante_nombre: str = solicitud.get("solicitante", "SOLICITANTE_NOMBRE")
         solicitante_nombre = solicitante_nombre.strip().upper()
-        fecha_solicitud_iso = solicitud.get("fecha_solicitud", "")    
+        fecha_solicitud_iso = solicitud.get("fechaSolicitud", "")    
         fecha_solicitud = datetime.fromisoformat(fecha_solicitud_iso).strftime("%d/%m/%Y") if fecha_solicitud_iso else "dd/MM/yyyy"
         context = {
-            "id_solicitud": id_solicitud,
+            "id_solicitud": id_solicitud.upper(),
             "solicitante_nombre": solicitante_nombre,
             "fecha_solicitud": fecha_solicitud,
         }
@@ -293,7 +293,7 @@ class GauPhBuilder:
         email_apoyo = [apoyo.email.lower() for apoyo in personalDesignado.apoyo]
         to = email_lideres + email_apoyo
         context = {
-            "id_actividad": id_actividad,            
+            "id_actividad": id_actividad.upper(),            
             "fecha_designacion": fecha_designacion,
             "ubicacion": ubicacion,        
             "equipo_tecnico": ", ".join(equipo_tecnico)

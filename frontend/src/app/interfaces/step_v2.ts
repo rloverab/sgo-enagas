@@ -87,4 +87,6 @@ export interface Step {
    * ```
    */
   transitions: Record<string, string>;
+
+  documentName?: string;
 }

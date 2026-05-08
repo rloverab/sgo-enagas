@@ -24,6 +24,8 @@ class Step(BaseModel):
     # Opcional: para agrupar pasos (ej: dentro de subgraph 'Módulo Campo')
     group: str | None = Field(default=None, description="Nombre del grupo/subgraph (ej: 'Gestión', 'Campo')")
 
+    document_name: str | None = Field(alias="documentName", default=None)
+
     model_config = ConfigDict(
         populate_by_name=True
     )

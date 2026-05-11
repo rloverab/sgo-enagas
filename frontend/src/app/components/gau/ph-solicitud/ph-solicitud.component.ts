@@ -26,6 +26,11 @@ import { ConfirmDialogComponent } from '../../common/confirm-dialog/confirm-dial
 import { UserResponse } from '../../../services/auth/auth.service';
 // import { UserResponse } from '../../../interfaces/user-response';
 
+interface TipoInmueble {
+  inmueble: string
+  requiereRif?: boolean
+}
+
 @Component({
   selector: 'app-ph-solicitud',
   standalone: true,
@@ -49,12 +54,20 @@ export class PhSolicitudComponent {
   // private rootForm = inject(FormGroupDirective);
 
   // matcher = new AppErrorStateMatcher()
+  readonly TIPOS_INMUBLE: TipoInmueble[] = [
+    {inmueble: "Casa"},
+    {inmueble: "Apartamento"},
+    {inmueble: "Institucional", requiereRif: true},
+    {inmueble: "Industrial", requiereRif: true},
+    {inmueble: "Comercial", requiereRif: true}
+  ]
   estados?: Estado[];
   municipios?: Municipio[];
   parroquias?: Parroquia[];
   labelDetalleInmueble1?: String;
   labelDetalleInmueble2?: String;
   labelDetalleInmueble3?: String;
+  labelRif?: string;
   showReferenciaInmueble?: Boolean;
   steps?: Step[];
 
@@ -72,7 +85,9 @@ export class PhSolicitudComponent {
     phDetalleInmueble1: new FormControl(null, [Validators.required]),
     phDetalleInmueble2: new FormControl(null, [Validators.required]),
     phDetalleInmueble3: new FormControl(null, [Validators.required]),
+    phRif: new FormControl({ value: null, disabled: true }, [Validators.required]),
     phReferenciaInmueble: new FormControl(null, [Validators.required]),
+    phDescripcionCaso: new FormControl(null, [Validators.required]),
   })
 
   onSelectionChangeEstado() {
@@ -124,7 +139,7 @@ export class PhSolicitudComponent {
   }
 
   onSelectionChangeTipoInmueble() {
-    let tipoInmueble: String = this.form.get("phTipoInmueble")?.value as String
+    let tipoInmueble: TipoInmueble = this.form.get("phTipoInmueble")?.value
 
     this.labelDetalleInmueble1 = undefined
     this.labelDetalleInmueble2 = undefined
@@ -133,6 +148,7 @@ export class PhSolicitudComponent {
     this.form.get("phDetalleInmueble1")?.setValue(undefined)
     this.form.get("phDetalleInmueble2")?.setValue(undefined)
     this.form.get("phDetalleInmueble3")?.setValue(undefined)
+    this.form.get("phRif")?.setValue(undefined)
     this.form.get("phReferenciaInmueble")?.setValue(undefined)
     this.form.get("phDetalleInmueble1")?.disable()
     this.form.get("phDetalleInmueble2")?.disable()
@@ -144,7 +160,7 @@ export class PhSolicitudComponent {
     this.form.get("phReferenciaInmueble")?.disable()
 
 
-    switch (tipoInmueble) {
+    switch (tipoInmueble.inmueble) {
       case "Casa":
         this.labelDetalleInmueble1 = "Nombre o número de casa"
         this.showReferenciaInmueble = true
@@ -161,31 +177,39 @@ export class PhSolicitudComponent {
         this.form.get("phDetalleInmueble3")?.enable()
         this.form.get("phReferenciaInmueble")?.enable()
         break;
-      case "Local comercial":
+      case "Institucional":
+      case "Industrial":
+      case "Comercial":
         this.labelDetalleInmueble1 = "Nombre del negocio o razón social"
         this.labelDetalleInmueble3 = "Número del local"
+        this.labelRif = "Rif"
         this.showReferenciaInmueble = true
         this.form.get("phDetalleInmueble1")?.enable()
         this.form.get("phDetalleInmueble3")?.enable()
+        this.form.get("phRif")?.enable()
         this.form.get("phReferenciaInmueble")?.enable()
         break;
       default:
         this.labelDetalleInmueble1 = undefined
         this.labelDetalleInmueble2 = undefined
         this.labelDetalleInmueble3 = undefined
+        this.labelRif = undefined
         this.showReferenciaInmueble = false
         this.form.get("phDetalleInmueble1")?.setValue(undefined)
         this.form.get("phDetalleInmueble2")?.setValue(undefined)
         this.form.get("phDetalleInmueble3")?.setValue(undefined)
+        this.form.get("phRif")?.setValue(undefined)
         this.form.get("phReferenciaInmueble")?.setValue(undefined)
         this.form.get("phDetalleInmueble1")?.disable()
         this.form.get("phDetalleInmueble2")?.disable()
         this.form.get("phDetalleInmueble3")?.disable()
+        this.form.get("phRif")?.disable()
         this.form.get("phReferenciaInmueble")?.disable()
-        this.form.get("phDetalleInmueble1")?.disable()
-        this.form.get("phDetalleInmueble2")?.disable()
-        this.form.get("phDetalleInmueble3")?.disable()
-        this.form.get("phReferenciaInmueble")?.disable()
+        // this.form.get("phDetalleInmueble1")?.disable()
+        // this.form.get("phDetalleInmueble2")?.disable()
+        // this.form.get("phDetalleInmueble3")?.disable()
+        // this.form.get("phRif")?.disable()
+        // this.form.get("phReferenciaInmueble")?.disable()
 
     }
   }

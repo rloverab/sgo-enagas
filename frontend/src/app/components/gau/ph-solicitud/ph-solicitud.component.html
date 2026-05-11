@@ -5,7 +5,7 @@
 <!-- <div class="row mb-3 forms col-lg-8"> -->
 <div class="row mb-3">
     <h2>Prueba de Hermeticidad a Sistema de Tuberías de Líneas Internas</h2>
-    <h4>Solicitud</h4>    
+    <h4>Solicitud</h4>
     <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
         <mat-divider class="spacer"></mat-divider>
         <h4>Datos del solicitante</h4>
@@ -15,8 +15,8 @@
                 <mat-select id="phOrigen" formControlName="phOrigen">
                     <mat-option value="Correo electrónico">Correo electrónico</mat-option>
                     <mat-option value="Teléfono">Teléfono</mat-option>
-                    <mat-option value="Plan Operativo Anual">Plan Operativo Anual</mat-option>
-                    <mat-option value="Presencial">Presencial</mat-option>
+                    <!-- <mat-option value="Plan Operativo Anual">Plan Operativo Anual</mat-option>
+                    <mat-option value="Presencial">Presencial</mat-option> -->
                 </mat-select>
                 @if (form.get("phOrigen")?.hasError("required")) {
                 <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
@@ -30,7 +30,7 @@
                 }
             </mat-form-field>
             <mat-form-field appearance="outline" class="col-lg-3">
-                <mat-label>Cédula o Rif</mat-label>
+                <mat-label>Documento de identidad</mat-label>
                 <input matInput type="text" id="phDocumentoIdentidad" formControlName="phDocumentoIdentidad">
                 @if (form.get("phDocumentoIdentidad")?.hasError("required")) {
                 <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
@@ -103,16 +103,17 @@
                 @if (form.get("phUbicacion")?.hasError("required")) {
                 <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
                 }
-                </mat-form-field>
+            </mat-form-field>
         </div>
         <div class="row">
             <mat-form-field appearance="outline" class="col-lg-4">
                 <mat-label>Tipo de inmueble</mat-label>
-                <mat-select id="phTipoInmueble" formControlName="phTipoInmueble"
+                <mat-select #tipoInmueble id="phTipoInmueble" formControlName="phTipoInmueble"
                     (selectionChange)="onSelectionChangeTipoInmueble()">
-                    <mat-option value="Casa">Casa</mat-option>
-                    <mat-option value="Apartamento">Apartamento</mat-option>
-                    <mat-option value="Local comercial">Local comercial</mat-option>
+                    @for (tipo of TIPOS_INMUBLE; track $index) {
+                    <mat-option [value]="tipo">{{tipo.inmueble}}</mat-option>
+                    }
+
                 </mat-select>
                 @if (form.get("phTipoInmueble")?.hasError("required")) {
                 <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
@@ -132,6 +133,15 @@
                 <mat-label>{{labelDetalleInmueble2}}</mat-label>
                 <input matInput type="text" id="phDetalleInmueble2" formControlName="phDetalleInmueble2">
                 @if (form.get("phDetalleInmueble2")?.hasError("required")) {
+                <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
+                }
+            </mat-form-field>
+            }
+            @if (labelRif && labelRif.length > 0) {
+                <mat-form-field appearance="outline" class="col-lg-4">
+                <mat-label>{{labelRif}}</mat-label>
+                <input matInput type="text" id="phRif" formControlName="phRif">
+                @if (form.get("phRif")?.hasError("required")) {
                 <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
                 }
             </mat-form-field>
@@ -156,6 +166,17 @@
                 }
             </mat-form-field>
             }
+        </div>
+        <h4>Detalles</h4>
+        <div class="row">
+            <mat-form-field appearance="outline" class="col-lg">
+                <mat-label>Descripción del caso</mat-label>
+                <textarea matInput type="text" id="phDescripcionCaso" formControlName="phDescripcionCaso"></textarea>
+                @if (form.get("phDescripcionCaso")?.hasError("required")) {
+                <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
+                }
+            </mat-form-field>
+            
         </div>
 
         <mat-divider class="spacer"></mat-divider>

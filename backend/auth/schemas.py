@@ -72,6 +72,7 @@ class UserInDB(BaseDocument):
     position: Position
     password_hash: str = Field(..., alias="passwordHash")
     roles: list[str] = ["user"]
+    role: str | None = "user"
     type: str = "user"    
 
     model_config = ConfigDict(

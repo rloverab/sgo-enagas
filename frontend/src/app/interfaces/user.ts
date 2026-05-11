@@ -4,6 +4,7 @@ export interface User {
     person?: Person;
     email?: string;
     office?: string;
-    role?: string[];
+    roles?: string[];
+    role?: string;
     isActive?: boolean;
 }

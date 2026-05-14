@@ -160,7 +160,7 @@ export class PhSolicitudComponent {
     this.form.get("phReferenciaInmueble")?.disable()
 
 
-    switch (tipoInmueble.inmueble) {
+    switch (tipoInmueble?.inmueble) {
       case "Casa":
         this.labelDetalleInmueble1 = "Nombre o número de casa"
         this.showReferenciaInmueble = true
@@ -180,7 +180,7 @@ export class PhSolicitudComponent {
       case "Institucional":
       case "Industrial":
       case "Comercial":
-        this.labelDetalleInmueble1 = "Nombre del negocio o razón social"
+        this.labelDetalleInmueble1 = "Nombre o razón social"
         this.labelDetalleInmueble3 = "Número del local"
         this.labelRif = "Rif"
         this.showReferenciaInmueble = true

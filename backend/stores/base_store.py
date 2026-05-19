@@ -1,4 +1,3 @@
-import asyncio
 from typing import Iterable
 
 from backend.core.database.exceptions import Conflict, NotFound
@@ -16,7 +15,7 @@ class BaseStore:  # CRUD común
             self._db = await dbm.get_database(settings.DB_NAME)
         return self._db
 
-    async def save(self, doc):
+    async def save(self, doc: dict):
         await self._get_db()            
         
         try:

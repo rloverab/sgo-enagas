@@ -1,17 +1,14 @@
 from datetime import datetime, timezone
-from typing import Optional
 from pydantic import BaseModel, ConfigDict, Field
 
 from backend.auth.schemas import UserResponse
-from backend.models.common.step_v2_model import Step
-from backend.models.user_model_v1 import User
+from backend.models.common.step_model import Step
 
 
 class ExecutedStep(BaseModel):
-    step: Optional[Step] = Field(default=None)
-    # user: Optional[User] = Field(default=None)
-    user: Optional[UserResponse] = Field(default=None)
-    created_at: Optional[datetime] = Field(alias='createdAt', default=None)
+    step: Step | None = Field(default=None)
+    user: UserResponse | None = Field(default=None)
+    created_at: datetime | None = Field(alias='createdAt', default=None)
 
     model_config = ConfigDict(
         populate_by_name=True

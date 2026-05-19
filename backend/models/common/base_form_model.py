@@ -1,5 +1,3 @@
-from typing import Optional
-
 from pydantic import ConfigDict, Field
 
 from backend.models.common.base_document_model import BaseDocument
@@ -8,12 +6,12 @@ from backend.models.common.base_document_model import BaseDocument
 
 class BaseForm(BaseDocument):    
     # Documento Base de Datos
-    form_office: Optional[str] = Field(alias="formOffice", default=None, description="Identificación de oficina a la que está viculado el formulario")
-    form_form: Optional[int] = Field(alias="formForm", default=None, description="Identificador del formulario")
-    form_year: Optional[int] = Field(alias="formYear", default=None, description="Año en que se generó el formulario")
-    form_month: Optional[int] = Field(alias="formMonth", default=None, description="Mes en que se generó el formulario")
-    form_id: Optional[int] = Field(alias="formId", default=None, description="Identificador del formulario")
-    form_descrip: Optional[str] = Field(alias="formDescrip", default=None, description="Descripción del formulario")
+    form_office: str | None = Field(alias="formOffice", default=None, description="Identificación de oficina a la que está viculado el formulario")
+    form_form: int | None = Field(alias="formForm", default=None, description="Identificador del formulario")
+    form_year: int | None = Field(alias="formYear", default=None, description="Año en que se generó el formulario")
+    form_month: int | None = Field(alias="formMonth", default=None, description="Mes en que se generó el formulario")
+    form_id: int | None = Field(alias="formId", default=None, description="Identificador del formulario")
+    form_descrip: str | None = Field(alias="formDescrip", default=None, description="Descripción del formulario")
     
     model_config = ConfigDict(
         json_schema_extra = {

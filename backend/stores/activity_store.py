@@ -1,6 +1,5 @@
 from datetime import datetime, timezone
 import re
-from typing import Optional
 
 from backend.core.database.exceptions import Conflict, NotFound
 from backend.models.common.metadata_model import Metadata
@@ -17,13 +16,16 @@ class ActivityStore(BaseStore):
                 selector={"_id": doc_id},
                 fields=fields
             )
-            docs: list[dict] | None = results.get("docs")
-            return docs[0]
+            docs: list[dict] = results.get("docs", [])
+            if docs:
+                return docs[0]
+            else:
+                return None
 
         except NotFound:
             raise NotFound(f"Actividad no encontrada: {doc_id}")
 
-    async def get_activities(self,office: Optional[str], type: Optional[str], year: Optional[int], month: Optional[int], seqId: Optional[int]):
+    async def get_activities(self,office: str | None, type: str | None, year: int | None, month: int | None, seqId: int | None):
         """Obtener actividades"""
         key_start = [""]
         key_end = ["\ufff0"]

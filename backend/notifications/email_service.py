@@ -1,5 +1,4 @@
 # backend/notifications/email_service.py
-from email.mime.image import MIMEImage
 import logging
 import smtplib
 from pathlib import Path

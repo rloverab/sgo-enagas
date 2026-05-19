@@ -14,14 +14,5 @@ class Metadata(BaseModel):
     descrip: str | None = Field(default=None, description="Descripción del documento")
 
     model_config = ConfigDict(
-        # json_schema_extra = {
-        #     "example": {
-        #         "office": "gau",
-        #         "type": "ph",
-        #         "year": 2025,
-        #         "month": 9,
-        #         "seqId": 1
-        #     }
-        # },
         populate_by_name=True
     ) 

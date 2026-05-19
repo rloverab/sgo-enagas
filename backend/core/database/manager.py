@@ -1,4 +1,3 @@
-import asyncio
 import logging
 
 from couchdb3 import Server as _Server
@@ -16,7 +15,7 @@ class DatabaseManager:
         self._server:_Server = None
         try:
             self._connect()
-            logging.info("Conexión exitosa al servidor CouchDB")
+            logger.info("Conexión exitosa al servidor CouchDB")
         except Exception as e:
             logger.critical("Fallo fatal al conectar con CouchDB: %s", str(e), exc_info=True)
             raise
@@ -43,69 +42,56 @@ class DatabaseManager:
     async def get_database(self, name: str) -> Database:        
         """Obtener base de datos"""
         logger.debug("Solicitando acceso a la base de datos: %s", name)
-        loop = asyncio.get_event_loop()
 
-        def _get_db_sync():
-            try:
-                return self._server.get(name=name, check=True)
-            except NotFoundError as e:
-                logger.warning("Base de datos '%s' no encontrada: %s", name, str(e))
-                raise NotFound(f"Base de datos {name} no existe") from e
-            
-        return await loop.run_in_executor(executor=None, func=_get_db_sync)
+        try:
+            return self._server.get(name=name, check=True)
+        except NotFoundError as e:
+            logger.warning("Base de datos '%s' no encontrada: %s", name, str(e))
+            raise NotFound(f"Base de datos {name} no existe") from e        
         
     async def create_database(self, name: str) -> Database:        
         """Crear base de datos"""
         logger.info("Intentando crear base de datos: %s", name)
-        loop = asyncio.get_running_loop()
 
-        def _create_db_sync():
-            try:
-                db =  self._server.create(name=name)
-                logger.info("Base de datos '%s' creada exitosamente", name)
-                return db
-            except PreconditionFailedError as e:
-                logger.warning("Intento de crear base de datos '%s' fallido: ya existe", name)
-                raise Conflict(f"Base de datos {name} ya existe") from e
-            
-        return await loop.run_in_executor(executor=None, func=_create_db_sync)
+        try:
+            db =  self._server.create(name=name)
+            logger.info("Base de datos '%s' creada exitosamente", name)
+            return db
+        except PreconditionFailedError as e:
+            logger.warning("Intento de crear base de datos '%s' fallido: ya existe", name)
+            raise Conflict(f"Base de datos {name} ya existe") from e
         
     async def delete_database(self, name: str):
         """Elimina la base de datos"""
         logger.warning("Solicitando eliminación de base de datos: %s", name)
-        loop = asyncio.get_running_loop()
-
-        def _delete_db_sync():
-            try:
-                self._server.delete(resource=name)
-                logger.warning("Base de datos '%s' eliminada exitosamente", name)
-            except NotFoundError as e:
-                logger.warning("Intento de eliminar base de datos '%s' fallido: no existe", name)
-                raise NotFound(f"Base de datos {name} no existe") from e
-            except Exception as e:
-                logger.error("Error inesperado al eliminar base de datos '%s': %s", name, str(e), exc_info=True)
-                raise
-
-        return await loop.run_in_executor(executor=None, func=_delete_db_sync)
+        try:
+            self._server.delete(resource=name)
+            logger.warning("Base de datos '%s' eliminada exitosamente", name)
+        except NotFoundError as e:
+            logger.warning("Intento de eliminar base de datos '%s' fallido: no existe", name)
+            raise NotFound(f"Base de datos {name} no existe") from e
+        except Exception as e:
+            logger.error("Error inesperado al eliminar base de datos '%s': %s", name, str(e), exc_info=True)
+            raise
 
 
 # Patrón Singleton
 database_manager = DatabaseManager()
 
 # Espacio para pruebas rápidas
-if __name__ == "__main__":
-    db_name = "test"
-    try:
-        db = database_manager.create_database(db_name)
-    except Exception as error:
-        print(error)
+# if __name__ == "__main__":
+#     db_name = "test"
+#     try:
+#         db = database_manager.create_database(db_name)
+#     except Exception as error:
+#         print(error)
 
-    try:
-        db = database_manager.get_database(db_name)
-    except Exception as error:
-        print(error)
+#     try:
+#         db = database_manager.get_database(db_name)
+#     except Exception as error:
+#         print(error)
 
-    try:
-        database_manager.delete_database(name=db_name)
-    except Exception as error:
-        print(error)
+#     try:
+#         database_manager.delete_database(name=db_name)
+#     except Exception as error:
+#         print(error)

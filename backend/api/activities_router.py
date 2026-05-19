@@ -1,10 +1,7 @@
-from pathlib import Path
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, status
 
 from backend.auth.security import get_current_user
 from backend.core.database.exceptions import Conflict, NotFound
-from backend.core.config import settings
-from backend.core.email_sender import EmailSender
 from backend.models.gau.ph_activity_model import PhActivity
 from backend.stores.activity_store import activity_store
 from backend.notifications.notification_service import notification_service

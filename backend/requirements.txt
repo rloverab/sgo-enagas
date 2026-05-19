@@ -11,3 +11,6 @@ pyjwt
 couchdb3
 bcrypt
 jsmin
+pytest
+pytest-asyncio
+pytest-mock

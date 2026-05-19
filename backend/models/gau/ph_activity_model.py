@@ -5,7 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from backend.auth.schemas import UserResponse
 from backend.models.common.executed_step_model import ExecutedStep
 from backend.models.common.base_activity_model import BaseActivity
-from backend.models.common.step_v2_model import Step
+from backend.models.common.step_model import Step
 
 class Solicitud(BaseModel):
     origen: str | None = None
@@ -49,11 +49,8 @@ class EntrevistaTelefono(BaseModel):
 class CheckList(BaseModel):
     equipos_seguridad: list[str] = Field(default_factory=list, alias="equiposSeguridad")
     herramientas: list[str] = Field(default_factory=list)
-    # equipos_seguridad: list[ItemModel] = Field(default_factory=list, alias="equiposSeguridad")
-    # herramientas: list[ItemModel] = Field(default_factory=list)
 
 class ListaChequeoPrueba(CheckList):
-    # protocolo: list[ItemModel] = Field(default_factory=list)
     equipos_seguridad: list[str] = Field(default_factory=list, alias="equiposSeguridad")
     herramientas: list[str] = Field(default_factory=list)
 
@@ -77,9 +74,6 @@ class Tramo(BaseModel):
     v2: float | None = None
     v3: float | None = None
     resultado: str | None = None
-    # lecturas: list[PsiTime] = Field(default_factory=list)
-    # variaciones: list[float] = Field(default_factory=list)
-    # observaciones: str | None = None 
     observaciones_equipos_regulacion: list[str] = Field(default_factory=list, alias="observacionesEquiposRegulacion")
     observaciones_mantenimiento: list[str] = Field(default_factory=list, alias="observacionesMantenimiento")
     observaciones_reemplazar_lst: list[str] = Field(default_factory=list, alias="observacionesReemplazarLst")
@@ -110,13 +104,11 @@ class PruebaHermeticidad(BaseModel):
     
     # Prueba de Hermeticidad
     prueba_hermeticidad: Prueba | None = Field(default=None, alias="pruebaHermeticidad")
-    # tramos: list[Tramo] = []
 
 class Programacion(BaseModel):
     fecha_hora_local: str | None = Field(alias="fechaHoraLocal", default=None)
     medio_contacto: str | None = Field(alias="medioContacto", default=None)
-    observaciones: str | None = None
-    
+    observaciones: str | None = None    
 
 class PhActivity(BaseActivity):
     solicitud: Solicitud | None = Field(default=None)
@@ -135,12 +127,3 @@ class PhActivity(BaseActivity):
     def model_post_init(self, context):
         self.type = "activity"
         return super().model_post_init(context)
-    
-
-# tramo = Tramo()
-# tramo.lecturas.append(PsiTime(p=207, t=time(1,0,0)))
-# tramo.lecturas.append(PsiTime(p=206.5, t=time(1,0,0)))
-# tramo.lecturas.append(PsiTime(p=205, t=time(1,0,0)))
-# aux = tramo.lecturas
-# tramo.lecturas = aux
-# print(tramo.model_dump_json(indent=4))

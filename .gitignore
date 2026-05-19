@@ -1,2 +1,6 @@
 /mermaid
 .env
+# pytest
+.pytest_cache/
+__pycache__/
+*.pyc

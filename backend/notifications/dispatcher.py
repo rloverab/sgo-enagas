@@ -2,6 +2,7 @@
 import asyncio
 import inspect
 
+from backend.models.common.notification_audit_log_model import NotificationAuditLog
 from backend.models.notifications.config_model import Config
 from backend.notifications.builders.gau_ph_builder import GauPhBuilder
 
@@ -46,6 +47,15 @@ async def send_notification(step_name: str, payload: dict, banner_path: str | No
             logger.warning(f"⚠️ Paso no registrado: {step_name}")
             continue
 
+        audit_log = NotificationAuditLog(
+            step_name=step_name,
+            template="unknown",
+            subject="unknown",
+            recipients=[],
+            status="pending",
+            payload_sumary={"_id": payload.get("_id"), "step": step_name}
+        )
+
         try:
             if inspect.iscoroutinefunction(handler):
                 config: Config = await handler(payload)
@@ -54,15 +64,25 @@ async def send_notification(step_name: str, payload: dict, banner_path: str | No
             
             if not config.to:
                 raise ValueError("No se encontró email destinatario en el payload")
+            
+            audit_log.template = config.template
+            audit_log.subject = config.subject
+            audit_log.recipients = [config.to] if isinstance(config.to, str) else config.to
+            
 
             html = render_template(config.template, config.context)
-            await asyncio.to_thread(
+            success = await asyncio.to_thread(
                 send_email,
                 to=config.to,
                 subject=config.subject,
                 html_content=html,
                 banner_path=banner_path
             )
+
+            audit_log.status = "sent" if success else "failed"
+            if not success:
+                audit_log.error="Fallo en envío SMTP o renderizado"
+
         except Exception as e:
             logger.error(f"❌ Fallo en notificación para {step_name}: {e}")
             # return False

@@ -255,7 +255,7 @@ async def create_users_ddoc():
 
     try:
         db = await dbm.get_database(DB_NAME)
-        print(f"✅ Base de datos '{DB_NAME}' ya existe.")
+        # print(f"✅ Base de datos '{DB_NAME}' ya existe.")
     except NotFound as e:
         db = dbm._server.create(DB_NAME)
         print(str(e))
@@ -306,40 +306,6 @@ async def create_users_ddoc():
                 }
                 """)
             },
-
-            # Listar usuarios activos por departamento
-            # "active_by_department": {
-            #     "map": """
-            #     function(doc) {
-            #         if (doc.type === 'user' && doc.isActive && Array.isArray(doc.roles)) {
-            #             doc.roles.forEach(role => {
-            #                 if (role.isActive && role.departmentId) {
-            #                     emit([role.departmentId, doc._id], {
-            #                         name: doc.firstName + ' ' + doc.firstSurname,
-            #                         email: doc.email,
-            #                         roleId: role.roleId,
-            #                         assignedAt: role.assignedAt
-            #                     });
-            #                 }
-            #             });
-            #         }
-            #     }
-            #     """
-            # },
-            # Listar roles activos (para admin)
-            # "roles": {
-            #     "map": """
-            #     function(doc) {
-            #         if (doc.type === 'role' && doc.isActive !== false) {
-            #             emit(doc._id, {
-            #                 name: doc.name,
-            #                 departmentId: doc.departmentId,
-            #                 permissions: doc.permissions
-            #             });
-            #         }
-            #     }
-            #     """
-            # }
         },
         "updates": {
             "partial_update": jsmin("""function(doc, req) {
@@ -382,6 +348,68 @@ async def create_users_ddoc():
     # except NotFound:
     #     db.save(design_doc)
     #     print("✅ Design document '_design/users' creado.")
+
+async def create_notifications_ddoc():
+    DB_NAME = settings.DB_NAME
+
+    try:
+        db = await dbm.get_database(DB_NAME)
+        # print(f"✅ Base de datos '{DB_NAME}' ya existe.")
+    except NotFound as e:
+        db = dbm._server.create(DB_NAME)
+        print(str(e))
+
+    design_doc = {
+        "_id": "_design/notifications",
+        "views": {
+            "by_step": {
+                "map": jsmin("""
+                function(doc) { 
+                    if(doc.type === 'notification_audit') emit(doc.step_name, {status: doc.status, sent_at: doc.sent_at, recipients: doc.recipients});
+                }
+                """)
+            },
+            "failed_deliveries": {
+                "map": jsmin("""
+                function(doc) { 
+                    if(doc.type === 'notification_audit' && doc.status === 'failed') emit(doc.sent_at, {step: doc.step_name, error: doc.error, recipients: doc.recipients}); 
+                }
+                """)
+            }
+        },
+        "updates": {
+            "partial_update": jsmin("""function(doc, req) {
+                if (!doc) {
+                    return [null, JSON.stringify({error: "not_found", reason: "Documento no existe"})];
+                }
+                
+                try {
+                    var updates = JSON.parse(req.body);
+                } catch (e) {
+                    return [null, JSON.stringify({error: "bad_request", reason: "JSON inválido"})];
+                }
+
+                for (var key in updates) {
+                    if (key !== "_id" && key !== "_rev") {
+                    doc[key] = updates[key];
+                    }
+                }
+                
+                doc.updatedAt = new Date().toISOString();
+                return [doc, JSON.stringify({ok: true, updated: Object.keys(updates)})];
+            }
+            """)
+        }
+    }
+
+    existing = db.get("_design/notifications")
+        
+    if existing:
+        design_doc["_rev"] = existing["_rev"]
+    
+    result = db.save(design_doc)
+    print(result)
+
 
 # def preload_departments():
 #     DB_NAME = settings.DB_NAME
@@ -485,6 +513,7 @@ async def create_users_ddoc():
 
 # create_design_doc_users()
 # create_forms_database()
-run(create_activities_ddoc())
-run(create_users_ddoc())
+# run(create_activities_ddoc())
+# run(create_users_ddoc())
+run(create_notifications_ddoc())
 # preload_departments()

@@ -14,3 +14,4 @@ jsmin
 pytest
 pytest-asyncio
 pytest-mock
+ollama

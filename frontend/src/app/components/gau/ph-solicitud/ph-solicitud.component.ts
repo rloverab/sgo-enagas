@@ -61,6 +61,14 @@ export class PhSolicitudComponent {
     {inmueble: "Industrial", requiereRif: true},
     {inmueble: "Comercial", requiereRif: true}
   ]
+
+  readonly MOTIVOS: string[] = [
+    "Motivo 1",
+    "Motivo 2",
+    "Motivo 3",
+    "Motivo 4",
+    "Otro"
+  ]
   estados?: Estado[];
   municipios?: Municipio[];
   parroquias?: Parroquia[];
@@ -139,7 +147,8 @@ export class PhSolicitudComponent {
   }
 
   onSelectionChangeTipoInmueble() {
-    let tipoInmueble: TipoInmueble = this.form.get("phTipoInmueble")?.value
+    // let tipoInmueble: TipoInmueble = this.form.get("phTipoInmueble")?.value
+    let tipoInmueble: string = this.form.get("phTipoInmueble")?.value
 
     this.labelDetalleInmueble1 = undefined
     this.labelDetalleInmueble2 = undefined
@@ -160,7 +169,8 @@ export class PhSolicitudComponent {
     this.form.get("phReferenciaInmueble")?.disable()
 
 
-    switch (tipoInmueble?.inmueble) {
+    // switch (tipoInmueble?.inmueble) {
+    switch (tipoInmueble) {
       case "Casa":
         this.labelDetalleInmueble1 = "Nombre o número de casa"
         this.showReferenciaInmueble = true

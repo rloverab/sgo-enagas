@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <style>
+            /*  ====================
+                CSS Reset 
+                ==================== */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            /*  ====================
+                Configuración de página e impresión 
+                ==================== */
+            @page {
+                /* Tamaño de página y márgenes */
+                size: letter portrait;
+                margin: 1cm;
+
+                /* Numeración de páginas */
+                @bottom-right {
+                    content: counter(page) "/" counter(pages);
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-size: 10pt;
+                }
+            }
+
+            /*  ====================
+                Estructura 
+                ==================== */
+            body {
+                max-width: 600px;
+                margin: 0 auto;
+                width: 100%;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+
+            /* Posición fija para que se repita en cada página */
+            header {
+                position: fixed;
+                top: -1cm;
+                left: 0;
+                right: 0;
+                height: 2cm;
+                /* Estilos de encabezado */
+            }
+
+            footer {
+                position: fixed;
+                bottom: -1cm;
+                left: 0;
+                right: 0;
+                height: 1.5cm;
+            }
+        </style>
+    </head>
+    <body>
+        {% include '_header.html' %}
+
+        {% block content %}{% endblock %}
+        
+        {% include '_footer.html' %}
+    </body>
+</html>

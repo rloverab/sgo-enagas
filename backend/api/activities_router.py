@@ -115,7 +115,7 @@ async def update_activity(
 async def create_gau_ph_activity(
     activity: PhActivity,
     bg_task: BackgroundTasks = None,
-    current_user: dict = Depends(get_current_user)
+    # current_user: dict = Depends(get_current_user)
 ):
     try:
         created_activity = await activity_store.create_gau_ph_activity(activity)

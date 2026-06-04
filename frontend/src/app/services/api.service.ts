@@ -14,6 +14,7 @@ export class ApiService {
 
   async createDocumentGauPh(data: GauPH) {
     const url = '/api/activities/gau/ph/';
+    console.log(data)
 
     try {
       const observable = this.http.post<GauPH>(url, data, {

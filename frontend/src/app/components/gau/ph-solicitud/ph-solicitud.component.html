@@ -111,7 +111,7 @@
                 <mat-select #tipoInmueble id="phTipoInmueble" formControlName="phTipoInmueble"
                     (selectionChange)="onSelectionChangeTipoInmueble()">
                     @for (tipo of TIPOS_INMUBLE; track $index) {
-                    <mat-option [value]="tipo">{{tipo.inmueble}}</mat-option>
+                    <mat-option [value]="tipo.inmueble">{{tipo.inmueble}}</mat-option>
                     }
 
                 </mat-select>
@@ -168,6 +168,19 @@
             }
         </div>
         <h4>Detalles</h4>
+        <div class="row">
+            <mat-form-field appearance="outline" class="col-lg-4">
+                <mat-label>Motivo de la solicutud</mat-label>
+                <mat-select>
+                    @for (parroquia of parroquias; track parroquia.id) {
+                    <mat-option [value]="parroquia">{{parroquia.nombre}}</mat-option>
+                    }
+                </mat-select>
+                @if (form.get("phParroquia")?.hasError("required")) {
+                <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
+                }
+            </mat-form-field>
+        </div>
         <div class="row">
             <mat-form-field appearance="outline" class="col-lg">
                 <mat-label>Descripción del caso</mat-label>

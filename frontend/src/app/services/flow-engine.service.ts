@@ -94,20 +94,14 @@ export class FlowEngineService {
 
     // Caso: fin del proceso
     if (nextStepId === 'FIN_PROCESO') {
-    // if (nextStepId.includes('FIN_PROCESO')) {
+      // if (nextStepId.includes('FIN_PROCESO')) {
       processExtract.status = Status.COMPLETED;
       processExtract.currentStepId = 'FIN_PROCESO';
       try {
-        return this.apiService.updateActivity(processExtract,true);
+        return this.apiService.updateActivity(processExtract, true);
       } catch (err: any) {
         throw new Error(`Error al guardar estado final: ${err.message || err}`)
       }
-    }
-
-    // Caso: paso intermedio
-    const nextStep = this.getStepById(steps, nextStepId);
-    if (!nextStep) {
-      throw new Error(`Paso destino '${nextStepId}' no encontrado`)
     }
 
     // Registrar paso actual como ejecutado
@@ -120,10 +114,22 @@ export class FlowEngineService {
     processExtract.currentStepId = nextStepId;
     processExtract.status = Status.IN_PROGRESS;
 
-    try {
-      return this.apiService.updateActivity(processExtract, true);
-    } catch (err: any) {
-      throw new Error(`Error al avanzar al paso '${nextStepId}': ${err.message || err}`)
+    if (currentStep.skip) {
+      this.executeStep(processExtract,user,selection)
+    } else {
+      // Caso: paso intermedio
+      const nextStep = this.getStepById(steps, nextStepId);
+      if (!nextStep) {
+        throw new Error(`Paso destino '${nextStepId}' no encontrado`)
+      }
+
+
+
+      try {
+        return this.apiService.updateActivity(processExtract, true);
+      } catch (err: any) {
+        throw new Error(`Error al avanzar al paso '${nextStepId}': ${err.message || err}`)
+      }
     }
   }
 

@@ -138,7 +138,7 @@
             </mat-form-field>
             }
             @if (labelRif && labelRif.length > 0) {
-                <mat-form-field appearance="outline" class="col-lg-4">
+            <mat-form-field appearance="outline" class="col-lg-4">
                 <mat-label>{{labelRif}}</mat-label>
                 <input matInput type="text" id="phRif" formControlName="phRif">
                 @if (form.get("phRif")?.hasError("required")) {
@@ -158,7 +158,7 @@
             </mat-form-field>
             }
             @if (showReferenciaInmueble) {
-            <mat-form-field appearance="outline" class="col-lg">
+            <mat-form-field appearance="outline" class="col-lg-6">
                 <mat-label>Punto de referencia</mat-label>
                 <input matInput type="text" id="phReferenciaInmueble" formControlName="phReferenciaInmueble">
                 @if (form.get("phReferenciaInmueble")?.hasError("required")) {
@@ -169,16 +169,20 @@
         </div>
         <h4>Detalles</h4>
         <div class="row">
-            <mat-form-field appearance="outline" class="col-lg-4">
-                <mat-label>Motivo de la solicutud</mat-label>
-                <mat-select>
-                    @for (parroquia of parroquias; track parroquia.id) {
-                    <mat-option [value]="parroquia">{{parroquia.nombre}}</mat-option>
+            <mat-form-field appearance="outline" class="col-lg-6">
+                <mat-label>Motivo de la solicitud</mat-label>
+                <mat-select multiple>
+                    @for (item of MOTIVOS; track item) {
+                    <mat-option [value]="item">{{item}}</mat-option>
                     }
                 </mat-select>
                 @if (form.get("phParroquia")?.hasError("required")) {
                 <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
                 }
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="col-lg-6">
+                <mat-label>Otro: Especificar</mat-label>
+                <input matInput>
             </mat-form-field>
         </div>
         <div class="row">
@@ -189,7 +193,7 @@
                 <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
                 }
             </mat-form-field>
-            
+
         </div>
 
         <mat-divider class="spacer"></mat-divider>

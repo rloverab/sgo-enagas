@@ -101,6 +101,7 @@ class GauPhBuilder:
         detalle_inmueble_2: str | None = solicitud.detalle_inmueble_2
         detalle_inmueble_3: str | None = solicitud.detalle_inmueble_3
         referencia_inmueble: str | None = solicitud.referencia_inmueble
+        motivo_rechazo: str | None = solicitud.motivo_rechazo
 
         if detalle_inmueble_1:
             ubicacion = f"{ubicacion}. {detalle_inmueble_1}"
@@ -127,7 +128,7 @@ class GauPhBuilder:
         else: # Reprobado
             template="gau_ph_solicitante_rechazo"
             subject=f"❌ Solicitud NO APROBADA - Prueba de Hermeticidad {id_solicitud.upper()}"
-            motivo_rechazo="MOTIVO"
+            motivo_rechazo=motivo_rechazo
 
         context = {
             "id_solicitud": id_solicitud.upper(),

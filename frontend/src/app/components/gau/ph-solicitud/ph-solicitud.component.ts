@@ -78,6 +78,7 @@ export class PhSolicitudComponent {
   labelRif?: string;
   showReferenciaInmueble?: Boolean;
   steps?: Step[];
+  otroMotivo?: boolean;
 
   form: FormGroup = new FormGroup({
     phOrigen: new FormControl(null, [Validators.required]),

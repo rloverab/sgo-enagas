@@ -114,22 +114,22 @@ export class FlowEngineService {
     processExtract.currentStepId = nextStepId;
     processExtract.status = Status.IN_PROGRESS;
 
-    if (currentStep.skip) {
-      this.executeStep(processExtract,user,selection)
-    } else {
-      // Caso: paso intermedio
-      const nextStep = this.getStepById(steps, nextStepId);
-      if (!nextStep) {
-        throw new Error(`Paso destino '${nextStepId}' no encontrado`)
-      }
+    // Caso: paso intermedio
+    const nextStep = this.getStepById(steps, nextStepId);
+    if (!nextStep) {
+      throw new Error(`Paso destino '${nextStepId}' no encontrado`)
+    }
 
+    // processExtract.nextStep = nextStep
 
+    if (nextStep.skip) {
+      return this.executeStep(processExtract, user, nextStepId)
+    }
 
-      try {
-        return this.apiService.updateActivity(processExtract, true);
-      } catch (err: any) {
-        throw new Error(`Error al avanzar al paso '${nextStepId}': ${err.message || err}`)
-      }
+    try {
+      return this.apiService.updateActivity(processExtract, true);
+    } catch (err: any) {
+      throw new Error(`Error al avanzar al paso '${nextStepId}': ${err.message || err}`)
     }
   }
 

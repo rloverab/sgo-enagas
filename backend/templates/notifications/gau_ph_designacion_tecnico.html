@@ -1,18 +1,26 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <p style="color: #0056b3; font-size: 13px; margin-bottom: 15px;">
-        🔔 <b>Notificación automática</b> | Asignación de Personal Técnico
-    </p>
-
     <p>Se le notifica que ha sido <b>designado oficialmente</b> para la ejecución de una <b>Prueba de Hermeticidad</b> conforme al protocolo operativo vigente.</p>
 
     <!-- Caja de datos clave -->
     <table style="width: 100%; background-color: #f0f7ff; border-left: 4px solid #0056b3; padding: 10px 14px; margin: 15px 0; border-collapse: collapse;">
-        <tr><td style="padding: 4px 0;"><b>Identificador:</b> {{ id_actividad }}</td></tr>
-        <tr><td style="padding: 4px 0;"><b>Fecha de designación:</b> {{ fecha_designacion }}</td></tr>
-        <tr><td style="padding: 4px 0;"><b>Ubicación del sistema:</b> {{ ubicacion }}</td></tr>
-        <tr><td style="padding: 4px 0;"><b>Equipo asignado:</b> {{ equipo_tecnico }}</td></tr>
+        <tr>
+            <td class="data-label">Identificador:</td>
+            <td class="data-value">{{ id_actividad }}</td>
+        </tr>
+        <tr>
+            <td class="data-label">Fecha de designación:</td>
+            <td class="data-value">{{ fecha_designacion }}</td>
+        </tr>
+        <tr>
+            <td class="data-label">Ubicación del sistema:</td>
+            <td class="data-value">{{ ubicacion }}</td>
+        </tr>
+        <tr>
+            <td class="data-label">Equipo asignado:</td>
+            <td class="data-value">{{ equipo_tecnico }}</td>
+        </tr>
     </table>
 
     <!-- <p style="margin: 15px 0 5px;"><b>Instrucciones operativas:</b></p>

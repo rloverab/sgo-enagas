@@ -2,23 +2,34 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <p style="color: #555; font-size: 13px; margin-bottom: 15px;">
-        <!-- 🔔 <b>Notificación automática</b> | Sistema de Gestión Operativa - ENAGAS -->
-        <b>Notificación</b> | Sistema de Gestión Operativa - ENAGAS
+    <p style="color: #555; margin-bottom: 15px;">
+        <b>Notificación</b> | Sistema de Gestión Operativa
     </p>
 
-    <p>Se ha registrado una nueva solicitud de <b>Prueba de Hermeticidad</b> pendiente de su evaluación.</p>
+    <p>Se ha registrado una nueva solicitud de <b>Prueba de Hermeticidad</b> pendiente de su evaluación.</p>      
 
     <!-- Caja de datos clave -->
     <table style="width: 100%; background-color: #f8f9fa; border-left: 4px solid #0056b3; padding: 8px 12px; margin: 15px 0; border-collapse: collapse;">
-        <tr><td style="padding: 3px 0; font-size: 14px;"><b>Identificador:</b> {{ id_solicitud }}</td></tr>
-        <tr><td style="padding: 3px 0; font-size: 14px;"><b>Solicitante:</b> {{ solicitante_nombre }}</td></tr>
-        <tr><td style="padding: 3px 0; font-size: 14px;"><b>Ubicación:</b> {{ ubicacion }}</td></tr>
-        <tr><td style="padding: 3px 0; font-size: 14px;"><b>Ingreso:</b> {{ fecha_solicitud }}</td></tr>
+        <tr>
+            <td class="data-label">Identificador:</td>
+            <td class="data-value">{{ id_solicitud }}</td>
+        </tr>
+        <tr>
+            <td class="data-label">Solicitante:</td>
+            <td class="data-value">{{ solicitante_nombre }}</td>
+        </tr>
+        <tr>
+            <td class="data-label">Ubicación:</td>
+            <td class="data-value">{{ ubicacion }}</td>
+        </tr>
+        <tr>
+            <td class="data-label">Ingreso:</td>
+            <td class="data-value">{{ fecha_solicitud }}</td>
+        </tr>
     </table>
 
-    <p style="margin: 15px 0 5px;"><b>Acción requerida:</b></p>
-    <p style="margin: 0; font-size: 14px;">
+    <p class="motivo-label" style="margin: 15px 0 5px;">Acción requerida:</p>
+    <p class="motivo-text" style="margin: 0">
         Verifique viabilidad técnica, recursos y prioridad. <b>Autorice o rechace</b> la solicitud en el sistema, registrando la justificación correspondiente.
     </p>
 

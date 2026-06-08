@@ -4,6 +4,7 @@ import smtplib
 from pathlib import Path
 from email.message import EmailMessage
 from backend.core.config import settings
+from premailer import transform
 
 logger = logging.getLogger(__name__)
 
@@ -16,10 +17,10 @@ def send_email(
     msg = EmailMessage()    
     msg['From'] = settings.EMAIL_DISPLAY_FROM or settings.EMAIL_USERNAME
     msg['To'] = ', '.join([to] if isinstance(to, str) else to)
-    msg['Subject'] = subject
+    msg['Subject'] = subject    
     
     # ✅ str() convierte Markup de Jinja2 a string nativo (evita errores MIME)
-    msg.set_content(str(html_content), 'html', 'utf-8')
+    msg.set_content(str(transform(html_content)), 'html', 'utf-8')
     
     if banner_path and Path(banner_path).exists():
         with open(banner_path, 'rb') as f:

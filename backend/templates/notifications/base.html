@@ -7,48 +7,184 @@
   <meta name="color-scheme" content="light only">
   <meta name="supported-color-schemes" content="light">
   <title>Notificación</title>
+
+  <style>
+    /* Reset básico para clientes de correo */
+    body,
+    table,
+    td,
+    a {
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+
+    table,
+    td {
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+    }
+
+    img {
+      border: 0;
+      outline: none;
+      text-decoration: none;
+      -ms-interpolation-mode: bicubic;
+    }
+
+    /* Estructura General */
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .main-table {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #ffffff;
+    }
+
+    /* Encabezado */
+    .banner-cell {
+      padding: 0;
+      margin: 0;
+      background-color: #ffffff;
+    }
+
+    .banner-img {
+      display: block;
+      width: 100%;
+      max-width: 600px;
+      height: auto;
+      background-color: #ffffff;
+    }
+
+    /* Cuerpo */
+    .content-cell {
+      padding: 20px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #333333;
+      background-color: #ffffff;
+    }
+
+    /* Pie de página */
+    .disclaimer-cell {
+      background-color: #ffffff;
+    }
+
+    .disclaimer-text {
+      font-size: 10px;
+      color: #888888;
+      font-style: italic;
+      margin: 10px 20px 10px 20px;
+      border-top: 1px solid #eeeeee;
+      padding-top: 10px;
+      text-align: center;
+    }
+
+    .footer-cell {
+      padding: 15px 20px;
+      background-color: #f0f0f0;
+      font-size: 10px;
+      color: #777777;
+      text-align: center;
+    }
+
+    .footer-link {
+      color: #777777;
+      text-decoration: underline;
+    }
+
+    /* Estilos para el contenido hijo (Tablas de datos y textos) */
+    .data-table {
+      margin-top: 15px;
+      margin-bottom: 15px;
+    }
+
+    .data-label {
+      font-weight: bold;
+      padding-right: 15px;
+      padding-bottom: 5px;
+      font-size: 12px;
+      color: #333333;
+    }
+
+    .data-value {
+      padding-bottom: 5px;
+      font-size: 12px;
+      color: #333333;
+    }
+
+    .text-danger {
+      color: #d9534f;
+      font-weight: bold;
+    }
+
+    .motivo-label {
+      font-weight: bold;
+      margin-top: 20px;
+      margin-bottom: 5px;
+      font-size: 12px;
+      color: #333333;
+    }
+
+    .motivo-text {
+      font-size: 12px;
+      color: #333333;
+    }
+
+    /* =========================================================
+       BLINDAJE CONTRA MODO OSCURO (DARK MODE OVERRIDES)
+       ========================================================= */
+    @media (prefers-color-scheme: dark) {
+      /* body, .body-bg { background-color: #f4f4f4 !important; }
+      .main-table, .banner-cell, .content-cell, .disclaimer-cell, .white-panel { background-color: #ffffff !important; }
+      .footer-cell { background-color: #f0f0f0 !important; } */
+
+      /* Forzamos colores de texto para que no se inviertan */
+      /* .content-cell, .text-dark, .data-label, .data-value, .motivo-label, .motivo-text { color: #333333 !important; }
+      .footer-cell, .text-gray { color: #777777 !important; }
+      .disclaimer-text, .text-light-gray { color: #888888 !important; }
+      .footer-link { color: #777777 !important; }
+      
+      .disclaimer-text { border-color: #eeeeee !important; } */
+    }
+  </style>
 </head>
 
-<body style="margin: 0; padding: 0; background-color: #f4f4f4; font-family: Arial, sans-serif;">
-
-  <!-- Contenedor principal centrado, máximo 600px -->
+<body class="body-bg">
   <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%"
-    style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
-    <tr>
-      <!-- ENCABEZADO: Banner -->
-      <td align="center" bgcolor="#ffffff" style="padding: 0; margin: 0; background-color: #ffffff !important;">
-        <img src="cid:banner" alt="Banner"
-          style="display: block; width: 100%; max-width: 600px; height: auto; border: 0; outline: none; text-decoration: none; background-color: #ffffff;"
-          role="presentation">
-      </td>
-    </tr>
+          class="main-table white-panel" bgcolor="#ffffff">
+          <tr>
+            <td align="center" class="banner-cell white-panel" bgcolor="#ffffff">
+              <img src="cid:banner" alt="Banner" class="banner-img" role="presentation">
+            </td>
+          </tr>
 
-    <!-- CUERPO DEL MENSAJE -->
-    <tr>
-      <td
-        style="padding: 20px; font-size: 12px; line-height: 1.5; color: #333333 !important; background-color: #ffffff !important;" bgcolor="#ffffff">
-        {% block content %}{% endblock %}
-      </td>
-    </tr>
+          <tr>
+            <td class="content-cell white-panel text-dark" bgcolor="#ffffff">
+              {% block content %}{% endblock %}
+            </td>
+          </tr>
 
-    <!-- PIE DE PÁGINA (opcional) -->
-    <tr>
-      <td>
-        <p
-          style="font-size: 10px; color: #888; font-style: italic; margin-top: 20px; border-top: 1px solid #eee; padding-top: 10px; text-align: center;">
-          Este mensaje ha sido generado automáticamente. Por favor, no responda a este correo.
-        </p>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding: 15px 20px; background-color: #f0f0f0 !important; font-size: 10px; color: #777777 !important; text-align: center;" bgcolor="#f0f0f0">
-        Sistema de Gestión Operativa - Ente Nacional del Gas<br>
-        RIF: G-200088605 | <a href="http://www.enagas.gob.ve/" target="_blank"
-          style="color: #777777 !important; text-decoration: underline;">www.enagas.gob.ve</a>
-      </td>
-    </tr>
-  </table>
+          <tr>
+            <td class="disclaimer-cell white-panel" bgcolor="#ffffff">
+              <p class="disclaimer-text text-light-gray">
+                Este mensaje ha sido generado automáticamente. Por favor, no responda a este correo.
+              </p>
+            </td>
+          </tr>
 
+          <tr>
+            <td class="footer-cell text-gray" bgcolor="#f0f0f0">
+              Sistema de Gestión Operativa - Ente Nacional del Gas<br>
+              RIF: G-200088605 | <a href="http://www.enagas.gob.ve/" target="_blank"
+                class="footer-link">www.enagas.gob.ve</a>
+            </td>
+          </tr>
+        </table>
 </body>
 
 </html>

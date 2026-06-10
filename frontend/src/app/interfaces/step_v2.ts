@@ -88,7 +88,7 @@ export interface Step {
    */
   transitions: Record<string, string>;
 
-  skip?: boolean;
+  skip?: string;
 
   documentName?: string;
 }

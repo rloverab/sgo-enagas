@@ -10,7 +10,7 @@ class Step(BaseModel):
     departments: list[str] | None = Field(None, description="Unidad organizativa responsable")
     positions: list[str] | None = Field(None, alias="positions", description="Cargo institucional")
     roles: list[str] | None = Field(default=None, description="Rol que ejecuta el paso (ej: 'Técnico Líder')")
-    skip: Literal[True, False] = False
+    skip: str | None = None
     assignment_logic: Literal['OR', 'AND', 'ESCALONADO'] = Field(default='OR',alias="assignmentLogic",description="Semántica de interpretación de los arreglos de asignación")
     
     # Soporta múltiples transiciones con etiquetas

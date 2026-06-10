@@ -4,6 +4,7 @@ import { PhFichaTecnicaFormComponent } from '../gau/ph-ficha-tecnica-form/ph-fic
 import { MatButtonModule } from '@angular/material/button';
 import { PhFichaTecnicaDisplayComponent } from '../gau/ph-ficha-tecnica-display/ph-ficha-tecnica-display.component';
 import { PhEvaluarSolicitudComponent } from '../gau/ph-evaluar-solicitud/ph-evaluar-solicitud.component';
+import { PhOrdenSalidaDisplayComponent } from '../gau/ph-orden-salida-display/ph-orden-salida-display.component';
 // import { MatAnchor } from "@angular/material/button";
 
 @Component({
@@ -28,6 +29,9 @@ export class DevPlaygroundComponent {
         break;
       case 3:
         this.dialog.open(PhEvaluarSolicitudComponent, { disableClose: true });
+        break;
+      case 4:
+        this.dialog.open(PhOrdenSalidaDisplayComponent, { disableClose: true });
         break;
     }
 

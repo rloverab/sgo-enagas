@@ -53,7 +53,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     transitions: {
       "main": "FIN_PROCESO"
     },
-    skip: true
+    skip: "main"
   },
   {
     id: "GAU_PH_DESIGNACION_PRINCIPAL",

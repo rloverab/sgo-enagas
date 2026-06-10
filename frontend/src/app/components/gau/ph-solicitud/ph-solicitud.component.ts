@@ -154,6 +154,7 @@ export class PhSolicitudComponent {
     this.labelDetalleInmueble1 = undefined
     this.labelDetalleInmueble2 = undefined
     this.labelDetalleInmueble3 = undefined
+    this.labelRif = undefined
     this.showReferenciaInmueble = false
     this.form.get("phDetalleInmueble1")?.setValue(undefined)
     this.form.get("phDetalleInmueble2")?.setValue(undefined)
@@ -163,11 +164,12 @@ export class PhSolicitudComponent {
     this.form.get("phDetalleInmueble1")?.disable()
     this.form.get("phDetalleInmueble2")?.disable()
     this.form.get("phDetalleInmueble3")?.disable()
+    this.form.get("phRif")?.disable()
     this.form.get("phReferenciaInmueble")?.disable()
-    this.form.get("phDetalleInmueble1")?.disable()
-    this.form.get("phDetalleInmueble2")?.disable()
-    this.form.get("phDetalleInmueble3")?.disable()
-    this.form.get("phReferenciaInmueble")?.disable()
+    // this.form.get("phDetalleInmueble1")?.disable()
+    // this.form.get("phDetalleInmueble2")?.disable()
+    // this.form.get("phDetalleInmueble3")?.disable()
+    // this.form.get("phReferenciaInmueble")?.disable()
 
 
     // switch (tipoInmueble?.inmueble) {
@@ -216,11 +218,6 @@ export class PhSolicitudComponent {
         this.form.get("phDetalleInmueble3")?.disable()
         this.form.get("phRif")?.disable()
         this.form.get("phReferenciaInmueble")?.disable()
-        // this.form.get("phDetalleInmueble1")?.disable()
-        // this.form.get("phDetalleInmueble2")?.disable()
-        // this.form.get("phDetalleInmueble3")?.disable()
-        // this.form.get("phRif")?.disable()
-        // this.form.get("phReferenciaInmueble")?.disable()
 
     }
   }

@@ -7,6 +7,7 @@ from backend.core.config import settings
 from premailer import transform
 
 logger = logging.getLogger(__name__)
+logging.getLogger("premailer").setLevel(logging.ERROR)
 
 def send_email(
     to: str | list[str],
@@ -20,6 +21,7 @@ def send_email(
     msg['Subject'] = subject    
     
     # ✅ str() convierte Markup de Jinja2 a string nativo (evita errores MIME)
+    
     msg.set_content(str(transform(html_content)), 'html', 'utf-8')
     
     if banner_path and Path(banner_path).exists():

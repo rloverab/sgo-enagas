@@ -34,7 +34,10 @@
             "scripts": [
               "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
             ],
-            "allowedCommonJsDependencies": ["pdfmake","vfs_fonts"]
+            "allowedCommonJsDependencies": ["pdfmake","vfs_fonts"],
+            "stylePreprocessorOptions": {
+              "includePaths": ["src/app/styles"]
+            }
           },
           "configurations": {
             "production": {

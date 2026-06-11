@@ -1,0 +1,16 @@
+@import '../../../../styles/print-pdf.css';
+
+/* ==================== CORRECCIONES ==================== */
+/* Agregamos esto para asegurar que ningún h3 se salga de control */
+h1, h2, h3, h4, h5, h6 {
+    margin-top: 0;
+    line-height: 1.2;
+}
+
+/* Normalizamos los h3 dentro de cualquier contexto */
+h3 {
+    font-size: 9pt !important; /* Forzamos el tamaño si hay conflictos */
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 10px 0 6px 0;
+}

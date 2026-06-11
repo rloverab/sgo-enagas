@@ -1,1 +1,134 @@
-<p>ph-orden-salida-template works!</p>
+<!-- Encabezado Institucional -->
+<header class="encabezado-banner">
+    <img src="/banner.webp" alt="Encabezado Institucional" class="banner-img" loading="eager">
+</header>
+
+
+<!-- Tabla de Código / Metadatos (Top Right) -->
+<table class="tabla-codigo">
+    <tr>
+        <td>N° Orden:</td>
+        <td>{{ 'orden' }}</td>
+    </tr>
+    <tr>
+        <td>Fecha:</td>
+        <td>{{ 'dd/MM/yyyy' }}</td>
+    </tr>
+</table>
+
+<!-- Título Principal -->
+<h1 class="titulo-doc">ORDEN DE SALIDA DE MATERIALES Y HERRAMIENTAS</h1>
+<p class="nota" style="text-align: center; margin-top: -8px; margin-bottom: 15px;">Pruebas de Hermeticidad</p>
+
+<!-- 2. Datos Generales (Dos Columnas) -->
+<div class="dos-columnas">
+    <!-- Columna Izquierda: Solicitante -->
+    <div class="columna">
+        <h3>GERENCIA SOLICITANTE</h3>
+        <div class="datos-generales">
+            <div class="campo">
+                <label>Departamento:</label>
+                <span class="valor">{{ 'slip.requestingDept' }}</span>
+            </div>
+            <div class="campo">
+                <label>Responsable:</label>
+                <span class="valor">{{ 'slip.requestingPerson' }}</span>
+            </div>
+            <div class="campo">
+                <label>C.I.:</label>
+                <span class="valor">{{ 'slip.requestingId' }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Columna Derecha: Entrega -->
+    <div class="columna">
+        <h3>GERENCIA QUE ENTREGA</h3>
+        <div class="datos-generales">
+            <div class="campo">
+                <label>Departamento:</label>
+                <span class="valor">{{ 'slip.deliveringDept' }}</span>
+            </div>
+            <div class="campo">
+                <label>Responsable:</label>
+                <span class="valor">{{ 'slip.deliveringPerson' }}</span>
+            </div>
+            <div class="campo">
+                <label>C.I.:</label>
+                <span class="valor">{{ 'slip.deliveringId' }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Autorizador -->
+<div class="datos-generales" style="margin-top: 10px;">
+    <div class="campo">
+        <label style="width: 120px;">AUTORIZADO POR:</label>
+        <span class="valor" style="min-width: 400px;">{{ 'slip.authorizer' }}</span>
+    </div>
+</div>
+
+<!-- 3. Sección de Materiales (Lista Dinámica) -->
+<div class="seccion bloque-tabla">
+    <h3>EQUIPOS, PIEZAS Y MATERIALES PARA LA EJECUCIÓN DE LA PRUEBA</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 8%;">Cód.</th>
+                <th style="width: 52%;">Descripción del Equipo, Pieza o Material</th>
+                <th style="width: 10%;">Cant.</th>
+                <th style="width: 30%;">Observaciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- <tr *ngFor="let item of slip.items"> -->
+            <tr>
+                <td style="text-align: center;">{{ 'item.code' }}.</td>
+                <td>{{ 'item.description' }}</td>
+                <td style="text-align: center;">{{ 'item.quantity' }}</td>
+                <td>{{ 'item.observations' }}</td>
+            </tr>
+            <!-- Filas vacías para mantener la estructura visual si hay pocos items (opcional, ajusta el número según necesites) -->
+            <!-- <tr *ngIf="slip.items.length < 12"> -->
+            <tr>
+                <td colspan="4" style="height: 250px; border: none;"></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- 4. Firmas -->
+<div class="firmas">
+    <div class="firma">
+        <div class="linea-firma"></div>
+        <p>RECIBIDO CONFORME</p>
+        <p style="font-weight: normal; font-size: 8pt;">{{ 'slip.requestingPerson' }}</p>
+        <p style="font-weight: normal; font-size: 8pt;">C.I.: {{ 'slip.requestingId' }}</p>
+        <p style="font-weight: normal; font-size: 8pt;">Fecha: ___/___/______ Hora: _______</p>
+    </div>
+
+    <div class="firma">
+        <div class="linea-firma"></div>
+        <p>ENTREGADO CONFORME</p>
+        <p style="font-weight: normal; font-size: 8pt;">{{ 'slip.deliveringPerson' }}</p>
+        <p style="font-weight: normal; font-size: 8pt;">C.I.: {{ 'slip.deliveringId' }}</p>
+        <p style="font-weight: normal; font-size: 8pt;">Fecha: ___/___/______ Hora: _______</p>
+    </div>
+
+    <div class="firma">
+        <div class="linea-firma"></div>
+        <p>AUTORIZADO POR</p>
+        <p style="font-weight: normal; font-size: 8pt;">{{ 'slip.authorizer' }}</p>
+        <p style="font-weight: normal; font-size: 8pt;">Cargo / Gerencia</p>
+        <p style="font-weight: normal; font-size: 8pt;">Fecha: ___/___/______</p>
+    </div>
+</div>
+
+<!-- 5. Pie de Página / Nota Legal -->
+<!-- <p class="nota" style="text-align: center; margin-top: 30px; border-top: 1px solid #ccc; padding-top: 8px;"> -->
+<p class="nota nota-footer">
+    Documento generado digitalmente por el Sistema de Gestión Operativa. Cualquier alteración manual invalida su
+    contenido.
+</p>

@@ -29,8 +29,8 @@ import { Step } from '../../../interfaces/step_v2';
 export class PhDesignarComponent {
   readonly dialogRef = inject(MatDialogRef<PhDesignarComponent>)
   readonly data: DialogData = inject(MAT_DIALOG_DATA);
-  readonly processExtract: ProcessExtract = this.data.otherData.processExtract
-  readonly currentStep: Step = this.data.otherData.currentStep
+  readonly processExtract: ProcessExtract = this.data.inputs?.["processExtract"] as ProcessExtract
+  readonly currentStep: Step = this.data.inputs?.["currentStep"]
   readonly apiService: ApiService = inject(ApiService);
   leaders?: UserResponse[]
   supporters?: UserResponse[]
@@ -125,9 +125,9 @@ export class PhDesignarComponent {
 
   ngOnInit() {
     // Datos para filtara la lista de personal. Importante para mas adelante
-    const department = this.data.otherData.department;
-    const positionLeaders = this.data.otherData.leaders;
-    const positionSupporters = this.data.otherData.supporters;
+    const department = this.data.inputs?.["department;"]
+    const positionLeaders = this.data.inputs?.["leaders"];
+    const positionSupporters = this.data.inputs?.["supporters;"]
 
     const fieldLeaders = this.form.get("leaders");
     const fieldSupporters = this.form.get("supporters");
@@ -150,7 +150,7 @@ export class PhDesignarComponent {
       fieldSupporters?.setValue(selected.filter(e => e !== leader))
     })
 
-    if (this.data.otherData?.leadersDisabled) {
+    if (this.data.inputs?.["leadersDisabled"]) {
       fieldLeaders?.disable();
       // fieldLeaders?.clearValidators();
       // fieldLeaders?.updateValueAndValidity();

@@ -14,3 +14,32 @@ h3 {
     text-transform: uppercase;
     margin: 10px 0 6px 0;
 }
+
+/* ==================== LÓGICA DE TABLAS DINÁMICAS ==================== */
+
+/* Cuando es una sola tabla, la centramos y le damos un ancho máximo para que no se vea estirada */
+.single-table-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.single-table-container .columna {
+  width: 80%; /* Ancho de la tabla única */
+  margin-right: 0 !important; /* Sobrescribe el margen de .dos-columnas .columna:first-child */
+}
+
+/* Aseguramos que las tablas dentro de columnas ocupen el 100% de su contenedor */
+.tabla-materiales {
+  width: 100%;
+  font-size: 8pt; /* Un poco más pequeño para que quepan bien en dos columnas */
+}
+
+.tabla-materiales th {
+  background-color: #f0f0f0 !important;
+  padding: 4px;
+}
+
+.tabla-materiales td {
+  padding: 3px 4px;
+}

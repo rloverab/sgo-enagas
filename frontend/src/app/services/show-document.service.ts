@@ -35,7 +35,7 @@ export class ShowDocumentService {
         data.confirmText = 'Finalizar';
         data.cancelText = 'Cerrar';
 
-        data.otherData = {
+        data.inputs = {
           processExtract: processExtract
         }
 
@@ -46,7 +46,7 @@ export class ShowDocumentService {
         data.confirmText = 'Finalizar';
         data.cancelText = 'Cerrar';
 
-        data.otherData = {
+        data.inputs = {
           processExtract: processExtract
         }
 

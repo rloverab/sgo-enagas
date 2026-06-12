@@ -1,0 +1,21 @@
+<mat-dialog-content>
+    <!-- <div class="scroll-container"> -->
+        <article #content class="documento carta">          
+            <ng-container *ngComponentOutlet="componentToRender; inputs: componentInputs"></ng-container>  
+            <!-- <app-ph-orden-salida-template></app-ph-orden-salida-template> -->
+        </article>
+    <!-- </div> -->
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button matButton="outlined" mat-dialog-close>
+        <!-- {{data.cancelText}} -->
+         Cerrar
+    </button>
+    <button matButton="elevated" color="accent" (click)="onDownloadPDF()">
+        <mat-icon>download</mat-icon>
+        <span>Descargar</span>
+    </button>
+    <!-- <button matButton="outlined" color="primary" (click)="save()">
+        {{data.confirmText}}
+    </button> -->
+</mat-dialog-actions>

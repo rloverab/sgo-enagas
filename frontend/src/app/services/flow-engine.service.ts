@@ -166,7 +166,7 @@ export class FlowEngineService {
         cancelText: currentStep.isDecision ? 'No' : 'Cancelar',
         confirmText: currentStep.isDecision ? 'Si' : 'Aceptar',
         // otherData: currentStep
-        otherData: {
+        inputs: {
           processExtract: processExtract,
           currentStep: currentStep
         }
@@ -179,7 +179,7 @@ export class FlowEngineService {
           // component = ConfirmDialogComponent;
           component = PhEvaluarSolicitudComponent;
           data.title = currentStep.action;
-          data.otherData = {
+          data.inputs = {
             processExtract: processExtract,
             currentStep: currentStep
 
@@ -192,7 +192,7 @@ export class FlowEngineService {
         case 'GAU_PH_DESIGNACION_PRINCIPAL':
           component = PhDesignarComponent;
           data.title = currentStep.action;
-          data.otherData = {
+          data.inputs = {
             department: "Gerencia de Atención a Usuarios",
             leaders: "Técnico",
             supporters: "Técnico",
@@ -203,7 +203,7 @@ export class FlowEngineService {
         case 'GAU_PH_DESIGNACION_OPERACIONES':
           component = PhDesignarComponent;
           data.title = currentStep.action;
-          data.otherData = {
+          data.inputs = {
             department: "Gerencia de Operaciones",
             leaders: "Técnico",
             supporters: "Técnico",
@@ -215,7 +215,7 @@ export class FlowEngineService {
         case 'GAU_PH_CONTACTO_SOLICITANTE':
           component = PhAgendarPruebaComponent;
           data.confirmText = 'Guardar';
-          data.otherData = {
+          data.inputs = {
             processExtract: processExtract,
             currentStep: currentStep
           }
@@ -229,7 +229,7 @@ export class FlowEngineService {
           width = "800px"
           data.confirmText = 'Guardar';
           data.cancelText = 'Cancelar';
-          data.otherData = {
+          data.inputs = {
             processExtract: processExtract,
             currentStep: currentStep
           }
@@ -239,7 +239,7 @@ export class FlowEngineService {
           width = "800px"
           data.confirmText = 'Guardar';
           data.cancelText = 'Cancelar';
-          data.otherData = {
+          data.inputs = {
             processExtract: processExtract,
             currentStep: currentStep
           }

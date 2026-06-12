@@ -8,7 +8,7 @@
 <table class="tabla-codigo">
     <tr>
         <td>N° Orden:</td>
-        <td>{{ 'orden' }}</td>
+        <td>{{ data.id }}</td>
     </tr>
     <tr>
         <td>Fecha:</td>
@@ -73,30 +73,70 @@
 <div class="seccion bloque-tabla">
     <h3>EQUIPOS, PIEZAS Y MATERIALES PARA LA EJECUCIÓN DE LA PRUEBA</h3>
 
-    <table>
-        <thead>
-            <tr>
-                <th style="width: 8%;">Cód.</th>
-                <th style="width: 52%;">Descripción del Equipo, Pieza o Material</th>
-                <th style="width: 10%;">Cant.</th>
-                <th style="width: 30%;">Observaciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            <!-- <tr *ngFor="let item of slip.items"> -->
-            <tr>
-                <td style="text-align: center;">{{ 'item.code' }}.</td>
-                <td>{{ 'item.description' }}</td>
-                <td style="text-align: center;">{{ 'item.quantity' }}</td>
-                <td>{{ 'item.observations' }}</td>
-            </tr>
-            <!-- Filas vacías para mantener la estructura visual si hay pocos items (opcional, ajusta el número según necesites) -->
-            <!-- <tr *ngIf="slip.items.length < 12"> -->
-            <tr>
-                <td colspan="4" style="height: 250px; border: none;"></td>
-            </tr>
-        </tbody>
-    </table>
+    <div [class]="isDualColumn ? 'dos-columnas' : 'single-table-container'">
+        <div class="columna">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 8%;">Nro.</th>
+                        <th>Descripción del Equipo, Pieza o Material</th>
+                        <!-- <th style="width: 10%;">Cant.</th> -->
+                        <!-- <th style="width: 30%;">Observaciones</th> -->
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- <tr *ngFor="let item of slip.items"> -->
+                    @for (item of [].constructor(12); track $index) {
+                    <tr>
+                        <td style="text-align: center;">{{ $index + 1}}</td>
+                        <td>{{ 'item.description' }}</td>
+                        <!-- <td style="text-align: center;">{{ 'item.quantity' }}</td> -->
+                        <!-- <td>{{ 'item.observations' }}</td> -->
+                    </tr>
+                    }
+                    <!-- Filas vacías para mantener la estructura visual si hay pocos items (opcional, ajusta el número según necesites) -->
+                    <!-- <tr *ngIf="slip.items.length < 12"> -->
+                    <tr>
+                        <td colspan="4" style="height: 250px; border: none;"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+
+        @if (isDualColumn) {
+        <div class="columna">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 8%;">Nro.</th>
+                        <th>Descripción del Equipo, Pieza o Material</th>
+                        <!-- <th style="width: 10%;">Cant.</th> -->
+                        <!-- <th style="width: 30%;">Observaciones</th> -->
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- <tr *ngFor="let item of slip.items"> -->
+                    @for (item of [].constructor(11); track $index) {
+                    <tr>
+                        <td style="text-align: center;">{{ $index + 1}}</td>
+                        <td>{{ 'item.description' }}</td>
+                        <!-- <td style="text-align: center;">{{ 'item.quantity' }}</td> -->
+                        <!-- <td>{{ 'item.observations' }}</td> -->
+                    </tr>
+                    }
+                    <!-- Filas vacías para mantener la estructura visual si hay pocos items (opcional, ajusta el número según necesites) -->
+                    <!-- <tr *ngIf="slip.items.length < 12"> -->
+                    <tr>
+                        <td colspan="4" style="height: 250px; border: none;"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        }
+    </div>
+
+
 </div>
 
 <!-- 4. Firmas -->

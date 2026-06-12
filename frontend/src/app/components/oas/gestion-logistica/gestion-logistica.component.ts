@@ -32,8 +32,8 @@ import { MatIconModule } from '@angular/material/icon';
 export class GestionLogisticaComponent {
   readonly dialogRef = inject(MatDialogRef<GestionLogisticaComponent>)
   readonly data: DialogData = inject(MAT_DIALOG_DATA);
-  readonly processExtract: ProcessExtract = this.data.otherData.processExtract
-  readonly currentStep: Step = this.data.otherData.currentStep
+  readonly processExtract: ProcessExtract = this.data.inputs?.["processExtract"] as ProcessExtract
+  readonly currentStep: Step = this.data.inputs?.["currentStep"]
   readonly apiService: ApiService = inject(ApiService);
 
   sigLogistica = signal<boolean>(false)

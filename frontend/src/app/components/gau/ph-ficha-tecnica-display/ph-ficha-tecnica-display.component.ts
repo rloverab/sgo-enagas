@@ -25,7 +25,8 @@ export class PhFichaTecnicaDisplayComponent {
   private readonly dialogRef = inject(MatDialogRef<PhFichaTecnicaDisplayComponent>);
   private readonly apiService: ApiService = inject(ApiService);
   readonly data: DialogData = inject(MAT_DIALOG_DATA);
-  private readonly processExtract: ProcessExtract = this.data.otherData.processExtract
+  // private readonly processExtract: ProcessExtract = this.data.otherData["processExtract"]
+  private readonly processExtract: ProcessExtract = this.data.inputs?.["processExtract"] as ProcessExtract
   @ViewChild('fichaContent') fichaContent!: ElementRef<HTMLElement>;
   // phTramos = Array(5).fill(0);
   gauPh: GauPH = {}  

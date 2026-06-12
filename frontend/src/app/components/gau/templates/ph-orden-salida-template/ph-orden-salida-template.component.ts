@@ -1,5 +1,4 @@
-import { Component, ElementRef, inject, ViewChild } from '@angular/core';
-import { PdfGeneratorService } from '../../../../services/pdf-generator.service';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-ph-orden-salida-template',
@@ -8,5 +7,6 @@ import { PdfGeneratorService } from '../../../../services/pdf-generator.service'
   styleUrl: './ph-orden-salida-template.component.css',
 })
 export class PhOrdenSalidaTemplateComponent {
-  
+  isDualColumn = false
+  @Input() data: any;
 }

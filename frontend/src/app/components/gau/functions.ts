@@ -108,7 +108,7 @@ export const openDialogStepGauPH = <T>(processExtract: ProcessExtract, dialog: M
         message: "",
         cancelText: "Cancelar",
         confirmText: "Aceptar",
-        otherData: undefined
+        inputs: undefined
     }
 
     const length = processExtract.executedSteps?.length
@@ -166,7 +166,7 @@ export const openDialogStepGauPH = <T>(processExtract: ProcessExtract, dialog: M
                 data.message = `${nextStep ? nextStep.action : ""}`
                 data.confirmText = "Si"
                 data.cancelText = "No"
-                data.otherData = nextStep
+                data.inputs = nextStep
                 break;
             //Diferentes
             default:

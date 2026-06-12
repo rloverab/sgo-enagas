@@ -5,6 +5,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { PhFichaTecnicaDisplayComponent } from '../gau/ph-ficha-tecnica-display/ph-ficha-tecnica-display.component';
 import { PhEvaluarSolicitudComponent } from '../gau/ph-evaluar-solicitud/ph-evaluar-solicitud.component';
 import { PhOrdenSalidaDisplayComponent } from '../gau/ph-orden-salida-display/ph-orden-salida-display.component';
+import { PdfDialogData, UniversalDocumentDisplayComponent } from '../common/universal-document-display/universal-document-display.component';
+import { PhOrdenSalidaTemplateComponent } from '../gau/templates/ph-orden-salida-template/ph-orden-salida-template.component';
 // import { MatAnchor } from "@angular/material/button";
 
 @Component({
@@ -31,7 +33,17 @@ export class DevPlaygroundComponent {
         this.dialog.open(PhEvaluarSolicitudComponent, { disableClose: true });
         break;
       case 4:
-        this.dialog.open(PhOrdenSalidaDisplayComponent, { disableClose: true });
+        const mock = {
+          id: '000-000-test'
+        }
+        const data: PdfDialogData = {
+          component: PhOrdenSalidaTemplateComponent,
+          inputs: mock
+        }
+        this.dialog.open(UniversalDocumentDisplayComponent, {
+          disableClose: true,
+          data: data
+        });
         break;
     }
 

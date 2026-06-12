@@ -58,8 +58,8 @@ interface ChecklistItem {
 export class PhFichaTecnicaFormComponent {
   private readonly dialogRef = inject(MatDialogRef<PhFichaTecnicaFormComponent>);
   private readonly data: DialogData = inject(MAT_DIALOG_DATA);
-  private readonly processExtract: ProcessExtract = this.data.otherData.processExtract
-  private readonly currentStep: Step = this.data.otherData.currentStep
+  private readonly processExtract: ProcessExtract = this.data.inputs?.["processExtract"]
+  private readonly currentStep: Step = this.data.inputs?.["currentStep"]
   private readonly apiService: ApiService = inject(ApiService);
   private readonly sharedOptions = inject(SharedOptionsService);
   readonly LABELS: string[] = ["Protocolo de seguridad", "Barrido de tubería", "Instalación de equipos", "Acondicionamiento"];  

@@ -34,8 +34,8 @@ export class PhEvaluarSolicitudComponent {
   // readonly dialogRef = inject(MatDialogRef<PhSolicitudTemplateComponent>)
   readonly dialogRef = inject(MatDialogRef<PhEvaluarSolicitudComponent>)
   readonly data: DialogData = inject(MAT_DIALOG_DATA);
-  readonly processExtract: ProcessExtract = this.data.otherData.processExtract
-  readonly currentStep: Step = this.data.otherData.currentStep
+  readonly processExtract: ProcessExtract = this.data.inputs?.["processExtract"] as ProcessExtract
+  readonly currentStep: Step = this.data.inputs?.["currentStep"] as Step
   readonly apiService: ApiService = inject(ApiService);
   private pdfService = inject(PdfGeneratorService);
   @ViewChild('documentContent') documentContent!: ElementRef<HTMLElement>;

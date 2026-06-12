@@ -39,8 +39,8 @@ import { Step } from '../../../interfaces/step_v2';
 export class PhAgendarPruebaComponent {
   readonly dialogRef = inject(MatDialogRef<PhAgendarPruebaComponent>);
   readonly data: DialogData = inject(MAT_DIALOG_DATA);
-  readonly processExtract: ProcessExtract = this.data.otherData.processExtract
-  readonly currentStep: Step = this.data.otherData.currentStep
+  readonly processExtract: ProcessExtract = this.data.inputs.processExtract
+  readonly currentStep: Step = this.data.inputs.currentStep
   readonly apiService: ApiService = inject(ApiService);
 
   form = new FormGroup({

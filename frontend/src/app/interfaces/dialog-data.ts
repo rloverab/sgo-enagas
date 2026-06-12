@@ -1,5 +1,4 @@
 import { ExecutedStep } from "./executedStep";
-import { Log } from "./log";
 
 export interface DialogData {
     title: string;
@@ -9,5 +8,6 @@ export interface DialogData {
     executedSteps?: ExecutedStep[];
     confirmColor?: 'primary' | 'accent' | 'warn';
     showIcon?: boolean;
-    otherData?: any;
+    component?: any;    
+    inputs?: Record<string, any>;
 }

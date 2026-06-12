@@ -31,8 +31,8 @@ import { PdfGeneratorService } from '../../../services/pdf-generator.service';
 export class PhSolicitudDisplayComponent {
   readonly dialogRef = inject(MatDialogRef<PhSolicitudDisplayComponent>)
   readonly data: DialogData = inject(MAT_DIALOG_DATA);
-  readonly processExtract: ProcessExtract = this.data.otherData.processExtract
-  readonly currentStep: Step = this.data.otherData.currentStep
+  readonly processExtract: ProcessExtract = this.data.inputs?.["processExtract"]
+  readonly currentStep: Step = this.data.inputs?.["currentStep"]
   readonly apiService: ApiService = inject(ApiService);
   private pdfService = inject(PdfGeneratorService);
   @ViewChild('documentContent') documentContent!: ElementRef<HTMLElement>;

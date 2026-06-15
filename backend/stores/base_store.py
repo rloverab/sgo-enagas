@@ -16,7 +16,7 @@ class BaseStore:  # CRUD común
         return self._db
 
     async def save(self, doc: dict):
-        await self._get_db()            
+        await self._get_db()
         
         try:
             return self._db.save(doc)
@@ -133,3 +133,4 @@ class BaseStore:  # CRUD común
             execution_stats=execution_stats,
             partition=partition
         )
+base_store = BaseStore()

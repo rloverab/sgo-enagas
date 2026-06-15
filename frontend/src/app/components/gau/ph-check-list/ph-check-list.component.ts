@@ -31,8 +31,8 @@ import { SharedOptionsService } from '../../../services/shared-options.service';
 export class PhCheckListComponent {
   readonly dialogRef = inject(MatDialogRef<PhCheckListComponent>)
   readonly data: DialogData = inject(MAT_DIALOG_DATA);
-  readonly processExtract: ProcessExtract = this.data.inputs.processExtract
-  readonly currentStep: Step = this.data.inputs.currentStep
+  readonly processExtract: ProcessExtract = this.data.inputs?.["processExtract"]
+  readonly currentStep: Step = this.data.inputs?.["currentStep"]
   readonly apiService: ApiService = inject(ApiService);
   readonly shareOptions: SharedOptionsService = inject(SharedOptionsService);
 

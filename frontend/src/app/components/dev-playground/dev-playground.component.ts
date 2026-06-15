@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { PhFichaTecnicaFormComponent } from '../gau/ph-ficha-tecnica-form/ph-ficha-tecnica-form.component';
 import { MatButtonModule } from '@angular/material/button';
@@ -19,7 +19,8 @@ import { PhOrdenSalidaTemplateComponent } from '../gau/templates/ph-orden-salida
   styleUrl: './dev-playground.component.css',
 })
 export class DevPlaygroundComponent {
-  constructor(private dialog: MatDialog) { }
+  readonly dialog = inject(MatDialog)
+  // constructor(private dialog: MatDialog) { }
 
   abrirDialogo(i: number) {
     switch (i) {
@@ -38,7 +39,9 @@ export class DevPlaygroundComponent {
         }
         const data: PdfDialogData = {
           component: PhOrdenSalidaTemplateComponent,
-          inputs: mock
+          inputs: {
+            data: mock
+          }
         }
         this.dialog.open(UniversalDocumentDisplayComponent, {
           disableClose: true,

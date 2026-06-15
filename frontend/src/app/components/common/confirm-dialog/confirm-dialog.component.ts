@@ -23,7 +23,7 @@ export class ConfirmDialogComponent {
   readonly dialogRef = inject(MatDialogRef<ConfirmDialogComponent>)
   readonly apiService = inject(ApiService)
   data: DialogData = inject(MAT_DIALOG_DATA);
-  nextStep: Step | undefined = this.data.inputs.currentStep
+  nextStep: Step | undefined = this.data.inputs?.["currentStep"]
   isDecision: boolean = this.nextStep ? Object.keys(this.nextStep?.transitions).length > 1 : false;
 
   ngOnInit(){    

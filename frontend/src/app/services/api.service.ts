@@ -12,6 +12,21 @@ import { F } from '@angular/cdk/keycodes';
 export class ApiService {
   private http = inject(HttpClient)
 
+  async find(params: Record<string, any>) {
+    const url = `/api/couchdb/find`    
+
+    try{
+      const observable = this.http.post(url, params, {
+        headers: { 'Content-Type': 'application/json' },
+        withCredentials: true
+      })
+      const result = await firstValueFrom(observable);
+      return result;
+    }catch(error){
+      throw error
+    }
+  }
+
   async createDocumentGauPh(data: GauPH) {
     const url = '/api/activities/gau/ph/';
     console.log(data)

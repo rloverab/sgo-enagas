@@ -11,15 +11,18 @@
 <table class="tabla-cabecera">
     <tr>
         <td>Identificador:</td>
-        <td>{{ data()._id | uppercase }}</td>
+        <!-- <td>{{ data()._id | uppercase }}</td> -->
+        <td>{{ data._id | uppercase }}</td>
     </tr>
     <tr>
         <td>Fecha de solicitud:</td>
-        <td>{{ data().solicitud?.fechaSolicitud | date:"dd/MM/yyyy" }}</td>
+        <!-- <td>{{ data().solicitud?.fechaSolicitud | date:"dd/MM/yyyy" }}</td> -->
+        <td>{{ data.solicitud?.fechaSolicitud | date:"dd/MM/yyyy" }}</td>
     </tr>
     <tr>
         <td>Origen:</td>
-        <td>{{ data().solicitud?.origen | uppercase }}</td>
+        <!-- <td>{{ data().solicitud?.origen | uppercase }}</td> -->
+        <td>{{ data.solicitud?.origen | uppercase }}</td>
     </tr>
 </table>
 
@@ -31,11 +34,13 @@
         <div class="fila-solicitante">
             <div class="campo col-grande">
                 <label>Nombre completo:</label>
-                <span class="valor">{{ data().solicitud?.solicitante | uppercase }}</span>
+                <!-- <span class="valor">{{ data().solicitud?.solicitante | uppercase }}</span> -->
+                <span class="valor">{{ data.solicitud?.solicitante | uppercase }}</span>
             </div>
             <div class="campo col-pequena">
                 <label>Documento de identidad:</label>
-                <span class="valor">{{ data().solicitud?.documentoIdentidad | uppercase }}</span>
+                <!-- <span class="valor">{{ data().solicitud?.documentoIdentidad | uppercase }}</span> -->
+                <span class="valor">{{ data.solicitud?.documentoIdentidad | uppercase }}</span>
             </div>
         </div>
 
@@ -43,11 +48,13 @@
         <div class="fila-solicitante">
             <div class="campo col-pequena">
                 <label>Teléfono:</label>
-                <span class="valor">{{ data().solicitud?.telefono }}</span>
+                <!-- <span class="valor">{{ data().solicitud?.telefono }}</span> -->
+                <span class="valor">{{ data.solicitud?.telefono }}</span>
             </div>
             <div class="campo col-grande">
                 <label>Correo electrónico:</label>
-                <span class="valor">{{ data().solicitud?.email | lowercase }}</span>
+                <!-- <span class="valor">{{ data().solicitud?.email | lowercase }}</span> -->
+                <span class="valor">{{ data.solicitud?.email | lowercase }}</span>
             </div>
         </div>
     </div>
@@ -60,21 +67,25 @@
         <!-- Fila 1: Estado, Municipio, Parroquia (equitativo) -->
         <div class="campo">
             <label>Estado:</label>
-            <span class="valor">{{ data().solicitud?.estado || "UBICACIÓN GRÁFICA" | uppercase }}</span>
+            <!-- <span class="valor">{{ data().solicitud?.estado || "UBICACIÓN GRÁFICA" | uppercase }}</span> -->
+            <span class="valor">{{ data.solicitud?.estado || "UBICACIÓN GRÁFICA" | uppercase }}</span>
         </div>
         <div class="campo">
             <label>Municipio:</label>
-            <span class="valor">{{ data().solicitud?.municipio || "MUNICIPIO" | uppercase }}</span>
+            <!-- <span class="valor">{{ data().solicitud?.municipio || "MUNICIPIO" | uppercase }}</span> -->
+            <span class="valor">{{ data.solicitud?.municipio || "MUNICIPIO" | uppercase }}</span>
         </div>
         <div class="campo">
             <label>Parroquia:</label>
-            <span class="valor">{{ data().solicitud?.parroquia || "PARROQUIA" | uppercase }}</span>
+            <!-- <span class="valor">{{ data().solicitud?.parroquia || "PARROQUIA" | uppercase }}</span> -->
+            <span class="valor">{{ data.solicitud?.parroquia || "PARROQUIA" | uppercase }}</span>
         </div>
 
         <!-- Fila 2: Dirección (ancho completo) -->
         <div class="campo campo-completo">
             <label>Dirección:</label>
-            <span class="valor">{{ data().solicitud?.ubicacion || "DIRECCIÓN" | uppercase }}</span>
+            <!-- <span class="valor">{{ data().solicitud?.ubicacion || "DIRECCIÓN" | uppercase }}</span> -->
+            <span class="valor">{{ data.solicitud?.ubicacion || "DIRECCIÓN" | uppercase }}</span>
         </div>
     </div>
 </section>
@@ -83,17 +94,20 @@
 <section class="seccion">
     <h2>CARACTERÍSTICAS DEL INMUEBLE</h2>
     <div class="datos-generales">
-        @switch (data().solicitud?.tipoInmueble?.trim()?.toLowerCase()) {
+        <!-- @switch (data().solicitud?.tipoInmueble?.trim()?.toLowerCase()) { -->
+        @switch (data.solicitud?.tipoInmueble?.trim()?.toLowerCase()) {
         @case ("casa") {
         <!-- Fila 1: Tipo (pequeño) + Nombre/Nro Casa (grande) -->
         <div class="inmueble-fila fila-casa">
             <div class="campo">
                 <label>Tipo de inmueble:</label>
-                <span class="valor">{{ data().solicitud?.tipoInmueble | uppercase }}</span>
+                <!-- <span class="valor">{{ data().solicitud?.tipoInmueble | uppercase }}</span> -->
+                <span class="valor">{{ data.solicitud?.tipoInmueble | uppercase }}</span>
             </div>
             <div class="campo">
                 <label>Nombre o número de la casa:</label>
-                <span class="valor">{{ data().solicitud?.detalleInmueble1 | uppercase }}</span>
+                <!-- <span class="valor">{{ data().solicitud?.detalleInmueble1 | uppercase }}</span> -->
+                <span class="valor">{{ data.solicitud?.detalleInmueble1 | uppercase }}</span>
             </div>
         </div>
         }
@@ -102,15 +116,18 @@
         <div class="inmueble-fila fila-apto">
             <div class="campo">
                 <label>Tipo de inmueble:</label>
-                <span class="valor">{{ data().solicitud?.tipoInmueble | uppercase }}</span>
+                <!-- <span class="valor">{{ data().solicitud?.tipoInmueble | uppercase }}</span> -->
+                <span class="valor">{{ data.solicitud?.tipoInmueble | uppercase }}</span>
             </div>
             <div class="campo">
                 <label>Nombre del edificio:</label>
-                <span class="valor">{{ data().solicitud?.detalleInmueble1 | uppercase }}</span>
+                <!-- <span class="valor">{{ data().solicitud?.detalleInmueble1 | uppercase }}</span> -->
+                <span class="valor">{{ data.solicitud?.detalleInmueble1 | uppercase }}</span>
             </div>
             <div class="campo">
                 <label>Piso:</label>
-                <span class="valor">{{ data().solicitud?.detalleInmueble3 | uppercase }}</span>
+                <!-- <span class="valor">{{ data().solicitud?.detalleInmueble3 | uppercase }}</span> -->
+                <span class="valor">{{ data.solicitud?.detalleInmueble3 | uppercase }}</span>
             </div>
         </div>
         }
@@ -119,15 +136,18 @@
         <div class="inmueble-fila fila-local">
             <div class="campo">
                 <label>Tipo de inmueble:</label>
-                <span class="valor">{{ data().solicitud?.tipoInmueble | uppercase }}</span>
+                <!-- <span class="valor">{{ data().solicitud?.tipoInmueble | uppercase }}</span> -->
+                <span class="valor">{{ data.solicitud?.tipoInmueble | uppercase }}</span>
             </div>
             <div class="campo">
                 <label>Nombre del negocio o razón social:</label>
-                <span class="valor">{{ data().solicitud?.detalleInmueble1 | uppercase }}</span>
+                <!-- <span class="valor">{{ data().solicitud?.detalleInmueble1 | uppercase }}</span> -->
+                <span class="valor">{{ data.solicitud?.detalleInmueble1 | uppercase }}</span>
             </div>
             <div class="campo">
                 <label>Local:</label>
-                <span class="valor">{{ data().solicitud?.detalleInmueble2 | uppercase }}</span>
+                <!-- <span class="valor">{{ data().solicitud?.detalleInmueble2 | uppercase }}</span> -->
+                <span class="valor">{{ data.solicitud?.detalleInmueble2 | uppercase }}</span>
             </div>
         </div>
         }
@@ -136,7 +156,8 @@
         <div class="inmueble-fila fila-completa">
             <div class="campo">
                 <label>Punto de referencia:</label>
-                <span class="valor">{{ data().solicitud?.referenciaInmueble | uppercase }}</span>
+                <!-- <span class="valor">{{ data().solicitud?.referenciaInmueble | uppercase }}</span> -->
+                <span class="valor">{{ data.solicitud?.referenciaInmueble | uppercase }}</span>
             </div>
         </div>
     </div>

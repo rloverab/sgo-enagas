@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
 import { PdfGeneratorService } from '../../../services/pdf-generator.service';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from "@angular/material/dialog";
 import { NgComponentOutlet } from '@angular/common';
@@ -19,10 +19,9 @@ export interface PdfDialogData {
   imports: [MatDialogModule, NgComponentOutlet, MatIconModule, MatButtonModule],
   templateUrl: './universal-document-display.component.html',
   styleUrl: './universal-document-display.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class UniversalDocumentDisplayComponent implements OnInit{
-  // private readonly dialogRef = inject(MatDialogRef<UniversalDocumentDisplayComponent>);
-  // private readonly apiService: ApiService = inject(ApiService);
   readonly data: DialogData = inject(MAT_DIALOG_DATA);
   componentToRender: any;
   componentInputs?: Record<string, any>;
@@ -31,7 +30,10 @@ export class UniversalDocumentDisplayComponent implements OnInit{
 
   ngOnInit(){
     this.componentToRender = this.data.component;
+    console.log(this.componentToRender)
     this.componentInputs = this.data.inputs || {};
+    console.log(this.componentInputs)
+
   }
 
   async onDownloadPDF() {

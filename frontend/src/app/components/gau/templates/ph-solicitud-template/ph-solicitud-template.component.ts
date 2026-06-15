@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { GauPH } from '../../../../interfaces/gau-ph';
 import { DatePipe, LowerCasePipe, UpperCasePipe } from '@angular/common';
 
@@ -12,6 +12,11 @@ import { DatePipe, LowerCasePipe, UpperCasePipe } from '@angular/common';
   templateUrl: './ph-solicitud-template.component.html',
   styleUrl: './ph-solicitud-template.component.css'
 })
-export class PhSolicitudTemplateComponent {
-  data = input.required<GauPH>();
+export class PhSolicitudTemplateComponent implements OnInit{
+  // data = input.required<GauPH>();
+  @Input() data: any;
+
+  ngOnInit(){
+    console.log(this.data)
+  }
 }

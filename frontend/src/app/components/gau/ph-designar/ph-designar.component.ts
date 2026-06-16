@@ -125,9 +125,9 @@ export class PhDesignarComponent {
 
   ngOnInit() {
     // Datos para filtara la lista de personal. Importante para mas adelante
-    const department = this.data.inputs?.["department;"]
+    const department = this.data.inputs?.["department"]
     const positionLeaders = this.data.inputs?.["leaders"];
-    const positionSupporters = this.data.inputs?.["supporters;"]
+    const positionSupporters = this.data.inputs?.["supporters"]
 
     const fieldLeaders = this.form.get("leaders");
     const fieldSupporters = this.form.get("supporters");

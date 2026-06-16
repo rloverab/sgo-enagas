@@ -13,6 +13,7 @@ import { GestionLogisticaComponent } from '../components/oas/gestion-logistica/g
 import { PhFichaTecnicaFormComponent } from '../components/gau/ph-ficha-tecnica-form/ph-ficha-tecnica-form.component';
 import { UserResponse } from './auth/auth.service';
 import { PhEvaluarSolicitudComponent } from '../components/gau/ph-evaluar-solicitud/ph-evaluar-solicitud.component';
+import { PhOrdenSalidaComponent } from '../components/gau/ph-orden-salida/ph-orden-salida.component';
 
 @Injectable({
   providedIn: 'root'
@@ -228,6 +229,17 @@ export class FlowEngineService {
           component = PhCheckListComponent;
           width = "800px"
           data.confirmText = 'Guardar';
+          data.cancelText = 'Cancelar';
+          data.inputs = {
+            processExtract: processExtract,
+            currentStep: currentStep
+          }
+          break;
+        case 'GAU_PH_ORDEN_SALIDA':
+          component = PhOrdenSalidaComponent;
+          width = "800px"
+          data.title = 'Generar orden de salida';
+          data.confirmText = 'Generar';
           data.cancelText = 'Cancelar';
           data.inputs = {
             processExtract: processExtract,

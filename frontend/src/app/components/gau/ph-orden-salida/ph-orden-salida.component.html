@@ -1,0 +1,50 @@
+<h2 mat-dialog-title>
+    {{ data.title }}
+</h2>
+<mat-dialog-content>
+    <div class="sticky-header">
+        <p class="mat-body-1">Por favor, revise los 15 elementos a retirar antes de generar la orden:</p>
+
+        <mat-divider class="my-2"></mat-divider>
+    </div>
+
+    <div class="scrollable-lists">
+        @if (equiposSeguridad && equiposSeguridad.length > 0) {
+        <div class="category-section">
+            <h3 class="category-title">
+                <mat-icon class="icon-seguridad">security</mat-icon>
+                Equipos de seguridad
+            </h3>
+            <mat-list>
+                @for (item of equiposSeguridad; track $index) {
+                <mat-list-item>
+                    <span matListItemTitle class="item-subtitle">{{ item }}</span>
+                </mat-list-item>
+                <mat-divider></mat-divider>
+                }
+            </mat-list>
+        </div>
+        }
+
+        @if (herramientas && herramientas.length > 0) {
+        <div class="category-section">
+            <h3 class="category-title">
+                <mat-icon class="icon-herramienta">build</mat-icon>
+                Herramientas
+            </h3>
+            <mat-list>
+                @for (item of herramientas; track $index) {
+                <mat-list-item>
+                    <span matListItemTitle class="item-subtitle">{{ item }}</span>
+                </mat-list-item>
+                <mat-divider></mat-divider>
+                }
+            </mat-list>
+        </div>
+        }
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button matButton="outlined" mat-dialog-close cdk>{{data.cancelText}}</button>
+    <button matButton="elevated" color="primary" type="submit">{{data.confirmText}}</button>
+</mat-dialog-actions>

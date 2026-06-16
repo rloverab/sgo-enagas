@@ -1,0 +1,123 @@
+.dialog-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.dialog-content {
+  min-width: 400px;
+  max-width: 600px;
+}
+
+.category-section {
+  margin-top: 16px;
+}
+
+.category-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  color: var(--mat-sys-on-surface-variant);
+  margin-bottom: 8px;
+  
+  .icon-seguridad { color: #d32f2f; } 
+  .icon-herramienta { color: #1976d2; } 
+}
+
+.item-details {
+  font-size: 0.85rem;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.info-destino {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 12px;
+  background-color: var(--mat-sys-surface-container-low);
+  border-radius: 8px;
+  color: var(--mat-sys-on-surface);
+}
+
+.dialog-actions {
+  padding: 16px 24px;
+  gap: 8px;
+}
+
+.my-2 {
+  margin: 8px 0;
+}
+
+/* Contenedor del item para asegurar buena alineación y efecto hover */
+.custom-list-item {
+  padding: 12px 16px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.custom-list-item:hover {
+  background-color: var(--mat-sys-surface-container-high, #f0f0f0);
+}
+
+/* Título principal: Nombre del elemento (Negrita y oscuro) */
+.item-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--mat-sys-on-surface, #1f1f1f);
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Subtítulo: Código o detalle secundario ( Gris y más pequeño ) */
+.item-subtitle {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--mat-sys-on-surface-variant, #666666);
+  display: block;
+}
+
+/* Cantidad: Estilo tipo "badge" o píldora alineada a la derecha */
+.item-quantity {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--mat-sys-on-primary-container, #0d47a1);
+  background-color: var(--mat-sys-primary-container, #e3f2fd);
+  padding: 4px 12px;
+  border-radius: 16px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px; /* Separación del texto si la pantalla se achica */
+}
+
+/* Ajuste fino para el ícono: alinearlo visualmente con el título */
+.custom-list-item .mat-mdc-list-item-icon {
+  margin-right: 12px;
+  margin-top: 4px; 
+}
+
+/* Limita la altura máxima del contenido del diálogo para forzar el scroll si hay muchos items */
+.dialog-content-scroll {
+    max-height: 60vh; /* Ajusta este valor (ej: 50vh, 400px) según el tamaño deseado de tu modal */
+}
+
+/* Hace que el párrafo y el divisor se queden pegados arriba */
+.sticky-header {
+    position: sticky;
+    top: 0;
+    /* Usa el color de fondo del sistema para que tape el contenido al hacer scroll. 
+       Funciona en modo claro y oscuro de Material 3 */
+    background-color: var(--mat-sys-surface, #ffffff); 
+    z-index: 10; /* Asegura que esté por encima de la lista */
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+/* Espaciado para que las categorías no queden pegadas al divisor */
+.scrollable-lists {
+    padding-top: 8px;
+}

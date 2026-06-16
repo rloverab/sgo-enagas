@@ -16,7 +16,7 @@ export class ShowDocumentService {
   readonly apiService = inject(ApiService)
 
   openDialog<T = any>(processExtract: ProcessExtract, stepId: string) {
-    let width = "";
+    let width = "900px";
     let component: any | undefined = undefined;
     const data: DialogData = {
       title: 'Actividad',
@@ -50,8 +50,8 @@ export class ShowDocumentService {
         //   data: docs[0]
         // }
 
-        component = PhSolicitudDisplayComponent;
-        width = "900px"
+        // component = PhSolicitudDisplayComponent;
+        // width = "900px"
         data.confirmText = 'Finalizar';
         data.cancelText = 'Cerrar';
         data.component = PhSolicitudTemplateComponent;

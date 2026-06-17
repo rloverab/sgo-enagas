@@ -83,7 +83,7 @@ export class ListProceduresComponent {
     })
   }
 
-  getDocumentName(processExtract: ProcessExtract): ExtractDoc[]{
+  getDocumentsName(processExtract: ProcessExtract): ExtractDoc[]{
     let es = processExtract.executedSteps
     let documents: ExtractDoc[] = []
     

@@ -171,18 +171,18 @@
         <div class="row">
             <mat-form-field appearance="outline" class="col-lg-6">
                 <mat-label>Motivo de la solicitud</mat-label>
-                <mat-select multiple>
+                <mat-select multiple id="phMotivos" formControlName="phMotivos">
                     @for (item of MOTIVOS; track item) {
                     <mat-option [value]="item">{{item}}</mat-option>
                     }
                 </mat-select>
-                @if (form.get("phParroquia")?.hasError("required")) {
+                @if (form.get("phMotivos")?.hasError("required")) {
                 <mat-error>Este campo es <strong>obligatorio</strong></mat-error>
                 }
             </mat-form-field>
             <mat-form-field appearance="outline" class="col-lg-6">
                 <mat-label>Otro: Especificar</mat-label>
-                <input matInput>
+                <input matInput id="phOtroMotivo" formControlName="phOtroMotivo">
             </mat-form-field>
         </div>
         <div class="row">

@@ -8,6 +8,7 @@ import { ApiService } from '../../../services/api.service';
 import { MatDivider } from "@angular/material/divider";
 import { MatIcon } from "@angular/material/icon";
 import { MatListModule } from "@angular/material/list";
+import { UpperCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-ph-orden-salida',
@@ -28,8 +29,9 @@ export class PhOrdenSalidaComponent implements OnInit{
   readonly currentStep: Step = this.data.inputs?.["currentStep"]
   readonly apiService: ApiService = inject(ApiService);
   
-  equiposSeguridad?: string[]
-  herramientas?: string[]
+  equiposSeguridad: string[] = []
+  herramientas: string[] = []
+  total = this.equiposSeguridad.length + this.herramientas.length
 
   ngOnInit(): void {
     const params: Record<string, any> = {
@@ -44,10 +46,19 @@ export class PhOrdenSalidaComponent implements OnInit{
       if (result){
       const checkList = result[0]["checkList"] as Record<string, any>
       console.log(e)
-      this.equiposSeguridad = checkList["equiposSeguridad"] as string[]
-      this.herramientas = checkList["herramientas"] as string[]
+      this.equiposSeguridad = checkList["equiposSeguridad"] as string[] || []
+      this.herramientas = checkList["herramientas"] as string[] || []
+      this.total = this.equiposSeguridad.length + this.herramientas.length
       }
       
     })
+  }
+
+  confirm(text: string): void {
+    this.dialogRef.close(text);
+  }
+
+  cancel(): void {
+    this.dialogRef.close(undefined);
   }
 }

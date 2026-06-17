@@ -10,14 +10,21 @@ logger = logging.getLogger(__name__)
 logging.getLogger("premailer").setLevel(logging.ERROR)
 
 def send_email(
-    to: str | list[str],
+    to: str | list[str],    
     subject: str,
     html_content: str,
-    banner_path: str | None = None
+    banner_path: str | None = None,
+    cc: str | list[str] = None,
+    cco: str | list[str] = None
 ) -> bool:    
     msg = EmailMessage()    
     msg['From'] = settings.EMAIL_DISPLAY_FROM or settings.EMAIL_USERNAME
     msg['To'] = ', '.join([to] if isinstance(to, str) else to)
+    # msg['To'] = [to] if isinstance(to, str) else to
+    if cc:
+        msg['Cc'] = ', '.join([cc] if isinstance(to, str) else cc)
+    if cco:
+        msg['Cco'] = ', '.join([cco] if isinstance(to, str) else cco)
     msg['Subject'] = subject    
     
     # ✅ str() convierte Markup de Jinja2 a string nativo (evita errores MIME)

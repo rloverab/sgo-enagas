@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { MatDividerModule } from "@angular/material/divider";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from '@angular/material/input';
@@ -24,7 +24,6 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { ConfirmDialogComponent } from '../../common/confirm-dialog/confirm-dialog.component';
 import { UserResponse } from '../../../services/auth/auth.service';
-// import { UserResponse } from '../../../interfaces/user-response';
 
 interface TipoInmueble {
   inmueble: string
@@ -45,15 +44,12 @@ interface TipoInmueble {
   templateUrl: './ph-solicitud.component.html',
   styleUrl: './ph-solicitud.component.css'
 })
-export class PhSolicitudComponent {
+export class PhSolicitudComponent implements OnInit{
   private sharedOptions: SharedOptionsService = inject(SharedOptionsService)
-  readonly dialog = inject(MatDialog)
   private apiService: ApiService = inject(ApiService);
   private snackBar = inject(MatSnackBar);
   private router = inject(Router)
-  // private rootForm = inject(FormGroupDirective);
-
-  // matcher = new AppErrorStateMatcher()
+  readonly dialog = inject(MatDialog)
   readonly TIPOS_INMUBLE: TipoInmueble[] = [
     {inmueble: "Casa"},
     {inmueble: "Apartamento"},
@@ -61,12 +57,11 @@ export class PhSolicitudComponent {
     {inmueble: "Industrial", requiereRif: true},
     {inmueble: "Comercial", requiereRif: true}
   ]
-
   readonly MOTIVOS: string[] = [
-    "Motivo 1",
-    "Motivo 2",
-    "Motivo 3",
-    "Motivo 4",
+    "Fuga",
+    "Mantenimiento",
+    "Asesoría",
+    "Incorporación al servicio",
     "Otro"
   ]
   estados?: Estado[];
@@ -96,6 +91,8 @@ export class PhSolicitudComponent {
     phDetalleInmueble3: new FormControl(null, [Validators.required]),
     phRif: new FormControl({ value: null, disabled: true }, [Validators.required]),
     phReferenciaInmueble: new FormControl(null, [Validators.required]),
+    phMotivos: new FormControl(null, [Validators.required, Validators.min(1)]),
+    phOtroMotivo: new FormControl({value:null, disabled: true}, [Validators.required]),
     phDescripcionCaso: new FormControl(null, [Validators.required]),
   })
 
@@ -119,6 +116,18 @@ export class PhSolicitudComponent {
     this.steps = HERMETICIDAD_STEPS_FULL
     this.onSelectionChangeParroquia()
     this.onSelectionChangeTipoInmueble()
+    this.form.get("phMotivos")?.valueChanges.subscribe((e) => {
+      let values = this.form.get("phMotivos")?.value as string[]
+      let otroMotivo = this.form.get("phOtroMotivo")
+      let fieldEnable = values.includes("Otro")
+
+      if (fieldEnable) {
+        otroMotivo?.enable()
+      }else{
+        otroMotivo?.reset()
+        otroMotivo?.disable()
+      }
+    })
   }
 
   onSelectionChangeMunicipio() {

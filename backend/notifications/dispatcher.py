@@ -74,6 +74,8 @@ async def send_notification(step_name: str, payload: dict, banner_path: str | No
             success = await asyncio.to_thread(
                 send_email,
                 to=config.to,
+                cc=config.cc,
+                cco=config.cco,
                 subject=config.subject,
                 html_content=html,
                 banner_path=banner_path

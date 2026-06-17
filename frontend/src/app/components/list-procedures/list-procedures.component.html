@@ -63,7 +63,7 @@
                             <button matButton="elevated" color="primary"
                                 (click)="openDialogEjecutar(row)">Ejecutar</button>
                             }
-                            @let docs = getDocumentName(row);
+                            @let docs = getDocumentsName(row);
                             @if (docs.length > 0) {
                             <button matButton="elevated" color="accent" [matMenuTriggerFor]="aboveMenu">Documentos</button>
                             <mat-menu #aboveMenu="matMenu" yPosition="above">

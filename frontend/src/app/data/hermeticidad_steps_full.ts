@@ -162,6 +162,7 @@ export const HERMETICIDAD_STEPS_FULL: Step[] = [
     roles: ["ejecutor"],
     assignmentLogic: "OR",
     group: "Gestión",
+    documentName: "Orden de salida",
     transitions: {
       "main": "GAU_PH_RESULTADO_FINAL"
     }

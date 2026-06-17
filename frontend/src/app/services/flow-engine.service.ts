@@ -237,7 +237,7 @@ export class FlowEngineService {
           break;
         case 'GAU_PH_ORDEN_SALIDA':
           component = PhOrdenSalidaComponent;
-          width = "800px"
+          width = "600px"
           data.title = 'Generar orden de salida';
           data.confirmText = 'Generar';
           data.cancelText = 'Cancelar';

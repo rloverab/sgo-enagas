@@ -64,9 +64,7 @@ export class PhAgendarPruebaComponent {
         medioContacto: medioContacto,
         observaciones: observaciones
       }
-
-      console.log(record)
-
+      
       this.apiService.updateActivity(record)
         .then(() => {
           this.confirm('main')

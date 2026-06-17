@@ -12,7 +12,9 @@ class GauPhBuilder:
     @staticmethod
     async def build_gerente_registro_solicitud(data: dict) -> Config:    
         gerentes = await user_store.get_users("Gerencia de Atención a Usuarios", "Gerente")
+        supervisores = await user_store.get_users("Gerencia de Atención a Usuarios", "Supervisor(a)")
         to = [gerente.email.lower() for gerente in gerentes]
+        cc = [supervisor.email.lower() for supervisor in supervisores]
         id_solicitud: str = data.get("_id", "ID_SOLICITUD")
         id_solicitud = id_solicitud.upper()
         solicitud = data.get("solicitud", {})
@@ -50,8 +52,9 @@ class GauPhBuilder:
         }
         config = Config(
             template="gau_ph_gerente_registro_solicitud",
-            subject=f"[Sistema] Solicitud PH requiere evaluación - {id_solicitud}",
+            subject=f"[Sistema] Nueva Solicitud de Prueba de Hermeticidad - {id_solicitud}",
             to=to,
+            cc=cc,
             context=context
         )
         return config

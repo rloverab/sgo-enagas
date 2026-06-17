@@ -1,9 +1,14 @@
 <h2 mat-dialog-title>
     {{ data.title }}
 </h2>
+@if (total) {
 <mat-dialog-content>
     <div class="sticky-header">
-        <p class="mat-body-1">Por favor, revise los 15 elementos a retirar antes de generar la orden:</p>
+        @let s = total > 1 ? "s" : "";
+        @let articulo = total > 1 ? "los" : "el";
+        @let cantidad = total > 1 ? total : "";
+        <p class="mat-body-1">Por favor, revise {{articulo}} {{cantidad}} elemento{{s}} a retirar antes de generar la orden:</p>
+        <p class="mat-body-1" style="font-size: small;"><strong>Nota: </strong>Luego de generar la orden de salida, la misma puede ser obtenida en el apartado "Documentos".</p>
 
         <mat-divider class="my-2"></mat-divider>
     </div>
@@ -46,5 +51,18 @@
 </mat-dialog-content>
 <mat-dialog-actions align="end">
     <button matButton="outlined" mat-dialog-close cdk>{{data.cancelText}}</button>
-    <button matButton="elevated" color="primary" type="submit">{{data.confirmText}}</button>
+    <button matButton="elevated" color="primary" type="submit" (click)="confirm('main')">{{data.confirmText}}</button>
 </mat-dialog-actions>
+}@else {
+<mat-dialog-content>
+    <div class="sticky-header">
+        <p class="mat-body-1">No hay elementos para generar una orden de salida.</p>
+
+        <mat-divider class="my-2"></mat-divider>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button matButton="outlined" mat-dialog-close cdk>{{data.cancelText}}</button>
+    <button matButton="elevated" color="primary" type="submit" (click)="confirm('main')">Continuar</button>
+</mat-dialog-actions>
+}

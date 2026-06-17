@@ -4,9 +4,9 @@ import { DialogData } from '../interfaces/dialog-data';
 import { ApiService } from './api.service';
 import { ProcessExtract } from '../interfaces/process_extract';
 import { MatDialog } from '@angular/material/dialog';
-import { PhSolicitudDisplayComponent } from '../components/gau/ph-solicitud-display/ph-solicitud-display.component';
 import { UniversalDocumentDisplayComponent } from '../components/common/universal-document-display/universal-document-display.component';
 import { PhSolicitudTemplateComponent } from '../components/gau/templates/ph-solicitud-template/ph-solicitud-template.component';
+import { PhOrdenSalidaTemplateComponent } from '../components/gau/templates/ph-orden-salida-template/ph-orden-salida-template.component';
 
 @Injectable({
   providedIn: 'root',
@@ -15,7 +15,7 @@ export class ShowDocumentService {
   readonly dialog = inject(MatDialog)
   readonly apiService = inject(ApiService)
 
-  openDialog<T = any>(processExtract: ProcessExtract, stepId: string) {
+  openDialog(processExtract: ProcessExtract, stepId: string) {
     let width = "900px";
     let component: any | undefined = undefined;
     const data: DialogData = {
@@ -31,27 +31,7 @@ export class ShowDocumentService {
     }
 
     switch (stepId) {
-      case 'GAU_PH_REGISTRO_SOLICITUD':        
-        let params: Record<string, any> = {}
-        params["selector"] = { '_id': processExtract._id }
-        params["fields"] = ["_id", "solicitud"]
-        const promise = this.apiService.find(params)
-        // this.apiService.find(params).then(e => {
-        //   const docs = e as Record<string, any>[]
-        //   data.inputs = {
-        //     data: structuredClone(docs[0])
-        //   }
-        // })
-        
-
-        
-
-        // data.inputs = {
-        //   data: docs[0]
-        // }
-
-        // component = PhSolicitudDisplayComponent;
-        // width = "900px"
+      case 'GAU_PH_REGISTRO_SOLICITUD':
         data.confirmText = 'Finalizar';
         data.cancelText = 'Cerrar';
         data.component = PhSolicitudTemplateComponent;
@@ -61,9 +41,12 @@ export class ShowDocumentService {
         // data.inputs = {
         //   data: docs[0]["solicitud"]
         // }
-
-        if (promise) {
-          promise.then(e => {
+        this.apiService
+          .find({
+            "selector": { '_id': processExtract._id },
+            "fields": ["_id", "solicitud"]
+          })
+          .then(e => {
             const docs = e as Record<string, any>[]
             data.inputs = {
               data: docs[0]
@@ -77,13 +60,48 @@ export class ShowDocumentService {
               data: data
             })
           })
-        }
         return;
+      case 'GAU_PH_ORDEN_SALIDA':
+        component = PhOrdenSalidaTemplateComponent
+        this.apiService
+          .find({
+            "selector": { '_id': processExtract._id },
+            "fields": ["_id", "checkList", "executedSteps"]
+          })
+          .then(e => {
+            let docs = e as Record<string, any>[]
+            data.component = PhOrdenSalidaTemplateComponent
+
+            this.apiService.getUsers("Gerencia de Operaciones", "Gerente").then(j => {
+              if (j) {
+                docs[0]["userEntrega"] = j[0]
+              }
+
+              data.inputs = {
+                data: docs[0] as Record<string, any>
+              }
+
+              this.dialog.open(UniversalDocumentDisplayComponent, {
+                disableClose: true,
+                enterAnimationDuration: 200,
+                exitAnimationDuration: 200,
+                width: width,
+                data: data
+              })
+            })
+
+            // data.inputs = {
+            //   data: docs[0]
+            // }
+
+
+          })
+
 
         break;
       case 'GAU_PH_RESULTADO_FINAL':
         component = PhFichaTecnicaDisplayComponent;
-        width = "800px"
+        // width = "800px"
         data.confirmText = 'Finalizar';
         data.cancelText = 'Cerrar';
 
@@ -95,7 +113,6 @@ export class ShowDocumentService {
     }
 
     if (data.component != undefined) {
-      console.log(data)
       this.dialog.open(UniversalDocumentDisplayComponent, {
         disableClose: true,
         enterAnimationDuration: 200,

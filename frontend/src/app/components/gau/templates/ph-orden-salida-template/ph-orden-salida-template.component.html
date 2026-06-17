@@ -1,18 +1,23 @@
+@let departamentoSolicitante = user?.["department"]["name"];
+@let nombreSolicitante = user?.["name1"] + " " + user?.["lastName1"];
+@let departamentoEntrega = userEntrega?.["department"]["name"];
+@let nombreEntrega = userEntrega?.["name1"] + " " + userEntrega?.["lastName1"];
+@let cargoEntrega = userEntrega?.["position"]["title"];
+
 <!-- Encabezado Institucional -->
 <header class="encabezado-banner">
     <img src="/banner.webp" alt="Encabezado Institucional" class="banner-img" loading="eager">
 </header>
 
-
 <!-- Tabla de Código / Metadatos (Top Right) -->
-<table class="tabla-codigo">
+<table class="tabla-codigo" style="width: auto; table-layout: auto; border-collapse: collapse;">
     <tr>
         <td>N° Orden:</td>
-        <td>{{ data.id }}</td>
+        <td>{{ data._id | uppercase }}</td>
     </tr>
     <tr>
         <td>Fecha:</td>
-        <td>{{ 'dd/MM/yyyy' }}</td>
+        <td>{{ date | date:'dd/MM/yyyy' }}</td>
     </tr>
 </table>
 
@@ -28,11 +33,11 @@
         <div class="datos-generales">
             <div class="campo">
                 <label>Departamento:</label>
-                <span class="valor">{{ 'slip.requestingDept' }}</span>
+                <span class="valor">{{ departamentoSolicitante | uppercase }}</span>
             </div>
             <div class="campo">
                 <label>Responsable:</label>
-                <span class="valor">{{ 'slip.requestingPerson' }}</span>
+                <span class="valor">{{ nombreSolicitante | uppercase }}</span>
             </div>
             <div class="campo">
                 <label>C.I.:</label>
@@ -47,11 +52,11 @@
         <div class="datos-generales">
             <div class="campo">
                 <label>Departamento:</label>
-                <span class="valor">{{ 'slip.deliveringDept' }}</span>
+                <span class="valor">{{ departamentoEntrega | uppercase }}</span>
             </div>
             <div class="campo">
                 <label>Responsable:</label>
-                <span class="valor">{{ 'slip.deliveringPerson' }}</span>
+                <span class="valor">{{ nombreEntrega | uppercase }}</span>
             </div>
             <div class="campo">
                 <label>C.I.:</label>
@@ -65,7 +70,7 @@
 <div class="datos-generales" style="margin-top: 10px;">
     <div class="campo">
         <label style="width: 120px;">AUTORIZADO POR:</label>
-        <span class="valor" style="min-width: 400px;">{{ 'slip.authorizer' }}</span>
+        <span class="valor" style="min-width: 400px;">{{ nombreEntrega | uppercase }}</span>
     </div>
 </div>
 
@@ -86,10 +91,10 @@
                 </thead>
                 <tbody>
                     <!-- <tr *ngFor="let item of slip.items"> -->
-                    @for (item of [].constructor(12); track $index) {
+                    @for (item of items1; track $index) {
                     <tr>
                         <td style="text-align: center;">{{ $index + 1}}</td>
-                        <td>{{ 'item.description' }}</td>
+                        <td>{{ item }}</td>
                         <!-- <td style="text-align: center;">{{ 'item.quantity' }}</td> -->
                         <!-- <td>{{ 'item.observations' }}</td> -->
                     </tr>
@@ -117,10 +122,10 @@
                 </thead>
                 <tbody>
                     <!-- <tr *ngFor="let item of slip.items"> -->
-                    @for (item of [].constructor(11); track $index) {
+                    @for (item of items2; track $index) {
                     <tr>
-                        <td style="text-align: center;">{{ $index + 1}}</td>
-                        <td>{{ 'item.description' }}</td>
+                        <td style="text-align: center;">{{ $index + 1 + m }}</td>
+                        <td>{{ item }}</td>
                         <!-- <td style="text-align: center;">{{ 'item.quantity' }}</td> -->
                         <!-- <td>{{ 'item.observations' }}</td> -->
                     </tr>
@@ -144,7 +149,7 @@
     <div class="firma">
         <div class="linea-firma"></div>
         <p>RECIBIDO CONFORME</p>
-        <p style="font-weight: normal; font-size: 8pt;">{{ 'slip.requestingPerson' }}</p>
+        <p style="font-weight: normal; font-size: 8pt;">{{ nombreSolicitante | titlecase }}</p>
         <p style="font-weight: normal; font-size: 8pt;">C.I.: {{ 'slip.requestingId' }}</p>
         <p style="font-weight: normal; font-size: 8pt;">Fecha: ___/___/______ Hora: _______</p>
     </div>
@@ -152,7 +157,7 @@
     <div class="firma">
         <div class="linea-firma"></div>
         <p>ENTREGADO CONFORME</p>
-        <p style="font-weight: normal; font-size: 8pt;">{{ 'slip.deliveringPerson' }}</p>
+        <p style="font-weight: normal; font-size: 8pt;">{{ nombreEntrega | titlecase }}</p>
         <p style="font-weight: normal; font-size: 8pt;">C.I.: {{ 'slip.deliveringId' }}</p>
         <p style="font-weight: normal; font-size: 8pt;">Fecha: ___/___/______ Hora: _______</p>
     </div>
@@ -160,8 +165,8 @@
     <div class="firma">
         <div class="linea-firma"></div>
         <p>AUTORIZADO POR</p>
-        <p style="font-weight: normal; font-size: 8pt;">{{ 'slip.authorizer' }}</p>
-        <p style="font-weight: normal; font-size: 8pt;">Cargo / Gerencia</p>
+        <p style="font-weight: normal; font-size: 8pt;">{{ nombreEntrega | titlecase}}</p>
+        <p style="font-weight: normal; font-size: 8pt;">{{ cargoEntrega }} / {{ departamentoEntrega }}</p>
         <p style="font-weight: normal; font-size: 8pt;">Fecha: ___/___/______</p>
     </div>
 </div>

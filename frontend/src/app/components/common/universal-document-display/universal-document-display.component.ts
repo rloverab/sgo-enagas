@@ -30,10 +30,7 @@ export class UniversalDocumentDisplayComponent implements OnInit{
 
   ngOnInit(){
     this.componentToRender = this.data.component;
-    console.log(this.componentToRender)
     this.componentInputs = this.data.inputs || {};
-    console.log(this.componentInputs)
-
   }
 
   async onDownloadPDF() {

@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 # 🗺️ Mapa explícito: sin decoradores, sin imports mágicos
 STEP_HANDLERS = {
-    "GAU_PH_REGISTRO_SOLICITUD": [
+    "GAU_PH_REGISTRO_SOLICITUD": [ # Envía correos cuando se genera una nueva solicitud
         GauPhBuilder.build_gerente_registro_solicitud,
         GauPhBuilder.build_solicitante_registro_solicitud
     ],

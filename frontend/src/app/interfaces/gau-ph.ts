@@ -19,8 +19,12 @@ export interface Solicitud {
     tipoInmueble?: string;
     detalleInmueble1?: string;
     detalleInmueble2?: string;
-    detalleInmueble3?: string;
+    detalleInmueble3?: string;    
     referenciaInmueble?: string;
+    rif?: string;
+    motivos?: string[];
+    otroMotivo?: string;
+    descripcionCase?: string;
     fechaSolicitud?: Date;
     fechaEvaluacion?: Date;
     motivoRechazo?: string;

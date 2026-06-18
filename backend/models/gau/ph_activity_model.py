@@ -22,6 +22,10 @@ class Solicitud(BaseModel):
     detalle_inmueble_2: str | None = Field(alias="detalleInmueble2", default=None)
     detalle_inmueble_3: str | None = Field(alias="detalleInmueble3", default=None)
     referencia_inmueble: str | None = Field(alias="referenciaInmueble", default=None)
+    rif: str | None = None
+    motivos: list[str] = []
+    otro_motivo: str | None = Field(alias="otroMotivo", default=None)
+    descripcion_caso: str | None = Field(alias="descripcionCaso", default=None)
     fecha_solicitud: str = Field(alias="fechaSolicitud", default_factory=lambda: datetime.now().isoformat(timespec="seconds"))
     fecha_evaluacion: str | None = Field(alias="fechaEvaluacion", default=None)
     motivo_rechazo: str | None = Field(alias="motivoRechazo", default=None)

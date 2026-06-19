@@ -39,7 +39,7 @@ STEP_HANDLERS = {
 
 }
 
-async def send_notification(step_name: str, payload: dict, banner_path: str | None = None) -> bool:
+async def send_notification(step_name: str, payload: dict, banner_path: str | None = None):
     handlers = STEP_HANDLERS.get(step_name, [])
 
     for handler in handlers:
@@ -61,6 +61,10 @@ async def send_notification(step_name: str, payload: dict, banner_path: str | No
                 config: Config = await handler(payload)
             else:
                 config: Config = handler(payload)
+
+            if config is None:
+                logger.info("Envío de correo omitido: configuración nula (comportamiento esperado)")
+                return
             
             if not config.to:
                 raise ValueError("No se encontró email destinatario en el payload")
@@ -87,4 +91,3 @@ async def send_notification(step_name: str, payload: dict, banner_path: str | No
 
         except Exception as e:
             logger.error(f"❌ Fallo en notificación para {step_name}: {e}")
-            # return False

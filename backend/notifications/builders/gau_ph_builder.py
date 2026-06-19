@@ -86,11 +86,11 @@ class GauPhBuilder:
     @staticmethod
     async def build_evalucion_solicitud(data: dict) -> Config:
         """
-        Notifica al solicitante que su solicitud de Prueba de Hermeticidad fue APROBADA.
+        Notifica al solicitante que su solicitud de Prueba de Hermeticidad fue APROBADA o RECHAZADA.
         """
         id_solicitud: str = data.get("_id", "ID_SOLICITUD")        
         activity = await activity_store.get_activity(doc_id=id_solicitud, fields=["_id", "solicitud", "currentStepId"])
-        solicitud: Solicitud = Solicitud.model_validate(activity.get("solicitud", {}))        
+        solicitud: Solicitud = Solicitud.model_validate(activity.get("solicitud", {}))
         currentStepId: str = str(activity.get("currentStepId", ""))                
         fecha_iso = solicitud.fecha_evaluacion or datetime.now().isoformat()
         fecha_fmt = datetime.fromisoformat(fecha_iso).strftime("%d/%m/%Y")
@@ -148,6 +148,26 @@ class GauPhBuilder:
             to=solicitud.email.lower(),
             context=context
         )
+    
+    @staticmethod
+    async def build_supervisor_gau_aprobacion(data: dict) -> Config:
+        """
+        Notifica al supervisor sobre la activación del protocolo de aplicación de Prueba de Hermeticidad (Solo en APROBADO).
+        """
+        id_solicitud: str = data.get("_id", "ID_SOLICITUD")        
+        activity = await activity_store.get_activity(doc_id=id_solicitud, fields=["_id", "solicitud", "currentStepId"])
+        solicitud: Solicitud = Solicitud.model_validate(activity.get("solicitud", {}))
+        
+        return Config(
+            template="template",
+            subject="subject",
+            # to=solicitud.email.lower(),
+            # context=context
+        )
+
+    @staticmethod
+    async def build_gerente_go_aprobacion(data: dict) -> Config:
+        pass
 
     @staticmethod
     async def build_designacion_principal(data: dict) -> Config:

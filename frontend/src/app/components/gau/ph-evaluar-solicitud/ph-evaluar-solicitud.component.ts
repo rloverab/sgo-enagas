@@ -82,10 +82,17 @@ export class PhEvaluarSolicitudComponent {
 
       this.apiService.getServerTime()
         .then(dt => {
-          const fechaAprobacion = dt
+          const fechaEvaluacion = dt
           const motivoRechazo = this.form.get("motivo")?.value          
-          let solicitud: Record<string, any> = { ...this.gauPh.solicitud, fechaAprobacion }
-          solicitud["motivoRechazo"] = motivoRechazo
+          let solicitud: Record<string, any> = { ...this.gauPh.solicitud, fechaEvaluacion }
+
+          if (seleccion == "alt1") {
+            solicitud["solicitudAprobada"] = true
+          }else{
+            solicitud["solicitudAprobada"] = false
+            solicitud["motivoRechazo"] = motivoRechazo
+          }
+          
           record = { ...this.processExtract, solicitud }
           this.apiService.updateActivity(record)
             .then(() => {

@@ -1,4 +1,5 @@
 from datetime import datetime, time
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -28,6 +29,7 @@ class Solicitud(BaseModel):
     descripcion_caso: str | None = Field(alias="descripcionCaso", default=None)
     fecha_solicitud: str = Field(alias="fechaSolicitud", default_factory=lambda: datetime.now().isoformat(timespec="seconds"))
     fecha_evaluacion: str | None = Field(alias="fechaEvaluacion", default=None)
+    solicitud_aprobada: bool | None = Field(alias="solicitudAprobada", default=None)
     motivo_rechazo: str | None = Field(alias="motivoRechazo", default=None)
 
     @field_validator("fecha_evaluacion", mode="before")

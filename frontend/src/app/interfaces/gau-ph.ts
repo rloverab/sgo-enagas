@@ -27,6 +27,7 @@ export interface Solicitud {
     descripcionCase?: string;
     fechaSolicitud?: Date;
     fechaEvaluacion?: Date;
+    solicitudAprobada?: boolean;
     motivoRechazo?: string;
 }
 

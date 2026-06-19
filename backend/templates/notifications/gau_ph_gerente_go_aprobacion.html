@@ -1,0 +1,59 @@
+<!-- backend/templates/notifications/gau_ph_solicitante_aprobacion.html -->
+{% extends "base.html" %}
+
+{% block content %}
+    <p>Se le informa que, en el marco del proceso de Atención de Consultas, se ha activado el protocolo de <b>Prueba de Hermeticidad</b>. Se requiere la intervención de su gerencia para dar continuidad al proceso, conforme a los siguientes datos:</p>
+    <!-- <p>Su solicitud de <b>Prueba de Hermeticidad</b> ha sido <b style="color: #28a745;">APROBADA</b>.</p> -->
+
+    <!-- Caja de datos clave -->
+    <table style="width: 100%; background-color: #f8f9fa; border-left: 4px solid #28a745; padding: 8px 12px; margin: 15px 0; border-collapse: collapse;">
+        <tr>
+            <td class="data-label">Identificador:</td>
+            <td class="data-value">{{ id_solicitud }}</td>
+        </tr>
+        <tr>
+            <td class="data-label">Fecha de resolución:</td>
+            <td class="data-value">{{ fecha_evaluacion }}</td>
+        </tr>
+        <tr>
+            <td class="data-label">Solicitante:</td>
+            <td class="data-value">{{ solicitante_documento }}</td>
+        </tr>
+        <tr>
+            <td class="data-label">Contacto:</td>
+            <td class="data-value">{{ contacto }}</td>
+        </tr>
+        <tr>
+            <td class="data-label">Tipo de inmueble:</td>
+            <td class="data-value">{{ tipo_inmueble }}</td>
+        </tr>
+        <tr>
+            <td class="data-label">Ubicación:</td>
+            <td class="data-value">{{ ubicacion }}</td>
+        </tr>
+    </table>
+
+    <p class="motivo-label" style="margin: 15px 0 5px;">Motivos:</p>
+    <ul class="motivo-text" style="margin: 0 0 15px 20px; padding: 0;">
+        <li>Motivo 1.</li>
+        <li>Motivo 2.</li>
+        <li>Motivo 3.</li>
+        <li>Otro Motivo.</li>
+    </ul>
+
+    <p class="motivo-label" style="margin: 15px 0 5px;">Descripción del caso:</p>
+    <p class="motivo-text" style="margin: 0">La descripción</p>
+
+    <!-- Botón de seguimiento (opcional) -->
+    <!-- {% if enlace_seguimiento %}
+    <div style="text-align: center; margin: 25px 0;">
+        <a href="{{ enlace_seguimiento }}" style="background-color: #28a745; color: #ffffff; padding: 10px 22px; text-decoration: none; border-radius: 4px; font-size: 14px; display: inline-block;">
+            Consultar estado del trámite
+        </a>
+    </div>
+    {% endif %} -->
+
+    <!-- <p style="font-size: 12px; color: #888; margin-top: 20px; border-top: 1px solid #eee; padding-top: 10px;">
+        Este mensaje fue generado automáticamente. No responda a este correo.
+    </p> -->
+{% endblock %}

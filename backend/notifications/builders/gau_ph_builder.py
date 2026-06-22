@@ -88,7 +88,8 @@ class GauPhBuilder:
         """
         Notifica al solicitante que su solicitud de Prueba de Hermeticidad fue APROBADA o RECHAZADA.
         """
-        id_solicitud: str = data.get("_id", "ID_SOLICITUD")        
+        id_solicitud: str = data.get("_id", "ID_SOLICITUD")
+        id_solicitud = id_solicitud.strip().upper()
         activity = await activity_store.get_activity(doc_id=id_solicitud, fields=["_id", "solicitud", "currentStepId"])
         solicitud: Solicitud = Solicitud.model_validate(activity.get("solicitud", {}))
         currentStepId: str = str(activity.get("currentStepId", ""))                
@@ -150,19 +151,58 @@ class GauPhBuilder:
         )
     
     @staticmethod
-    async def build_supervisor_gau_aprobacion(data: dict) -> Config:
+    async def build_supervisor_gau_aprobacion(data: dict) -> Config | None:
         """
         Notifica al supervisor sobre la activación del protocolo de aplicación de Prueba de Hermeticidad (Solo en APROBADO).
         """
-        id_solicitud: str = data.get("_id", "ID_SOLICITUD")        
+        return GauPhBuilder._build_notificacion_aprobacion(data, "Gerencia de Atención a Usuarios", "Supervisor(a)")
+    
+    @staticmethod
+    async def build_gerente_go_aprobacion(data: dict) -> Config | None:
+        """
+        Informa al gerente de operaciones sobre la activación del protocolo de aplicación de Prueba de Hermeticidad (Solo en APROBADO).
+        """
+        return GauPhBuilder._build_notificacion_aprobacion(data, "Gerencia de Operaciones", "Gerente")
+    
+    @staticmethod
+    async def _build_notificacion_aprobacion(data: dict, department: str, position: str) -> Config | None:        
+        id_solicitud: str = data.get("_id", "ID_SOLICITUD")
+        id_solicitud = id_solicitud.strip().upper()
+        template="gau_ph_notificacion_aprobacion"        
+        subject=f"📊 Activación de protocolo: Prueba de Hermeticidad - {id_solicitud.upper()}"
         activity = await activity_store.get_activity(doc_id=id_solicitud, fields=["_id", "solicitud", "currentStepId"])
         solicitud: Solicitud = Solicitud.model_validate(activity.get("solicitud", {}))
+        motivos = list(filter(lambda x: x.lower().strip() != "otro", solicitud.motivos))
+        es_supervisor = department == "Gerencia de Operaciones"
+
+        if not solicitud.solicitud_aprobada:
+            return None
+        fecha_evaluacion_iso = solicitud.fecha_evaluacion or datetime.now().isoformat()
+        fecha_evaluacion_fmt = datetime.fromisoformat(fecha_evaluacion_iso).strftime("%d/%m/%Y")
+        contacto = [
+            solicitud.email or "",
+            solicitud.telefono or ""
+        ]
+        ubicacion: str = GauPhBuilder._get_ubicacion(solicitud=solicitud)
+        supervisores = await user_store.get_users(department=department, position=position)
+        to = [supervisor.email.lower() for supervisor in supervisores]
+        context = {
+            "id_solicitud": id_solicitud,
+            "fecha_evaluacion": fecha_evaluacion_fmt,
+            "solicitante_documento": solicitud.documento_identidad,
+            "contacto": ", ".join(contacto),
+            "tipo_inmueble": solicitud.tipo_inmueble,
+            "ubicacion": ubicacion,
+            "motivos": motivos,
+            "otro_motivo": solicitud.otro_motivo or "",
+            "es_supervisor": es_supervisor
+        }
         
         return Config(
-            template="template",
-            subject="subject",
-            # to=solicitud.email.lower(),
-            # context=context
+            template=template,
+            subject=subject,
+            to=to,
+            context=context
         )
 
     @staticmethod
@@ -254,17 +294,18 @@ class GauPhBuilder:
     
     @staticmethod
     def _get_ubicacion(solicitud: Solicitud) -> str:
-        estado: str = solicitud.estado or "ESTADO"
-        municipio: str = solicitud.municipio or "MUNICIPIO"
-        parroquia: str = solicitud.parroquia or "PARROQUIA"
+        estado: str = ("Edo. " + solicitud.estado if solicitud.estado.lower() != "distrito capital" else solicitud.estado) or "ESTADO"
+        municipio: str = ("Mun. " + solicitud.municipio if solicitud.municipio.lower() == "distrito capital" else solicitud.municipio) or "MUNICIPIO"
+        parroquia: str = ("Pqa. " + solicitud.parroquia if solicitud.parroquia.lower() == "distrito capital" else solicitud.parroquia) or "PARROQUIA"
         ubicacion: str = solicitud.ubicacion or "UBICACION"
         detalle_inmueble_1: str | None = solicitud.detalle_inmueble_1
         detalle_inmueble_2: str | None = solicitud.detalle_inmueble_2
         detalle_inmueble_3: str | None = solicitud.detalle_inmueble_3
         referencia_inmueble: str | None = solicitud.referencia_inmueble
+        rif: str = (f" (RIF: {solicitud.rif})" if solicitud.rif else "")
 
         if detalle_inmueble_1:
-            ubicacion = f"{ubicacion}. {detalle_inmueble_1}"
+            ubicacion = f"{ubicacion}{rif}. {detalle_inmueble_1}"
         
         if detalle_inmueble_2:
             ubicacion = f"{ubicacion}. {detalle_inmueble_2}"
@@ -288,17 +329,18 @@ class GauPhBuilder:
         fecha_designacion = datetime.fromisoformat(personalDesignado.fecha_designacion).strftime("%d/%m/%Y")
 
         # Construir ubicación legible
-        estado: str = solicitud.estado or "ESTADO"
-        municipio: str = solicitud.municipio or "MUNICIPIO"
-        parroquia: str = solicitud.parroquia or "PARROQUIA"
+        estado: str = ("Edo. " + solicitud.estado if solicitud.estado.lower() == "distrito capital" else solicitud.estado) or "ESTADO"
+        municipio: str = ("Mun. " + solicitud.municipio if solicitud.municipio.lower() == "distrito capital" else solicitud.municipio) or "MUNICIPIO"
+        parroquia: str = ("Pqa. " + solicitud.parroquia if solicitud.parroquia.lower() == "distrito capital" else solicitud.parroquia) or "PARROQUIA"
         ubicacion: str = solicitud.ubicacion or "UBICACION"
         detalle_inmueble_1: str | None = solicitud.detalle_inmueble_1
         detalle_inmueble_2: str | None = solicitud.detalle_inmueble_2
         detalle_inmueble_3: str | None = solicitud.detalle_inmueble_3
         referencia_inmueble: str | None = solicitud.referencia_inmueble
+        rif: str = (f" (RIF: {solicitud.rif})" if solicitud.rif else "")
 
         if detalle_inmueble_1:
-            ubicacion = f"{ubicacion}. {detalle_inmueble_1}"
+            ubicacion = f"{ubicacion}{rif}. {detalle_inmueble_1}"
         
         if detalle_inmueble_2:
             ubicacion = f"{ubicacion}. {detalle_inmueble_2}"

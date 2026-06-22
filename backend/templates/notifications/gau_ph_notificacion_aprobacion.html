@@ -2,7 +2,12 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <p>En atención a la solicitud y conforme a los parámetros del proceso de Atención de Consultas, se instruye activar el protocolo de <b>Prueba de Hermeticidad</b> con base en los siguientes datos:</p>
+    {% es_supervisor %}
+        <p>En atención a la solicitud y conforme a los parámetros del proceso de Atención de Consultas, se instruye activar el protocolo de <b>Prueba de Hermeticidad</b> con base en los siguientes datos:</p>
+    {% else %}
+        <p>Se le informa que, en el marco del proceso de Atención de Consultas, se ha activado el protocolo de <b>Prueba de Hermeticidad</b>. Se requiere la intervención de su gerencia para dar continuidad al proceso, conforme a los siguientes datos:</p>
+    {% endif %}
+    
     <!-- <p>Su solicitud de <b>Prueba de Hermeticidad</b> ha sido <b style="color: #28a745;">APROBADA</b>.</p> -->
 
     <!-- Caja de datos clave -->
@@ -33,16 +38,21 @@
         </tr>
     </table>
 
-    <p class="motivo-label" style="margin: 15px 0 5px;">Motivos:</p>
-    <ul class="motivo-text" style="margin: 0 0 15px 20px; padding: 0;">
-        <li>Motivo 1.</li>
-        <li>Motivo 2.</li>
-        <li>Motivo 3.</li>
-        <li>Otro Motivo.</li>
-    </ul>
+    {% set motivos_count = motivos | count %}
 
-    <p class="motivo-label" style="margin: 15px 0 5px;">Descripción del caso:</p>
-    <p class="motivo-text" style="margin: 0">La descripción</p>
+    {% If motivos_count > 0 %}
+        <p class="motivo-label" style="margin: 15px 0 5px;">Motivos:</p>
+        <ul class="motivo-text" style="margin: 0 0 15px 20px; padding: 0;"></ul>
+        {%- for motivo in motivos %}
+            <li>{{ motivo }}</li>
+        {%- endfor %}
+        </ul>    
+    {% endif %}
+
+    {% if otro_motivo | length > 0 %}
+        <p class="motivo-label" style="margin: 15px 0 5px;">{{ "Motivo adicional" if motivo_count > 0 else "Motivo" }}:</p>
+        <p class="motivo-text" style="margin: 0">{{ otro_motivo }}</p>
+    {% endif %}
 
     <!-- Botón de seguimiento (opcional) -->
     <!-- {% if enlace_seguimiento %}

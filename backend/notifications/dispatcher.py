@@ -22,7 +22,9 @@ STEP_HANDLERS = {
         GauPhBuilder.build_gerente_registro_solicitud
     ],
     "GAU_PH_EVALUACION_SOLICITUD": [
-        GauPhBuilder.build_evalucion_solicitud
+        GauPhBuilder.build_evalucion_solicitud,
+        GauPhBuilder.build_supervisor_gau_aprobacion,
+        GauPhBuilder.build_gau_ph_contacto_solicitante
     ],
     "GAU_PH_DESIGNACION_PRINCIPAL": [
         GauPhBuilder.build_designacion_principal
@@ -58,9 +60,9 @@ async def send_notification(step_name: str, payload: dict, banner_path: str | No
 
         try:
             if inspect.iscoroutinefunction(handler):
-                config: Config = await handler(payload)
+                config: Config | None = await handler(payload)
             else:
-                config: Config = handler(payload)
+                config: Config | None = handler(payload)
 
             if config is None:
                 logger.info("Envío de correo omitido: configuración nula (comportamiento esperado)")

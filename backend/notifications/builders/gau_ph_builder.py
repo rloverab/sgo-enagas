@@ -155,14 +155,14 @@ class GauPhBuilder:
         """
         Notifica al supervisor sobre la activación del protocolo de aplicación de Prueba de Hermeticidad (Solo en APROBADO).
         """
-        return GauPhBuilder._build_notificacion_aprobacion(data, "Gerencia de Atención a Usuarios", "Supervisor(a)")
+        return await GauPhBuilder._build_notificacion_aprobacion(data, "Gerencia de Atención a Usuarios", "Supervisor(a)")
     
     @staticmethod
     async def build_gerente_go_aprobacion(data: dict) -> Config | None:
         """
         Informa al gerente de operaciones sobre la activación del protocolo de aplicación de Prueba de Hermeticidad (Solo en APROBADO).
         """
-        return GauPhBuilder._build_notificacion_aprobacion(data, "Gerencia de Operaciones", "Gerente")
+        return await GauPhBuilder._build_notificacion_aprobacion(data, "Gerencia de Operaciones", "Gerente")
     
     @staticmethod
     async def _build_notificacion_aprobacion(data: dict, department: str, position: str) -> Config | None:        
@@ -204,10 +204,6 @@ class GauPhBuilder:
             to=to,
             context=context
         )
-
-    @staticmethod
-    async def build_gerente_go_aprobacion(data: dict) -> Config:
-        pass
 
     @staticmethod
     async def build_designacion_principal(data: dict) -> Config:

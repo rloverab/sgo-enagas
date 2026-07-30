@@ -212,7 +212,15 @@ class GauPhBuilder:
         """
         template = "gau_ph_designacion_tecnico"
         personal = "personalGau"
-        return await GauPhBuilder._build_designacion(data=data, template=template, personal=personal)
+
+        id_actividad: str = data.get("_id", "ID_ACTIVIDAD")
+        activity: dict = await activity_store.get_activity(doc_id=id_actividad, fields=["_id", "solicitud", personal])
+
+        personal_designado: PersonalDesignado = PersonalDesignado.model_validate(activity.get(personal, {}))
+        
+        users_to = personal_designado.lideres + personal_designado.apoyo        
+        users_cc: list[UserResponse] = await user_store.get_users(department="Gerencia de Atención a Usuarios",position="Gerente")
+        return await GauPhBuilder._build_designacion(activity=activity, template=template, personal=personal, users_to=users_to, users_cc=users_cc)
     
     @staticmethod
     async def build_designacion_operaciones(data: dict) -> Config:
@@ -220,8 +228,21 @@ class GauPhBuilder:
         Notifica al personal seleccionado para la aplicación de la prueba de hermeticidad.
         """
         template = "gau_ph_designacion_tecnico"
-        personal = "personalGo"
-        return await GauPhBuilder._build_designacion(data=data, template=template, personal=personal)
+        personal_go = "personalGo"
+        personal_gau = "personalGau"
+        
+        id_actividad: str = data.get("_id", "ID_ACTIVIDAD")
+        activity: dict = await activity_store.get_activity(doc_id=id_actividad, fields=["_id", "solicitud", personal_go, personal_gau])
+        
+        gerentes_gau: list[UserResponse] = await user_store.get_users(department="Gerencia de Atención a Usuarios",position="Gerente")
+        supervisor_gau: list[UserResponse] = await user_store.get_users(department="Gerencia de Atención a Usuarios",position="Supervisor(a)")
+        
+        personal_designado_go: PersonalDesignado = PersonalDesignado.model_validate(activity.get(personal_go, {}))
+        personal_designado_gau: PersonalDesignado = PersonalDesignado.model_validate(activity.get(personal_gau, {}))
+        
+        users_to = personal_designado_go.apoyo        
+        users_cc = gerentes_gau + supervisor_gau + personal_designado_gau.lideres + personal_designado_gau.apoyo
+        return await GauPhBuilder._build_designacion(activity=activity, template=template, personal=personal_go, users_to=users_to, users_cc=users_cc)
     
     @staticmethod
     async def build_evaluacion_complejidad(data: dict) -> Config:
@@ -290,9 +311,9 @@ class GauPhBuilder:
     
     @staticmethod
     def _get_ubicacion(solicitud: Solicitud) -> str:
-        estado: str = ("Edo. " + solicitud.estado if solicitud.estado.lower() != "distrito capital" else solicitud.estado) or "ESTADO"
-        municipio: str = ("Mun. " + solicitud.municipio if solicitud.municipio.lower() == "distrito capital" else solicitud.municipio) or "MUNICIPIO"
-        parroquia: str = ("Pqa. " + solicitud.parroquia if solicitud.parroquia.lower() == "distrito capital" else solicitud.parroquia) or "PARROQUIA"
+        estado: str = (("Edo. " + solicitud.estado) if solicitud.estado.lower() != "distrito capital" else solicitud.estado) or "ESTADO"
+        municipio: str = ("Mun. " + solicitud.municipio) or "MUNICIPIO"
+        parroquia: str = ("Pqa. " + solicitud.parroquia) or "PARROQUIA"
         ubicacion: str = solicitud.ubicacion or "UBICACION"
         detalle_inmueble_1: str | None = solicitud.detalle_inmueble_1
         detalle_inmueble_2: str | None = solicitud.detalle_inmueble_2
@@ -316,46 +337,38 @@ class GauPhBuilder:
         return ubicacion
     
     @staticmethod 
-    async def _build_designacion(data: dict, template: str, personal: str) -> Config:
-        id_actividad: str = data.get("_id", "ID_ACTIVIDAD")
-        subject=f"🔔 Asignación de Personal Técnico - Prueba de Hermeticidad {id_actividad.upper()}"
-        activity: dict = await activity_store.get_activity(doc_id=id_actividad, fields=["_id", "solicitud", personal])
+    async def _build_designacion(
+        activity: dict, 
+        template: str,
+        personal: str,
+        users_to: list[UserResponse], 
+        users_cc: list[UserResponse] = [], 
+        users_cco: list[UserResponse] = []
+    ) -> Config:
+        # id_actividad: str = activity.get("_id", "ID_ACTIVIDAD")
+        # subject=f"🔔 Asignación de Personal Técnico - Prueba de Hermeticidad {id_actividad.upper()}"
+        # activity: dict = await activity_store.get_activity(doc_id=id_actividad, fields=["_id", "solicitud", personal]) 
+        id_actividad = activity.get("_id").upper()
+        subject=f"🔔 Asignación de Personal Técnico - Prueba de Hermeticidad {id_actividad}"
         solicitud: Solicitud = Solicitud.model_validate(activity.get("solicitud", {}))
-        personalDesignado: PersonalDesignado = PersonalDesignado.model_validate(activity.get(personal, {}))
-        fecha_designacion = datetime.fromisoformat(personalDesignado.fecha_designacion).strftime("%d/%m/%Y")
+        personal_designado: PersonalDesignado = PersonalDesignado.model_validate(activity.get(personal, {}))
+        fecha_designacion = datetime.fromisoformat(personal_designado.fecha_designacion).strftime("%d/%m/%Y")
 
         # Construir ubicación legible
-        estado: str = ("Edo. " + solicitud.estado if solicitud.estado.lower() == "distrito capital" else solicitud.estado) or "ESTADO"
-        municipio: str = ("Mun. " + solicitud.municipio if solicitud.municipio.lower() == "distrito capital" else solicitud.municipio) or "MUNICIPIO"
-        parroquia: str = ("Pqa. " + solicitud.parroquia if solicitud.parroquia.lower() == "distrito capital" else solicitud.parroquia) or "PARROQUIA"
-        ubicacion: str = solicitud.ubicacion or "UBICACION"
-        detalle_inmueble_1: str | None = solicitud.detalle_inmueble_1
-        detalle_inmueble_2: str | None = solicitud.detalle_inmueble_2
-        detalle_inmueble_3: str | None = solicitud.detalle_inmueble_3
-        referencia_inmueble: str | None = solicitud.referencia_inmueble
-        rif: str = (f" (RIF: {solicitud.rif})" if solicitud.rif else "")
-
-        if detalle_inmueble_1:
-            ubicacion = f"{ubicacion}{rif}. {detalle_inmueble_1}"
-        
-        if detalle_inmueble_2:
-            ubicacion = f"{ubicacion}. {detalle_inmueble_2}"
-
-        if detalle_inmueble_3:
-            ubicacion = f"{ubicacion}. {detalle_inmueble_3}"
-
-        if referencia_inmueble:
-            ubicacion = f"{ubicacion}. Punto de referencia: {referencia_inmueble}"
-        
-        ubicacion = f"{estado}. {municipio}. {parroquia}. {ubicacion}".strip().upper()
-        lideres = [f"{lider.name_1.upper()} {lider.last_name_1.upper()}" for lider in personalDesignado.lideres]
-        apoyo = [f"{apoyo.name_1.upper()} {apoyo.last_name_1.upper()}" for apoyo in personalDesignado.apoyo]
-        equipo_tecnico = lideres + apoyo
-        email_lideres = [lider.email.lower() for lider in personalDesignado.lideres]
-        email_apoyo = [apoyo.email.lower() for apoyo in personalDesignado.apoyo]
-        to = email_lideres + email_apoyo
+        ubicacion = GauPhBuilder._get_ubicacion(solicitud=solicitud)
+        # lideres = [f"{lider.name_1.upper()} {lider.last_name_1.upper()}" for lider in personalDesignado.lideres]
+        # apoyo = [f"{apoyo.name_1.upper()} {apoyo.last_name_1.upper()}" for apoyo in personalDesignado.apoyo]
+        # equipo_tecnico = lideres + apoyo
+        equipo_tecnico = [f"{user.name_1.upper()} {user.last_name_1.upper()}" for user in users_to]
+        # emails_lideres = [lider.email.lower() for lider in personalDesignado.lideres]
+        # email_apoyo = [apoyo.email.lower() for apoyo in personalDesignado.apoyo]
+        # emails_cc = users_cc if users_cc else None
+        # to = emails_lideres + email_apoyo
+        to = [user.email.lower() for user in users_to]
+        cc = [user.email.lower() for user in users_cc]
+        cco = [user.email.lower() for user in users_cco]
         context = {
-            "id_actividad": id_actividad.upper(),            
+            "id_actividad": id_actividad,
             "fecha_designacion": fecha_designacion,
             "ubicacion": ubicacion,        
             "equipo_tecnico": ", ".join(equipo_tecnico)
@@ -365,5 +378,7 @@ class GauPhBuilder:
             template=template,
             subject=subject,
             to=to,
+            cc=cc if cc else None,
+            cco=cco if cco else None,
             context=context
         )

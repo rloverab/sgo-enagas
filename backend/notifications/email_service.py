@@ -20,11 +20,10 @@ def send_email(
     msg = EmailMessage()    
     msg['From'] = settings.EMAIL_DISPLAY_FROM or settings.EMAIL_USERNAME
     msg['To'] = ', '.join([to] if isinstance(to, str) else to)
-    # msg['To'] = [to] if isinstance(to, str) else to
     if cc:
-        msg['Cc'] = ', '.join([cc] if isinstance(to, str) else cc)
+        msg['Cc'] = ', '.join([cc] if isinstance(cc, str) else cc)
     if cco:
-        msg['Cco'] = ', '.join([cco] if isinstance(to, str) else cco)
+        msg['Cco'] = ', '.join([cco] if isinstance(cco, str) else cco)
     msg['Subject'] = subject    
     
     # ✅ str() convierte Markup de Jinja2 a string nativo (evita errores MIME)

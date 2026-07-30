@@ -93,3 +93,4 @@ async def send_notification(step_name: str, payload: dict, banner_path: str | No
 
         except Exception as e:
             logger.error(f"❌ Fallo en notificación para {step_name}: {e}")
+            # logger.exception(e)

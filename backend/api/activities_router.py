@@ -17,25 +17,35 @@ router = APIRouter(
         summary="Obtener un procedimiento mediante su ID",
         description="Devuelve las datos registrados de un procedimiento determinado"
 )
-async def get_activity(
+def get_activity(
     doc_id: str, 
     fields: list[str] | None = Query(None, description="Lista de campos a obtener"),
-    # current_user: dict = Depends(get_current_user) 
+    current_user: dict = Depends(get_current_user) 
 ):    
-    try:    
-        return await activity_store.get_activity(doc_id=doc_id,fields=fields)
-    except NotFound as e:
+    activity = activity_store.get_activity(doc_id=doc_id,fields=fields)
+
+    if activity:
+        return activity
+    else:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, 
             detail="Actividad no encontrada"
         )
+
+    # try:    
+    #     return await activity_store.get_activity(doc_id=doc_id,fields=fields)        
+    # except NotFound as e:
+    #     raise HTTPException(
+    #         status_code=status.HTTP_404_NOT_FOUND, 
+    #         detail="Actividad no encontrada"
+    #     )
 
 @router.get(
     path="",
     summary="Lista de actividades registradas",
     description="Devuelve una lista de actividades registradas"
 )
-async def get_activities(
+def get_activities(
     current_user: dict = Depends(get_current_user), 
     office: str | None = Query(None, description="Oficina"),
     type: str | None = Query(None, description="Tipo de proceso"),
@@ -43,7 +53,7 @@ async def get_activities(
     month: int | None = Query(None, description="Mes"),
     seqId: int | None = Query(None, description="Identificador único")
 ):
-    return await activity_store.get_activities(
+    return activity_store.get_activities(
         office=office,
         type=type,
         year=year,
@@ -56,11 +66,11 @@ async def get_activities(
     summary="Lista de actividades registradas filtradas por departamentos involucrados",
     description="Devuelve una lista de actividades registradas filtrado por departamentos involucrados"
 )
-async def get_activities_by_department(
+def get_activities_by_department(
     id: str,
     current_user: dict = Depends(get_current_user)
 ):
-    return await activity_store.get_activities_by_department(id)
+    return activity_store.get_activities_by_department(id)
 
 @router.patch(
     path="/{doc_id}",

@@ -2,7 +2,7 @@ from datetime import datetime
 
 from backend.auth.schemas import UserResponse
 from backend.models.gau.ph_activity_model import PersonalDesignado, Programacion, Solicitud
-from backend.models.notifications.config_model import Config
+from backend.notifications.models.config_model import Config
 from backend.stores.activity_store import activity_store
 from backend.stores.user_store import user_store
 

@@ -5,27 +5,26 @@ from backend.core.database.exceptions import Conflict, NotFound
 from backend.models.common.metadata_model import Metadata
 from backend.models.common.process_extract_model import ProcessExtract
 from backend.models.gau.ph_activity_model import PhActivity
-from backend.services.counter_service import CounterService
+from backend.stores.counter_store import counter_store
 from backend.stores.base_store import BaseStore
+from backend.core.database.manager import database_manager as dbm
 
 class ActivityStore(BaseStore):
-    async def get_activity(self, doc_id: str, fields: list[str] | None = None):
+    def get_activity(self, doc_id: str, fields: list[str] | None = None) -> dict:
         """Obtener actividad por identificador"""
-        try:
-            results = await self.find(
-                selector={"_id": doc_id},
-                fields=fields
-            )
-            docs: list[dict] = results.get("docs", [])
-            if docs:
-                return docs[0]
-            else:
-                return None
+        # results = await self.find(
+        dbm.db.get()
+        results = dbm.db.find(
+            selector={"_id": doc_id},
+            fields=fields
+        )
+        docs: list[dict] = results.get("docs", [])
+        if docs:
+            return docs[0]
+        else:
+            return {}
 
-        except NotFound:
-            raise NotFound(f"Actividad no encontrada: {doc_id}")
-
-    async def get_activities(self,office: str | None, type: str | None, year: int | None, month: int | None, seqId: int | None):
+    def get_activities(self,office: str | None, type: str | None, year: int | None, month: int | None, seqId: int | None):
         """Obtener actividades"""
         key_start = [""]
         key_end = ["\ufff0"]
@@ -51,29 +50,29 @@ class ActivityStore(BaseStore):
                         
                         if seqId:
                             key_start.append(seqId)
-                            key_end[-1] = seqId    
-                    
-        view_rows = await self.view(
+                            key_end[-1] = seqId  
+
+        view = dbm.db.view(
             ddoc="activities",
             view="all_activities",
             startkey=key_start,
             endkey=key_end
-        )   
+        )
 
-        return [ProcessExtract.model_validate(view_row.value) for view_row in view_rows]
+        rows = view.rows
+
+        return [ProcessExtract.model_validate(row.value) for row in rows]
     
-    async def get_activities_by_department(self, id: str):
-        view_rows = await self.view(
+    def get_activities_by_department(self, id: str):
+        view = dbm.db.view(
             ddoc="activities",
             view="by_department",
             key=f'"{id}"'
         )
 
-        return [ProcessExtract.model_validate(view_row.value) for view_row in view_rows]
-
-
+        return [ProcessExtract.model_validate(row.value) for row in view.rows]
     
-    async def update_activity(self, doc_id:str, updates:dict):
+    def update_activity(self, doc_id:str, updates:dict) -> tuple[str, bool, str]:
         """Actualiza parcial o totalmente una actividad"""
         pattern = r'^([a-z]{2,4})-([a-z0-9]{2,4})-(\d{4})-(\d{2})-(\d{3,})$'
         regex = re.compile(pattern=pattern)
@@ -82,7 +81,8 @@ class ActivityStore(BaseStore):
             raise ValueError("El ID debe tener el formato: oficina-prodedimiento-aaaa-mm-nnn")
         
         try:
-            doc = await self.get(doc_id)
+            # doc = await self.get(doc_id)
+            doc = dbm.db.get(doc_id, check=True)            
             now = datetime.now(timezone.utc)
             
             for key in updates.keys():
@@ -99,10 +99,12 @@ class ActivityStore(BaseStore):
 
             doc["updatedAt"] = now.isoformat().replace("+00:00", "Z")
 
-            return await self.save(doc)
+            # return await self.save(doc)
+            return dbm.db.save(doc=doc)
             # send_notification_email(updated, step_name)
             # return updated
-        except (Conflict, NotFound):
+        # except (Conflict, NotFound):
+        except:
             raise
     
     async def _create_activity(self, activity: dict):                
@@ -120,10 +122,7 @@ class ActivityStore(BaseStore):
             raise ValueError("type es obligatorio")
         
         metadata = Metadata.model_validate(activity["metadata"])
-
-        # Obtenemos el servicio de contador        
-        counter_service = CounterService()        
-
+        
         # Aseguramos que tenga los campos necesarios
         now = datetime.now()
 
@@ -139,7 +138,7 @@ class ActivityStore(BaseStore):
         year = metadata.year
         month = metadata.month
         counter_id = f"counter:{office_code}:{type_code}:{year:04d}:{month:02d}"
-        seq_id = await counter_service.get_next_id(counter_id)
+        seq_id = await counter_store.get_next_id(counter_id=counter_id)
 
         # Generar el _id con el patrón
         metadata.seq_id = seq_id

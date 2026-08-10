@@ -1,6 +1,7 @@
 from backend.core.database.exceptions import Conflict, NotFound
-from backend.models.common.counter_model import Counter
+from backend.stores.models.counter_model import Counter
 from backend.stores.base_store import BaseStore
+from backend.core.database.manager import database_manager as dbm
 
 
 class CounterStore(BaseStore):

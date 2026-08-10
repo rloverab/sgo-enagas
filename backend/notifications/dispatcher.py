@@ -3,7 +3,7 @@ import asyncio
 import inspect
 
 from backend.models.common.notification_audit_log_model import NotificationAuditLog
-from backend.models.notifications.config_model import Config
+from backend.notifications.models.config_model import Config
 from backend.notifications.builders.gau_ph_builder import GauPhBuilder
 
 from .template_engine import render_template

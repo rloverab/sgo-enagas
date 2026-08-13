@@ -1,4 +1,5 @@
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, status
+from couchdb3.exceptions import NotFoundError, ConflictError
 
 from backend.auth.security import get_current_user
 from backend.core.database.exceptions import Conflict, NotFound
@@ -20,7 +21,7 @@ router = APIRouter(
 def get_activity(
     doc_id: str, 
     fields: list[str] | None = Query(None, description="Lista de campos a obtener"),
-    current_user: dict = Depends(get_current_user) 
+    # current_user: dict = Depends(get_current_user) 
 ):    
     activity = activity_store.get_activity(doc_id=doc_id,fields=fields)
 
@@ -99,12 +100,12 @@ async def update_activity(
                 step_name=f"{last_step_name}",
                 payload=data
             )   
-    except Conflict as error:
+    except ConflictError as error:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT, 
             detail="El documento ha sido modificado por otro usuario"
         )
-    except NotFound:
+    except NotFoundError:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, 
             detail="Actividad no encontrada"
@@ -125,7 +126,7 @@ async def update_activity(
 async def create_gau_ph_activity(
     activity: PhActivity,
     bg_task: BackgroundTasks = None,
-    # current_user: dict = Depends(get_current_user)
+    current_user: dict = Depends(get_current_user)
 ):
     try:
         created_activity = await activity_store.create_gau_ph_activity(activity)

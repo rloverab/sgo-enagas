@@ -1,6 +1,8 @@
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from backend.core.database.exceptions import NotFound, Conflict
 
 app = FastAPI()
 origins = [
@@ -33,3 +35,17 @@ app.include_router(router=router_users)
 app.include_router(router=router_notifications)
 app.include_router(router=router_server)
 app.include_router(router=router_couchdb)
+
+@app.exception_handler(NotFound)
+def not_found_handler(request: Request, error: NotFound):
+    return JSONResponse(
+        status_code=status.HTTP_404_NOT_FOUND,
+        content={"detail": str(error)}
+    )
+
+@app.exception_handler(Conflict)
+def not_found_handler(request: Request, error: Conflict):
+    return JSONResponse(
+        status_code=status.HTTP_409_CONFLICT,
+        content={"detail": str(error)}
+    )

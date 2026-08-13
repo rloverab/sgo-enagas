@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+from couchdb3.exceptions import NotFoundError, ConflictError, CouchDBError
 import re
 
 from backend.core.database.exceptions import Conflict, NotFound
@@ -12,17 +13,28 @@ from backend.core.database.manager import database_manager as dbm
 class ActivityStore(BaseStore):
     def get_activity(self, doc_id: str, fields: list[str] | None = None) -> dict:
         """Obtener actividad por identificador"""
-        # results = await self.find(
-        dbm.db.get()
-        results = dbm.db.find(
-            selector={"_id": doc_id},
-            fields=fields
-        )
-        docs: list[dict] = results.get("docs", [])
-        if docs:
-            return docs[0]
-        else:
-            return {}
+        try:
+            doc = dbm.db.get(
+                docid=doc_id,
+                check=True
+            )
+
+            if fields is None:
+                return dict(doc)
+
+            return {field: doc.get(field) for field in fields}
+        except NotFoundError as e:
+            raise NotFound(f"Actividad {doc_id} no encontrada") from e
+                
+        # results = dbm.db.find(
+        #     selector={"_id": doc_id},
+        #     fields=fields
+        # )
+        # docs: list[dict] = results.get("docs", [])
+        # if docs:
+        #     return docs[0]
+        # else:
+        #     return {}
 
     def get_activities(self,office: str | None, type: str | None, year: int | None, month: int | None, seqId: int | None):
         """Obtener actividades"""
@@ -81,8 +93,7 @@ class ActivityStore(BaseStore):
             raise ValueError("El ID debe tener el formato: oficina-prodedimiento-aaaa-mm-nnn")
         
         try:
-            # doc = await self.get(doc_id)
-            doc = dbm.db.get(doc_id, check=True)            
+            doc = dbm.db.get(doc_id, check=True)
             now = datetime.now(timezone.utc)
             
             for key in updates.keys():
@@ -99,15 +110,11 @@ class ActivityStore(BaseStore):
 
             doc["updatedAt"] = now.isoformat().replace("+00:00", "Z")
 
-            # return await self.save(doc)
             return dbm.db.save(doc=doc)
-            # send_notification_email(updated, step_name)
-            # return updated
-        # except (Conflict, NotFound):
         except:
             raise
     
-    async def _create_activity(self, activity: dict):                
+    async def _create_activity(self, activity: dict):
         # Validación de campos obligatorios
         if not activity:
             raise ValueError("activity debe estar instanciado")
@@ -145,15 +152,14 @@ class ActivityStore(BaseStore):
         activity["_id"] = f"{office_code}-{type_code}-{year:04d}-{month:02d}-{seq_id:03d}".lower()
         activity["metadata"] = metadata.model_dump(exclude=["id"])
 
-
         # Guardar
         try:
-            _, _, doc_rev = await self.save(doc=activity)
+            # _, _, doc_rev = await self.save(doc=activity)
+            _, _, doc_rev = dbm.db.save(doc=activity)
             activity["_rev"] = doc_rev
             return activity
-        except NotFound:
-            raise
-        
+        except NotFoundError:
+            raise        
     
     async def create_gau_ph_activity(self, activity: PhActivity):
         try:

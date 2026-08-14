@@ -137,7 +137,7 @@ class DatabaseManager:
                                         }
                                         emitted[key] = true;
                                         emit(key, value)
-                                    };
+                                    }
                                     });
                                 }
                                 });

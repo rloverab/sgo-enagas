@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from backend.auth.schemas import UserResponse
+from backend.api.auth.schemas import UserResponse
 from backend.models.gau.ph_activity_model import PersonalDesignado, Programacion, Solicitud
 from backend.notifications.models.config_model import Config
 from backend.stores.activity_store import activity_store
@@ -232,7 +232,7 @@ class GauPhBuilder:
         personal_gau = "personalGau"
         
         id_actividad: str = data.get("_id", "ID_ACTIVIDAD")
-        activity: dict = await activity_store.get_activity(doc_id=id_actividad, fields=["_id", "solicitud", personal_go, personal_gau])
+        activity: dict = activity_store.get_activity(doc_id=id_actividad, fields=["_id", "solicitud", personal_go, personal_gau])
         
         gerentes_gau: list[UserResponse] = await user_store.get_users(department="Gerencia de Atención a Usuarios",position="Gerente")
         supervisor_gau: list[UserResponse] = await user_store.get_users(department="Gerencia de Atención a Usuarios",position="Supervisor(a)")

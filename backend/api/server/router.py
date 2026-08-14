@@ -13,7 +13,7 @@ router = APIRouter(
         path="/datetime",
         response_model=str,
         summary="Obtener la fecha y hora del servidor en formato",
-        description="Devuelve la fecha y hora del servidor en formato ISO"
+        description="Devuelve la fecha y hora del servidor en formato ISO",        
 )
 async def get_datetime(
     # current_user: dict = Depends(get_current_user),

@@ -18,7 +18,7 @@ STEP_HANDLERS = {
         GauPhBuilder.build_gerente_registro_solicitud,
         GauPhBuilder.build_solicitante_registro_solicitud
     ],
-    "GAU_PH_REGISTRO_SOLICITUD_RECORDATORIO": [
+    "GAU_PH_REGISTRO_SOLICITUD_RECORDATORIO": [ # Envía recordatorios por correos por una nueva solicitud sin atender
         GauPhBuilder.build_gerente_registro_solicitud
     ],
     "GAU_PH_EVALUACION_SOLICITUD": [

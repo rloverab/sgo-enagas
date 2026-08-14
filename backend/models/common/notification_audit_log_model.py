@@ -25,6 +25,3 @@ class NotificationAuditLog(BaseDocument):
 
     def model_post_init(self, __context):
         self.type="notification_audit"
-
-na = NotificationAuditLog()
-print(na.model_dump_json())

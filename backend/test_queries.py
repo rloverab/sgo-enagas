@@ -1,5 +1,5 @@
 import asyncio
-from backend.auth.schemas import UserResponse
+from backend.api.auth.schemas import UserResponse
 from backend.core.config import settings
 from backend.core.database.manager import database_manager as dbm
 

@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from pydantic import BaseModel, ConfigDict, Field
 
-from backend.auth.schemas import UserResponse
+from backend.api.auth.schemas import UserResponse
 
 
 

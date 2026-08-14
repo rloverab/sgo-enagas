@@ -12,7 +12,6 @@ async def find(
     # current_user: dict = Depends(get_current_user)
 )-> list[dict]:
     try:
-        print(params)
         selector = params["selector"]
         fields = params["fields"] if "fields" in params else []
         result = await base_store.find(selector=selector, fields=fields)

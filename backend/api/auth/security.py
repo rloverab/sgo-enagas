@@ -4,8 +4,9 @@ from fastapi.security import OAuth2PasswordBearer
 import jwt
 import bcrypt
 
-from backend.auth.schemas import TokenResponse, UserInDB, UserResponse
+from backend.api.auth.schemas import TokenResponse, UserInDB, UserResponse
 from backend.core.config import settings
+from backend.core.database.exceptions import InvalidCredentials
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 
@@ -42,10 +43,15 @@ def decode_token(token: str) -> dict:
         
         return payload
     
-    except jwt.ExpiredSignatureError:
-        raise HTTPException(status_code=401, detail="Token expirado")
-    except jwt.InvalidTokenError:
-        raise HTTPException(status_code=401, detail="Token inválido")
+    except jwt.ExpiredSignatureError as e:
+        # raise HTTPException(status_code=401, detail="Token expirado")
+        raise InvalidCredentials("Token expirado") from e
+    except jwt.InvalidTokenError as e:
+        # raise HTTPException(status_code=401, detail="Token inválido")
+        raise InvalidCredentials("Token inválido") from e
+    except Exception as e:
+        raise InvalidCredentials("Refresh token inválido o expirado") from e
+
     
 async def get_current_user(token: str = Depends(oauth2_scheme)) -> dict:
     """
@@ -80,4 +86,3 @@ def get_token_response(user: UserInDB):
         user=user
     )
     return token_response
-

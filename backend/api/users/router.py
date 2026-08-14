@@ -1,9 +1,7 @@
 from fastapi import APIRouter, Query
 
-from backend.auth.schemas import UserResponse
+from backend.api.auth.schemas import UserResponse
 from backend.stores.user_store import user_store
-
-
 
 
 router = APIRouter(
@@ -13,10 +11,10 @@ router = APIRouter(
 )
 
 @router.get(
-        path="",
-        response_model=list[UserResponse],
+        path="",        
         summary="Obtener una lista de usuarios usando la Unidad de Adscripción y sus función",
-        description="Devuelve una lista de usuarios usando como filtro opcional la Unidad de Adscripción y sus función"
+        description="Devuelve una lista de usuarios usando como filtro opcional la Unidad de Adscripción y sus función",
+        response_model=list[UserResponse]
 )
 async def get_users(
     # current_user: dict = Depends(get_current_user), 
@@ -28,6 +26,6 @@ async def get_users(
 @router.get("/test/decode")
 async def test_decode(token: str):
     """Endpoint temporal para probar decodificación: /test/decode?token=xyz"""
-    from backend.auth.security import decode_token
+    from backend.api.auth.security import decode_token
     payload = decode_token(token)
     return {"payload": payload}

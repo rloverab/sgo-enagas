@@ -25,16 +25,6 @@ class ActivityStore(BaseStore):
             return {field: doc.get(field) for field in fields}
         except NotFoundError as e:
             raise NotFound(f"Actividad {doc_id} no encontrada") from e
-                
-        # results = dbm.db.find(
-        #     selector={"_id": doc_id},
-        #     fields=fields
-        # )
-        # docs: list[dict] = results.get("docs", [])
-        # if docs:
-        #     return docs[0]
-        # else:
-        #     return {}
 
     def get_activities(self,office: str | None, type: str | None, year: int | None, month: int | None, seqId: int | None):
         """Obtener actividades"""
@@ -90,7 +80,7 @@ class ActivityStore(BaseStore):
         regex = re.compile(pattern=pattern)
 
         if not regex.match(doc_id):
-            raise ValueError("El ID debe tener el formato: oficina-prodedimiento-aaaa-mm-nnn")
+            raise ValueError("El ID debe tener el formato: oficina-procedimiento-aaaa-mm-nnn")
         
         try:
             doc = dbm.db.get(doc_id, check=True)
@@ -111,10 +101,12 @@ class ActivityStore(BaseStore):
             doc["updatedAt"] = now.isoformat().replace("+00:00", "Z")
 
             return dbm.db.save(doc=doc)
-        except:
-            raise
+        except NotFoundError as e:
+            raise NotFound(f"Actividad {doc_id} no encontrada") from e
+        except ConflictError as e:
+            raise Conflict(f"Conflicto de revisión al actualizar {doc_id}")
     
-    async def _create_activity(self, activity: dict):
+    def _create_activity(self, activity: dict):
         # Validación de campos obligatorios
         if not activity:
             raise ValueError("activity debe estar instanciado")
@@ -145,7 +137,7 @@ class ActivityStore(BaseStore):
         year = metadata.year
         month = metadata.month
         counter_id = f"counter:{office_code}:{type_code}:{year:04d}:{month:02d}"
-        seq_id = await counter_store.get_next_id(counter_id=counter_id)
+        seq_id = counter_store.get_next_id(counter_id=counter_id)
 
         # Generar el _id con el patrón
         metadata.seq_id = seq_id
@@ -158,20 +150,17 @@ class ActivityStore(BaseStore):
             _, _, doc_rev = dbm.db.save(doc=activity)
             activity["_rev"] = doc_rev
             return activity
-        except NotFoundError:
-            raise        
+        except ConflictError as e:
+            raise Conflict(f"La actividad {activity.get("_id")} ya existe o hay conflicto") from e
     
-    async def create_gau_ph_activity(self, activity: PhActivity):
-        try:
-            activity = activity.model_dump(
-                mode="json", 
-                by_alias=True, 
-                exclude_none=True, 
-                exclude=["rev"]
-            )
-            created_activity = await self._create_activity(activity)
-            return created_activity
-        except:
-            raise
+    def create_gau_ph_activity(self, activity: PhActivity):
+        payload = activity.model_dump(
+            mode="json", 
+            by_alias=True, 
+            exclude_none=True, 
+            exclude=["rev"]
+        )
+        created_activity = self._create_activity(payload)
+        return PhActivity.model_validate(created_activity)
 
 activity_store = ActivityStore()

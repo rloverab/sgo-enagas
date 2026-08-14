@@ -6,7 +6,7 @@ from backend.core.database.manager import database_manager as dbm
 
 # class CounterStore(BaseStore):
 class CounterStore:
-    async def get_next_id(self, counter_id:str, max_retries:int = 5) -> int:
+    def get_next_id(self, counter_id:str, max_retries:int = 5) -> int:
         if not counter_id:
             raise ValueError("counter_id no puede ser vacío")
 

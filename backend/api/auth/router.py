@@ -1,6 +1,6 @@
 from fastapi import APIRouter, status
 
-from backend.core.database.exceptions import InvalidCredentials
+from backend.database.exceptions import InvalidCredentials
 from backend.api.auth.security import create_access_token, decode_token, get_password_hash, verify_password, get_token_response
 from backend.api.auth.schemas import LoginRequest, RefreshRequest, RefreshResponse, RegisterRequest, TokenResponse, UserResponse
 from backend.stores.user_store import user_store

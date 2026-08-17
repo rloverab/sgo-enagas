@@ -2,7 +2,7 @@ from couchdb3.exceptions import ConflictError
 
 from backend.models.common.notification_audit_log_model import NotificationAuditLog
 from backend.stores.base_store import BaseStore
-from backend.core.database.manager import database_manager as dbm
+from backend.database.manager import database_manager as dbm
 
 
 class NotificationAuditStore(BaseStore):

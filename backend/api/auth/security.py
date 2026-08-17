@@ -6,7 +6,7 @@ import bcrypt
 
 from backend.api.auth.schemas import TokenResponse, UserInDB, UserResponse
 from backend.core.config import settings
-from backend.core.database.exceptions import InvalidCredentials
+from backend.database.exceptions import InvalidCredentials
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 

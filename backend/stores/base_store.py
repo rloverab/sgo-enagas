@@ -1,7 +1,7 @@
 from typing import Iterable
 
-from backend.core.database.exceptions import Conflict, NotFound
-from backend.core.database.manager import Database, database_manager as dbm
+from backend.database.exceptions import Conflict, NotFound
+from backend.database.manager import Database, database_manager as dbm
 from backend.core.config import settings
 from couchdb3.exceptions import ConflictError
 

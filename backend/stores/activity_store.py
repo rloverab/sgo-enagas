@@ -2,13 +2,13 @@ from datetime import datetime, timezone
 from couchdb3.exceptions import NotFoundError, ConflictError, CouchDBError
 import re
 
-from backend.core.database.exceptions import Conflict, NotFound
+from backend.database.exceptions import Conflict, NotFound
 from backend.models.common.metadata_model import Metadata
 from backend.models.common.process_extract_model import ProcessExtract
 from backend.models.gau.ph_activity_model import PhActivity
 from backend.stores.counter_store import counter_store
 from backend.stores.base_store import BaseStore
-from backend.core.database.manager import database_manager as dbm
+from backend.database.manager import database_manager as dbm
 
 class ActivityStore(BaseStore):
     def get_activity(self, doc_id: str, fields: list[str] | None = None) -> dict:

@@ -1,7 +1,7 @@
 from couchdb3.exceptions import NotFoundError, ConflictError
 
 from backend.stores.models.counter_model import Counter
-from backend.core.database.manager import database_manager as dbm
+from backend.database.manager import database_manager as dbm
 
 
 # class CounterStore(BaseStore):

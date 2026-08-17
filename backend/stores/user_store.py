@@ -3,8 +3,8 @@ from couchdb3.exceptions import ConflictError, NotFoundError
 import json
 
 from backend.api.auth.schemas import UserInDB, UserResponse
-from backend.core.database.exceptions import InvalidCredentials, Conflict
-from backend.core.database.manager import database_manager as dbm
+from backend.database.exceptions import InvalidCredentials, Conflict
+from backend.database.manager import database_manager as dbm
 
 from backend.stores.base_store import BaseStore
 

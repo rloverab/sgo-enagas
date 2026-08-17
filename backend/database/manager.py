@@ -5,7 +5,7 @@ from couchdb3.exceptions import NotFoundError, PreconditionFailedError
 from couchdb3.database import Database
 from jsmin import jsmin
 
-from backend.core.database.exceptions import Conflict, NotFound, DatabaseConfigurationError
+from backend.database.exceptions import Conflict, NotFound, DatabaseConfigurationError
 from backend.core.config import settings
 
 

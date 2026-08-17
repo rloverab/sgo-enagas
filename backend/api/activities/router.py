@@ -99,15 +99,15 @@ def update_activity(
             except (KeyError, IndexError, TypeError) as e:
                 pass
 
-    data = {"_id": doc_id}
-    last_step_name = updates["executedSteps"][-1]["step"]["id"]
+    # data = {"_id": doc_id}
+    # last_step_name = updates["executedSteps"][-1]["step"]["id"]
 
-    if status and notify and bg_tasks:
-        notification_service.send_async(
-            bg_tasks=bg_tasks,
-            step_name=f"{last_step_name}",
-            payload=data
-        )
+    # if status and notify and bg_tasks:
+    #     notification_service.send_async(
+    #         bg_tasks=bg_tasks,
+    #         step_name=f"{last_step_name}",
+    #         payload=data
+    #     )
 
     return UpdateResponse(
         _id=_id,

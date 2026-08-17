@@ -12,7 +12,6 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-# 🗺️ Mapa explícito: sin decoradores, sin imports mágicos
 STEP_HANDLERS = {
     "GAU_PH_REGISTRO_SOLICITUD": [ # Envía correos cuando se genera una nueva solicitud
         GauPhBuilder.build_gerente_registro_solicitud,
@@ -21,12 +20,11 @@ STEP_HANDLERS = {
     "GAU_PH_REGISTRO_SOLICITUD_RECORDATORIO": [ # Envía recordatorios por correos por una nueva solicitud sin atender
         GauPhBuilder.build_gerente_registro_solicitud
     ],
-    "GAU_PH_EVALUACION_SOLICITUD": [
+    "GAU_PH_EVALUACION_SOLICITUD": [ 
         GauPhBuilder.build_evalucion_solicitud,
         GauPhBuilder.build_supervisor_gau_aprobacion,
-        GauPhBuilder.build_gau_ph_contacto_solicitante
     ],
-    "GAU_PH_DESIGNACION_PRINCIPAL": [
+    "GAU_PH_DESIGNACION_PRINCIPAL": [ # Enviar notificacion de asignación de técnicos a todos los involucrados hasta el momento
         GauPhBuilder.build_designacion_principal
     ],
     "GAU_PH_DESIGNACION_OPERACIONES": [
@@ -93,4 +91,5 @@ async def send_notification(step_name: str, payload: dict, banner_path: str | No
 
         except Exception as e:
             logger.error(f"❌ Fallo en notificación para {step_name}: {e}")
+            logger.exception(e)
             # logger.exception(e)

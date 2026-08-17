@@ -15,7 +15,7 @@ class ActivityStore(BaseStore):
         """Obtener actividad por identificador"""
         try:
             doc = dbm.db.get(
-                docid=doc_id,
+                docid=doc_id.lower(),
                 check=True
             )
 

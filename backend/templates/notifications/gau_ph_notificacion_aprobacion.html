@@ -2,7 +2,7 @@
 {% extends "base.html" %}
 
 {% block content %}
-    {% es_supervisor %}
+    {% if es_supervisor %}
         <p>En atención a la solicitud y conforme a los parámetros del proceso de Atención de Consultas, se instruye activar el protocolo de <b>Prueba de Hermeticidad</b> con base en los siguientes datos:</p>
     {% else %}
         <p>Se le informa que, en el marco del proceso de Atención de Consultas, se ha activado el protocolo de <b>Prueba de Hermeticidad</b>. Se requiere la intervención de su gerencia para dar continuidad al proceso, conforme a los siguientes datos:</p>
@@ -40,7 +40,7 @@
 
     {% set motivos_count = motivos | count %}
 
-    {% If motivos_count > 0 %}
+    {% if motivos_count > 0 %}
         <p class="motivo-label" style="margin: 15px 0 5px;">Motivos:</p>
         <ul class="motivo-text" style="margin: 0 0 15px 20px; padding: 0;"></ul>
         {%- for motivo in motivos %}

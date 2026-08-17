@@ -16,12 +16,12 @@ router = APIRouter(
         description="Devuelve una lista de usuarios usando como filtro opcional la Unidad de Adscripción y sus función",
         response_model=list[UserResponse]
 )
-async def get_users(
+def get_users(
     # current_user: dict = Depends(get_current_user), 
     department: str | None = Query(None), 
     position: str | None = Query(None)
 ):
-    return await user_store.get_users(department=department, position=position)
+    return user_store.get_users(department=department, position=position)
 
 @router.get("/test/decode")
 async def test_decode(token: str):

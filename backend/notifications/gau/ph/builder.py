@@ -1,18 +1,18 @@
 from datetime import datetime
 
-from backend.api.auth.schemas import UserResponse
-from backend.models.gau.ph_activity_model import PersonalDesignado, PhActivity, Programacion, Solicitud
-from backend.notifications.models.config_model import Config
-from backend.stores.activity_store import activity_store
-from backend.stores.user_store import user_store
+from backend.api.auth.model import UserResponse
+from backend.stores.activities.gau.ph.schemas import PersonalDesignado, PhActivity, Solicitud
+from backend.notifications.schemas import Config
+from backend.stores.activities.store import store
+from backend.stores.users.store import store as store
 
 
-class GauPhBuilder:
+class Builder:
     # 🔹 Funciones que preparan los datos para cada paso (100% explícitas)
     @staticmethod
     def build_gerente_registro_solicitud(data: dict) -> Config:    
-        gerentes = user_store.get_users("Gerencia de Atención a Usuarios", "Gerente")
-        supervisores = user_store.get_users("Gerencia de Atención a Usuarios", "Supervisor(a)")
+        gerentes = store.get_users("Gerencia de Atención a Usuarios", "Gerente")
+        supervisores = store.get_users("Gerencia de Atención a Usuarios", "Supervisor(a)")
         to = [gerente.email.lower() for gerente in gerentes]
         cc = [supervisor.email.lower() for supervisor in supervisores]
         id_solicitud: str = data.get("_id", "ID_SOLICITUD")
@@ -90,7 +90,7 @@ class GauPhBuilder:
         """
         id_solicitud: str = data.get("_id", "ID_SOLICITUD")
         id_solicitud = id_solicitud.strip().upper()
-        activity = activity_store.get_activity(doc_id=id_solicitud, fields=["_id", "solicitud", "currentStepId"])
+        activity = store.get_activity(doc_id=id_solicitud, fields=["_id", "solicitud", "currentStepId"])
         solicitud: Solicitud = Solicitud.model_validate(activity.get("solicitud", {}))
         currentStepId: str = str(activity.get("currentStepId", ""))
         fecha_iso = solicitud.fecha_evaluacion or datetime.now().isoformat()
@@ -153,14 +153,14 @@ class GauPhBuilder:
         """
         Notifica al supervisor sobre la activación del protocolo de aplicación de Prueba de Hermeticidad (Solo en APROBADO).
         """
-        return GauPhBuilder._build_notificacion_aprobacion(data, "Gerencia de Atención a Usuarios", "Supervisor(a)")
+        return Builder._build_notificacion_aprobacion(data, "Gerencia de Atención a Usuarios", "Supervisor(a)")
     
     @staticmethod
     def build_gerente_go_aprobacion(data: dict) -> Config | None:
         """
         Informa al gerente de operaciones sobre la activación del protocolo de aplicación de Prueba de Hermeticidad (Solo en APROBADO).
         """
-        return GauPhBuilder._build_notificacion_aprobacion(data, "Gerencia de Operaciones", "Gerente")
+        return Builder._build_notificacion_aprobacion(data, "Gerencia de Operaciones", "Gerente")
     
     @staticmethod
     def _build_notificacion_aprobacion(data: dict, department: str, position: str) -> Config | None:        
@@ -168,7 +168,7 @@ class GauPhBuilder:
         id_solicitud = id_solicitud.strip().upper()
         template="gau_ph_notificacion_aprobacion"        
         subject=f"📊 Activación de protocolo: Prueba de Hermeticidad - {id_solicitud.upper()}"
-        activity = activity_store.get_activity(doc_id=id_solicitud, fields=["_id", "solicitud", "currentStepId"])
+        activity = store.get_activity(doc_id=id_solicitud, fields=["_id", "solicitud", "currentStepId"])
         solicitud: Solicitud = Solicitud.model_validate(activity.get("solicitud", {}))
         motivos = list(filter(lambda x: x.lower().strip() != "otro", solicitud.motivos))
         es_supervisor = department == "Gerencia de Operaciones"
@@ -181,8 +181,8 @@ class GauPhBuilder:
             solicitud.email or "",
             solicitud.telefono or ""
         ]
-        ubicacion: str = GauPhBuilder._get_ubicacion(solicitud=solicitud)
-        supervisores = user_store.get_users(department=department, position=position)
+        ubicacion: str = Builder._get_ubicacion(solicitud=solicitud)
+        supervisores = store.get_users(department=department, position=position)
         to = [supervisor.email.lower() for supervisor in supervisores]
         context = {
             "id_solicitud": id_solicitud,
@@ -212,13 +212,13 @@ class GauPhBuilder:
         personal = "personalGau"
 
         id_actividad: str = data.get("_id", "ID_ACTIVIDAD")
-        activity: dict = activity_store.get_activity(doc_id=id_actividad, fields=["_id", "solicitud", personal])
+        activity: dict = store.get_activity(doc_id=id_actividad, fields=["_id", "solicitud", personal])
 
         personal_designado: PersonalDesignado = PersonalDesignado.model_validate(activity.get(personal, {}))
         
         users_to = personal_designado.lideres + personal_designado.apoyo        
-        users_cco: list[UserResponse] = user_store.get_users(department="Gerencia de Atención a Usuarios",position="Gerente")
-        return GauPhBuilder._build_designacion(
+        users_cco: list[UserResponse] = store.get_users(department="Gerencia de Atención a Usuarios",position="Gerente")
+        return Builder._build_designacion(
             activity=activity, 
             template=template, 
             personal=personal, 
@@ -236,17 +236,17 @@ class GauPhBuilder:
         personal_gau = "personalGau"
         
         id_actividad: str = data.get("_id", "ID_ACTIVIDAD")
-        activity: dict = activity_store.get_activity(doc_id=id_actividad, fields=["_id", "solicitud", personal_go, personal_gau])
+        activity: dict = store.get_activity(doc_id=id_actividad, fields=["_id", "solicitud", personal_go, personal_gau])
         
-        gerentes_gau: list[UserResponse] = user_store.get_users(department="Gerencia de Atención a Usuarios",position="Gerente")
-        supervisor_gau: list[UserResponse] = user_store.get_users(department="Gerencia de Atención a Usuarios",position="Supervisor(a)")
+        gerentes_gau: list[UserResponse] = store.get_users(department="Gerencia de Atención a Usuarios",position="Gerente")
+        supervisor_gau: list[UserResponse] = store.get_users(department="Gerencia de Atención a Usuarios",position="Supervisor(a)")
         
         personal_designado_go: PersonalDesignado = PersonalDesignado.model_validate(activity.get(personal_go, {}))
         personal_designado_gau: PersonalDesignado = PersonalDesignado.model_validate(activity.get(personal_gau, {}))
         
         users_to = personal_designado_go.apoyo        
         users_cco = gerentes_gau + supervisor_gau + personal_designado_gau.lideres + personal_designado_gau.apoyo
-        return GauPhBuilder._build_designacion(activity=activity, template=template, personal=personal_go, users_to=users_to, users_cco=users_cco)
+        return Builder._build_designacion(activity=activity, template=template, personal=personal_go, users_to=users_to, users_cco=users_cco)
     
     @staticmethod
     def build_evaluacion_complejidad(data: dict) -> Config:
@@ -257,14 +257,14 @@ class GauPhBuilder:
         identificador: str = data.get("_id", "N/A")
         template="gau_ph_evaluacion_complejidad"
         subject=f"📊 Requiere apoyo Gerencia de Operaciones - {identificador.upper()}"
-        activity: dict = activity_store.get_activity(doc_id=identificador, fields=["_id", "solicitud"])
-        gerentes: list[UserResponse] = user_store.get_users(department="Gerencia de Operaciones",position="Gerente")
+        activity: dict = store.get_activity(doc_id=identificador, fields=["_id", "solicitud"])
+        gerentes: list[UserResponse] = store.get_users(department="Gerencia de Operaciones",position="Gerente")
         to = [gerente.email.lower() for gerente in gerentes]
 
         solicitud = Solicitud.model_validate(activity.get("solicitud",{}))        
 
         # Ubicación limpia y unificada
-        ubicacion = GauPhBuilder._get_ubicacion(solicitud=solicitud)
+        ubicacion = Builder._get_ubicacion(solicitud=solicitud)
 
         context = {
             "identificador": identificador.upper(),
@@ -290,12 +290,12 @@ class GauPhBuilder:
         identificador: str = data.get("_id", "N/A")
         template="gau_ph_contacto_solicitante"
         subject=f" Coordinación de fecha y hora - {identificador.upper()}"
-        _activity = activity_store.get_activity(doc_id=identificador, fields=["_id", "solicitud", "programacion", "personalGau", "personalGo"])
+        _activity = store.get_activity(doc_id=identificador, fields=["_id", "solicitud", "programacion", "personalGau", "personalGo"])
         activity = PhActivity.model_validate(_activity)
         solicitud = activity.solicitud
-        gerentes_go: list[UserResponse] = user_store.get_users(department="Gerencia de Operaciones",position="Gerente")
-        gerentes_gau: list[UserResponse] = user_store.get_users(department="Gerencia de Atención a Usuarios",position="Gerente")
-        supervisor_gau: list[UserResponse] = user_store.get_users(department="Gerencia de Atención a Usuarios",position="Supervisor(a)")
+        gerentes_go: list[UserResponse] = store.get_users(department="Gerencia de Operaciones",position="Gerente")
+        gerentes_gau: list[UserResponse] = store.get_users(department="Gerencia de Atención a Usuarios",position="Gerente")
+        supervisor_gau: list[UserResponse] = store.get_users(department="Gerencia de Atención a Usuarios",position="Supervisor(a)")
         personal_gau = activity.personal_gau
         personal_go = activity.personal_go
         cco = [gerente.email for gerente in gerentes_go]
@@ -307,7 +307,7 @@ class GauPhBuilder:
         programacion = activity.programacion
         fecha_hora = programacion.fecha_hora_local
         # Ubicación unificada y en mayúsculas
-        ubicacion = GauPhBuilder._get_ubicacion(solicitud=solicitud)
+        ubicacion = Builder._get_ubicacion(solicitud=solicitud)
         
         context = {
             "identificador": identificador.upper(),
@@ -369,7 +369,7 @@ class GauPhBuilder:
         fecha_designacion = datetime.fromisoformat(personal_designado.fecha_designacion).strftime("%d/%m/%Y")
 
         # Construir ubicación legible
-        ubicacion = GauPhBuilder._get_ubicacion(solicitud=solicitud)
+        ubicacion = Builder._get_ubicacion(solicitud=solicitud)
         equipo_tecnico = [f"{user.name_1.upper()} {user.last_name_1.upper()}" for user in users_to]
         to = [user.email.lower() for user in users_to]
         cc = [user.email.lower() for user in users_cc]

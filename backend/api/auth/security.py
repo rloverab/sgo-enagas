@@ -4,7 +4,7 @@ from fastapi.security import OAuth2PasswordBearer
 import jwt
 import bcrypt
 
-from backend.api.auth.schemas import TokenResponse, UserInDB, UserResponse
+from backend.api.auth.model import TokenResponse, UserInDB, UserResponse
 from backend.core.config import settings
 from backend.database.exceptions import InvalidCredentials
 

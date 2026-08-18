@@ -1,11 +1,12 @@
 from fastapi import APIRouter, BackgroundTasks, Depends, Query
 
 from backend.api.auth.security import get_current_user
-from backend.api.activities.schema import UpdateResponse
+from backend.api.activities.model import UpdateResponse
 from backend.models.common.process_extract_model import ProcessExtract
-from backend.models.gau.ph_activity_model import PhActivity
-from backend.stores.activity_store import activity_store
+from backend.stores.activities.gau.ph.schemas import PhActivity
+from backend.stores.activities.store import store
 from backend.notifications.notification_service import notification_service
+from backend.notifications.gau.ph.dispatcher import send_notification
 
 
 router = APIRouter(
@@ -24,7 +25,7 @@ def get_activity(
     fields: list[str] | None = Query(None, description="Lista de campos a obtener"),
     current_user: dict = Depends(get_current_user)
 ):    
-    return activity_store.get_activity(doc_id=doc_id,fields=fields)
+    return store.get_activity(doc_id=doc_id,fields=fields)
 
 @router.get(
     path="",
@@ -41,7 +42,7 @@ def get_activities(
     seqId: int | None = Query(None, description="Identificador único"),
     current_user: dict = Depends(get_current_user)
 ):
-    return activity_store.get_activities(
+    return store.get_activities(
         office=office,
         type=type,
         year=year,
@@ -60,7 +61,7 @@ def get_activities_by_department(
     id: str,
     current_user: dict = Depends(get_current_user)
 ):
-    return activity_store.get_activities_by_department(id)
+    return store.get_activities_by_department(id)
 
 @router.patch(
     path="/{doc_id}",
@@ -75,7 +76,7 @@ def update_activity(
     bg_tasks: BackgroundTasks = None,
     current_user: dict = Depends(get_current_user)
 ):
-    _id, status, _rev = activity_store.update_activity(
+    _id, status, _rev = store.update_activity(
         doc_id=doc_id,
         updates=updates
     )
@@ -91,6 +92,7 @@ def update_activity(
                 data = {"_id": doc_id}
 
                 notification_service.send_async(
+                    send_notification=send_notification,
                     bg_tasks=bg_tasks,
                     step_name=f"{last_step_name}",
                     payload=data
@@ -126,12 +128,13 @@ def create_gau_ph_activity(
     bg_tasks: BackgroundTasks = None,
     current_user: dict = Depends(get_current_user)
 ):
-    created_activity = activity_store.create_gau_ph_activity(activity)
+    created_activity = store.create_gau_ph_activity(activity)
 
     if bg_tasks and activity.executed_steps:
         last_step = activity.executed_steps[-1]
         step_name = last_step.step.id
         notification_service.send_async(
+            send_notification=send_notification,
             bg_tasks=bg_tasks,
             step_name=step_name,
             payload=created_activity.model_dump(mode="json")

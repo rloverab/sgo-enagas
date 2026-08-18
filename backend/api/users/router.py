@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Query
 
-from backend.api.auth.schemas import UserResponse
-from backend.stores.user_store import user_store
+from backend.api.auth.model import UserResponse
+from backend.stores.users.store import store as store
 
 
 router = APIRouter(
@@ -21,7 +21,7 @@ def get_users(
     department: str | None = Query(None), 
     position: str | None = Query(None)
 ):
-    return user_store.get_users(department=department, position=position)
+    return store.get_users(department=department, position=position)
 
 @router.get("/test/decode")
 async def test_decode(token: str):

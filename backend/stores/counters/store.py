@@ -1,11 +1,10 @@
 from couchdb3.exceptions import NotFoundError, ConflictError
 
-from backend.stores.models.counter_model import Counter
+from backend.stores.counters.schemas import Counter
 from backend.database.manager import database_manager as dbm
 
 
-# class CounterStore(BaseStore):
-class CounterStore:
+class Store:
     def get_next_id(self, counter_id:str, max_retries:int = 5) -> int:
         if not counter_id:
             raise ValueError("counter_id no puede ser vacío")
@@ -31,4 +30,4 @@ class CounterStore:
         raise Exception(f"No se pudo obtener el contador '{counter_id}' después de {max_retries} intentos")
     
 # Patrón Singleton
-counter_store = CounterStore()
+store = Store()

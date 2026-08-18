@@ -1,9 +1,8 @@
 from datetime import datetime, time
-from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from backend.api.auth.schemas import UserResponse
+from backend.api.auth.model import UserResponse
 from backend.models.common.executed_step_model import ExecutedStep
 from backend.models.common.base_activity_model import BaseActivity
 from backend.models.common.step_model import Step

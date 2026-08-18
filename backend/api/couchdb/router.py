@@ -1,24 +1,17 @@
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, status
+from fastapi import APIRouter
 
-from backend.stores.base_store import base_store
+from backend.database.manager import database_manager as dbm
 
 router = APIRouter(prefix="/api/couchdb", tags=["CRUD"])
 
 @router.post(
     path="/find"
 )
-async def find(
+def find(
     params: dict,
     # current_user: dict = Depends(get_current_user)
 )-> list[dict]:
-    try:
-        selector = params["selector"]
-        fields = params["fields"] if "fields" in params else []
-        result = await base_store.find(selector=selector, fields=fields)
-        return result["docs"]
-    except Exception as error:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, 
-            detail=error
-        )
-    
+    selector = params["selector"]
+    fields = params["fields"] if "fields" in params else []
+    result = dbm.db.find(selector=selector, fields=fields)
+    return result["docs"]

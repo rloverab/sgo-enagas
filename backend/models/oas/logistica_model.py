@@ -3,7 +3,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from backend.api.auth.schemas import UserResponse
+from backend.api.auth.model import UserResponse
 from backend.models.common.base_document_model import BaseDocument
 
 class Registro(BaseModel):

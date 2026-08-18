@@ -2,18 +2,15 @@ from datetime import date
 from couchdb3.exceptions import ConflictError, NotFoundError
 import json
 
-from backend.api.auth.schemas import UserInDB, UserResponse
+from backend.api.auth.model import UserInDB, UserResponse
 from backend.database.exceptions import InvalidCredentials, Conflict
 from backend.database.manager import database_manager as dbm
 
-from backend.stores.base_store import BaseStore
 
-
-class UserStore(BaseStore):
+class Store:
     def save_user(self, user_doc: UserInDB):
         """Guardar usuario"""        
         try:            
-            # return await self.save(user_doc.model_dump(mode="json", exclude_none=True, by_alias=True))
             return dbm.db.save(
                 doc=user_doc.model_dump(mode="json", exclude_none=True, by_alias=True)
             )
@@ -45,7 +42,6 @@ class UserStore(BaseStore):
             params["startkey"] = json.dumps(startkey)
             params["endkey"] = json.dumps(endkey)
         
-        # view_rows = await self.view(
         view_result = dbm.db.view(
             ddoc="users",
             view="by_department_position",
@@ -96,4 +92,4 @@ class UserStore(BaseStore):
         return UserResponse.model_validate(saved_doc.model_dump(mode="json"))
 
 # Patrón Singleton
-user_store = UserStore()
+store = Store()

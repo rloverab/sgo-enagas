@@ -1,16 +1,14 @@
 from datetime import datetime, timezone
-from couchdb3.exceptions import NotFoundError, ConflictError, CouchDBError
+from couchdb3.exceptions import NotFoundError, ConflictError
 import re
 
 from backend.database.exceptions import Conflict, NotFound
 from backend.models.common.metadata_model import Metadata
 from backend.models.common.process_extract_model import ProcessExtract
-from backend.models.gau.ph_activity_model import PhActivity
-from backend.stores.counter_store import counter_store
-from backend.stores.base_store import BaseStore
+from backend.stores.counters.store import store as counter_store
 from backend.database.manager import database_manager as dbm
 
-class ActivityStore(BaseStore):
+class Store:
     def get_activity(self, doc_id: str, fields: list[str] | None = None) -> dict:
         """Obtener actividad por identificador"""
         try:
@@ -106,7 +104,7 @@ class ActivityStore(BaseStore):
         except ConflictError as e:
             raise Conflict(f"Conflicto de revisión al actualizar {doc_id}")
     
-    def _create_activity(self, activity: dict):
+    def create_activity(self, activity: dict):
         # Validación de campos obligatorios
         if not activity:
             raise ValueError("activity debe estar instanciado")
@@ -146,21 +144,11 @@ class ActivityStore(BaseStore):
 
         # Guardar
         try:
-            # _, _, doc_rev = await self.save(doc=activity)
             _, _, doc_rev = dbm.db.save(doc=activity)
             activity["_rev"] = doc_rev
             return activity
         except ConflictError as e:
             raise Conflict(f"La actividad {activity.get("_id")} ya existe o hay conflicto") from e
-    
-    def create_gau_ph_activity(self, activity: PhActivity):
-        payload = activity.model_dump(
-            mode="json", 
-            by_alias=True, 
-            exclude_none=True, 
-            exclude=["rev"]
-        )
-        created_activity = self._create_activity(payload)
-        return PhActivity.model_validate(created_activity)
 
-activity_store = ActivityStore()
+# Patrón Singleton
+store = Store()

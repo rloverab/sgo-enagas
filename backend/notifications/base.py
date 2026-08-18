@@ -1,46 +1,26 @@
-# backend/notifications/dispatcher.py
 import asyncio
 import inspect
+from pathlib import Path
+
+from jinja2 import Environment, FileSystemLoader, TemplateNotFound
 
 from backend.models.common.notification_audit_log_model import NotificationAuditLog
-from backend.notifications.models.config_model import Config
-from backend.notifications.builders.gau_ph_builder import GauPhBuilder
-
-from .template_engine import render_template
-from .email_service import send_email
 import logging
+
+from backend.notifications.schemas import Config
+from backend.notifications.email_service import send_email
+# from backend.notifications.template_engine import render_template
 
 logger = logging.getLogger(__name__)
 
-STEP_HANDLERS = {
-    "GAU_PH_REGISTRO_SOLICITUD": [ # Envía correos cuando se genera una nueva solicitud
-        GauPhBuilder.build_gerente_registro_solicitud,
-        GauPhBuilder.build_solicitante_registro_solicitud
-    ],
-    "GAU_PH_REGISTRO_SOLICITUD_RECORDATORIO": [ # Envía recordatorios por correos por una nueva solicitud sin atender
-        GauPhBuilder.build_gerente_registro_solicitud
-    ],
-    "GAU_PH_EVALUACION_SOLICITUD": [ 
-        GauPhBuilder.build_evalucion_solicitud,
-        GauPhBuilder.build_supervisor_gau_aprobacion,
-    ],
-    "GAU_PH_DESIGNACION_PRINCIPAL": [ # Enviar notificacion de asignación de técnicos a todos los involucrados hasta el momento
-        GauPhBuilder.build_designacion_principal
-    ],
-    "GAU_PH_DESIGNACION_OPERACIONES": [
-        GauPhBuilder.build_designacion_operaciones
-    ],
-    "GAU_PH_EVALUACION_COMPLEJIDAD": [
-        GauPhBuilder.build_evaluacion_complejidad
-    ],
-    "GAU_PH_CONTACTO_SOLICITANTE": [
-        GauPhBuilder.build_gau_ph_contacto_solicitante
-    ]
+# 📍 Ruta absoluta calculada desde este archivo (independiente de dónde inicies la app)
+TEMPLATE_DIR = Path(__file__).resolve().parent.parent / "templates" / "notifications"
+TEMPLATE_DIR.mkdir(parents=True, exist_ok=True)
 
-}
+env = Environment(loader=FileSystemLoader(str(TEMPLATE_DIR)), autoescape=True)
 
-async def send_notification(step_name: str, payload: dict, banner_path: str | None = None):
-    handlers = STEP_HANDLERS.get(step_name, [])
+async def send_notification(step_handlers: dict, step_name: str, payload: dict, banner_path: str | None = None):
+    handlers = step_handlers.get(step_name, [])
 
     for handler in handlers:
         if not handler:
@@ -91,5 +71,12 @@ async def send_notification(step_name: str, payload: dict, banner_path: str | No
 
         except Exception as e:
             logger.error(f"❌ Fallo en notificación para {step_name}: {e}")
-            logger.exception(e)
-            # logger.exception(e)
+            logger.exception(e)            
+
+def render_template(template_name: str, context: dict) -> str:
+    try:
+        template = env.get_template(f"{template_name}.html")
+        return template.render(**context)
+    except TemplateNotFound:
+        logger.error(f"❌ Template '{template_name}.html' no encontrado en {TEMPLATE_DIR}")
+        raise

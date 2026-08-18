@@ -2,8 +2,8 @@ from fastapi import APIRouter, status
 
 from backend.database.exceptions import InvalidCredentials
 from backend.api.auth.security import create_access_token, decode_token, get_password_hash, verify_password, get_token_response
-from backend.api.auth.schemas import LoginRequest, RefreshRequest, RefreshResponse, RegisterRequest, TokenResponse, UserResponse
-from backend.stores.user_store import user_store
+from backend.api.auth.model import LoginRequest, RefreshRequest, RefreshResponse, RegisterRequest, TokenResponse, UserResponse
+from backend.stores.users.store import store as store
 
 router = APIRouter(prefix="/auth", tags=["Autenticación"])
 
@@ -13,7 +13,7 @@ router = APIRouter(prefix="/auth", tags=["Autenticación"])
 )
 async def login(login_data: LoginRequest):
     try:
-        user = user_store.get_user_by_email(login_data.email)
+        user = store.get_user_by_email(login_data.email)
         password_hash = user.password_hash
     except InvalidCredentials:
         password_hash = "$2b$12$8TEvzYjEp1Jpv9.rdWADzeRVpAfcfLvM3z7d7Ayf32g/vzK5DrR12"
@@ -33,7 +33,7 @@ def register_user(register_data: RegisterRequest):
     hashed_password = get_password_hash(register_data.password)
     
     # 2. Crear y devuelver documento de usuario
-    return user_store.register_user(
+    return store.register_user(
         email=register_data.email,
         name_1=register_data.name_1,
         name_2=register_data.name_2,

@@ -6,6 +6,6 @@ from backend.models.common.log_model import Log
 from backend.models.common.metadata_model import Metadata
 
 class BaseActivity(BaseDocument):
-    metadata: Metadata | None = Field(default=None)
-    logs: list[Log] = Field(default=[])
+    metadata: Metadata | None = Field(default=None) # Probablemente desaparezca
+    logs: list[Log] = Field(default=[]) # Evaluar que tan útil es este atributo
     status: Status | None = Field(default=None)

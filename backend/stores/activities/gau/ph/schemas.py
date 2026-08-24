@@ -89,15 +89,15 @@ class Tramo(BaseModel):
         validate_assignment=True
     )    
 
-    @model_validator(mode="after")
-    def recalcular_todo(self) -> "Tramo":
-        if self.lecturas:
-            base = self.lecturas[0].p
-            self.__dict__['variaciones'] = [round((base - l.p)/base, 2) for l in self.lecturas[1:]]
-        else:
-            self.__dict__['variaciones'] = []
+    # @model_validator(mode="after")
+    # def recalcular_todo(self) -> "Tramo":
+    #     if self.lecturas:
+    #         base = self.lecturas[0].p
+    #         self.__dict__['variaciones'] = [round((base - l.p)/base, 2) for l in self.lecturas[1:]]
+    #     else:
+    #         self.__dict__['variaciones'] = []
 
-        return self
+    #     return self
     
 class Prueba(BaseModel):
     protocolo_arreglo_mecanico: bool = Field(default=False, alias="protocoloArregloMecanico")

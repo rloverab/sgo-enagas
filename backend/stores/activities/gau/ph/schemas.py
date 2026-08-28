@@ -1,4 +1,5 @@
-from datetime import datetime, time
+from datetime import datetime, time, timezone
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -10,6 +11,7 @@ from backend.models.common.step_model import Step
 class Solicitud(BaseModel):
     origen: str | None = None
     solicitante: str | None = None
+    sexo: Literal["Masculino", "Femenino"] | None = None
     documento_identidad: str | None = Field(alias="documentoIdentidad", default=None)
     telefono: str | None = None
     email: str | None = None
@@ -26,7 +28,8 @@ class Solicitud(BaseModel):
     motivos: list[str] = []
     otro_motivo: str | None = Field(alias="otroMotivo", default=None)
     descripcion_caso: str | None = Field(alias="descripcionCaso", default=None)
-    fecha_solicitud: str = Field(alias="fechaSolicitud", default_factory=lambda: datetime.now().isoformat(timespec="seconds"))
+    # fecha_solicitud: str = Field(alias="fechaSolicitud", default_factory=lambda: datetime.now().isoformat(timespec="seconds"))
+    fecha_solicitud: datetime = Field(alias="fechaSolicitud", default_factory=lambda: datetime.now(timezone.utc))
     fecha_evaluacion: str | None = Field(alias="fechaEvaluacion", default=None)
     solicitud_aprobada: bool | None = Field(alias="solicitudAprobada", default=None)
     motivo_rechazo: str | None = Field(alias="motivoRechazo", default=None)

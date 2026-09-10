@@ -3,16 +3,16 @@ from datetime import datetime
 from backend.api.auth.model import UserResponse
 from backend.stores.activities.gau.ph.schemas import PersonalDesignado, PhActivity, Solicitud
 from backend.notifications.schemas import Config
-from backend.stores.activities.store import store
-from backend.stores.users.store import store as store
+from backend.stores.activities.store import store as activities_store
+from backend.stores.users.store import store as users_store
 
 
 class Builder:
     # 🔹 Funciones que preparan los datos para cada paso (100% explícitas)
     @staticmethod
-    def build_gerente_registro_solicitud(data: dict) -> Config:    
-        gerentes = store.get_users("Gerencia de Atención a Usuarios", "Gerente")
-        supervisores = store.get_users("Gerencia de Atención a Usuarios", "Supervisor(a)")
+    def build_gerente_registro_solicitud(data: dict) -> Config:
+        gerentes = users_store.get_users("Gerencia de Atención a Usuarios", "Gerente")
+        supervisores = users_store.get_users("Gerencia de Atención a Usuarios", "Supervisor(a)")
         to = [gerente.email.lower() for gerente in gerentes]
         cc = [supervisor.email.lower() for supervisor in supervisores]
         id_solicitud: str = data.get("_id", "ID_SOLICITUD")
@@ -20,7 +20,7 @@ class Builder:
         solicitud = data.get("solicitud", {})
         solicitante_nombre: str = solicitud.get("solicitante", "SOLICITANTE_NOMBRE")
         solicitante_nombre = solicitante_nombre.upper()
-        fecha_solicitud_iso = solicitud.get("fechaSolicitud", "")    
+        fecha_solicitud_iso = solicitud.get("fechaSolicitud", "")
         fecha_solicitud = datetime.fromisoformat(fecha_solicitud_iso).strftime("%d/%m/%Y") if fecha_solicitud_iso else "dd/MM/yyyy"
         estado: str = solicitud.get("estado", "ESTADO")
         municipio: str = solicitud.get("municipio", "MUNICIPIO")
@@ -90,7 +90,7 @@ class Builder:
         """
         id_solicitud: str = data.get("_id", "ID_SOLICITUD")
         id_solicitud = id_solicitud.strip().upper()
-        activity = store.get_activity(doc_id=id_solicitud, fields=["_id", "solicitud", "currentStepId"])
+        activity = aactivities_store.get_activity(doc_id=id_solicitud, fields=["_id", "solicitud", "currentStepId"])
         solicitud: Solicitud = Solicitud.model_validate(activity.get("solicitud", {}))
         currentStepId: str = str(activity.get("currentStepId", ""))
         fecha_iso = solicitud.fecha_evaluacion or datetime.now().isoformat()
@@ -168,7 +168,7 @@ class Builder:
         id_solicitud = id_solicitud.strip().upper()
         template="gau_ph_notificacion_aprobacion"        
         subject=f"📊 Activación de protocolo: Prueba de Hermeticidad - {id_solicitud.upper()}"
-        activity = store.get_activity(doc_id=id_solicitud, fields=["_id", "solicitud", "currentStepId"])
+        activity = activities_store.get_activity(doc_id=id_solicitud, fields=["_id", "solicitud", "currentStepId"])
         solicitud: Solicitud = Solicitud.model_validate(activity.get("solicitud", {}))
         motivos = list(filter(lambda x: x.lower().strip() != "otro", solicitud.motivos))
         es_supervisor = department == "Gerencia de Operaciones"
@@ -182,7 +182,7 @@ class Builder:
             solicitud.telefono or ""
         ]
         ubicacion: str = Builder._get_ubicacion(solicitud=solicitud)
-        supervisores = store.get_users(department=department, position=position)
+        supervisores = users_store.get_users(department=department, position=position)
         to = [supervisor.email.lower() for supervisor in supervisores]
         context = {
             "id_solicitud": id_solicitud,
@@ -212,12 +212,12 @@ class Builder:
         personal = "personalGau"
 
         id_actividad: str = data.get("_id", "ID_ACTIVIDAD")
-        activity: dict = store.get_activity(doc_id=id_actividad, fields=["_id", "solicitud", personal])
+        activity: dict = activities_store.get_activity(doc_id=id_actividad, fields=["_id", "solicitud", personal])
 
         personal_designado: PersonalDesignado = PersonalDesignado.model_validate(activity.get(personal, {}))
         
         users_to = personal_designado.lideres + personal_designado.apoyo        
-        users_cco: list[UserResponse] = store.get_users(department="Gerencia de Atención a Usuarios",position="Gerente")
+        users_cco: list[UserResponse] = users_store.get_users(department="Gerencia de Atención a Usuarios",position="Gerente")
         return Builder._build_designacion(
             activity=activity, 
             template=template, 
@@ -236,10 +236,10 @@ class Builder:
         personal_gau = "personalGau"
         
         id_actividad: str = data.get("_id", "ID_ACTIVIDAD")
-        activity: dict = store.get_activity(doc_id=id_actividad, fields=["_id", "solicitud", personal_go, personal_gau])
+        activity: dict = activities_store.get_activity(doc_id=id_actividad, fields=["_id", "solicitud", personal_go, personal_gau])
         
-        gerentes_gau: list[UserResponse] = store.get_users(department="Gerencia de Atención a Usuarios",position="Gerente")
-        supervisor_gau: list[UserResponse] = store.get_users(department="Gerencia de Atención a Usuarios",position="Supervisor(a)")
+        gerentes_gau: list[UserResponse] = users_store.get_users(department="Gerencia de Atención a Usuarios",position="Gerente")
+        supervisor_gau: list[UserResponse] = users_store.get_users(department="Gerencia de Atención a Usuarios",position="Supervisor(a)")
         
         personal_designado_go: PersonalDesignado = PersonalDesignado.model_validate(activity.get(personal_go, {}))
         personal_designado_gau: PersonalDesignado = PersonalDesignado.model_validate(activity.get(personal_gau, {}))
@@ -257,8 +257,8 @@ class Builder:
         identificador: str = data.get("_id", "N/A")
         template="gau_ph_evaluacion_complejidad"
         subject=f"📊 Requiere apoyo Gerencia de Operaciones - {identificador.upper()}"
-        activity: dict = store.get_activity(doc_id=identificador, fields=["_id", "solicitud"])
-        gerentes: list[UserResponse] = store.get_users(department="Gerencia de Operaciones",position="Gerente")
+        activity: dict = activities_store.get_activity(doc_id=identificador, fields=["_id", "solicitud"])
+        gerentes: list[UserResponse] = users_store.get_users(department="Gerencia de Operaciones",position="Gerente")
         to = [gerente.email.lower() for gerente in gerentes]
 
         solicitud = Solicitud.model_validate(activity.get("solicitud",{}))        
@@ -290,12 +290,12 @@ class Builder:
         identificador: str = data.get("_id", "N/A")
         template="gau_ph_contacto_solicitante"
         subject=f" Coordinación de fecha y hora - {identificador.upper()}"
-        _activity = store.get_activity(doc_id=identificador, fields=["_id", "solicitud", "programacion", "personalGau", "personalGo"])
+        _activity = activities_store.get_activity(doc_id=identificador, fields=["_id", "solicitud", "programacion", "personalGau", "personalGo"])
         activity = PhActivity.model_validate(_activity)
         solicitud = activity.solicitud
-        gerentes_go: list[UserResponse] = store.get_users(department="Gerencia de Operaciones",position="Gerente")
-        gerentes_gau: list[UserResponse] = store.get_users(department="Gerencia de Atención a Usuarios",position="Gerente")
-        supervisor_gau: list[UserResponse] = store.get_users(department="Gerencia de Atención a Usuarios",position="Supervisor(a)")
+        gerentes_go: list[UserResponse] = users_store.get_users(department="Gerencia de Operaciones",position="Gerente")
+        gerentes_gau: list[UserResponse] = users_store.get_users(department="Gerencia de Atención a Usuarios",position="Gerente")
+        supervisor_gau: list[UserResponse] = users_store.get_users(department="Gerencia de Atención a Usuarios",position="Supervisor(a)")
         personal_gau = activity.personal_gau
         personal_go = activity.personal_go
         cco = [gerente.email for gerente in gerentes_go]

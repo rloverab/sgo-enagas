@@ -5,6 +5,7 @@ from backend.api.activities.model import UpdateResponse
 from backend.models.common.process_extract_model import ProcessExtract
 from backend.stores.activities.gau.ph.schemas import PhActivity
 from backend.stores.activities.store import store
+from backend.stores.activities.gau.ph.store import store as gau_ph_store
 from backend.notifications.notification_service import notification_service
 from backend.notifications.gau.ph.dispatcher import send_notification
 
@@ -128,7 +129,7 @@ def create_gau_ph_activity(
     bg_tasks: BackgroundTasks = None,
     current_user: dict = Depends(get_current_user)
 ):
-    created_activity = store.create_gau_ph_activity(activity)
+    created_activity = gau_ph_store.create_gau_ph_activity(activity)
 
     if bg_tasks and activity.executed_steps:
         last_step = activity.executed_steps[-1]
@@ -137,7 +138,7 @@ def create_gau_ph_activity(
             send_notification=send_notification,
             bg_tasks=bg_tasks,
             step_name=step_name,
-            payload=created_activity.model_dump(mode="json")
+            payload=created_activity.model_dump(mode="json", by_alias=True)
         )   
             
     return created_activity

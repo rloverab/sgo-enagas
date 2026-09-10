@@ -35,7 +35,7 @@ STEP_HANDLERS = {
 }
 
 async def send_notification(step_name: str, payload: dict, banner_path: str | None = None):
-    send(
+    await send(
         step_handlers=STEP_HANDLERS,
         step_name=step_name,
         payload=payload,

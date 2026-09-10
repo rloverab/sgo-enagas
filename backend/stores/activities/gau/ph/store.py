@@ -1,5 +1,6 @@
 
-from backend.models.gau.ph_activity_model import PhActivity
+# from backend.models.gau.ph_activity_model import PhActivity
+from backend.stores.activities.gau.ph.schemas import PhActivity
 from backend.stores.activities.store import store as activity_store
 
 class Store:

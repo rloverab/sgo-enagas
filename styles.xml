@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles
+	xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+	xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="w14">
+	<w:docDefaults>
+		<w:rPrDefault>
+			<w:rPr>
+				<w:rFonts w:ascii="Liberation Serif" w:hAnsi="Liberation Serif" w:eastAsia="Noto Serif CJK SC" w:cs="Noto Sans Devanagari"/>
+				<w:kern w:val="2"/>
+				<w:sz w:val="24"/>
+				<w:szCs w:val="24"/>
+				<w:lang w:val="es-VE" w:eastAsia="zh-CN" w:bidi="hi-IN"/>
+			</w:rPr>
+		</w:rPrDefault>
+		<w:pPrDefault>
+			<w:pPr>
+				<w:suppressAutoHyphens w:val="true"/>
+			</w:pPr>
+		</w:pPrDefault>
+	</w:docDefaults>
+	<w:style w:type="paragraph" w:styleId="Normal">
+		<w:name w:val="Normal"/>
+		<w:qFormat/>
+		<w:pPr>
+			<w:widowControl/>
+			<w:suppressAutoHyphens w:val="true"/>
+			<w:overflowPunct w:val="true"/>
+			<w:bidi w:val="0"/>
+			<w:spacing w:lineRule="auto" w:line="360" w:before="0" w:after="142"/>
+			<w:ind w:firstLine="425"/>
+			<w:jc w:val="both"/>
+		</w:pPr>
+		<w:rPr>
+			<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Noto Serif CJK SC" w:cs="Noto Sans Devanagari"/>
+			<w:color w:val="auto"/>
+			<w:kern w:val="2"/>
+			<w:sz w:val="24"/>
+			<w:szCs w:val="24"/>
+			<w:lang w:val="es-VE" w:eastAsia="zh-CN" w:bidi="hi-IN"/>
+		</w:rPr>
+	</w:style>
+	<w:style w:type="paragraph" w:styleId="Heading1">
+		<w:name w:val="heading 1"/>
+		<w:basedOn w:val="Ttulo"/>
+		<w:next w:val="BodyText"/>
+		<w:qFormat/>
+		<w:pPr>
+			<w:numPr>
+				<w:ilvl w:val="0"/>
+				<w:numId w:val="2"/>
+			</w:numPr>
+			<w:spacing w:before="0" w:after="0"/>
+			<w:jc w:val="both"/>
+			<w:outlineLvl w:val="0"/>
+		</w:pPr>
+		<w:rPr>
+			<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+			<w:b/>
+			<w:bCs/>
+			<w:sz w:val="24"/>
+			<w:szCs w:val="36"/>
+		</w:rPr>
+	</w:style>
+	<w:style w:type="paragraph" w:styleId="Ttulo">
+		<w:name w:val="Título"/>
+		<w:basedOn w:val="Normal"/>
+		<w:next w:val="BodyText"/>
+		<w:qFormat/>
+		<w:pPr>
+			<w:keepNext w:val="true"/>
+			<w:spacing w:before="240" w:after="120"/>
+		</w:pPr>
+		<w:rPr>
+			<w:rFonts w:ascii="Liberation Sans" w:hAnsi="Liberation Sans" w:eastAsia="Noto Sans CJK SC" w:cs="Noto Sans Devanagari"/>
+			<w:sz w:val="28"/>
+			<w:szCs w:val="28"/>
+		</w:rPr>
+	</w:style>
+	<w:style w:type="paragraph" w:styleId="BodyText">
+		<w:name w:val="Body Text"/>
+		<w:basedOn w:val="Normal"/>
+		<w:pPr>
+			<w:spacing w:lineRule="auto" w:line="240" w:before="0" w:after="0"/>
+			<w:ind w:hanging="0"/>
+		</w:pPr>
+		<w:rPr>
+			<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+		</w:rPr>
+	</w:style>
+	<w:style w:type="paragraph" w:styleId="List">
+		<w:name w:val="List"/>
+		<w:basedOn w:val="BodyText"/>
+		<w:pPr></w:pPr>
+		<w:rPr>
+			<w:rFonts w:cs="Noto Sans Devanagari"/>
+		</w:rPr>
+	</w:style>
+	<w:style w:type="paragraph" w:styleId="Caption">
+		<w:name w:val="caption"/>
+		<w:basedOn w:val="Normal"/>
+		<w:qFormat/>
+		<w:pPr>
+			<w:suppressLineNumbers/>
+			<w:spacing w:before="120" w:after="120"/>
+		</w:pPr>
+		<w:rPr>
+			<w:rFonts w:cs="Noto Sans Devanagari"/>
+			<w:i/>
+			<w:iCs/>
+			<w:sz w:val="24"/>
+			<w:szCs w:val="24"/>
+		</w:rPr>
+	</w:style>
+	<w:style w:type="paragraph" w:styleId="ndice">
+		<w:name w:val="Índice"/>
+		<w:basedOn w:val="Normal"/>
+		<w:qFormat/>
+		<w:pPr>
+			<w:suppressLineNumbers/>
+		</w:pPr>
+		<w:rPr>
+			<w:rFonts w:cs="Noto Sans Devanagari"/>
+		</w:rPr>
+	</w:style>
+	<w:style w:type="paragraph" w:styleId="Ttulouser">
+		<w:name w:val="Título (user)"/>
+		<w:basedOn w:val="Normal"/>
+		<w:next w:val="BodyText"/>
+		<w:qFormat/>
+		<w:pPr>
+			<w:keepNext w:val="true"/>
+			<w:spacing w:before="240" w:after="120"/>
+		</w:pPr>
+		<w:rPr>
+			<w:rFonts w:ascii="Liberation Sans" w:hAnsi="Liberation Sans" w:eastAsia="Noto Sans CJK SC" w:cs="Noto Sans Devanagari"/>
+			<w:sz w:val="28"/>
+			<w:szCs w:val="28"/>
+		</w:rPr>
+	</w:style>
+	<w:style w:type="paragraph" w:styleId="ndiceuser">
+		<w:name w:val="Índice (user)"/>
+		<w:basedOn w:val="Normal"/>
+		<w:qFormat/>
+		<w:pPr>
+			<w:suppressLineNumbers/>
+		</w:pPr>
+		<w:rPr>
+			<w:rFonts w:cs="Noto Sans Devanagari"/>
+		</w:rPr>
+	</w:style>
+	<w:style w:type="paragraph" w:styleId="Cabeceraypie">
+		<w:name w:val="Cabecera y pie"/>
+		<w:basedOn w:val="Normal"/>
+		<w:qFormat/>
+		<w:pPr>
+			<w:suppressLineNumbers/>
+			<w:tabs>
+				<w:tab w:val="clear" w:pos="709"/>
+				<w:tab w:val="center" w:pos="4986" w:leader="none"/>
+				<w:tab w:val="right" w:pos="9972" w:leader="none"/>
+			</w:tabs>
+		</w:pPr>
+		<w:rPr></w:rPr>
+	</w:style>
+	<w:style w:type="paragraph" w:styleId="Cabeceraypieuser">
+		<w:name w:val="Cabecera y pie (user)"/>
+		<w:basedOn w:val="Normal"/>
+		<w:qFormat/>
+		<w:pPr></w:pPr>
+		<w:rPr></w:rPr>
+	</w:style>
+	<w:style w:type="paragraph" w:styleId="Header">
+		<w:name w:val="header"/>
+		<w:basedOn w:val="Cabeceraypie"/>
+		<w:pPr>
+			<w:suppressLineNumbers/>
+		</w:pPr>
+		<w:rPr></w:rPr>
+	</w:style>
+	<w:style w:type="paragraph" w:styleId="Footer">
+		<w:name w:val="footer"/>
+		<w:basedOn w:val="Cabeceraypie"/>
+		<w:pPr>
+			<w:suppressLineNumbers/>
+			<w:tabs>
+				<w:tab w:val="clear" w:pos="4986"/>
+				<w:tab w:val="clear" w:pos="9972"/>
+				<w:tab w:val="center" w:pos="5553" w:leader="none"/>
+				<w:tab w:val="right" w:pos="11106" w:leader="none"/>
+			</w:tabs>
+		</w:pPr>
+		<w:rPr></w:rPr>
+	</w:style>
+	<w:style w:type="paragraph" w:styleId="Lneahorizontal">
+		<w:name w:val="Línea horizontal"/>
+		<w:basedOn w:val="Normal"/>
+		<w:next w:val="BodyText"/>
+		<w:qFormat/>
+		<w:pPr>
+			<w:suppressLineNumbers/>
+			<w:pBdr>
+				<w:bottom w:val="double" w:sz="2" w:space="0" w:color="808080"/>
+			</w:pBdr>
+			<w:spacing w:before="0" w:after="283"/>
+		</w:pPr>
+		<w:rPr>
+			<w:sz w:val="12"/>
+			<w:szCs w:val="12"/>
+		</w:rPr>
+	</w:style>
+	<w:style w:type="paragraph" w:styleId="Contenidodelatabla">
+		<w:name w:val="Contenido de la tabla"/>
+		<w:basedOn w:val="Normal"/>
+		<w:qFormat/>
+		<w:pPr>
+			<w:widowControl w:val="false"/>
+			<w:suppressLineNumbers/>
+		</w:pPr>
+		<w:rPr></w:rPr>
+	</w:style>
+	<w:style w:type="paragraph" w:styleId="BodyTextIndent">
+		<w:name w:val="Body Text Indent"/>
+		<w:basedOn w:val="BodyText"/>
+		<w:pPr>
+			<w:ind w:hanging="0" w:start="283"/>
+		</w:pPr>
+		<w:rPr></w:rPr>
+	</w:style>
+	<w:style w:type="paragraph" w:styleId="Contenidodelatablauser">
+		<w:name w:val="Contenido de la tabla (user)"/>
+		<w:basedOn w:val="Normal"/>
+		<w:qFormat/>
+		<w:pPr>
+			<w:widowControl w:val="false"/>
+			<w:suppressLineNumbers/>
+		</w:pPr>
+		<w:rPr></w:rPr>
+	</w:style>
+	<w:style w:type="paragraph" w:styleId="Ttulodelatablauser">
+		<w:name w:val="Título de la tabla (user)"/>
+		<w:basedOn w:val="Contenidodelatablauser"/>
+		<w:qFormat/>
+		<w:pPr>
+			<w:suppressLineNumbers/>
+			<w:jc w:val="center"/>
+		</w:pPr>
+		<w:rPr>
+			<w:b/>
+			<w:bCs/>
+		</w:rPr>
+	</w:style>
+	<w:style w:type="paragraph" w:styleId="Ttulodelatabla">
+		<w:name w:val="Título de la tabla"/>
+		<w:basedOn w:val="Contenidodelatabla"/>
+		<w:qFormat/>
+		<w:pPr>
+			<w:suppressLineNumbers/>
+			<w:jc w:val="center"/>
+		</w:pPr>
+		<w:rPr>
+			<w:b/>
+			<w:bCs/>
+		</w:rPr>
+	</w:style>
+	<w:style w:type="paragraph" w:styleId="Contenidodelmarco">
+		<w:name w:val="Contenido del marco"/>
+		<w:basedOn w:val="Normal"/>
+		<w:qFormat/>
+		<w:pPr></w:pPr>
+		<w:rPr></w:rPr>
+	</w:style>
+	<w:style w:type="paragraph" w:styleId="Espaciofirma">
+		<w:name w:val="Espacio firma"/>
+		<w:basedOn w:val="BodyText"/>
+		<w:qFormat/>
+		<w:pPr>
+			<w:pBdr>
+				<w:top w:val="single" w:sz="2" w:space="1" w:color="000000"/>
+                <w:contextualSpacing w:val="0"/>
+			</w:pBdr>
+			<w:spacing w:before="567" w:after="0"/>
+			<w:jc w:val="center"/>
+		</w:pPr>
+		<w:rPr>
+			<w:sz w:val="20"/>
+		</w:rPr>
+	</w:style>
+</w:styles>

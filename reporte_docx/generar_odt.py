@@ -1,9 +1,11 @@
+from python_odt_template import ODTTemplate
+from python_odt_template.jinja import get_odt_renderer
+from python_odt_template.libreoffice import libreoffice
+
 from pathlib import Path
-from docxtpl import DocxTemplate
-from jinja2 import Environment
 from backend.database.manager import database_manager as dbm
-from backend.stores.activities.gau.ph.schemas import PhActivity
 from backend.stores.users.store import store as user_store
+from backend.stores.activities.gau.ph.schemas import PhActivity
 import locale
 
 try:
@@ -12,28 +14,17 @@ except locale.Error:
     locale.setlocale(locale.LC_TIME, "es_VE")
 
 doc = dbm.db.get("gau-ph-2026-06-001")
-# print(doc.keys())
-# print(doc.get("checkList"))
 activity = PhActivity.model_validate(doc)
-# print(activity.model_dump_json(indent=4))
-
 
 # 1. Ruta de la plantilla original
-template_path = "gau-ph-template.docx"
+template_path = "gau-ph-template_v2.odt"
 
 # 2. Ruta del archivo que se va a generar
 salida_dir = Path("salida")
 salida_dir.mkdir(exist_ok=True)
 
-salida_path = salida_dir / "reporte_generado.docx"
+salida_path = salida_dir / "reporte_generado.odt"
 
-# 3. Datos que se van a inyectar
-# contexto = {
-#     "institucion": "Universidad Nacional",
-#     "fecha": "2026-08-22",
-#     "responsable": "Oficina de Planeación",
-#     "estado": "En proceso",    
-# }
 users = user_store.get_users(department="Gerencia de Atención a Usuarios", position="Gerente")
 user = users[0]
 # portada_fecha = activity.updated_at.strftime("%B %Y")
@@ -95,13 +86,12 @@ context = {
     "solicitante": solicitante
 }
 
-# 4. Cargar la plantilla
-tpl = DocxTemplate(template_path)
+odt_renderer = get_odt_renderer(media_path="inputs")
 
-# 5. Renderizar la plantilla con los datos
-tpl.render(context)
-
-# 6. Guardar el nuevo documento
-tpl.save(salida_path)
-
-print(f"Documento generado en: {salida_path}")
+with ODTTemplate("inputs/gau-ph-template_v2.odt") as template:
+    odt_renderer.render(
+        template,
+        context=context,
+    )
+    template.pack("outputs/report.odt")
+    libreoffice.convert("report.pdf")

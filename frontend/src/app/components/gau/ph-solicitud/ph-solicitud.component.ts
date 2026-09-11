@@ -44,18 +44,18 @@ interface TipoInmueble {
   templateUrl: './ph-solicitud.component.html',
   styleUrl: './ph-solicitud.component.css'
 })
-export class PhSolicitudComponent implements OnInit{
+export class PhSolicitudComponent implements OnInit {
   private sharedOptions: SharedOptionsService = inject(SharedOptionsService)
   private apiService: ApiService = inject(ApiService);
   private snackBar = inject(MatSnackBar);
   private router = inject(Router)
   readonly dialog = inject(MatDialog)
   readonly TIPOS_INMUBLE: TipoInmueble[] = [
-    {inmueble: "Casa"},
-    {inmueble: "Apartamento"},
-    {inmueble: "Institucional", requiereRif: true},
-    {inmueble: "Industrial", requiereRif: true},
-    {inmueble: "Comercial", requiereRif: true}
+    { inmueble: "Casa" },
+    { inmueble: "Apartamento" },
+    { inmueble: "Institucional", requiereRif: true },
+    { inmueble: "Industrial", requiereRif: true },
+    { inmueble: "Comercial", requiereRif: true }
   ]
   readonly MOTIVOS: string[] = [
     "Fuga",
@@ -76,38 +76,42 @@ export class PhSolicitudComponent implements OnInit{
   otroMotivo?: boolean;
 
   form: FormGroup = new FormGroup({
-    phOrigen: new FormControl(null, [Validators.required]),
-    phSolicitante: new FormControl(null, [Validators.required]),
-    phDocumentoIdentidad: new FormControl(null, [Validators.required]),
-    phTelefono: new FormControl(null, [Validators.required]),
-    phEmail: new FormControl(null, [Validators.required, Validators.email]),
-    phEstado: new FormControl(null, [Validators.required]),
-    phMunicipio: new FormControl({ value: null, disabled: true }, [Validators.required]),
-    phParroquia: new FormControl({ value: null, disabled: true }, [Validators.required]),
-    phUbicacion: new FormControl(null, [Validators.required]),
-    phTipoInmueble: new FormControl(null, [Validators.required]),
-    phDetalleInmueble1: new FormControl(null, [Validators.required]),
-    phDetalleInmueble2: new FormControl(null, [Validators.required]),
-    phDetalleInmueble3: new FormControl(null, [Validators.required]),
-    phRif: new FormControl({ value: null, disabled: true }, [Validators.required]),
-    phReferenciaInmueble: new FormControl(null, [Validators.required]),
-    phMotivos: new FormControl(null, [Validators.required, Validators.min(1)]),
-    phOtroMotivo: new FormControl({value:null, disabled: true}, [Validators.required]),
-    phDescripcionCaso: new FormControl(null, [Validators.required]),
+    origen: new FormControl(null, [Validators.required]),
+    // solicitante: new FormControl(null, [Validators.required]),
+    nombre1: new FormControl(null, [Validators.required]),
+    nombre2: new FormControl(null),
+    apellido1: new FormControl(null, [Validators.required]),
+    apellido2: new FormControl(null),
+    documentoIdentidad: new FormControl(null, [Validators.required]),
+    telefono: new FormControl(null, [Validators.required]),
+    email: new FormControl(null, [Validators.required, Validators.email]),
+    estado: new FormControl(null, [Validators.required]),
+    municipio: new FormControl({ value: null, disabled: true }, [Validators.required]),
+    parroquia: new FormControl({ value: null, disabled: true }, [Validators.required]),
+    ubicacion: new FormControl(null, [Validators.required]),
+    tipoInmueble: new FormControl(null, [Validators.required]),
+    detalleInmueble1: new FormControl(null, [Validators.required]),
+    detalleInmueble2: new FormControl(null, [Validators.required]),
+    detalleInmueble3: new FormControl(null, [Validators.required]),
+    rif: new FormControl({ value: null, disabled: true }, [Validators.required]),
+    referenciaInmueble: new FormControl(null),
+    motivos: new FormControl(null, [Validators.required, Validators.min(1)]),
+    otroMotivo: new FormControl({ value: null, disabled: true }, [Validators.required]),
+    descripcionCaso: new FormControl(null, [Validators.required]),
   })
 
   onSelectionChangeEstado() {
-    let estado: Estado = this.form.get('phEstado')?.value as Estado
+    let estado: Estado = this.form.get('estado')?.value as Estado
 
     if (estado != undefined) {
       this.municipios = estado.municipios
-      this.form.get('phMunicipio')?.enable()
+      this.form.get('municipio')?.enable()
     } else {
       this.municipios = []
-      this.form.get('phMunicipio')?.disable()
+      this.form.get('municipio')?.disable()
     }
 
-    this.form.get('phMunicipio')?.setValue(undefined)
+    this.form.get('municipio')?.setValue(undefined)
   }
 
   ngOnInit() {
@@ -116,14 +120,14 @@ export class PhSolicitudComponent implements OnInit{
     this.steps = HERMETICIDAD_STEPS_FULL
     this.onSelectionChangeParroquia()
     this.onSelectionChangeTipoInmueble()
-    this.form.get("phMotivos")?.valueChanges.subscribe((e) => {
-      let values = this.form.get("phMotivos")?.value as string[]
-      let otroMotivo = this.form.get("phOtroMotivo")
+    this.form.get("motivos")?.valueChanges.subscribe((e) => {
+      let values = this.form.get("motivos")?.value as string[]
+      let otroMotivo = this.form.get("otroMotivo")
       let fieldEnable = values.includes("Otro")
 
       if (fieldEnable) {
         otroMotivo?.enable()
-      }else{
+      } else {
         otroMotivo?.reset()
         otroMotivo?.disable()
       }
@@ -131,54 +135,54 @@ export class PhSolicitudComponent implements OnInit{
   }
 
   onSelectionChangeMunicipio() {
-    let municipio: Municipio = this.form.get("phMunicipio")?.value as Municipio
+    let municipio: Municipio = this.form.get("municipio")?.value as Municipio
 
     if (municipio != undefined) {
       this.parroquias = municipio.parroquias
-      this.form.get("phParroquia")?.enable()
+      this.form.get("parroquia")?.enable()
     } else {
       this.parroquias = []
-      this.form.get("phParroquia")?.disable()
+      this.form.get("parroquia")?.disable()
     }
 
-    this.form.get('phParroquia')?.setValue(undefined)
+    this.form.get('parroquia')?.setValue(undefined)
   }
 
   onSelectionChangeParroquia() {
-    let parroquia: Parroquia = this.form.get("phParroquia")?.value as Parroquia
+    let parroquia: Parroquia = this.form.get("parroquia")?.value as Parroquia
 
     if (parroquia != undefined) {
-      this.form.get("phUbicacion")?.enable()
+      this.form.get("ubicacion")?.enable()
     } else {
-      this.form.get("phUbicacion")?.setValue("")
-      this.form.get("phUbicacion")?.disable()
+      this.form.get("ubicacion")?.setValue("")
+      this.form.get("ubicacion")?.disable()
     }
 
   }
 
   onSelectionChangeTipoInmueble() {
-    // let tipoInmueble: TipoInmueble = this.form.get("phTipoInmueble")?.value
-    let tipoInmueble: string = this.form.get("phTipoInmueble")?.value
+    // let tipoInmueble: TipoInmueble = this.form.get("tipoInmueble")?.value
+    let tipoInmueble: string = this.form.get("tipoInmueble")?.value
 
     this.labelDetalleInmueble1 = undefined
     this.labelDetalleInmueble2 = undefined
     this.labelDetalleInmueble3 = undefined
     this.labelRif = undefined
     this.showReferenciaInmueble = false
-    this.form.get("phDetalleInmueble1")?.setValue(undefined)
-    this.form.get("phDetalleInmueble2")?.setValue(undefined)
-    this.form.get("phDetalleInmueble3")?.setValue(undefined)
-    this.form.get("phRif")?.setValue(undefined)
-    this.form.get("phReferenciaInmueble")?.setValue(undefined)
-    this.form.get("phDetalleInmueble1")?.disable()
-    this.form.get("phDetalleInmueble2")?.disable()
-    this.form.get("phDetalleInmueble3")?.disable()
-    this.form.get("phRif")?.disable()
-    this.form.get("phReferenciaInmueble")?.disable()
-    // this.form.get("phDetalleInmueble1")?.disable()
-    // this.form.get("phDetalleInmueble2")?.disable()
-    // this.form.get("phDetalleInmueble3")?.disable()
-    // this.form.get("phReferenciaInmueble")?.disable()
+    this.form.get("detalleInmueble1")?.setValue(undefined)
+    this.form.get("detalleInmueble2")?.setValue(undefined)
+    this.form.get("detalleInmueble3")?.setValue(undefined)
+    this.form.get("rif")?.setValue(undefined)
+    this.form.get("referenciaInmueble")?.setValue(undefined)
+    this.form.get("detalleInmueble1")?.disable()
+    this.form.get("detalleInmueble2")?.disable()
+    this.form.get("detalleInmueble3")?.disable()
+    this.form.get("rif")?.disable()
+    this.form.get("referenciaInmueble")?.disable()
+    // this.form.get("detalleInmueble1")?.disable()
+    // this.form.get("detalleInmueble2")?.disable()
+    // this.form.get("detalleInmueble3")?.disable()
+    // this.form.get("referenciaInmueble")?.disable()
 
 
     // switch (tipoInmueble?.inmueble) {
@@ -186,30 +190,33 @@ export class PhSolicitudComponent implements OnInit{
       case "Casa":
         this.labelDetalleInmueble1 = "Nombre o número de casa"
         this.showReferenciaInmueble = true
-        this.form.get("phDetalleInmueble1")?.enable()
-        this.form.get("phReferenciaInmueble")?.enable()
+        this.form.get("detalleInmueble1")?.enable()
+        this.form.get("referenciaInmueble")?.enable()
         break;
       case "Apartamento":
         this.labelDetalleInmueble1 = "Nombre del edificio"
-        this.labelDetalleInmueble2 = "Número de apartamento"
-        this.labelDetalleInmueble3 = "Piso"
+        // this.labelDetalleInmueble2 = "Número de apartamento"
+        // this.labelDetalleInmueble3 = "Piso"
+        this.labelDetalleInmueble2 = "Piso"
+        this.labelDetalleInmueble3 = "Apartamento"
         this.showReferenciaInmueble = true
-        this.form.get("phDetalleInmueble1")?.enable()
-        this.form.get("phDetalleInmueble2")?.enable()
-        this.form.get("phDetalleInmueble3")?.enable()
-        this.form.get("phReferenciaInmueble")?.enable()
+        this.form.get("detalleInmueble1")?.enable()
+        this.form.get("detalleInmueble2")?.enable()
+        this.form.get("detalleInmueble3")?.enable()
+        this.form.get("referenciaInmueble")?.enable()
         break;
       case "Institucional":
       case "Industrial":
       case "Comercial":
         this.labelDetalleInmueble1 = "Nombre o razón social"
-        this.labelDetalleInmueble3 = "Número del local"
+        // this.labelDetalleInmueble3 = "Número del local"
+        this.labelDetalleInmueble3 = "Local"
         this.labelRif = "Rif"
         this.showReferenciaInmueble = true
-        this.form.get("phDetalleInmueble1")?.enable()
-        this.form.get("phDetalleInmueble3")?.enable()
-        this.form.get("phRif")?.enable()
-        this.form.get("phReferenciaInmueble")?.enable()
+        this.form.get("detalleInmueble1")?.enable()
+        this.form.get("detalleInmueble3")?.enable()
+        this.form.get("rif")?.enable()
+        this.form.get("referenciaInmueble")?.enable()
         break;
       default:
         this.labelDetalleInmueble1 = undefined
@@ -217,16 +224,16 @@ export class PhSolicitudComponent implements OnInit{
         this.labelDetalleInmueble3 = undefined
         this.labelRif = undefined
         this.showReferenciaInmueble = false
-        this.form.get("phDetalleInmueble1")?.setValue(undefined)
-        this.form.get("phDetalleInmueble2")?.setValue(undefined)
-        this.form.get("phDetalleInmueble3")?.setValue(undefined)
-        this.form.get("phRif")?.setValue(undefined)
-        this.form.get("phReferenciaInmueble")?.setValue(undefined)
-        this.form.get("phDetalleInmueble1")?.disable()
-        this.form.get("phDetalleInmueble2")?.disable()
-        this.form.get("phDetalleInmueble3")?.disable()
-        this.form.get("phRif")?.disable()
-        this.form.get("phReferenciaInmueble")?.disable()
+        this.form.get("detalleInmueble1")?.setValue(undefined)
+        this.form.get("detalleInmueble2")?.setValue(undefined)
+        this.form.get("detalleInmueble3")?.setValue(undefined)
+        this.form.get("rif")?.setValue(undefined)
+        this.form.get("referenciaInmueble")?.setValue(undefined)
+        this.form.get("detalleInmueble1")?.disable()
+        this.form.get("detalleInmueble2")?.disable()
+        this.form.get("detalleInmueble3")?.disable()
+        this.form.get("rif")?.disable()
+        this.form.get("referenciaInmueble")?.disable()
 
     }
   }
@@ -320,7 +327,7 @@ export class PhSolicitudComponent implements OnInit{
     let form = this.form;
     let keys = Object.keys(this.form.controls)
     let storeUser = localStorage.getItem("user")
-    let user: UserResponse = storeUser ? JSON.parse(storeUser) : { 
+    let user: UserResponse = storeUser ? JSON.parse(storeUser) : {
       email: "string",
       name1: "string",
       name2: "string",
@@ -334,7 +341,7 @@ export class PhSolicitudComponent implements OnInit{
     metadata.office = new Type("gau", "Gerencia de Atención a Usuarios")
     metadata.type = new Type("ph", "Prueba de Hermeticidad")
     log.message = this.steps?.at(0)?.description
-    
+
 
 
     // const user_aux: User = {
@@ -359,24 +366,44 @@ export class PhSolicitudComponent implements OnInit{
     procedimiento.logs.push(log)
 
     for (let key of keys) {
-      const prefix = metadata.type.code
+      // const prefix = metadata.type.code
 
-      if (prefix && key.startsWith(prefix)) {
-        let value = form.get(key)?.value
+      // if (prefix && key.startsWith(prefix)) {
+      let value = form.get(key)?.value
 
-        if (value !== null && value !== undefined) {
-          let k = key.substring(prefix.length)
+      if (value !== null && value !== undefined) {
+        // let k = key.substring(prefix.length)
 
-          k = k.charAt(0).toLocaleLowerCase() + k.slice(1)
+        // k = k.charAt(0).toLocaleLowerCase() + k.slice(1)
 
-          if (value.nombre === undefined) {
-            solicitud[k as keyof Solicitud] = typeof value == "string" ? value.trim() : value;
-          } else {
-            solicitud[k as keyof Solicitud] = value.nombre.trim();
-          }
+        if (value.nombre === undefined) {
+          solicitud[key as keyof Solicitud] = typeof value == "string" ? value.trim() : value;
+        } else {
+          solicitud[key as keyof Solicitud] = value.nombre.trim();
         }
       }
+      // }
     }
+
+    // for (let key of keys) {
+    //   const prefix = metadata.type.code
+
+    //   if (prefix && key.startsWith(prefix)) {
+    //     let value = form.get(key)?.value
+
+    //     if (value !== null && value !== undefined) {
+    //       let k = key.substring(prefix.length)
+
+    //       k = k.charAt(0).toLocaleLowerCase() + k.slice(1)
+
+    //       if (value.nombre === undefined) {
+    //         solicitud[k as keyof Solicitud] = typeof value == "string" ? value.trim() : value;
+    //       } else {
+    //         solicitud[k as keyof Solicitud] = value.nombre.trim();
+    //       }
+    //     }
+    //   }
+    // }
 
     metadata.descrip = `${metadata.type.detail}. ${solicitud.detalleInmueble1}. ${solicitud.estado}. ${solicitud.municipio}. ${solicitud.parroquia}`
     procedimiento.solicitud = solicitud;

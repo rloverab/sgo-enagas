@@ -11,6 +11,10 @@ from backend.models.common.step_model import Step
 class Solicitud(BaseModel):
     origen: str | None = None
     solicitante: str | None = None
+    nombre_1: str | None = Field(default=None, alias="nombre1")
+    nombre_2: str | None = Field(default=None, alias="nombre2")
+    apellido_1: str | None = Field(default=None, alias="apellido1")
+    apellido_2: str | None = Field(default=None, alias="apellido2")
     sexo: Literal["Masculino", "Femenino"] | None = None
     documento_identidad: str | None = Field(alias="documentoIdentidad", default=None)
     telefono: str | None = None

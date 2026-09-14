@@ -30,7 +30,7 @@ class Builder:
         }
         config = Config(
             template="gau_ph_gerente_registro_solicitud",
-            subject=f"[Sistema] Nueva Solicitud de Prueba de Hermeticidad - {id_solicitud}",
+            subject=f"📥 Nueva Solicitud: Prueba de Hermeticidad [{id_solicitud}]",
             to=to,
             cc=cc,
             context=context
@@ -41,14 +41,15 @@ class Builder:
     def build_solicitante_registro_solicitud(data: dict) -> Config:
         id_solicitud: str = data.get("_id", "ID_SOLICITUD")
         id_solicitud = id_solicitud.strip().upper()
-        solicitud = data.get("solicitud", {})
-        to: str = solicitud.get("email", "")
-        to = to.strip().lower()
+        solicitud = Solicitud.model_validate(data.get("solicitud", {}))
+        to: str = solicitud.email.strip().lower()
+        # to = to.strip().lower()
         # solicitante_nombre: str = solicitud.get("solicitante", "SOLICITANTE_NOMBRE")
         # solicitante_nombre = solicitante_nombre.strip().title()
         solicitante_nombre = Builder.__get_solicitante(solicitud=solicitud, formato="PRIMER_NOMBRE_APELLIDO")
-        fecha_solicitud_iso = solicitud.get("fechaSolicitud", "")    
-        fecha_solicitud = datetime.fromisoformat(fecha_solicitud_iso).strftime("%d/%m/%Y") if fecha_solicitud_iso else "dd/MM/yyyy"
+        # fecha_solicitud_iso = solicitud.get("fechaSolicitud", "")    
+        # fecha_solicitud = datetime.fromisoformat(fecha_solicitud_iso).strftime("%d/%m/%Y") if fecha_solicitud_iso else "dd/MM/yyyy"
+        fecha_solicitud = solicitud.fecha_solicitud.strftime("%d/%m/%Y")
         context = {
             "id_solicitud": id_solicitud.upper(),
             "solicitante_nombre": solicitante_nombre,
@@ -56,7 +57,7 @@ class Builder:
         }
         config = Config(
             template="gau_ph_solicitante_registro_solicitud",
-            subject=f"Solicitud Registrada Exitosamente - {id_solicitud}",
+            subject=f"📋 Solicitud Registrada: Prueba de Hermeticidad [{id_solicitud}]",
             to=to,
             context=context
         )
@@ -197,7 +198,7 @@ class Builder:
         """
         identificador: str = data.get("_id", "N/A")
         template="gau_ph_evaluacion_complejidad"
-        subject=f"📊 Requiere apoyo Gerencia de Operaciones - {identificador.upper()}"
+        subject=f"🤝 Requerimiento de Apoyo: Gerencia de Operaciones [{identificador.upper()}]"
         activity: dict = activities_store.get_activity(doc_id=identificador, fields=["_id", "solicitud"])
         gerentes: list[UserResponse] = users_store.get_users(department="Gerencia de Operaciones",position="Gerente")
         to = [gerente.email.lower() for gerente in gerentes]
@@ -230,7 +231,7 @@ class Builder:
         """
         identificador: str = data.get("_id", "N/A")
         template="gau_ph_contacto_solicitante"
-        subject=f" Coordinación de fecha y hora - {identificador.upper()}"
+        subject=f"📅 Visita Técnica Programada: Prueba de Hermeticidad [{identificador.upper()}]"
         _activity = activities_store.get_activity(doc_id=identificador, fields=["_id", "solicitud", "programacion", "personalGau", "personalGo"])
         activity = PhActivity.model_validate(_activity)
         solicitud = activity.solicitud
@@ -244,7 +245,7 @@ class Builder:
         cco += [supervisor.email for supervisor in supervisor_gau]
         cco += [lider.email for lider in personal_gau.lideres]
         cco += [apoyo.email for apoyo in personal_gau.apoyo]
-        cco += [apoyo.email for apoyo in personal_go.apoyo]
+        cco += [apoyo.email for apoyo in personal_go.apoyo if personal_go]
         programacion = activity.programacion
         fecha_hora = programacion.fecha_hora_local
         # Ubicación unificada y en mayúsculas
@@ -271,7 +272,7 @@ class Builder:
         id_solicitud: str = data.get("_id", "ID_SOLICITUD")
         id_solicitud = id_solicitud.strip().upper()
         template="gau_ph_notificacion_aprobacion"        
-        subject=f"📊 Activación de protocolo: Prueba de Hermeticidad - {id_solicitud.upper()}"
+        subject=f"📋 Activación de protocolo: Prueba de Hermeticidad - {id_solicitud.upper()}"
         activity = activities_store.get_activity(doc_id=id_solicitud, fields=["_id", "solicitud", "currentStepId"])
         solicitud: Solicitud = Solicitud.model_validate(activity.get("solicitud", {}))
         motivos = list(filter(lambda x: x.lower().strip() != "otro", solicitud.motivos))
@@ -364,14 +365,14 @@ class Builder:
         users_cco: list[UserResponse] = []
     ) -> Config:
         id_actividad = activity.get("_id").upper()
-        subject=f"🔔 Asignación de Personal Técnico - Prueba de Hermeticidad {id_actividad}"
+        subject=f"🔔 Asignación de Personal Técnico: Prueba de Hermeticidad [{id_actividad}]"
         solicitud: Solicitud = Solicitud.model_validate(activity.get("solicitud", {}))
         personal_designado: PersonalDesignado = PersonalDesignado.model_validate(activity.get(personal, {}))
         fecha_designacion = datetime.fromisoformat(personal_designado.fecha_designacion).strftime("%d/%m/%Y")
 
         # Construir ubicación legible
         ubicacion = Builder.__get_ubicacion(solicitud=solicitud)
-        equipo_tecnico = [f"{user.name_1.upper()} {user.last_name_1.upper()}" for user in users_to]
+        equipo_tecnico = [f"{user.name_1.title()} {user.last_name_1.title()}" for user in users_to]
         to = [user.email.lower() for user in users_to]
         cc = [user.email.lower() for user in users_cc]
         cco = [user.email.lower() for user in users_cco]

@@ -1,7 +1,9 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <p>Le confirmamos que se ha programado la visita técnica para la <b>Prueba de Hermeticidad</b>. A continuación, los detalles acordados con nuestro personal:</p>
+    <p>Estimado(a) {{ solicitante }}</p>
+    
+    <p>Le confirmamos que se ha programado la visita técnica para la ejecución de la <b>Prueba de Hermeticidad</b>, conforme a los detalles acordados con nuestro personal:</p>
 
     <!-- Tabla de Datos Acordados -->
     <table style="width: 100%; background-color: #f0f7ff; border-left: 4px solid #0056b3; padding: 10px 14px; margin: 15px 0; border-collapse: collapse;">
@@ -14,10 +16,17 @@
             <td class="data-value">{{ ubicacion }}</td>
         </tr>
         <tr>
-            <td class="data-label">Fecha/Hora:</td>
+            <td class="data-label">Fecha y Hora:</td>
             <td class="data-value">{{ fecha_hora }}</td>
         </tr>
     </table>
+
+    <p>⚠️ <strong>Nota importante:</strong> Agradecemos garantizar el acceso al personal técnico autorizado en la fecha y hora señaladas para evitar retrasos en el proceso.</p>
+
+    <p>Quedamos a su disposición para resolver cualquier duda o aclaración.</p>
+
+    <p style="text-align: center;">Atentamente,<br>
+    <b>Gerencia de Atención a Usuarios</b></p>
 
     <!-- Sección Condicional: Datos adicionales recolectados por el técnico -->
     <!-- {% if observaciones %}

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { AbstractControl, FormControl, FormGroup, FormGroupDirective, NgForm, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
 import { ErrorStateMatcher, provideNativeDateAdapter } from '@angular/material/core';
@@ -58,6 +58,7 @@ export function mustMatch(controlName: string, matchingControlName: string): Val
     MatButtonModule
   ],
   templateUrl: './user.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './user.component.css',
 })
 export class UserComponent {

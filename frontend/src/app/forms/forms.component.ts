@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, inject, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, inject, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { ApiService } from '../services/api.service';
 import { GoForm01 } from '../interfaces/go-form-01';
@@ -28,6 +28,7 @@ import { BaseForm } from '../interfaces/base-form';
     MatIconModule
   ],
   templateUrl: './forms.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './forms.component.css'
 })
 export class FormsComponent implements AfterViewInit, OnInit {

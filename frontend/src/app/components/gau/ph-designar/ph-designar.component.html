@@ -4,7 +4,7 @@
         <!-- <h6><strong>Departamento: </strong>PLACEHOLDER</h6> -->
 
         <div class="row">
-            <mat-form-field appearance="outline" class="col-lg" [hidden]="data.inputs?.['leadersDisabled']">
+            <mat-form-field appearance="outline" class="col-lg" [hidden]="$safeNavigationMigration(data.inputs?.['leadersDisabled'])">
                 <mat-label>Líder</mat-label>
                 <mat-select id="leaders" formControlName="leaders" #leadersSelect>
                     @for (leader of leaders; track $index) {

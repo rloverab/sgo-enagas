@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { PhFichaTecnicaFormComponent } from '../gau/ph-ficha-tecnica-form/ph-ficha-tecnica-form.component';
 import { MatButtonModule } from '@angular/material/button';
@@ -16,6 +16,7 @@ import { PhOrdenSalidaTemplateComponent } from '../gau/templates/ph-orden-salida
     MatButtonModule
   ],
   templateUrl: './dev-playground.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './dev-playground.component.css',
 })
 export class DevPlaygroundComponent {

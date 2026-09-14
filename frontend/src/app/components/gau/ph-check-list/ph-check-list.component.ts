@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DialogData } from '../../../interfaces/dialog-data';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
@@ -26,6 +26,7 @@ import { SharedOptionsService } from '../../../services/shared-options.service';
     MatListModule
 ],
   templateUrl: './ph-check-list.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ph-check-list.component.css',
 })
 export class PhCheckListComponent {

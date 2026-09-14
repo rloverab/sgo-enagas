@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogContent, MatDialogRef, MatDialogTitle, MatDialogActions, MatDialogClose } from '@angular/material/dialog';
 import { MatTableModule } from '@angular/material/table';
 import { DatePipe } from '@angular/common';
@@ -19,6 +19,7 @@ import { ExecutedStep } from '../../../interfaces/executedStep';
     MatDialogClose
   ],
   templateUrl: './logs.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './logs.component.css'
 })
 export class LogsComponent {

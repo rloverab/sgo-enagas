@@ -25,7 +25,7 @@
         <!-- <mat-toolbar class="toolbar-custom">Menú</mat-toolbar> -->
         <mat-nav-list>
             @let currentUser = user();
-            @let userDeptId = currentUser?.department?.id;
+            @let userDeptId = $safeNavigationMigration(currentUser?.department?.id);
             @for (item of menuItems; track item.route) {              
               @if (currentUser && currentUser.roles?.includes("superuser") || userDeptId && item.deps.includes(userDeptId) || item.deps.includes("*")) {
                 <a mat-list-item [routerLink]="['/dashboard', item.route]" routerLinkActive="active">

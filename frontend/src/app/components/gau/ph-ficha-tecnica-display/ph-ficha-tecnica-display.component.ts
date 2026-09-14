@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, ViewChild } from '@angular/core';
+import { Component, ElementRef, inject, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { DialogData } from '../../../interfaces/dialog-data';
 import { PdfGeneratorService } from '../../../services/pdf-generator.service';
@@ -19,6 +19,7 @@ import { GauPH } from '../../../interfaces/gau-ph';
     FichaTecnicaTemplateComponent
   ],
   templateUrl: './ph-ficha-tecnica-display.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ph-ficha-tecnica-display.component.css',
 })
 export class PhFichaTecnicaDisplayComponent {

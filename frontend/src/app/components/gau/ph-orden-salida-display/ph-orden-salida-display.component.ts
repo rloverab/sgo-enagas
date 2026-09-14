@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, ViewChild } from '@angular/core';
+import { Component, ElementRef, inject, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialogModule } from "@angular/material/dialog";
 import { MatIconModule } from "@angular/material/icon";
 import { PhOrdenSalidaTemplateComponent } from "../templates/ph-orden-salida-template/ph-orden-salida-template.component";
@@ -14,6 +14,7 @@ import { PdfGeneratorService } from '../../../services/pdf-generator.service';
     MatButtonModule
   ],
   templateUrl: './ph-orden-salida-display.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ph-orden-salida-display.component.css',
 })
 export class PhOrdenSalidaDisplayComponent {

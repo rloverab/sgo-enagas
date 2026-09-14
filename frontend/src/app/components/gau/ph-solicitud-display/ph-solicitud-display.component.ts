@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, ViewChild } from '@angular/core';
+import { Component, ElementRef, inject, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
@@ -26,6 +26,7 @@ import { PdfGeneratorService } from '../../../services/pdf-generator.service';
     MatInputModule,
     PhSolicitudTemplateComponent],
   templateUrl: './ph-solicitud-display.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ph-solicitud-display.component.css',
 })
 export class PhSolicitudDisplayComponent {

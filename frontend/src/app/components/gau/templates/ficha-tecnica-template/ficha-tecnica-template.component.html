@@ -56,7 +56,7 @@
             @for (item of EQUIPOS_SEGURIDAD; track $index) {
             <tr>
                 <td>{{item.value}}</td>                
-                <td><input type="checkbox" [checked]="isChecked(item.value, data().pruebaHermeticidad?.listaChequeo!.equiposSeguridad)" disabled></td>
+                <td><input type="checkbox" [checked]="isChecked(item.value, $safeNavigationMigration(data().pruebaHermeticidad?.listaChequeo!.equiposSeguridad))" disabled></td>
             </tr>    
             }
         </table>
@@ -72,7 +72,7 @@
                     @for (item of HERRAMIENTAS1; track $index; let idx = $index) {
                         <tr>
                             <td>{{item.value}}</td>
-                            <td><input type="checkbox" [checked]="isChecked(item.value, data().pruebaHermeticidad?.listaChequeo!.herramientas)" disabled></td>
+                            <td><input type="checkbox" [checked]="isChecked(item.value, $safeNavigationMigration(data().pruebaHermeticidad?.listaChequeo!.herramientas))" disabled></td>
                         </tr>
                     }                    
                 </table>
@@ -83,7 +83,7 @@
                     @for (item of HERRAMIENTAS2; track $index; let idx = $index) {
                         <tr>
                             <td>{{item.value}}</td>
-                            <td><input type="checkbox" [checked]="isChecked(item.value, data().pruebaHermeticidad?.listaChequeo!.herramientas)" disabled></td>
+                            <td><input type="checkbox" [checked]="isChecked(item.value, $safeNavigationMigration(data().pruebaHermeticidad?.listaChequeo!.herramientas))" disabled></td>
                         </tr>
                     }                    
                 </table>

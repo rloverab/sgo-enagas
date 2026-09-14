@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from "@angular/material/dialog";
 import { ProcessExtract } from '../../../interfaces/process_extract';
@@ -20,6 +20,7 @@ import { UpperCasePipe } from '@angular/common';
     MatListModule
 ],
   templateUrl: './ph-orden-salida.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ph-orden-salida.component.css',
 })
 export class PhOrdenSalidaComponent implements OnInit{  

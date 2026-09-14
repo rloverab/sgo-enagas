@@ -1,5 +1,5 @@
 import { DatePipe, TitleCasePipe, UpperCasePipe } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UserResponse } from '../../../../services/auth/auth.service';
 
 @Component({
@@ -10,6 +10,7 @@ import { UserResponse } from '../../../../services/auth/auth.service';
     DatePipe
   ],
   templateUrl: './ph-orden-salida-template.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ph-orden-salida-template.component.css',
 })
 export class PhOrdenSalidaTemplateComponent implements OnInit{

@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, ViewChild } from '@angular/core';
+import { Component, ElementRef, inject, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { GauPH, Solicitud } from '../../../interfaces/gau-ph';
@@ -28,6 +28,7 @@ import { MatInputModule } from '@angular/material/input';
     PhSolicitudTemplateComponent
   ],
   templateUrl: './ph-evaluar-solicitud.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ph-evaluar-solicitud.component.css',
 })
 export class PhEvaluarSolicitudComponent {

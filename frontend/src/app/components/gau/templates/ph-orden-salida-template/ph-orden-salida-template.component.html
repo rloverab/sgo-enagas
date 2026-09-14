@@ -1,8 +1,8 @@
-@let departamentoSolicitante = user?.["department"]["name"];
-@let nombreSolicitante = user?.["name1"] + " " + user?.["lastName1"];
-@let departamentoEntrega = userEntrega?.["department"]["name"];
-@let nombreEntrega = userEntrega?.["name1"] + " " + userEntrega?.["lastName1"];
-@let cargoEntrega = userEntrega?.["position"]["title"];
+@let departamentoSolicitante = $safeNavigationMigration(user?.["department"]["name"]);
+@let nombreSolicitante = $safeNavigationMigration(user?.["name1"]) + " " + $safeNavigationMigration(user?.["lastName1"]);
+@let departamentoEntrega = $safeNavigationMigration(userEntrega?.["department"]["name"]);
+@let nombreEntrega = $safeNavigationMigration(userEntrega?.["name1"]) + " " + $safeNavigationMigration(userEntrega?.["lastName1"]);
+@let cargoEntrega = $safeNavigationMigration(userEntrega?.["position"]["title"]);
 
 <!-- Encabezado Institucional -->
 <header class="encabezado-banner">

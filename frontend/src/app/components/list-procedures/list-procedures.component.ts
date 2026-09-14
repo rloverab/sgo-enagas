@@ -28,7 +28,7 @@ interface ExtractDoc {
     MatMenuModule,
     UpperCasePipe
   ],
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './list-procedures.component.html',
   styleUrl: './list-procedures.component.css'
 })

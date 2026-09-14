@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatDividerModule } from "@angular/material/divider";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from '@angular/material/input';
@@ -42,6 +42,7 @@ interface TipoInmueble {
     MatButtonModule
   ],
   templateUrl: './ph-solicitud.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ph-solicitud.component.css'
 })
 export class PhSolicitudComponent implements OnInit {

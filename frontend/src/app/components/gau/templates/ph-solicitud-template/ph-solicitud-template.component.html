@@ -17,12 +17,12 @@
     <tr>
         <td>Fecha de solicitud:</td>
         <!-- <td>{{ data().solicitud?.fechaSolicitud | date:"dd/MM/yyyy" }}</td> -->
-        <td>{{ data.solicitud?.fechaSolicitud | date:"dd/MM/yyyy" }}</td>
+        <td>{{ $safeNavigationMigration(data.solicitud?.fechaSolicitud) | date:"dd/MM/yyyy" }}</td>
     </tr>
     <tr>
         <td>Origen:</td>
         <!-- <td>{{ data().solicitud?.origen | uppercase }}</td> -->
-        <td>{{ data.solicitud?.origen | uppercase }}</td>
+        <td>{{ $safeNavigationMigration(data.solicitud?.origen) | uppercase }}</td>
     </tr>
 </table>
 
@@ -35,12 +35,12 @@
             <div class="campo col-grande">
                 <label>Nombre completo:</label>
                 <!-- <span class="valor">{{ data().solicitud?.solicitante | uppercase }}</span> -->
-                <span class="valor">{{ data.solicitud?.solicitante | uppercase }}</span>
+                <span class="valor">{{ $safeNavigationMigration(data.solicitud?.solicitante) | uppercase }}</span>
             </div>
             <div class="campo col-pequena">
                 <label>Documento de identidad:</label>
                 <!-- <span class="valor">{{ data().solicitud?.documentoIdentidad | uppercase }}</span> -->
-                <span class="valor">{{ data.solicitud?.documentoIdentidad | uppercase }}</span>
+                <span class="valor">{{ $safeNavigationMigration(data.solicitud?.documentoIdentidad) | uppercase }}</span>
             </div>
         </div>
 
@@ -54,7 +54,7 @@
             <div class="campo col-grande">
                 <label>Correo electrónico:</label>
                 <!-- <span class="valor">{{ data().solicitud?.email | lowercase }}</span> -->
-                <span class="valor">{{ data.solicitud?.email | lowercase }}</span>
+                <span class="valor">{{ $safeNavigationMigration(data.solicitud?.email) | lowercase }}</span>
             </div>
         </div>
     </div>
@@ -102,12 +102,12 @@
             <div class="campo">
                 <label>Tipo de inmueble:</label>
                 <!-- <span class="valor">{{ data().solicitud?.tipoInmueble | uppercase }}</span> -->
-                <span class="valor">{{ data.solicitud?.tipoInmueble | uppercase }}</span>
+                <span class="valor">{{ $safeNavigationMigration(data.solicitud?.tipoInmueble) | uppercase }}</span>
             </div>
             <div class="campo">
                 <label>Nombre o número de la casa:</label>
                 <!-- <span class="valor">{{ data().solicitud?.detalleInmueble1 | uppercase }}</span> -->
-                <span class="valor">{{ data.solicitud?.detalleInmueble1 | uppercase }}</span>
+                <span class="valor">{{ $safeNavigationMigration(data.solicitud?.detalleInmueble1) | uppercase }}</span>
             </div>
         </div>
         }
@@ -117,17 +117,17 @@
             <div class="campo">
                 <label>Tipo de inmueble:</label>
                 <!-- <span class="valor">{{ data().solicitud?.tipoInmueble | uppercase }}</span> -->
-                <span class="valor">{{ data.solicitud?.tipoInmueble | uppercase }}</span>
+                <span class="valor">{{ $safeNavigationMigration(data.solicitud?.tipoInmueble) | uppercase }}</span>
             </div>
             <div class="campo">
                 <label>Nombre del edificio:</label>
                 <!-- <span class="valor">{{ data().solicitud?.detalleInmueble1 | uppercase }}</span> -->
-                <span class="valor">{{ data.solicitud?.detalleInmueble1 | uppercase }}</span>
+                <span class="valor">{{ $safeNavigationMigration(data.solicitud?.detalleInmueble1) | uppercase }}</span>
             </div>
             <div class="campo">
                 <label>Piso:</label>
                 <!-- <span class="valor">{{ data().solicitud?.detalleInmueble3 | uppercase }}</span> -->
-                <span class="valor">{{ data.solicitud?.detalleInmueble3 | uppercase }}</span>
+                <span class="valor">{{ $safeNavigationMigration(data.solicitud?.detalleInmueble3) | uppercase }}</span>
             </div>
         </div>
         }
@@ -137,17 +137,17 @@
             <div class="campo">
                 <label>Tipo de inmueble:</label>
                 <!-- <span class="valor">{{ data().solicitud?.tipoInmueble | uppercase }}</span> -->
-                <span class="valor">{{ data.solicitud?.tipoInmueble | uppercase }}</span>
+                <span class="valor">{{ $safeNavigationMigration(data.solicitud?.tipoInmueble) | uppercase }}</span>
             </div>
             <div class="campo">
                 <label>Nombre del negocio o razón social:</label>
                 <!-- <span class="valor">{{ data().solicitud?.detalleInmueble1 | uppercase }}</span> -->
-                <span class="valor">{{ data.solicitud?.detalleInmueble1 | uppercase }}</span>
+                <span class="valor">{{ $safeNavigationMigration(data.solicitud?.detalleInmueble1) | uppercase }}</span>
             </div>
             <div class="campo">
                 <label>Local:</label>
                 <!-- <span class="valor">{{ data().solicitud?.detalleInmueble2 | uppercase }}</span> -->
-                <span class="valor">{{ data.solicitud?.detalleInmueble2 | uppercase }}</span>
+                <span class="valor">{{ $safeNavigationMigration(data.solicitud?.detalleInmueble2) | uppercase }}</span>
             </div>
         </div>
         }
@@ -157,7 +157,7 @@
             <div class="campo">
                 <label>Punto de referencia:</label>
                 <!-- <span class="valor">{{ data().solicitud?.referenciaInmueble | uppercase }}</span> -->
-                <span class="valor">{{ data.solicitud?.referenciaInmueble | uppercase }}</span>
+                <span class="valor">{{ $safeNavigationMigration(data.solicitud?.referenciaInmueble) | uppercase }}</span>
             </div>
         </div>
     </div>

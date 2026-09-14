@@ -24,7 +24,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
     UpperCasePipe,
     TitleCasePipe
   ],
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css'
 })

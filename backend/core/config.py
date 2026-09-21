@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     EMAIL_DEFAULT_BANNER_PATH: str = "resources/banner.png"
 
     # Time zone
-    FALLBACK_TIMEZONE: str = "America/Caracas"
+    TIMEZONE: str = "America/Caracas"
 
     model_config = {
         "env_file": ".env",

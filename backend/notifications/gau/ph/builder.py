@@ -1,11 +1,13 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Literal
+from zoneinfo import ZoneInfo
 
 from backend.api.auth.model import UserResponse
 from backend.stores.activities.gau.ph.schemas import PersonalDesignado, PhActivity, Solicitud
 from backend.notifications.schemas import Config
 from backend.stores.activities.store import store as activities_store
 from backend.stores.users.store import store as users_store
+from backend.core.config import settings
 
 
 class Builder:
@@ -20,10 +22,10 @@ class Builder:
         id_solicitud = id_solicitud.upper()
         solicitud = Solicitud.model_validate(data.get("solicitud", {}))
         solicitante = Builder.__get_solicitante(solicitud=solicitud, formato="PRIMER_NOMBRE_APELLIDO")
-        fecha_solicitud = solicitud.fecha_solicitud.strftime("%d/%m/%Y")
+        fecha = Builder.__get_local_datetime(solicitud.fecha_solicitud)
+        fecha_solicitud = fecha.strftime("%d/%m/%Y")
         context = {
             "id_solicitud": id_solicitud.upper(),
-            # "solicitante_nombre": solicitud.solicitante.title() if solicitud.solicitante else "SOLICITANTE_NOMBRE",
             "solicitante_nombre": solicitante,
             "ubicacion": Builder.__get_ubicacion(solicitud=solicitud).title(),
             "fecha_solicitud": fecha_solicitud,
@@ -43,13 +45,9 @@ class Builder:
         id_solicitud = id_solicitud.strip().upper()
         solicitud = Solicitud.model_validate(data.get("solicitud", {}))
         to: str = solicitud.email.strip().lower()
-        # to = to.strip().lower()
-        # solicitante_nombre: str = solicitud.get("solicitante", "SOLICITANTE_NOMBRE")
-        # solicitante_nombre = solicitante_nombre.strip().title()
         solicitante_nombre = Builder.__get_solicitante(solicitud=solicitud, formato="PRIMER_NOMBRE_APELLIDO")
-        # fecha_solicitud_iso = solicitud.get("fechaSolicitud", "")    
-        # fecha_solicitud = datetime.fromisoformat(fecha_solicitud_iso).strftime("%d/%m/%Y") if fecha_solicitud_iso else "dd/MM/yyyy"
-        fecha_solicitud = solicitud.fecha_solicitud.strftime("%d/%m/%Y")
+        fecha = Builder.__get_local_datetime(solicitud.fecha_solicitud)
+        fecha_solicitud = fecha.strftime("%d/%m/%Y")
         context = {
             "id_solicitud": id_solicitud.upper(),
             "solicitante_nombre": solicitante_nombre,
@@ -74,8 +72,11 @@ class Builder:
         solicitud: Solicitud = Solicitud.model_validate(activity.get("solicitud", {}))
         solicitante_nombre = Builder.__get_solicitante(solicitud=solicitud, formato="PRIMER_NOMBRE_APELLIDO")
         currentStepId: str = str(activity.get("currentStepId", ""))
-        fecha_iso = solicitud.fecha_evaluacion or datetime.now().isoformat()
-        fecha_fmt = datetime.fromisoformat(fecha_iso).strftime("%d/%m/%Y")
+        fecha = solicitud.fecha_evaluacion or datetime.now(timezone.utc)
+        fecha = Builder.__get_local_datetime(fecha)
+        # fecha_iso = solicitud.fecha_evaluacion or datetime.now().isoformat()
+        # fecha_fmt = datetime.fromisoformat(fecha_iso).strftime("%d/%m/%Y")
+        fecha_evaluacion = fecha.strftime("%d/%m/%Y")
 
         # Construir ubicación legible
         # estado: str = solicitud.estado or "ESTADO"
@@ -119,7 +120,7 @@ class Builder:
             "solicitante_nombre": solicitante_nombre,
             # "ubicacion": ubicacion,
             "ubicacion": Builder.__get_ubicacion(solicitud=solicitud),
-            "fecha_evaluacion": fecha_fmt,
+            "fecha_evaluacion": fecha_evaluacion,
             "motivo_rechazo": motivo_rechazo
             # "enlace_seguimiento": f"{settings.FRONTEND_URL}/tramites/ph/{data.get('_id')}" if settings.FRONTEND_URL else None
         }
@@ -243,18 +244,30 @@ class Builder:
         cco = [gerente.email for gerente in gerentes_go]
         cco += [gerente.email for gerente in gerentes_gau]
         cco += [supervisor.email for supervisor in supervisor_gau]
-        cco += [lider.email for lider in personal_gau.lideres]
-        cco += [apoyo.email for apoyo in personal_gau.apoyo]
-        cco += [apoyo.email for apoyo in personal_go.apoyo if personal_go]
+
+        if personal_gau:
+            cco += [lider.email for lider in personal_gau.lideres]
+            cco += [apoyo.email for apoyo in personal_gau.apoyo]
+
+        if personal_go:
+            cco += [apoyo.email for apoyo in personal_go.apoyo]
+
         programacion = activity.programacion
-        fecha_hora = programacion.fecha_hora_local
+        # fecha_hora = programacion.fecha_hora_local
+        # zone_info = ZoneInfo(settings.TIMEZONE)
+        # fecha_hora = programacion.fecha_hora_utc.astimezone(zone_info)
+        fecha_hora = Builder.__get_local_datetime(programacion.fecha_hora_utc)
+        fecha = fecha_hora.strftime("%d/%m/%Y")
+        hora = fecha_hora.strftime("%I:%M %p")
         # Ubicación unificada y en mayúsculas
         ubicacion = Builder.__get_ubicacion(solicitud=solicitud)
         
         context = {
             "identificador": identificador.upper(),
             "ubicacion": ubicacion,
-            "fecha_hora": fecha_hora
+            # "fecha_hora": fecha_hora,
+            "fecha": fecha,
+            "hora": hora,
             # "enlace_seguimiento": f"{settings.FRONTEND_URL}/tramites/{data.get('_id')}" if settings.FRONTEND_URL else None
         }
         
@@ -280,8 +293,13 @@ class Builder:
 
         if not solicitud.solicitud_aprobada:
             return None
-        fecha_evaluacion_iso = solicitud.fecha_evaluacion or datetime.now().isoformat()
-        fecha_evaluacion_fmt = datetime.fromisoformat(fecha_evaluacion_iso).strftime("%d/%m/%Y")
+        
+        # fecha_evaluacion_iso = solicitud.fecha_evaluacion or datetime.now().isoformat()
+        # fecha_evaluacion_fmt = datetime.fromisoformat(fecha_evaluacion_iso).strftime("%d/%m/%Y")
+        fecha = solicitud.fecha_evaluacion or datetime.now(timezone.utc)
+        # fecha = fecha.astimezone(settings.TIMEZONE)
+        fecha = Builder.__get_local_datetime(fecha)
+        fecha_evaluacion = fecha.strftime("%d/%m/%Y")
         contacto = [
             solicitud.email or "",
             solicitud.telefono or ""
@@ -291,7 +309,8 @@ class Builder:
         to = [supervisor.email.lower() for supervisor in supervisores]
         context = {
             "id_solicitud": id_solicitud,
-            "fecha_evaluacion": fecha_evaluacion_fmt,
+            # "fecha_evaluacion": fecha_evaluacion_fmt,
+            "fecha_evaluacion": fecha_evaluacion,
             "solicitante_documento": solicitud.documento_identidad,
             "contacto": ", ".join(contacto),
             "tipo_inmueble": solicitud.tipo_inmueble,
@@ -368,7 +387,9 @@ class Builder:
         subject=f"🔔 Asignación de Personal Técnico: Prueba de Hermeticidad [{id_actividad}]"
         solicitud: Solicitud = Solicitud.model_validate(activity.get("solicitud", {}))
         personal_designado: PersonalDesignado = PersonalDesignado.model_validate(activity.get(personal, {}))
-        fecha_designacion = datetime.fromisoformat(personal_designado.fecha_designacion).strftime("%d/%m/%Y")
+        # fecha_designacion = datetime.fromisoformat(personal_designado.fecha_designacion).strftime("%d/%m/%Y")
+        fecha = Builder.__get_local_datetime(personal_designado.fecha_designacion)
+        fecha_designacion = fecha.strftime("%d/%m/%Y")
 
         # Construir ubicación legible
         ubicacion = Builder.__get_ubicacion(solicitud=solicitud)
@@ -405,4 +426,8 @@ class Builder:
             return f"{n_1}{f" {n_2[0]}." if n_2 else n_2} {a_1}{f" {a_2[0]}." if a_2 else a_2}"
         else:
             return f"{n_1} {n_2} {a_1} {a_2}"
-        
+
+    @staticmethod
+    def __get_local_datetime(dt: datetime) -> datetime:
+        zone_info = ZoneInfo(settings.TIMEZONE)
+        return dt.astimezone(zone_info)

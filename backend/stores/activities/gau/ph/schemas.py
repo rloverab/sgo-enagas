@@ -34,7 +34,8 @@ class Solicitud(BaseModel):
     descripcion_caso: str | None = Field(alias="descripcionCaso", default=None)
     # fecha_solicitud: str = Field(alias="fechaSolicitud", default_factory=lambda: datetime.now().isoformat(timespec="seconds"))
     fecha_solicitud: datetime = Field(alias="fechaSolicitud", default_factory=lambda: datetime.now(timezone.utc))
-    fecha_evaluacion: str | None = Field(alias="fechaEvaluacion", default=None)
+    # fecha_evaluacion: str | None = Field(alias="fechaEvaluacion", default=None)
+    fecha_evaluacion: datetime | None = Field(alias="fechaEvaluacion", default=None)
     solicitud_aprobada: bool | None = Field(alias="solicitudAprobada", default=None)
     motivo_rechazo: str | None = Field(alias="motivoRechazo", default=None)
 
@@ -49,7 +50,7 @@ class Solicitud(BaseModel):
 class PersonalDesignado(BaseModel):
     lideres: list[UserResponse] = Field(default_factory=list)
     apoyo: list[UserResponse] = Field(default_factory=list)
-    fecha_designacion: str | None = Field(alias="fechaDesignacion", default_factory=lambda: datetime.now().isoformat(timespec="seconds"))
+    fecha_designacion: datetime = Field(alias="fechaDesignacion", default_factory=lambda: datetime.now(timezone.utc))
 
 class EntrevistaTelefono(BaseModel):
     contacto_solicitante: str | None = Field(alias="contactoSolicitante", default=None)
@@ -118,6 +119,7 @@ class PruebaHermeticidad(BaseModel):
     prueba_hermeticidad: Prueba | None = Field(default=None, alias="pruebaHermeticidad")
 
 class Programacion(BaseModel):
+    fecha_hora_utc: datetime | None = Field(alias="fechaHoraUtc", default=None)
     fecha_hora_local: str | None = Field(alias="fechaHoraLocal", default=None)
     medio_contacto: str | None = Field(alias="medioContacto", default=None)
     observaciones: str | None = None    

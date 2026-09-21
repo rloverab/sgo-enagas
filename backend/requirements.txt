@@ -16,4 +16,7 @@ pytest-asyncio
 pytest-mock
 ollama
 premailer
+relatorio==1.0.0
+
+# Estas librerias son de prueba, probablemente terminen retirándolas
 docxtpl==0.20.2

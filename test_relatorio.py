@@ -81,6 +81,16 @@ elaborado_por = [
     }
 ]
 
+tramos = [
+    {
+        "i": i + 1,
+        **t.model_dump()
+    }
+    for i, t in enumerate(activity.prueba_hermeticidad.prueba_hermeticidad.tramos)
+]
+
+
+
 # Contexto para la plantilla
 context = {
     "id": activity.id,
@@ -96,7 +106,8 @@ context = {
     "parroquia": parroquia,
     "ubicacion": ubicacion,
     "fecha_solicitud": fecha_solicitud,
-    "solicitante": solicitante
+    "solicitante": solicitante,
+    "tramos": tramos
 }
 
 # Generar ODT

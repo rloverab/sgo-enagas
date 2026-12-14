@@ -4,8 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from backend.core.config import settings
-from backend.database.exceptions import InvalidCredentials, NotFound, Conflict
-from backend.database.manager import database_manager as dbm
+from backend.data.exceptions import InvalidCredentials, NotFound, Conflict
 
 # Importar routers
 from backend.api.activities.router import router as router_activities

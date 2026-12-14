@@ -1,7 +1,7 @@
 import asyncio
 from backend.api.auth.model import UserResponse
 from backend.core.config import settings
-from backend.database.manager import database_manager as dbm
+from backend.data.connections import database_manager as dbm
 
 async def main():
     db = await dbm.get_database(settings.DB_NAME)

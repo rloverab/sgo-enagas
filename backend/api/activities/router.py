@@ -3,9 +3,9 @@ from fastapi import APIRouter, BackgroundTasks, Depends, Query
 from backend.api.auth.security import get_current_user
 from backend.api.activities.model import UpdateResponse
 from backend.models.common.process_extract_model import ProcessExtract
-from backend.stores.activities.gau.ph.schemas import PhActivity
-from backend.stores.activities.store import store
-from backend.stores.activities.gau.ph.store import store as gau_ph_store
+from backend.data.repositories.activities.gau.ph.schemas import PhActivity
+from backend.data.repositories.activities.store import store
+from backend.data.repositories.activities.gau.ph.store import store as gau_ph_store
 from backend.notifications.notification_service import notification_service
 from backend.notifications.gau.ph.dispatcher import send_notification
 

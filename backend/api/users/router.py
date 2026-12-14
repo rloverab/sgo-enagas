@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Query
 
 from backend.api.auth.model import UserResponse
-from backend.stores.users.store import store as store
+from backend.data.repositories.users.store import store as store
 
 
 router = APIRouter(

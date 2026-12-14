@@ -1,12 +1,12 @@
 from zoneinfo import ZoneInfo
 
 from relatorio.templates.opendocument import Template
-from backend.database.manager import database_manager as dbm
-from backend.stores.users.store import store as user_store
+from backend.data.connections import database_manager as dbm
+from backend.data.repositories.users.store import store as user_store
 from backend.core.config import settings
 import locale
 
-from backend.stores.activities.gau.ph.schemas import PhActivity
+from backend.data.repositories.activities.gau.ph.schemas import PhActivity
 
 try:
     locale.setlocale(locale.LC_TIME, "es_VE.UTF-8")

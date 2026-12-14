@@ -1,9 +1,9 @@
 from fastapi import APIRouter, status
 
-from backend.database.exceptions import InvalidCredentials
+from backend.data.exceptions import InvalidCredentials
 from backend.api.auth.security import create_access_token, decode_token, get_password_hash, verify_password, get_token_response
 from backend.api.auth.model import LoginRequest, RefreshRequest, RefreshResponse, RegisterRequest, TokenResponse, UserResponse
-from backend.stores.users.store import store as store
+from backend.data.repositories.users.store import store as store
 
 router = APIRouter(prefix="/auth", tags=["Autenticación"])
 

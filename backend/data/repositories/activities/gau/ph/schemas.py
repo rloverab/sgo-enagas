@@ -1,7 +1,7 @@
 from datetime import datetime, time, timezone
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from backend.api.auth.model import UserResponse
 from backend.models.common.executed_step_model import ExecutedStep

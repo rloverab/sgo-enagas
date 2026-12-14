@@ -2,11 +2,11 @@ from datetime import datetime, timezone
 from couchdb3.exceptions import NotFoundError, ConflictError
 import re
 
-from backend.database.exceptions import Conflict, NotFound
+from backend.data.exceptions import Conflict, NotFound
 from backend.models.common.metadata_model import Metadata
 from backend.models.common.process_extract_model import ProcessExtract
-from backend.stores.counters.store import store as counter_store
-from backend.database.manager import database_manager as dbm
+from backend.data.repositories.counters.store import store as counter_store
+from backend.data.connections import database_manager as dbm
 
 class Store:
     def get_activity(self, doc_id: str, fields: list[str] | None = None) -> dict:

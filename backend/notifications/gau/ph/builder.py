@@ -3,10 +3,10 @@ from typing import Literal
 from zoneinfo import ZoneInfo
 
 from backend.api.auth.model import UserResponse
-from backend.stores.activities.gau.ph.schemas import PersonalDesignado, PhActivity, Solicitud
+from backend.data.repositories.activities.gau.ph.schemas import PersonalDesignado, PhActivity, Solicitud
 from backend.notifications.schemas import Config
-from backend.stores.activities.store import store as activities_store
-from backend.stores.users.store import store as users_store
+from backend.data.repositories.activities.store import store as activities_store
+from backend.data.repositories.users.store import store as users_store
 from backend.core.config import settings
 
 

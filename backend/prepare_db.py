@@ -1,3 +1,3 @@
-from backend.database.manager import database_manager as dbm
+from backend.data.connections import database_manager as dbm
 
 dbm.rebuild_database()
